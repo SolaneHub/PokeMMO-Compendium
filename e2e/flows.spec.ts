@@ -40,7 +40,9 @@ test.describe("Core User Flows", () => {
 
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("heading", { name: "Pikachu" })).toBeVisible();
+    await expect(
+      dialog.getByRole("heading", { name: "Pikachu" })
+    ).toBeVisible();
     await expect(
       dialog.getByText("Lead with Pikachu and use Thunderbolt.")
     ).toBeVisible();

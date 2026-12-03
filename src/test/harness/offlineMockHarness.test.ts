@@ -1,4 +1,11 @@
-import { collection, getDocs, limit, orderBy, query, startAfter } from "firebase/firestore/lite";
+import {
+  collection,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  startAfter,
+} from "firebase/firestore/lite";
 import { describe, expect, it } from "vitest";
 
 import { db } from "@/firebase/config";
@@ -127,7 +134,9 @@ describe("offlineMockHarness", () => {
     expect(state.rawCollections.get("pickup")?.size).toBe(
       mockPickupRegionsList.length
     );
-    expect(state.rawCollections.get("trainer_rerun")?.get("main")).toBeDefined();
+    expect(
+      state.rawCollections.get("trainer_rerun")?.get("main")
+    ).toBeDefined();
   });
 
   it("supports orderBy and startAfter in wired Firestore queries", async () => {
@@ -138,8 +147,12 @@ describe("offlineMockHarness", () => {
       query(collection(db, "moves"), orderBy("name", "asc"), limit(2))
     );
     expect(movesAscSnap.docs).toHaveLength(2);
-    const firstName = (movesAscSnap.docs[0]?.data() as { name: string }).name;
-    const secondName = (movesAscSnap.docs[1]?.data() as { name: string }).name;
+    const firstName =
+      (movesAscSnap.docs[0]?.data() as { name: string } | undefined)?.name ??
+      "";
+    const secondName =
+      (movesAscSnap.docs[1]?.data() as { name: string } | undefined)?.name ??
+      "";
     expect(firstName.localeCompare(secondName)).toBeLessThan(0);
 
     const nextPageSnap = await getDocs(
@@ -151,13 +164,17 @@ describe("offlineMockHarness", () => {
       )
     );
     expect(nextPageSnap.docs.length).toBeGreaterThan(0);
-    const thirdName = (nextPageSnap.docs[0]?.data() as { name: string }).name;
+    const thirdName =
+      (nextPageSnap.docs[0]?.data() as { name: string } | undefined)?.name ??
+      "";
     expect(secondName.localeCompare(thirdName)).toBeLessThan(0);
 
     const descSnap = createFirestoreQuerySnapshotFromMock("raids", {
       constraints: [{ type: "orderBy", field: "stars", direction: "desc" }],
     });
-    const stars = descSnap.docs.map((d) => (d.data() as { stars: number }).stars);
+    const stars = descSnap.docs.map(
+      (d) => (d.data() as { stars: number }).stars
+    );
     expect(stars[0]).toBeGreaterThanOrEqual(stars[1] ?? 0);
 
     const afterDocSnap = createFirestoreQuerySnapshotFromMock("moves", {
@@ -167,7 +184,7 @@ describe("offlineMockHarness", () => {
       ],
     });
     expect(
-      (afterDocSnap.docs[0]?.data() as { name: string }).name
+      (afterDocSnap.docs[0]?.data() as { name: string } | undefined)?.name
     ).toBe(secondName);
   });
 });

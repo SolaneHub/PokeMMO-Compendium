@@ -638,7 +638,8 @@ export const mockSuperTrainersList: SuperTrainer[] = [
               id: "st-morimoto-dewgong-1",
               type: "main",
               player: "Use Close Combat or Thunderbolt.",
-              description: "Break through Dewgong's bulk with super-effective STAB.",
+              description:
+                "Break through Dewgong's bulk with super-effective STAB.",
               warning: "Watch out for Thick Fat.",
             }),
           ],
@@ -647,7 +648,8 @@ export const mockSuperTrainersList: SuperTrainer[] = [
               id: "st-morimoto-charizard-1",
               type: "main",
               player: "Use Surf or Rock Blast.",
-              description: "Punish Charizard's 4x Rock weakness or Water weakness.",
+              description:
+                "Punish Charizard's 4x Rock weakness or Water weakness.",
             }),
           ],
         },
@@ -793,51 +795,52 @@ export const mockPickupRegionsList: PickupRegion[] = [
 /**
  * Trainer Rerun guide data conforming to TrainerRerunDataSchema
  */
-export const mockTrainerRerunData: TrainerRerunData = TrainerRerunDataSchema.parse({
-  intro: {
-    title: "Trainer Rerun Guide",
-    description: [
-      "Earn PokéYen efficiently by rebattling high-payout trainers.",
-      "Use Amulet Coin or Riches Charm for maximum profit.",
+export const mockTrainerRerunData: TrainerRerunData =
+  TrainerRerunDataSchema.parse({
+    intro: {
+      title: "Trainer Rerun Guide",
+      description: [
+        "Earn PokéYen efficiently by rebattling high-payout trainers.",
+        "Use Amulet Coin or Riches Charm for maximum profit.",
+      ],
+    },
+    requirements: {
+      title: "Requirements",
+      items: ["Amulet Coin", "2x Level 100 Sweepers"],
+    },
+    tips_tricks: {
+      title: "Tips & Tricks",
+      items: ["Use Teleport to return to Pokémon Centers quickly."],
+    },
+    regions: [
+      {
+        name: "Unova",
+        routes: [
+          {
+            name: "Route 13",
+            pp_cost: 4,
+            type: "Double",
+            notes: ["High payout socialite"],
+            trainers: [
+              { name: "Socialite Marian", money: 14400 },
+              { name: "Gentleman Yan", money: 12000 },
+            ],
+          },
+        ],
+      },
+      {
+        name: "Sinnoh",
+        routes: [
+          {
+            name: "Route 212",
+            pp_cost: 2,
+            type: "Single",
+            trainers: [{ name: "Rich Boy Jason", money: 10800 }],
+          },
+        ],
+      },
     ],
-  },
-  requirements: {
-    title: "Requirements",
-    items: ["Amulet Coin", "2x Level 100 Sweepers"],
-  },
-  tips_tricks: {
-    title: "Tips & Tricks",
-    items: ["Use Teleport to return to Pokémon Centers quickly."],
-  },
-  regions: [
-    {
-      name: "Unova",
-      routes: [
-        {
-          name: "Route 13",
-          pp_cost: 4,
-          type: "Double",
-          notes: ["High payout socialite"],
-          trainers: [
-            { name: "Socialite Marian", money: 14400 },
-            { name: "Gentleman Yan", money: 12000 },
-          ],
-        },
-      ],
-    },
-    {
-      name: "Sinnoh",
-      routes: [
-        {
-          name: "Route 212",
-          pp_cost: 2,
-          type: "Single",
-          trainers: [{ name: "Rich Boy Jason", money: 10800 }],
-        },
-      ],
-    },
-  ],
-});
+  });
 
 /**
  * In-memory storage collections
@@ -1155,8 +1158,7 @@ export function createFirestoreQuerySnapshotFromMock(
             orderConstraint.field
           );
           const cmp = compareValues(entryVal, cursorValues[i]);
-          const directedCmp =
-            orderConstraint.direction === "desc" ? -cmp : cmp;
+          const directedCmp = orderConstraint.direction === "desc" ? -cmp : cmp;
           if (directedCmp !== 0) {
             return directedCmp > 0;
           }

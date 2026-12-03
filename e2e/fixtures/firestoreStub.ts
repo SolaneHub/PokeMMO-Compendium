@@ -346,9 +346,7 @@ export function getConsoleErrors(page: Page): string[] {
 
 export function assertNoRuntimeErrors(page: Page): void {
   const errors = [...getPageErrors(page), ...getConsoleErrors(page)];
-  expect(errors, `Unexpected runtime errors: ${errors.join("; ")}`).toEqual(
-    []
-  );
+  expect(errors, `Unexpected runtime errors: ${errors.join("; ")}`).toEqual([]);
 }
 
 const FIRESTORE_DOC_PREFIX =
