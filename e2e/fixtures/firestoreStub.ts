@@ -1,0 +1,598 @@
+import { expect, type Page } from "@playwright/test";
+
+export interface MockPokemon {
+  id: number;
+  dexId: number;
+  name: string;
+  types: string[];
+  obtainable: boolean;
+  expType: string;
+  catchRate: number;
+  genderRatio: number;
+  height: number;
+  weight: number;
+  eggGroups: string[];
+  abilities: { main: string[]; hidden: string | null };
+  baseStats: {
+    hp: number;
+    atk: number;
+    def: number;
+    spa: number;
+    spd: number;
+    spe: number;
+  };
+  yields: {
+    exp: number;
+    evHp: number;
+    evAtk: number;
+    evDef: number;
+    evSpa: number;
+    evSpd: number;
+    evSpe: number;
+  };
+  tiers: string[];
+  heldItems: { id: number; name: string }[];
+  evolutions: {
+    id: number;
+    name: string;
+    type: string;
+    val: number;
+    itemName?: string;
+  }[];
+  moves: {
+    id: number;
+    name: string;
+    learnMethod: string;
+    level?: number;
+  }[];
+  locations: unknown[];
+}
+
+export const MOCK_POKEMON: MockPokemon[] = [
+  {
+    id: 1,
+    dexId: 1,
+    name: "Bulbasaur",
+    types: ["Grass", "Poison"],
+    obtainable: true,
+    expType: "Medium Slow",
+    catchRate: 45,
+    genderRatio: 31,
+    height: 0.7,
+    weight: 6.9,
+    eggGroups: ["Monster", "Grass"],
+    abilities: { main: ["Overgrow"], hidden: "Chlorophyll" },
+    baseStats: { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 },
+    yields: {
+      exp: 64,
+      evHp: 0,
+      evAtk: 0,
+      evDef: 0,
+      evSpa: 1,
+      evSpd: 0,
+      evSpe: 0,
+    },
+    tiers: ["LC"],
+    heldItems: [],
+    evolutions: [],
+    moves: [],
+    locations: [],
+  },
+  {
+    id: 4,
+    dexId: 4,
+    name: "Charmander",
+    types: ["Fire"],
+    obtainable: true,
+    expType: "Medium Slow",
+    catchRate: 45,
+    genderRatio: 31,
+    height: 0.6,
+    weight: 8.5,
+    eggGroups: ["Monster", "Dragon"],
+    abilities: { main: ["Blaze"], hidden: "Solar Power" },
+    baseStats: { hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65 },
+    yields: {
+      exp: 62,
+      evHp: 0,
+      evAtk: 0,
+      evDef: 0,
+      evSpa: 0,
+      evSpd: 0,
+      evSpe: 1,
+    },
+    tiers: ["LC"],
+    heldItems: [],
+    evolutions: [],
+    moves: [],
+    locations: [],
+  },
+  {
+    id: 25,
+    dexId: 25,
+    name: "Pikachu",
+    types: ["Electric"],
+    obtainable: true,
+    expType: "Medium Fast",
+    catchRate: 190,
+    genderRatio: 127,
+    height: 0.4,
+    weight: 6.0,
+    eggGroups: ["Field", "Fairy"],
+    abilities: { main: ["Static"], hidden: "Lightning Rod" },
+    baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 },
+    yields: {
+      exp: 112,
+      evHp: 0,
+      evAtk: 0,
+      evDef: 0,
+      evSpa: 0,
+      evSpd: 0,
+      evSpe: 2,
+    },
+    tiers: ["NU"],
+    heldItems: [],
+    evolutions: [],
+    moves: [],
+    locations: [],
+  },
+];
+
+export const MOCK_ELITE_FOUR_TEAM = {
+  name: "Kanto Budget Team",
+  region: "Kanto",
+  status: "approved",
+  isPublic: true,
+  members: [
+    {
+      name: "Pikachu",
+      item: "Light Ball",
+      ability: "Static",
+      nature: "Timid",
+      evs: "252 SpA / 252 Spe / 4 HP",
+      ivs: "31/0/31/31/31/31",
+      moves: ["Thunderbolt", "Volt Switch", "Grass Knot", "Protect"],
+    },
+  ],
+  enemyPools: {
+    Lorelei: ["Pikachu"],
+  },
+  strategies: {
+    Lorelei: {
+      Pikachu: [
+        {
+          id: "e4-step-1",
+          type: "main",
+          player: "Lead with Pikachu and use Thunderbolt.",
+          warning: "Watch out for priority moves.",
+        },
+      ],
+    },
+  },
+};
+
+export const MOCK_BOSS_FIGHT = {
+  name: "Cynthia",
+  region: "Sinnoh",
+  type: "Various",
+  teams: {
+    "Standard Team": {
+      pokemonNames: ["Pikachu"],
+      pokemonStrategies: {
+        Pikachu: [
+          {
+            id: "bf-step-1",
+            type: "main",
+            player: "Set up Light Screen before attacking.",
+          },
+        ],
+      },
+    },
+  },
+};
+
+export const MOCK_RAID = {
+  name: "Pikachu",
+  stars: 5,
+  moves: ["Thunderbolt", "Quick Attack", "Iron Tail", "Thunder Wave"],
+  teamStrategies: [
+    {
+      id: "raid-strat-1",
+      label: "Standard 4-Player",
+      roles: {
+        Attacker: ["Pikachu"],
+      },
+      recommended: [
+        {
+          name: "Pikachu",
+          item: "Light Ball",
+          ability: "Static",
+          nature: "Timid",
+          evs: "252 SpA / 252 Spe",
+          ivs: "31/0/31/31/31/31",
+          moves: ["Thunderbolt", "Protect"],
+        },
+      ],
+    },
+  ],
+  locations: {
+    Kanto: {
+      area: "Power Plant",
+      requirements: null,
+    },
+  },
+  mechanics: {
+    ability: "Static",
+    notes: "Bring Ground-type coverage.",
+  },
+};
+
+export const MOCK_PICKUP_REGION = {
+  name: "Kanto",
+  note: "Best spots for Kanto item farming.",
+  locations: [
+    {
+      name: "Route 1",
+      items: {
+        Common: ["Potion", "Antidote"],
+        Rare: ["Rare Candy"],
+      },
+    },
+  ],
+};
+
+export const MOCK_TRAINER_RERUN = {
+  intro: {
+    title: "Trainer Rerun Guide",
+    description: ["Earn Pokéyen efficiently by rebattling trainers."],
+  },
+  requirements: {
+    title: "Requirements",
+    items: ["Amulet Coin", "Level 100 Sweeper"],
+  },
+  tips_tricks: {
+    title: "Tips & Tricks",
+    items: ["Use Teleport to return to Pokémon Centers quickly."],
+  },
+  regions: [
+    {
+      name: "Unova",
+      routes: [
+        {
+          name: "Route 10",
+          pp_cost: 4,
+          trainers: [{ name: "Ace Trainer", money: 5000 }],
+        },
+      ],
+    },
+  ],
+};
+
+export type FirestoreValue =
+  | { nullValue: null }
+  | { booleanValue: boolean }
+  | { integerValue: string }
+  | { doubleValue: number }
+  | { stringValue: string }
+  | { arrayValue: { values?: FirestoreValue[] } }
+  | { mapValue: { fields?: Record<string, FirestoreValue> } };
+
+export function toFirestoreValue(value: unknown): FirestoreValue {
+  if (value === null || value === undefined) {
+    return { nullValue: null };
+  }
+  if (typeof value === "boolean") {
+    return { booleanValue: value };
+  }
+  if (typeof value === "number") {
+    return Number.isInteger(value)
+      ? { integerValue: String(value) }
+      : { doubleValue: value };
+  }
+  if (typeof value === "string") {
+    return { stringValue: value };
+  }
+  if (Array.isArray(value)) {
+    return {
+      arrayValue:
+        value.length > 0 ? { values: value.map(toFirestoreValue) } : {},
+    };
+  }
+  if (typeof value === "object") {
+    const fields: Record<string, FirestoreValue> = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (v !== undefined) {
+        fields[k] = toFirestoreValue(v);
+      }
+    }
+    return { mapValue: { fields } };
+  }
+  return { stringValue: String(value) };
+}
+
+export function toFirestoreDoc(
+  fullDocName: string,
+  data: Record<string, unknown>
+): Record<string, unknown> {
+  const fields: Record<string, FirestoreValue> = {};
+  for (const [k, v] of Object.entries(data)) {
+    if (v !== undefined) {
+      fields[k] = toFirestoreValue(v);
+    }
+  }
+  return {
+    name: fullDocName,
+    fields,
+    createTime: "2026-01-01T00:00:00Z",
+    updateTime: "2026-01-01T00:00:00Z",
+  };
+}
+
+export interface NetworkStubOptions {
+  /** Collection names for which Firestore requests should return HTTP 500. */
+  failCollections?: string[];
+}
+
+const pageErrorsMap = new WeakMap<Page, string[]>();
+const consoleErrorsMap = new WeakMap<Page, string[]>();
+
+export function getPageErrors(page: Page): string[] {
+  return pageErrorsMap.get(page) ?? [];
+}
+
+export function getConsoleErrors(page: Page): string[] {
+  return consoleErrorsMap.get(page) ?? [];
+}
+
+export function assertNoRuntimeErrors(page: Page): void {
+  const errors = [...getPageErrors(page), ...getConsoleErrors(page)];
+  expect(errors, `Unexpected runtime errors: ${errors.join("; ")}`).toEqual(
+    []
+  );
+}
+
+const FIRESTORE_DOC_PREFIX =
+  "projects/pokemmo-compendium/databases/(default)/documents";
+
+function matchesAnyCollection(
+  pathOrUrl: string,
+  collections: string[]
+): boolean {
+  return collections.some(
+    (col) =>
+      pathOrUrl.includes(`/documents/${col}/`) ||
+      pathOrUrl.endsWith(`/documents/${col}`)
+  );
+}
+
+export async function setupNetworkStubs(
+  page: Page,
+  options: NetworkStubOptions = {}
+): Promise<void> {
+  const failCollections = options.failCollections ?? [];
+  const pageErrors: string[] = [];
+  const consoleErrors: string[] = [];
+  pageErrorsMap.set(page, pageErrors);
+  consoleErrorsMap.set(page, consoleErrors);
+
+  page.on("pageerror", (err) => {
+    pageErrors.push(`pageerror: ${err.message}`);
+  });
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      consoleErrors.push(`console.error: ${msg.text()}`);
+    }
+  });
+
+  await page.route("**/firestore.googleapis.com/**", async (route) => {
+    const request = route.request();
+    const url = request.url();
+
+    const fulfillServerError = async (target: string) => {
+      await route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: {
+            code: 500,
+            message: `Simulated 500 error for ${target}`,
+            status: "INTERNAL",
+          },
+        }),
+      });
+    };
+
+    const resolveDocData = (
+      docPath: string
+    ): Record<string, unknown> | null => {
+      if (docPath.endsWith("/documents/pokedex/_summary")) {
+        return { pokemonList: MOCK_POKEMON };
+      }
+      if (docPath.endsWith("/documents/moves/_summary")) {
+        return { moves: [] };
+      }
+      if (docPath.endsWith("/documents/trainer_rerun/main")) {
+        return { ...MOCK_TRAINER_RERUN };
+      }
+      const pokemonMatch = /\/documents\/pokedex\/([^/?]+)$/.exec(docPath);
+      if (pokemonMatch?.[1]) {
+        const numericId = Number.parseInt(pokemonMatch[1], 10);
+        const found =
+          MOCK_POKEMON.find((p) => p.id === numericId) ?? MOCK_POKEMON[0];
+        return found ? { ...found } : null;
+      }
+      return null;
+    };
+
+    if (url.includes(":batchGet")) {
+      const body = request.postDataJSON() as { documents?: string[] } | null;
+      const requestedDocs = body?.documents ?? [];
+
+      if (
+        failCollections.length > 0 &&
+        requestedDocs.some((docName) =>
+          matchesAnyCollection(docName, failCollections)
+        )
+      ) {
+        await fulfillServerError(requestedDocs.join(", "));
+        return;
+      }
+
+      const responseItems = requestedDocs.map((fullDocName) => {
+        const docData = resolveDocData(fullDocName);
+        if (docData) {
+          return {
+            found: toFirestoreDoc(fullDocName, docData),
+            readTime: "2026-01-01T00:00:00Z",
+          };
+        }
+        return {
+          missing: fullDocName,
+          readTime: "2026-01-01T00:00:00Z",
+        };
+      });
+
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(responseItems),
+      });
+      return;
+    }
+
+    if (url.includes(":runQuery")) {
+      const body = request.postDataJSON() as {
+        structuredQuery?: {
+          from?: { collectionId?: string; allDescendants?: boolean }[];
+        };
+      } | null;
+      const collectionId = body?.structuredQuery?.from?.[0]?.collectionId;
+
+      if (collectionId && failCollections.includes(collectionId)) {
+        await fulfillServerError(collectionId);
+        return;
+      }
+
+      const readTime = "2026-01-01T00:00:00Z";
+      let queryResults: Record<string, unknown>[] = [];
+
+      if (collectionId === "elite_four_teams") {
+        queryResults = [
+          {
+            document: toFirestoreDoc(
+              `${FIRESTORE_DOC_PREFIX}/users/stub-user-1/elite_four_teams/team-kanto-1`,
+              MOCK_ELITE_FOUR_TEAM
+            ),
+            readTime,
+          },
+        ];
+      } else if (collectionId === "boss_fights") {
+        queryResults = [
+          {
+            document: toFirestoreDoc(
+              `${FIRESTORE_DOC_PREFIX}/boss_fights/cynthia-sinnoh`,
+              MOCK_BOSS_FIGHT
+            ),
+            readTime,
+          },
+        ];
+      } else if (collectionId === "raids") {
+        queryResults = [
+          {
+            document: toFirestoreDoc(
+              `${FIRESTORE_DOC_PREFIX}/raids/pikachu-raid`,
+              MOCK_RAID
+            ),
+            readTime,
+          },
+        ];
+      } else if (collectionId === "pickup") {
+        queryResults = [
+          {
+            document: toFirestoreDoc(
+              `${FIRESTORE_DOC_PREFIX}/pickup/kanto`,
+              MOCK_PICKUP_REGION
+            ),
+            readTime,
+          },
+        ];
+      } else if (collectionId === "pokedex") {
+        queryResults = MOCK_POKEMON.map((p) => ({
+          document: toFirestoreDoc(
+            `${FIRESTORE_DOC_PREFIX}/pokedex/${String(p.id).padStart(3, "0")}`,
+            p as unknown as Record<string, unknown>
+          ),
+          readTime,
+        }));
+      }
+
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(queryResults),
+      });
+      return;
+    }
+
+    if (
+      failCollections.length > 0 &&
+      matchesAnyCollection(url, failCollections)
+    ) {
+      await fulfillServerError(url);
+      return;
+    }
+
+    const docData = resolveDocData(url);
+    if (docData) {
+      const projectPathMatch = /\/v1\/(projects\/[^?]+)/.exec(url);
+      const fullDocName =
+        projectPathMatch?.[1] ?? `${FIRESTORE_DOC_PREFIX}/pokedex/_summary`;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(toFirestoreDoc(fullDocName, docData)),
+      });
+      return;
+    }
+
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ documents: [] }),
+    });
+  });
+
+  await page.route("**/identitytoolkit.googleapis.com/**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({}),
+    });
+  });
+
+  await page.route("**/securetoken.googleapis.com/**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({}),
+    });
+  });
+
+  await page.route("https://raw.githubusercontent.com/**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+    });
+  });
+}
+
+export async function assertNoHorizontalOverflow(page: Page): Promise<void> {
+  const hasOverflow = await page.evaluate(() => {
+    return (
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth
+    );
+  });
+  expect(hasOverflow).toBe(false);
+}
