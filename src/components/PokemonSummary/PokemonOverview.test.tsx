@@ -6,17 +6,29 @@ import { createMockPokemon } from "@/test/factories";
 import PokemonOverview from "./PokemonOverview";
 
 const mockPokemon = createMockPokemon({
-  id: 1,
+  id: 143,
+  dexId: 143,
   name: "Snorlax",
-  description: "It sleeps constantly.",
   types: ["Normal"],
   baseStats: { hp: 160, atk: 110, def: 65, spa: 65, spd: 110, spe: 30 },
   abilities: { main: ["Immunity", "Thick Fat"], hidden: "Gluttony" },
-  height: "2.1m",
-  weight: "460.0kg",
+  height: 21,
+  weight: 4600,
   catchRate: 25,
+  genderRatio: 31,
+  expType: "Slow",
   eggGroups: ["Monster"],
-  heldItems: ["Leftovers"],
+  heldItems: [{ id: 5234, name: "Leftovers" }],
+  yields: {
+    exp: 189,
+    evHp: 2,
+    evAtk: 0,
+    evDef: 0,
+    evSpa: 0,
+    evSpd: 0,
+    evSpe: 0,
+  },
+  tiers: ["OU"],
 });
 
 describe("PokemonOverview component", () => {
@@ -25,79 +37,32 @@ describe("PokemonOverview component", () => {
 
     expect(screen.getByText("Immunity")).toBeInTheDocument();
     expect(screen.getByText("Thick Fat")).toBeInTheDocument();
-
-    // Hidden ability has a small tag
     expect(screen.getByText("Gluttony")).toBeInTheDocument();
     expect(screen.getByText("Hidden")).toBeInTheDocument();
   });
 
-  it("renders InfoCards with properties", () => {
+  it("renders formatted height, weight, egg groups, EV yield, and held items", () => {
     render(<PokemonOverview pokemon={mockPokemon} />);
 
     expect(screen.getByText("Height")).toBeInTheDocument();
-    expect(screen.getByText("2.1m")).toBeInTheDocument();
-    expect(screen.getByText("Monster")).toBeInTheDocument(); // Egg group
-    expect(screen.getByText("Leftovers")).toBeInTheDocument(); // Held items
+    expect(screen.getByText("2.1 m")).toBeInTheDocument();
+    expect(screen.getByText("460.0 kg")).toBeInTheDocument();
+    expect(screen.getByText("Monster")).toBeInTheDocument();
+    expect(screen.getByText("Leftovers")).toBeInTheDocument();
+    expect(screen.getByText("2 HP")).toBeInTheDocument();
+    expect(screen.getByText("87.5% ♂")).toBeInTheDocument();
+    expect(screen.getByText("12.5% ♀")).toBeInTheDocument();
   });
 
-  describe("renderHeldItems logic", () => {
-    it("handles heldItems as 'None' or null", () => {
-      const p = createMockPokemon({ ...mockPokemon, heldItems: "None" });
-      const { rerender } = render(<PokemonOverview pokemon={p} />);
-      expect(screen.getAllByText("None").length).toBeGreaterThan(0);
-
-      rerender(
-        <PokemonOverview
-          pokemon={createMockPokemon({
-            ...mockPokemon,
-            heldItems: undefined,
-          })}
-        />
-      );
-      expect(screen.getAllByText("None").length).toBeGreaterThan(0);
-    });
-
-    it("handles heldItems as empty array", () => {
-      const p = createMockPokemon({ ...mockPokemon, heldItems: [] });
-      render(<PokemonOverview pokemon={p} />);
-      expect(screen.getAllByText("None").length).toBeGreaterThan(0);
-    });
-
-    it("handles heldItems as an object/record", () => {
-      const p = createMockPokemon({
-        ...mockPokemon,
-        heldItems: { "Choice Scarf": "5%", Leftovers: "1%" },
-      });
-      render(<PokemonOverview pokemon={p} />);
-      expect(screen.getByText(/Choice Scarf/)).toBeInTheDocument();
-      expect(screen.getByText("(5%)")).toBeInTheDocument();
-      expect(screen.getByText(/Leftovers/)).toBeInTheDocument();
-      expect(screen.getByText("(1%)")).toBeInTheDocument();
-    });
-
-    it("handles heldItems as an empty object", () => {
-      const p = createMockPokemon({ ...mockPokemon, heldItems: {} });
-      render(<PokemonOverview pokemon={p} />);
-      expect(screen.getAllByText("None").length).toBeGreaterThan(0);
-    });
-
-    it("handles heldItems as a plain string", () => {
-      const p = createMockPokemon({ ...mockPokemon, heldItems: "Choice Band" });
-      render(<PokemonOverview pokemon={p} />);
-      expect(screen.getByText("Choice Band")).toBeInTheDocument();
-    });
-  });
-
-  it("handles eggGroups as a plain string", () => {
-    const p = createMockPokemon({ ...mockPokemon, eggGroups: "Undiscovered" });
+  it("handles empty heldItems array", () => {
+    const p = createMockPokemon({ ...mockPokemon, heldItems: [] });
     render(<PokemonOverview pokemon={p} />);
-    expect(screen.getByText("Undiscovered")).toBeInTheDocument();
+    expect(screen.getAllByText("None").length).toBeGreaterThan(0);
   });
 
-  it("handles gender ratio defaults", () => {
-    const p = createMockPokemon({ ...mockPokemon, genderRatio: undefined });
+  it("handles genderless pokemon (genderRatio 255)", () => {
+    const p = createMockPokemon({ ...mockPokemon, genderRatio: 255 });
     render(<PokemonOverview pokemon={p} />);
-    expect(screen.getByText("0% ♂")).toBeInTheDocument();
-    expect(screen.getByText("0% ♀")).toBeInTheDocument();
+    expect(screen.getByText("Genderless")).toBeInTheDocument();
   });
 });

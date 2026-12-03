@@ -6,6 +6,7 @@ import { usePokedexContext } from "@/context/PokedexContext";
 import { usePokemonUI } from "@/hooks/usePokemonUI";
 import { Pokemon } from "@/types/pokemon";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
+import { formatHeight, formatWeight } from "@/utils/pokemonFormatters";
 import { getPokemonVariants } from "@/utils/pokemonHelpers";
 import { calculateDefenses } from "@/utils/typeUtils";
 
@@ -51,7 +52,7 @@ const PokemonSummary = ({
     const fetchFullData = async () => {
       if (!initialPokemon?.id) return;
 
-      if (initialPokemon?.moves?.length) {
+      if (initialPokemon._isFullData || initialPokemon.moves.length > 0) {
         setFullPokemon(initialPokemon);
         return;
       }
@@ -78,9 +79,9 @@ const PokemonSummary = ({
   );
   const defenses = pokemon.types ? calculateDefenses(pokemon.types) : {};
 
-  const formatPokedexId = (id: string | number | null) => {
-    if (id && (typeof id === "number" || !Number.isNaN(Number(id)))) {
-      return `#${String(id).padStart(3, "0")}`;
+  const formatPokedexId = (dexId: number) => {
+    if (dexId > 0) {
+      return `#${String(dexId).padStart(3, "0")}`;
     }
     return "???";
   };
@@ -108,7 +109,7 @@ const PokemonSummary = ({
         >
           <h2 className="flex items-center gap-2 text-xl font-bold drop-shadow-md">
             <span className="rounded-md bg-black/30 px-2 py-1 font-mono text-sm text-white">
-              {formatPokedexId(pokemon.id)}
+              {formatPokedexId(pokemon.dexId || pokemon.id)}
             </span>
             {pokemon.name}
           </h2>
@@ -123,15 +124,8 @@ const PokemonSummary = ({
 
         {/* Content Area - Responsive Layout with Internal Scroll */}
         <div className="scrollbar-hide flex flex-1 flex-col overflow-y-auto md:flex-row md:overflow-hidden">
-          {/* Left Side: Sprite, Types, Category, Description */}
-          <div className="relative flex w-full shrink-0 flex-col items-center justify-center border-b border-white/5 bg-[#0f1014] p-6 md:w-[320px] md:border-r md:border-b-0">
-            <button
-              type="button"
-              className="absolute top-4 right-4 rounded-md border border-white/10 bg-[#1a1b20] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-blue-600"
-            >
-              🔈 Cry
-            </button>
-
+          {/* Left Side: Sprite, Types, Quick Metadata */}
+          <div className="relative flex w-full shrink-0 flex-col items-center justify-center border-b border-white/5 bg-[#0f1014] p-6 md:w-[300px] md:border-r md:border-b-0">
             <div className="flex w-full flex-col items-center gap-4 py-4 md:gap-6">
               <img
                 className="h-32 w-32 animate-[float_6s_infinite] object-contain drop-shadow-xl md:h-48 md:w-48"
@@ -139,30 +133,55 @@ const PokemonSummary = ({
                 alt={pokemon.name}
               />
 
-              <div className="flex w-full flex-col items-center gap-4 text-center md:gap-6">
+              <div className="flex w-full flex-col items-center gap-4 text-center md:gap-5">
                 <div className="flex gap-2">
                   {pokemon.types?.map((t) => (
                     <TypeBadge key={t} type={t} />
                   ))}
                 </div>
 
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold tracking-widest text-slate-500 uppercase">
-                    Category
+                {!pokemon.obtainable && (
+                  <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-300 uppercase">
+                    Unobtainable in PokéMMO
                   </span>
-                  <span className="text-sm font-medium text-slate-300 italic">
-                    {pokemon.category}
-                  </span>
+                )}
+
+                <div className="grid w-full grid-cols-2 gap-2 px-2">
+                  <div className="rounded-lg border border-white/5 bg-white/5 p-2.5">
+                    <span className="block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                      Height
+                    </span>
+                    <span className="text-sm font-semibold text-slate-200">
+                      {formatHeight(pokemon.height)}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-white/5 bg-white/5 p-2.5">
+                    <span className="block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                      Weight
+                    </span>
+                    <span className="text-sm font-semibold text-slate-200">
+                      {formatWeight(pokemon.weight)}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex w-full flex-col gap-2 px-2">
-                  <span className="text-[10px] font-bold tracking-widest text-slate-500 uppercase">
-                    Description
-                  </span>
-                  <p className="m-0 rounded-lg border-l-4 border-blue-600 bg-white/5 p-3 text-xs leading-relaxed text-slate-300 italic">
-                    {pokemon.description}
-                  </p>
-                </div>
+                {pokemon.tiers && pokemon.tiers.length > 0 && (
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                      PvP Tier
+                    </span>
+                    <div className="flex flex-wrap justify-center gap-1.5">
+                      {pokemon.tiers.map((tier) => (
+                        <span
+                          key={tier}
+                          className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-semibold text-slate-300"
+                        >
+                          {tier}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

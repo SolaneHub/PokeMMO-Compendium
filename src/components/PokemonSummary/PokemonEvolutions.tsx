@@ -1,7 +1,9 @@
 import { ChevronRight } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, useMemo } from "react";
 
+import { useMoves } from "@/context/MovesContext";
 import { Pokemon } from "@/types/pokemon";
+import { buildEvolutionStages } from "@/utils/pokemonFormatters";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
 interface PokemonEvolutionsProps {
@@ -12,33 +14,29 @@ interface PokemonEvolutionsProps {
 }
 
 interface EvolutionItemProps {
-  name: string;
-  method?: string | number;
+  target: Pokemon;
+  method?: string | undefined;
   isCurrent: boolean;
-  allPokemon: Pokemon[];
   onSelectPokemon: (pokemon: Pokemon) => void;
 }
 
 const EvolutionItem = ({
-  name,
+  target,
   method,
   isCurrent,
-  allPokemon,
   onSelectPokemon,
 }: EvolutionItemProps) => {
-  const evoObj = allPokemon.find((p) => p.name === name);
-  if (!evoObj) return null;
-  const sprite = getSpriteUrlByName(name);
+  const sprite = getSpriteUrlByName(target.name);
 
   return (
     <button
       type="button"
-      className={`group flex min-w-[90px] flex-1 cursor-pointer flex-col items-center gap-2 rounded-xl p-2 transition-all ${
+      className={`group flex min-w-[90px] cursor-pointer flex-col items-center gap-2 rounded-xl p-2 transition-all ${
         isCurrent
           ? "bg-blue-600/10 ring-1 ring-blue-500/50"
           : "hover:bg-white/5"
       }`}
-      onClick={() => !isCurrent && onSelectPokemon(evoObj)}
+      onClick={() => !isCurrent && onSelectPokemon(target)}
       disabled={isCurrent}
     >
       <div
@@ -50,7 +48,7 @@ const EvolutionItem = ({
       >
         <img
           src={sprite || undefined}
-          alt={name}
+          alt={target.name}
           className="h-14 w-14 object-contain drop-shadow-md"
         />
         {isCurrent && (
@@ -63,9 +61,9 @@ const EvolutionItem = ({
         <span
           className={`text-xs font-bold ${isCurrent ? "text-blue-400" : "text-slate-200"}`}
         >
-          {name}
+          {target.name}
         </span>
-        <span className="text-[10px] font-medium tracking-tighter text-slate-500 uppercase">
+        <span className="max-w-[110px] text-[10px] font-medium tracking-tighter text-slate-400">
           {method || "Base"}
         </span>
       </div>
@@ -79,6 +77,13 @@ const PokemonEvolutions = ({
   onSelectPokemon,
   variants,
 }: PokemonEvolutionsProps) => {
+  const { movesById } = useMoves();
+
+  const stages = useMemo(
+    () => buildEvolutionStages(pokemon, allPokemon, movesById),
+    [pokemon, allPokemon, movesById]
+  );
+
   return (
     <div className="flex flex-col gap-8 py-2 text-white">
       {/* Evolution Tree */}
@@ -86,18 +91,25 @@ const PokemonEvolutions = ({
         <h4 className="border-b border-white/5 pb-1 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
           Evolution Tree
         </h4>
-        {pokemon.evolutions && pokemon.evolutions.length > 0 ? (
-          <div className="scrollbar-hide flex items-center justify-between gap-1 overflow-x-auto rounded-2xl border border-white/5 bg-black/20 p-4">
-            {pokemon.evolutions.map((evo, index) => (
-              <Fragment key={evo.name}>
-                <EvolutionItem
-                  name={evo.name}
-                  method={evo.level || "Level Up"}
-                  isCurrent={evo.name === pokemon.name}
-                  allPokemon={allPokemon}
-                  onSelectPokemon={onSelectPokemon}
-                />
-                {index < (pokemon.evolutions?.length || 0) - 1 && (
+        {stages.length > 0 ? (
+          <div className="scrollbar-hide flex items-center justify-around gap-2 overflow-x-auto rounded-2xl border border-white/5 bg-black/20 p-4">
+            {stages.map((stage, stageIndex) => (
+              <Fragment key={stage.map((n) => n.pokemon.id).join("-")}>
+                <div className="flex flex-col items-center gap-2">
+                  {stage.map((node) => (
+                    <EvolutionItem
+                      key={node.pokemon.id}
+                      target={node.pokemon}
+                      method={node.method}
+                      isCurrent={
+                        node.pokemon.id === pokemon.id ||
+                        node.pokemon.id === pokemon.dexId
+                      }
+                      onSelectPokemon={onSelectPokemon}
+                    />
+                  ))}
+                </div>
+                {stageIndex < stages.length - 1 && (
                   <div className="flex shrink-0 items-center justify-center text-slate-700">
                     <ChevronRight size={18} strokeWidth={3} />
                   </div>

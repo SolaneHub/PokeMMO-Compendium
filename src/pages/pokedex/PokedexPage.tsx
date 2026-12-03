@@ -77,9 +77,9 @@ function PokedexPage() {
 
       {selectedPokemon && (
         <PokemonSummary
-          key={selectedPokemon.name}
+          key={selectedPokemon.id}
           pokemon={selectedPokemon}
-          allPokemon={filteredPokemon}
+          allPokemon={fullList || []}
           onClose={() => setSelectedPokemon(null)}
           onSelectPokemon={setSelectedPokemon}
         />

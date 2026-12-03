@@ -1,41 +1,79 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import * as MovesContext from "@/context/MovesContext";
+import { createMockMoveMaster, createMockMovesContext } from "@/test/factories";
+import { PokemonMove } from "@/types/pokemon";
 
 import PokemonMoves from "./PokemonMoves";
 
-const mockMoves = [
-  {
-    level: 1,
-    name: "Tackle",
-    type: "Normal",
-    category: "Physical",
-    power: 40,
-    accuracy: 100,
-    pp: 35,
-  },
-  {
-    level: 5,
-    name: "Growl",
-    type: "Normal",
-    category: "Status",
-    power: "-",
-    accuracy: 100,
-    pp: 40,
-  },
+vi.mock("@/context/MovesContext");
+
+const mockPokemonMoves: PokemonMove[] = [
+  { id: 33, name: "Tackle", learnMethod: "level", level: 1 },
+  { id: 45, name: "Growl", learnMethod: "level", level: 5 },
+  { id: 85, name: "Thunderbolt", learnMethod: "TM" },
 ];
 
 describe("PokemonMoves component", () => {
-  it("renders moves with their details", () => {
-    render(<PokemonMoves moves={mockMoves} />);
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(MovesContext.useMoves).mockReturnValue(
+      createMockMovesContext({
+        moves: [
+          createMockMoveMaster({
+            id: 33,
+            name: "Tackle",
+            type: "Normal",
+            category: "Physical",
+            power: 40,
+            accuracy: 100,
+            pp: 35,
+          }),
+          createMockMoveMaster({
+            id: 45,
+            name: "Growl",
+            type: "Normal",
+            category: "Status",
+            power: 0,
+            accuracy: 100,
+            pp: 40,
+          }),
+          createMockMoveMaster({
+            id: 85,
+            name: "Thunderbolt",
+            type: "Electric",
+            category: "Special",
+            power: 90,
+            accuracy: 100,
+            pp: 15,
+          }),
+        ],
+      })
+    );
+  });
 
-    expect(screen.getByText("Level Up Moves")).toBeInTheDocument();
+  it("renders moves with their resolved master stats", () => {
+    render(<PokemonMoves moves={mockPokemonMoves} />);
+
+    expect(screen.getByText("Moves (3)")).toBeInTheDocument();
     expect(screen.getByText("Tackle")).toBeInTheDocument();
-    expect(screen.getAllByText("40").length).toBeGreaterThan(0); // power / pp
-    expect(screen.getByText("35")).toBeInTheDocument(); // pp
+    expect(screen.getAllByText("40").length).toBeGreaterThan(0);
+    expect(screen.getByText("35")).toBeInTheDocument();
+    expect(screen.getByText("Lv.1")).toBeInTheDocument();
+  });
+
+  it("filters moves by learn method", () => {
+    render(<PokemonMoves moves={mockPokemonMoves} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "TM" }));
+
+    expect(screen.getByText("Thunderbolt")).toBeInTheDocument();
+    expect(screen.queryByText("Tackle")).not.toBeInTheDocument();
   });
 
   it("filters moves by search query", () => {
-    render(<PokemonMoves moves={mockMoves} />);
+    render(<PokemonMoves moves={mockPokemonMoves} />);
 
     const input = screen.getByPlaceholderText("Search move...");
     fireEvent.change(input, { target: { value: "Growl" } });
@@ -45,7 +83,7 @@ describe("PokemonMoves component", () => {
   });
 
   it("shows fallback text if search yields no results", () => {
-    render(<PokemonMoves moves={mockMoves} />);
+    render(<PokemonMoves moves={mockPokemonMoves} />);
 
     const input = screen.getByPlaceholderText("Search move...");
     fireEvent.change(input, { target: { value: "Hyper Beam" } });

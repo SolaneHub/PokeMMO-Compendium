@@ -1,11 +1,30 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-import { PokemonMove } from "@/types/pokemon";
+import { useMoves } from "@/context/MovesContext";
+import { MoveLearnMethod, PokemonMove } from "@/types/pokemon";
 import { PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
 
 interface PokemonMovesProps {
   moves: PokemonMove[];
 }
+
+type LearnFilter = "ALL" | "level" | "TM" | "EGG" | "TUTOR" | "OTHER";
+
+const FILTER_OPTIONS: { id: LearnFilter; label: string }[] = [
+  { id: "ALL", label: "All" },
+  { id: "level", label: "Level Up" },
+  { id: "TM", label: "TM" },
+  { id: "EGG", label: "Egg" },
+  { id: "TUTOR", label: "Tutor" },
+  { id: "OTHER", label: "Other" },
+];
+
+const OTHER_METHODS = new Set<MoveLearnMethod>([
+  "EVOLVE",
+  "PREVO",
+  "SPECIAL",
+  "EGG & ITEM",
+]);
 
 const getCategoryStyles = (cat: string) => {
   if (cat === "Physical") return "bg-orange-500 text-white";
@@ -13,27 +32,54 @@ const getCategoryStyles = (cat: string) => {
   return "bg-slate-600 text-slate-200";
 };
 
+const formatLearnBadge = (move: PokemonMove): string => {
+  if (move.learnMethod === "level") {
+    return move.level != null ? `Lv.${move.level}` : "Lv.1";
+  }
+  return move.learnMethod;
+};
+
 const PokemonMoves = ({ moves }: PokemonMovesProps) => {
+  const { movesById, movesByName } = useMoves();
   const [moveSearch, setMoveSearch] = useState("");
+  const [methodFilter, setMethodFilter] = useState<LearnFilter>("ALL");
 
-  const filteredMoves = (() => {
+  const filteredMoves = useMemo(() => {
     if (!moves) return [];
-    if (!moveSearch) return moves;
-    return moves.filter((m) =>
-      m.name.toLowerCase().includes(moveSearch.toLowerCase())
-    );
-  })();
 
-  // Optimized grid template: strictly defined widths for technical data
-  // Min-width for entire table container to prevent columns from breaking on mobile
-  const gridTemplate = "grid-cols-[65px_1fr_80px_60px_70px_50px_50px]";
-  const minTableWidth = "min-w-[450px]";
+    const byMethod = moves.filter((m) => {
+      if (methodFilter === "ALL") return true;
+      if (methodFilter === "OTHER") return OTHER_METHODS.has(m.learnMethod);
+      return m.learnMethod === methodFilter;
+    });
+
+    const searched = moveSearch
+      ? byMethod.filter((m) =>
+          m.name.toLowerCase().includes(moveSearch.toLowerCase())
+        )
+      : byMethod;
+
+    return [...searched].sort((a, b) => {
+      if (a.learnMethod === "level" && b.learnMethod === "level") {
+        return (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name);
+      }
+      if (a.learnMethod === "level") return -1;
+      if (b.learnMethod === "level") return 1;
+      return (
+        a.learnMethod.localeCompare(b.learnMethod) ||
+        a.name.localeCompare(b.name)
+      );
+    });
+  }, [moves, moveSearch, methodFilter]);
+
+  const gridTemplate = "grid-cols-[75px_1fr_80px_60px_65px_45px_50px]";
+  const minTableWidth = "min-w-[460px]";
 
   return (
     <div className="flex flex-col gap-2.5 text-white">
-      <div className="mb-2 flex flex-col justify-between gap-2 border-b border-white/5 pb-2 sm:flex-row sm:items-center">
+      <div className="mb-1 flex flex-col justify-between gap-2 border-b border-white/5 pb-2 sm:flex-row sm:items-center">
         <h4 className="m-0 border-none p-0 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
-          Level Up Moves
+          Moves ({filteredMoves.length})
         </h4>
         <input
           type="text"
@@ -44,15 +90,33 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
         />
       </div>
 
+      {/* Learn Method Filters */}
+      <div className="flex flex-wrap gap-1.5">
+        {FILTER_OPTIONS.map((opt) => (
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => setMethodFilter(opt.id)}
+            className={`rounded-md px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase transition-colors ${
+              methodFilter === opt.id
+                ? "bg-blue-600 text-white"
+                : "border border-white/10 bg-[#0f1014] text-slate-400 hover:text-white"
+            }`}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+
       {/* Horizontal Scroll Container for Mobile */}
       <div className="flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0f1014]">
-        <div className="scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent max-h-[500px] overflow-x-auto overflow-y-auto">
+        <div className="scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent max-h-[460px] overflow-x-auto overflow-y-auto">
           <div className={minTableWidth}>
             {/* Header */}
             <div
               className={`sticky top-0 z-20 grid ${gridTemplate} items-center justify-items-center border-b border-white/10 bg-[#16181d] px-3 py-2 text-[9px] font-black tracking-wider text-slate-400 uppercase`}
             >
-              <div>LVL</div>
+              <div>LEARN</div>
               <div>MOVE</div>
               <div>TYPE</div>
               <div>CAT</div>
@@ -65,22 +129,27 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
             <div className="flex flex-col">
               {filteredMoves.length > 0 ? (
                 filteredMoves.map((move, i) => {
-                  const moveType = (move.type || "") as PokemonType;
+                  const master =
+                    movesById.get(move.id) ??
+                    movesByName.get(move.name.toLowerCase());
+                  const moveType = (master?.type || "") as PokemonType;
                   const typeBg =
                     typeBackgrounds[moveType] || typeBackgrounds[""];
-                  const moveCat = move.category || "";
-                  const movePwr = move.power ?? "---";
-                  const moveAcc = move.accuracy ?? "---";
-                  const moveLvl = move.level ?? 0;
+                  const moveCat = master?.category || "";
+                  const movePwr =
+                    master && master.power > 0 ? master.power : "---";
+                  const moveAcc =
+                    master && master.accuracy > 0 ? master.accuracy : "---";
+                  const movePp = master && master.pp > 0 ? master.pp : "-";
 
                   return (
                     <div
-                      key={`${move.name}-${i}`}
+                      key={`${move.id}-${move.learnMethod}-${move.level ?? ""}-${i}`}
                       className={`grid ${gridTemplate} items-center justify-items-center border-b border-white/5 px-3 py-2 transition-colors last:border-b-0 hover:bg-white/5`}
                     >
-                      {/* LVL */}
+                      {/* LEARN */}
                       <div className="font-mono text-[10px] font-bold text-slate-400 uppercase">
-                        {moveLvl}
+                        {formatLearnBadge(move)}
                       </div>
 
                       {/* MOVE */}
@@ -96,7 +165,7 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
                           className="inline-block w-16 rounded-sm py-0.5 text-center text-[8px] font-black text-white uppercase shadow-sm"
                           style={{ background: typeBg }}
                         >
-                          {move.type}
+                          {moveType || "-"}
                         </span>
                       </div>
 
@@ -116,7 +185,7 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
 
                       {/* PP */}
                       <div className="text-center font-mono text-xs text-slate-300">
-                        {move.pp || "-"}
+                        {movePp}
                       </div>
 
                       {/* ACC */}

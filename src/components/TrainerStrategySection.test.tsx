@@ -9,7 +9,8 @@ const mockPokemonMap = new Map<string, Pokemon>([
   [
     "Pikachu",
     createMockPokemon({
-      id: "025",
+      id: 25,
+      dexId: 25,
       name: "Pikachu",
       types: ["Electric"],
       moves: [],
@@ -18,7 +19,8 @@ const mockPokemonMap = new Map<string, Pokemon>([
   [
     "Charizard",
     createMockPokemon({
-      id: "006",
+      id: 6,
+      dexId: 6,
       name: "Charizard",
       types: ["Fire", "Flying"],
       moves: [],

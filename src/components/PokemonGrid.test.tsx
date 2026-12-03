@@ -19,8 +19,8 @@ vi.mock("@/components/PokemonCard", () => ({
 
 describe("PokemonGrid", () => {
   const mockPokemon: Pokemon[] = [
-    createMockPokemon({ id: "1", name: "Bulbasaur", types: ["Grass"] }),
-    createMockPokemon({ id: "2", name: "Ivysaur", types: ["Grass"] }),
+    createMockPokemon({ id: 1, dexId: 1, name: "Bulbasaur", types: ["Grass"] }),
+    createMockPokemon({ id: 2, dexId: 2, name: "Ivysaur", types: ["Grass"] }),
   ];
 
   const defaultProps = {
@@ -61,7 +61,8 @@ describe("PokemonGrid", () => {
 
     const manyPokemon: Pokemon[] = Array.from({ length: 60 }, (_, i) =>
       createMockPokemon({
-        id: `${i + 1}`,
+        id: i + 1,
+        dexId: i + 1,
         name: `Pokemon ${i + 1}`,
         types: ["Normal"],
       })
