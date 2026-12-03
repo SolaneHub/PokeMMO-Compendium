@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-03
+
+### Fixed
+
+- Simplified `useDataQuery` fetch lifecycle, eliminated `refetch` key-change race condition, and added `clearQueryCacheByPrefix` with explicit cache invalidation on Admin Pokédex, bulk import, and team status mutations.
+- Hardened `firestore/firestore.rules` to enforce matching `userId`/`ownerId` and timestamp types on `elite_four_teams` writes.
+
+### Changed
+
+- Aligned `savePokedexEntry` and `deletePokedexEntry` with `movesService` to own `_summary` updates at the service boundary.
+- Removed unused service/hook exports, dropped legacy `move1..move4` Zod fallback and `scripts/migrations/migrateLegacyMoves.ts`.
+- Replaced mocked Firestore service unit tests with emulator coverage and enforced the invariant in `tests/ci/architectureInvariants.test.ts`.
+- Added `pull_request` trigger to `.github/workflows/ci.yml` and aligned `ARCHITECTURE.md` and `AGENTS.md`.
+
 ## [0.2.6] - 2026-12-03
 
 ### Added
