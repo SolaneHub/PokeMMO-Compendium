@@ -283,6 +283,88 @@ describe("Firestore Security Rules (Emulator)", () => {
         })
       );
     });
+
+    it("denies creating or updating a team with spoofed userId or ownerId", async () => {
+      const aliceDb = testEnv.authenticatedContext("alice").firestore();
+      const teamsCol = aliceDb
+        .collection("users")
+        .doc("alice")
+        .collection("elite_four_teams");
+
+      await assertFails(
+        teamsCol
+          .doc("spoof-user-id-create")
+          .set(makeValidTeam({ userId: "bob" }))
+      );
+
+      await assertFails(
+        teamsCol
+          .doc("spoof-owner-id-create")
+          .set(makeValidTeam({ ownerId: "bob" }))
+      );
+
+      await assertSucceeds(
+        teamsCol
+          .doc("valid-owned-team")
+          .set(makeValidTeam({ userId: "alice", ownerId: "alice" }))
+      );
+
+      await assertFails(
+        teamsCol.doc("valid-owned-team").update({
+          userId: "bob",
+        })
+      );
+
+      await assertFails(
+        teamsCol.doc("valid-owned-team").update({
+          ownerId: "bob",
+        })
+      );
+    });
+
+    it("denies creating or updating a team with non-timestamp createdAt or updatedAt", async () => {
+      const aliceDb = testEnv.authenticatedContext("alice").firestore();
+      const adminDb = testEnv
+        .authenticatedContext("admin-1", { admin: true })
+        .firestore();
+      const teamsCol = aliceDb
+        .collection("users")
+        .doc("alice")
+        .collection("elite_four_teams");
+
+      await assertFails(
+        teamsCol
+          .doc("bad-created-at-create")
+          .set(makeValidTeam({ createdAt: "2026-01-01T00:00:00Z" }))
+      );
+
+      await assertFails(
+        teamsCol
+          .doc("bad-updated-at-create")
+          .set(makeValidTeam({ updatedAt: 1700000000000 }))
+      );
+
+      await assertSucceeds(
+        teamsCol.doc("valid-timestamps-team").set(makeValidTeam())
+      );
+
+      await assertFails(
+        teamsCol.doc("valid-timestamps-team").update({
+          updatedAt: "2026-01-01T00:00:00Z",
+        })
+      );
+
+      await assertFails(
+        adminDb
+          .collection("users")
+          .doc("alice")
+          .collection("elite_four_teams")
+          .doc("valid-timestamps-team")
+          .update({
+            createdAt: "not-a-timestamp",
+          })
+      );
+    });
   });
 
   describe("Public feed collectionGroup('elite_four_teams')", () => {

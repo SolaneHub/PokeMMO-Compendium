@@ -9,10 +9,18 @@ on:
       - "**.md"
       - "docs/**"
       - ".vscode/**"
+  pull_request:
+    branches:
+      - main
+      - production
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".vscode/**"
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
