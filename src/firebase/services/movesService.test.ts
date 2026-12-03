@@ -145,5 +145,14 @@ describe("movesService", () => {
       expect(count).toBe(0);
       expect(firestore.writeBatch).not.toHaveBeenCalled();
     });
+
+    it("rejects malformed payload without committing batch", async () => {
+      const invalidMove = { id: "not-a-number" } as unknown as Parameters<
+        typeof replaceAllMoves
+      >[0][number];
+      await expect(replaceAllMoves([mockMove, invalidMove])).rejects.toThrow();
+
+      expect(firestore.writeBatch).not.toHaveBeenCalled();
+    });
   });
 });

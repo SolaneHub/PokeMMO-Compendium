@@ -165,22 +165,6 @@ export async function updatePokedexSummary(pokemonList: Pokemon[]) {
 }
 
 /**
- * Updates Pokedex data in batch.
- */
-export async function updatePokedexData(pokedexArray: Pokemon[]) {
-  if (!pokedexArray || pokedexArray.length === 0) {
-    return;
-  }
-  const validPokemon = pokedexArray.filter((pokemon) => pokemon.id > 0);
-  await commitBatchInChunks(validPokemon, 400, (batch, pokemon) => {
-    const docId = getPokemonDocId(pokemon.id);
-    const docRef = doc(db, POKEDEX_COLLECTION, docId);
-    const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
-    batch.set(docRef, cleanPokemon, { merge: true });
-  });
-}
-
-/**
  * Completely replaces the 'pokedex' collection with a new dataset (e.g. from dump)
  * and regenerates '_summary'. Deletes any stale documents not present in the new dataset.
  */
@@ -192,13 +176,17 @@ export async function replaceAllPokedex(
     return 0;
   }
 
-  const newDocIds = new Set(pokedexArray.map((p) => getPokemonDocId(p.id)));
+  const validatedPokedex = pokedexArray.map((pokemon) =>
+    PokemonSchema.parse(pokemon)
+  );
+
+  const newDocIds = new Set(validatedPokedex.map((p) => getPokemonDocId(p.id)));
   const existingSnapshot = await getDocs(collection(db, POKEDEX_COLLECTION));
   const staleDocIds = existingSnapshot.docs
     .map((d) => d.id)
     .filter((id) => !id.startsWith("_") && !newDocIds.has(id));
 
-  const totalSteps = staleDocIds.length + pokedexArray.length + 1;
+  const totalSteps = staleDocIds.length + validatedPokedex.length + 1;
   let completed = 0;
 
   if (staleDocIds.length > 0) {
@@ -211,8 +199,8 @@ export async function replaceAllPokedex(
 
   // Use smaller chunks (100) because full Pokemon docs (especially Magikarp) can be ~100KB
   const chunkSize = 100;
-  for (let i = 0; i < pokedexArray.length; i += chunkSize) {
-    const chunk = pokedexArray.slice(i, i + chunkSize);
+  for (let i = 0; i < validatedPokedex.length; i += chunkSize) {
+    const chunk = validatedPokedex.slice(i, i + chunkSize);
     await commitBatchInChunks(chunk, chunkSize, (batch, pokemon) => {
       const docId = getPokemonDocId(pokemon.id);
       const docRef = doc(db, POKEDEX_COLLECTION, docId);
@@ -223,11 +211,11 @@ export async function replaceAllPokedex(
     onProgress?.(completed, totalSteps);
   }
 
-  await updatePokedexSummary(pokedexArray);
+  await updatePokedexSummary(validatedPokedex);
   completed += 1;
   onProgress?.(completed, totalSteps);
 
-  return pokedexArray.length;
+  return validatedPokedex.length;
 }
 
 /**

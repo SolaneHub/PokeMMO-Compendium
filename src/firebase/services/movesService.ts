@@ -136,13 +136,15 @@ export async function replaceAllMoves(
     return 0;
   }
 
-  const newDocIds = new Set(movesList.map((m) => getMoveDocId(m.id)));
+  const validatedMoves = movesList.map((move) => MoveSchema.parse(move));
+
+  const newDocIds = new Set(validatedMoves.map((m) => getMoveDocId(m.id)));
   const existingSnapshot = await getDocs(collection(db, MOVES_COLLECTION));
   const staleDocIds = existingSnapshot.docs
     .map((d) => d.id)
     .filter((id) => !id.startsWith("_") && !newDocIds.has(id));
 
-  const totalSteps = staleDocIds.length + movesList.length + 1;
+  const totalSteps = staleDocIds.length + validatedMoves.length + 1;
   let completed = 0;
 
   if (staleDocIds.length > 0) {
@@ -153,17 +155,17 @@ export async function replaceAllMoves(
     onProgress?.(completed, totalSteps);
   }
 
-  await commitBatchInChunks(movesList, 400, (batch, move) => {
+  await commitBatchInChunks(validatedMoves, 400, (batch, move) => {
     const docId = getMoveDocId(move.id);
     const docRef = doc(db, MOVES_COLLECTION, docId);
     batch.set(docRef, structuredClone(move));
   });
-  completed += movesList.length;
+  completed += validatedMoves.length;
   onProgress?.(completed, totalSteps);
 
-  await updateMovesSummary(movesList);
+  await updateMovesSummary(validatedMoves);
   completed += 1;
   onProgress?.(completed, totalSteps);
 
-  return movesList.length;
+  return validatedMoves.length;
 }

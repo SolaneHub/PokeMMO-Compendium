@@ -8,7 +8,6 @@ import {
   commitBatchInChunks,
   fetchQueryDocuments,
   getPokemonDocId,
-  updateCollectionBatch,
 } from "./common";
 
 describe("firebase/common", () => {
@@ -62,44 +61,6 @@ describe("firebase/common", () => {
 
       expect(firestore.writeBatch).toHaveBeenCalledTimes(3);
       expect(mockOp).toHaveBeenCalledTimes(850);
-    });
-  });
-
-  describe("updateCollectionBatch", () => {
-    it("returns early when items array is empty", async () => {
-      await updateCollectionBatch(
-        "test-col",
-        [],
-        (item: { id: string }) => item.id
-      );
-      expect(firestore.writeBatch).not.toHaveBeenCalled();
-    });
-
-    it("updates documents in chunks and skips items with empty docId", async () => {
-      const items = [
-        { id: "1", name: "Alpha" },
-        { id: "", name: "Skip Me" },
-        { id: "2", name: "Beta" },
-      ];
-
-      await updateCollectionBatch("test-col", items, (item) => item.id || null);
-
-      expect(firestore.writeBatch).toHaveBeenCalledTimes(1);
-      expect(firestore.doc).toHaveBeenCalledWith(
-        expect.anything(),
-        "test-col",
-        "1"
-      );
-      expect(firestore.doc).toHaveBeenCalledWith(
-        expect.anything(),
-        "test-col",
-        "2"
-      );
-      expect(firestore.doc).not.toHaveBeenCalledWith(
-        expect.anything(),
-        "test-col",
-        ""
-      );
     });
   });
 

@@ -97,5 +97,14 @@ describe("trainerRerunService", () => {
         })
       );
     });
+
+    it("rejects malformed payload without calling setDoc", async () => {
+      const invalidData = { intro: null } as unknown as Parameters<
+        typeof updateTrainerRerun
+      >[0];
+      await expect(updateTrainerRerun(invalidData)).rejects.toThrow();
+
+      expect(firestore.setDoc).not.toHaveBeenCalled();
+    });
   });
 });

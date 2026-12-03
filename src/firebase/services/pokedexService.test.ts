@@ -1,13 +1,5 @@
 import * as firestore from "firebase/firestore/lite";
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  type Mock,
-  vi,
-} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   createMockDocumentSnapshot,
@@ -20,8 +12,8 @@ import {
   getPokedexData,
   getPokedexSummary,
   getPokemonById,
+  replaceAllPokedex,
   savePokedexEntry,
-  updatePokedexData,
   updatePokedexEntry,
   updatePokedexSummary,
 } from "./pokedexService";
@@ -169,19 +161,15 @@ describe("pokedexService", () => {
       expect(firestore.deleteDoc).toHaveBeenCalled();
     });
 
-    it("updatePokedexData skips pokemon without valid id", async () => {
-      const pokemonNoId = { ...validPokemonDoc, id: 0 };
-      await updatePokedexData([pokemonNoId, validPokemonDoc]);
+    it("replaceAllPokedex rejects malformed payload without committing batch", async () => {
+      const invalidPokemon = { id: "not-a-number" } as unknown as Parameters<
+        typeof replaceAllPokedex
+      >[0][number];
+      await expect(
+        replaceAllPokedex([validPokemonDoc, invalidPokemon])
+      ).rejects.toThrow();
 
-      const mockBatch = (
-        firestore.writeBatch as unknown as {
-          mock: { results: { value: { set: Mock } }[] };
-        }
-      ).mock.results[0]?.value;
-
-      if (mockBatch) {
-        expect(mockBatch.set).toHaveBeenCalledTimes(1);
-      }
+      expect(firestore.writeBatch).not.toHaveBeenCalled();
     });
 
     it("savePokedexEntry uses provided id", async () => {

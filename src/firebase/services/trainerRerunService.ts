@@ -24,7 +24,8 @@ export async function getTrainerRerun(): Promise<TrainerRerunData | null> {
  * Updates Trainer Rerun document.
  */
 export async function updateTrainerRerun(data: TrainerRerunData) {
+  const validatedData = TrainerRerunDataSchema.parse(data);
   const docRef = doc(db, TRAINER_RERUN_COLLECTION, "main");
-  const cleanData = structuredClone(data);
+  const cleanData = structuredClone(validatedData);
   await setDoc(docRef, cleanData);
 }

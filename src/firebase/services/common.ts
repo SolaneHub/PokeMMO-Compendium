@@ -138,21 +138,3 @@ export async function fetchDocumentData<T>(
     return null;
   }
 }
-
-/**
- * Updates a batch of documents in a Firestore collection using writeBatch in chunks.
- */
-export async function updateCollectionBatch<T extends Record<string, unknown>>(
-  collectionName: string,
-  items: T[],
-  getDocId: (item: T) => string | null | undefined
-): Promise<void> {
-  if (!items || items.length === 0) return;
-  await commitBatchInChunks(items, 400, (batch, item) => {
-    const docId = getDocId(item);
-    if (!docId) return; // Skip invalid or empty document IDs
-    const docRef = doc(db, collectionName, docId);
-    const cleanData = structuredClone(item);
-    batch.set(docRef, cleanData);
-  });
-}
