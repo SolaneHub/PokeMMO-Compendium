@@ -20,6 +20,45 @@ import { Pokemon, PokemonSchema } from "@/types/pokemon";
 
 const POKEDEX_SUMMARY_DOC_ID = "_summary";
 
+function toPokedexSummaryEntry(p: Pokemon): Pokemon {
+  return {
+    id: p.id,
+    dexId: p.dexId,
+    name: p.name,
+    types: p.types || [],
+    obtainable: p.obtainable,
+    expType: p.expType,
+    catchRate: p.catchRate,
+    genderRatio: p.genderRatio,
+    height: p.height,
+    weight: p.weight,
+    eggGroups: p.eggGroups || [],
+    abilities: p.abilities || { main: [], hidden: null },
+    baseStats: p.baseStats || {
+      hp: 0,
+      atk: 0,
+      def: 0,
+      spa: 0,
+      spd: 0,
+      spe: 0,
+    },
+    yields: p.yields || {
+      exp: 0,
+      evHp: 0,
+      evAtk: 0,
+      evDef: 0,
+      evSpa: 0,
+      evSpd: 0,
+      evSpe: 0,
+    },
+    tiers: p.tiers || [],
+    heldItems: p.heldItems || [],
+    evolutions: p.evolutions || [],
+    moves: [],
+    locations: [],
+  };
+}
+
 /**
  * Fetches all Pokemon data from the 'pokedex' collection.
  */
@@ -28,16 +67,20 @@ export async function getPokedexData(): Promise<Pokemon[]> {
   const q = query(pokedexRef);
   const querySnapshot = await getDocs(q);
   const pokedex: Pokemon[] = [];
-  querySnapshot.forEach((doc) => {
-    // Ignore internal metadata documents
-    if (doc.id.startsWith("_")) return;
-    const data = { id: doc.id, ...doc.data() };
+  querySnapshot.forEach((docSnap) => {
+    if (docSnap.id.startsWith("_")) return;
+    const raw = docSnap.data();
+    const parsedId =
+      typeof raw["id"] === "number"
+        ? raw["id"]
+        : Number.parseInt(docSnap.id, 10);
+    const data = { ...raw, id: parsedId };
     const result = PokemonSchema.safeParse(data);
     if (result.success) {
       pokedex.push(result.data);
     } else {
       console.warn(
-        `[Zod Validation] Invalid Pokemon data for doc ID: ${doc.id}`,
+        `[Zod Validation] Invalid Pokemon data for doc ID: ${docSnap.id}`,
         result.error
       );
     }
@@ -46,7 +89,7 @@ export async function getPokedexData(): Promise<Pokemon[]> {
 }
 
 /**
- * Fetches the lightweight Pokedex summary.
+ * Fetches the lightweight Pokedex summary (1 Firestore read).
  */
 export async function getPokedexSummary(): Promise<Pokemon[]> {
   const summaryRef = doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID);
@@ -73,32 +116,8 @@ export async function getPokedexSummary(): Promise<Pokemon[]> {
   }
 
   // Fallback: Fetch everything and generate summary if it doesn't exist
-  // This is a one-time operation for the first user
   const fullData = await getPokedexData();
-  const summary = fullData.map((p) => ({
-    id: p.id || null,
-    name: p.name || "",
-    types: p.types || [],
-    dexId: p.dexId ?? null,
-    catchRate: p.catchRate ?? null,
-    baseStats: p.baseStats || {
-      hp: 0,
-      atk: 0,
-      def: 0,
-      spa: 0,
-      spd: 0,
-      spe: 0,
-    },
-    abilities: p.abilities || { main: [], hidden: null },
-    heldItems: p.heldItems || "None",
-    eggGroups: p.eggGroups || [],
-    // Add evolutions names for links
-    evolutions: p.evolutions?.map((e) => ({ name: e.name })) || [],
-    moves: [], // Empty for summary
-    locations: [], // Empty for summary
-  })) as Pokemon[];
-
-  return summary;
+  return fullData.map(toPokedexSummaryEntry);
 }
 
 /**
@@ -112,7 +131,12 @@ export async function getPokemonById(
   const docSnap = await getDoc(docRef);
 
   if (docSnap.exists()) {
-    const data = { id: docSnap.id, ...docSnap.data() };
+    const raw = docSnap.data();
+    const parsedId =
+      typeof raw["id"] === "number"
+        ? raw["id"]
+        : Number.parseInt(docSnap.id, 10);
+    const data = { ...raw, id: parsedId };
     const result = PokemonSchema.safeParse(data);
     if (result.success) {
       return result.data;
@@ -131,27 +155,7 @@ export async function getPokemonById(
  * Updates the Pokedex summary metadata.
  */
 export async function updatePokedexSummary(pokemonList: Pokemon[]) {
-  const summary = pokemonList.map((p) => ({
-    id: p.id || null,
-    name: p.name || "",
-    types: p.types || [],
-    dexId: p.dexId ?? null,
-    catchRate: p.catchRate ?? null,
-    baseStats: p.baseStats || {
-      hp: 0,
-      atk: 0,
-      def: 0,
-      spa: 0,
-      spd: 0,
-      spe: 0,
-    },
-    abilities: p.abilities || { main: [], hidden: null },
-    heldItems: p.heldItems || "None",
-    eggGroups: p.eggGroups || [],
-    evolutions: p.evolutions?.map((e) => ({ name: e.name })) || [],
-    moves: [],
-    locations: [],
-  }));
+  const summary = pokemonList.map(toPokedexSummaryEntry);
 
   const summaryRef = doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID);
   await setDoc(summaryRef, {
@@ -167,16 +171,63 @@ export async function updatePokedexData(pokedexArray: Pokemon[]) {
   if (!pokedexArray || pokedexArray.length === 0) {
     return;
   }
-  const validPokemon = pokedexArray.filter(
-    (pokemon): pokemon is Pokemon & { id: NonNullable<Pokemon["id"]> } =>
-      Boolean(pokemon.id)
-  );
+  const validPokemon = pokedexArray.filter((pokemon) => pokemon.id > 0);
   await commitBatchInChunks(validPokemon, 400, (batch, pokemon) => {
     const docId = getPokemonDocId(pokemon.id);
     const docRef = doc(db, POKEDEX_COLLECTION, docId);
-    const cleanPokemon = structuredClone(pokemon);
+    const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
     batch.set(docRef, cleanPokemon, { merge: true });
   });
+}
+
+/**
+ * Completely replaces the 'pokedex' collection with a new dataset (e.g. from dump)
+ * and regenerates '_summary'. Deletes any stale documents not present in the new dataset.
+ */
+export async function replaceAllPokedex(
+  pokedexArray: Pokemon[],
+  onProgress?: (completed: number, total: number) => void
+): Promise<number> {
+  if (!pokedexArray || pokedexArray.length === 0) {
+    return 0;
+  }
+
+  const newDocIds = new Set(pokedexArray.map((p) => getPokemonDocId(p.id)));
+  const existingSnapshot = await getDocs(collection(db, POKEDEX_COLLECTION));
+  const staleDocIds = existingSnapshot.docs
+    .map((d) => d.id)
+    .filter((id) => !id.startsWith("_") && !newDocIds.has(id));
+
+  const totalSteps = staleDocIds.length + pokedexArray.length + 1;
+  let completed = 0;
+
+  if (staleDocIds.length > 0) {
+    await commitBatchInChunks(staleDocIds, 400, (batch, staleId) => {
+      batch.delete(doc(db, POKEDEX_COLLECTION, staleId));
+    });
+    completed += staleDocIds.length;
+    onProgress?.(completed, totalSteps);
+  }
+
+  // Use smaller chunks (100) because full Pokemon docs (especially Magikarp) can be ~100KB
+  const chunkSize = 100;
+  for (let i = 0; i < pokedexArray.length; i += chunkSize) {
+    const chunk = pokedexArray.slice(i, i + chunkSize);
+    await commitBatchInChunks(chunk, chunkSize, (batch, pokemon) => {
+      const docId = getPokemonDocId(pokemon.id);
+      const docRef = doc(db, POKEDEX_COLLECTION, docId);
+      const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
+      batch.set(docRef, cleanPokemon);
+    });
+    completed += chunk.length;
+    onProgress?.(completed, totalSteps);
+  }
+
+  await updatePokedexSummary(pokedexArray);
+  completed += 1;
+  onProgress?.(completed, totalSteps);
+
+  return pokedexArray.length;
 }
 
 /**
@@ -184,11 +235,12 @@ export async function updatePokedexData(pokedexArray: Pokemon[]) {
  */
 export async function savePokedexEntry(pokemon: Pokemon) {
   if (!pokemon.name) throw new Error("Pokemon name is required");
-  const docId = pokemon.id
-    ? getPokemonDocId(pokemon.id)
-    : pokemon.name.toLowerCase();
+  if (!pokemon.id || pokemon.id <= 0) {
+    throw new Error("Valid numeric Pokemon ID is required");
+  }
+  const docId = getPokemonDocId(pokemon.id);
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
-  const cleanPokemon = structuredClone(pokemon);
+  const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
   await setDoc(docRef, cleanPokemon);
 }
 

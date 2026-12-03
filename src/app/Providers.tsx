@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 import { AuthProvider } from "@/context/AuthContext";
 import { ConfirmationProvider } from "@/context/ConfirmationContext";
+import { MovesProvider } from "@/context/MovesContext";
 import { PokedexProvider } from "@/context/PokedexContext";
 import { ToastProvider } from "@/context/ToastContext";
 
@@ -12,11 +13,13 @@ interface AppProvidersProps {
 export const AppProviders = ({ children }: AppProvidersProps) => {
   return (
     <PokedexProvider>
-      <ConfirmationProvider>
-        <AuthProvider>
-          <ToastProvider>{children}</ToastProvider>
-        </AuthProvider>
-      </ConfirmationProvider>
+      <MovesProvider>
+        <ConfirmationProvider>
+          <AuthProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </AuthProvider>
+        </ConfirmationProvider>
+      </MovesProvider>
     </PokedexProvider>
   );
 };

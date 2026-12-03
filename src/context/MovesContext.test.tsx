@@ -15,22 +15,22 @@ vi.mock("@/firebase/services/movesService", () => ({
 describe("MovesContext", () => {
   const mockMoves: MoveMaster[] = [
     createMockMoveMaster({
-      id: "tackle",
+      id: 33,
       name: "Tackle",
       type: "Normal",
       category: "Physical",
-      power: "40",
-      accuracy: "100",
-      pp: "35",
+      power: 40,
+      accuracy: 100,
+      pp: 35,
     }),
     createMockMoveMaster({
-      id: "growl",
+      id: 45,
       name: "Growl",
       type: "Normal",
       category: "Status",
-      power: "-",
-      accuracy: "100",
-      pp: "40",
+      power: 0,
+      accuracy: 100,
+      pp: 40,
     }),
   ];
 

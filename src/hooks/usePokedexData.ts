@@ -13,24 +13,7 @@ export const usePokedexSummaryQuery = () => {
     async () => {
       const rawData = await getPokedexSummary();
 
-      rawData.sort((a, b) => {
-        const idA =
-          typeof a.id === "string" && /^\d+$/.test(a.id)
-            ? Number.parseInt(a.id, 10)
-            : a.id;
-        const idB =
-          typeof b.id === "string" && /^\d+$/.test(b.id)
-            ? Number.parseInt(b.id, 10)
-            : b.id;
-
-        if (typeof idA === "number" && typeof idB === "number") {
-          return idA - idB;
-        }
-        if (typeof idA === "string" && typeof idB === "string") {
-          return idA.localeCompare(idB);
-        }
-        return 0;
-      });
+      rawData.sort((a, b) => a.id - b.id);
 
       const initializedPokemonColorMap = initializePokemonColorMap(rawData);
       const processed = extractPokedexData(rawData);
@@ -38,7 +21,7 @@ export const usePokedexSummaryQuery = () => {
       const pokemonMap = new Map<string, Pokemon>();
       rawData.forEach((p) => {
         pokemonMap.set(p.name, p);
-        if (p.id) pokemonMap.set(p.id.toString(), p);
+        pokemonMap.set(p.id.toString(), p);
       });
 
       return {

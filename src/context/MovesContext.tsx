@@ -8,15 +8,20 @@ import {
 
 import { getMoves } from "@/firebase/services/movesService";
 import { useDataQuery } from "@/hooks/useDataQuery";
-import { MoveMaster } from "@/types/pokemon";
+import { Move } from "@/types/pokemon";
 
 export interface MovesContextType {
-  moves: MoveMaster[];
+  moves: Move[];
+  movesById: Map<number, Move>;
+  movesByName: Map<string, Move>;
   isLoading: boolean;
   refetch: () => Promise<void>;
 }
 
 const MovesContext = createContext<MovesContextType | undefined>(undefined);
+
+const EMPTY_MOVES_BY_ID = new Map<number, Move>();
+const EMPTY_MOVES_BY_NAME = new Map<string, Move>();
 
 export const MovesProvider = ({ children }: { children: ReactNode }) => {
   const fetcher = useCallback(async () => {
@@ -32,19 +37,31 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
     data: moves = [],
     isLoading,
     refetch,
-  } = useDataQuery<MoveMaster[]>("moves:master", fetcher, {
+  } = useDataQuery<Move[]>("moves:master", fetcher, {
     ttl: 1000 * 60 * 60 * 24,
   });
+
+  const { movesById, movesByName } = useMemo(() => {
+    const byId = new Map<number, Move>();
+    const byName = new Map<string, Move>();
+    for (const move of moves) {
+      byId.set(move.id, move);
+      byName.set(move.name.toLowerCase(), move);
+    }
+    return { movesById: byId, movesByName: byName };
+  }, [moves]);
 
   const value = useMemo(
     () => ({
       moves,
+      movesById,
+      movesByName,
       isLoading,
       refetch: async () => {
         await refetch();
       },
     }),
-    [moves, isLoading, refetch]
+    [moves, movesById, movesByName, isLoading, refetch]
   );
 
   return (
@@ -60,6 +77,8 @@ export const useMoves = () => {
     );
     return {
       moves: [],
+      movesById: EMPTY_MOVES_BY_ID,
+      movesByName: EMPTY_MOVES_BY_NAME,
       isLoading: false,
       refetch: () => Promise.resolve(),
     };

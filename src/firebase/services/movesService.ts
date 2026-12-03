@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -13,30 +14,61 @@ import {
   commitBatchInChunks,
   MOVES_COLLECTION,
 } from "@/firebase/services/common";
-import { getPokedexData } from "@/firebase/services/pokedexService";
-import {
-  MoveMaster,
-  MoveMasterSchema,
-  Pokemon,
-  PokemonMove,
-} from "@/types/pokemon";
+import { Move, MoveSchema } from "@/types/pokemon";
+
+const MOVES_SUMMARY_DOC_ID = "_summary";
+
+export function getMoveDocId(id: number | string): string {
+  return String(id);
+}
 
 /**
  * Fetches all Moves from the master list.
+ * Reads the single '_summary' document first (1 Firestore read) and falls back
+ * to querying the entire collection if '_summary' does not exist.
  */
-export async function getMoves(): Promise<MoveMaster[]> {
+export async function getMoves(): Promise<Move[]> {
+  const summaryRef = doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID);
+  const summaryDoc = await getDoc(summaryRef);
+
+  if (summaryDoc.exists()) {
+    const data = summaryDoc.data();
+    const movesList = data["moves"];
+    if (Array.isArray(movesList)) {
+      const parsedMoves: Move[] = [];
+      movesList.forEach((m, index) => {
+        const result = MoveSchema.safeParse(m);
+        if (result.success) {
+          parsedMoves.push(result.data);
+        } else {
+          console.warn(
+            `[Zod Validation] Invalid Move in summary at index: ${index}`,
+            result.error
+          );
+        }
+      });
+      return parsedMoves.sort((a, b) => a.name.localeCompare(b.name));
+    }
+  }
+
   const movesRef = collection(db, MOVES_COLLECTION);
   const q = query(movesRef, orderBy("name"));
   const querySnapshot = await getDocs(q);
-  const moves: MoveMaster[] = [];
-  querySnapshot.forEach((doc) => {
-    const data = { id: doc.id, ...doc.data() };
-    const result = MoveMasterSchema.safeParse(data);
+  const moves: Move[] = [];
+  querySnapshot.forEach((docSnap) => {
+    if (docSnap.id.startsWith("_")) return;
+    const raw = docSnap.data();
+    const parsedId =
+      typeof raw["id"] === "number"
+        ? raw["id"]
+        : Number.parseInt(docSnap.id, 10);
+    const data = { ...raw, id: parsedId };
+    const result = MoveSchema.safeParse(data);
     if (result.success) {
       moves.push(result.data);
     } else {
       console.warn(
-        `[Zod Validation] Invalid Move data for doc ID: ${doc.id}`,
+        `[Zod Validation] Invalid Move data for doc ID: ${docSnap.id}`,
         result.error
       );
     }
@@ -45,58 +77,92 @@ export async function getMoves(): Promise<MoveMaster[]> {
 }
 
 /**
- * Saves a Move to the master list.
+ * Updates the Moves '_summary' metadata document.
  */
-export async function saveMove(move: MoveMaster) {
+export async function updateMovesSummary(movesList: Move[]) {
+  const sorted = [...movesList].sort((a, b) => a.name.localeCompare(b.name));
+  const summaryRef = doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID);
+  await setDoc(summaryRef, {
+    moves: sorted,
+    lastUpdated: new Date().toISOString(),
+  });
+}
+
+/**
+ * Saves a Move to the master list and updates '_summary' if provided.
+ */
+export async function saveMove(move: Move, currentMoves?: Move[]) {
   if (!move.name) throw new Error("Move name is required");
-  const docId = move.id || move.name.toLowerCase().replaceAll(/\s+/g, "-");
+  if (!move.id || move.id <= 0) {
+    throw new Error("Valid numeric Move ID is required");
+  }
+  const docId = getMoveDocId(move.id);
   const docRef = doc(db, MOVES_COLLECTION, docId);
-  const { id: _, ...dataToSave } = move;
-  await setDoc(docRef, dataToSave);
+  const cleanMove = structuredClone(move);
+  await setDoc(docRef, cleanMove);
+
+  if (currentMoves) {
+    const updated = currentMoves.some((m) => m.id === move.id)
+      ? currentMoves.map((m) => (m.id === move.id ? cleanMove : m))
+      : [...currentMoves, cleanMove];
+    await updateMovesSummary(updated);
+  }
 }
 
 /**
- * Deletes a Move from the master list.
+ * Deletes a Move from the master list and updates '_summary' if provided.
  */
-export async function deleteMove(id: string) {
-  const docRef = doc(db, MOVES_COLLECTION, id);
+export async function deleteMove(id: number | string, currentMoves?: Move[]) {
+  const docId = getMoveDocId(id);
+  const docRef = doc(db, MOVES_COLLECTION, docId);
   await deleteDoc(docRef);
+
+  if (currentMoves) {
+    const numericId = typeof id === "number" ? id : Number.parseInt(id, 10);
+    await updateMovesSummary(currentMoves.filter((m) => m.id !== numericId));
+  }
 }
 
 /**
- * Scans the entire Pokedex, extracts unique moves with their details,
- * and saves them to the moves master list.
+ * Completely replaces the 'moves' collection with a new dataset (e.g. from dump)
+ * and regenerates '_summary'. Deletes any stale documents not present in the new dataset.
  */
-export async function importMovesFromPokedex() {
-  const pokedex = await getPokedexData();
-  const movesMap = new Map<string, MoveMaster>();
+export async function replaceAllMoves(
+  movesList: Move[],
+  onProgress?: (completed: number, total: number) => void
+): Promise<number> {
+  if (!movesList || movesList.length === 0) {
+    return 0;
+  }
 
-  pokedex.forEach((pokemon: Pokemon) => {
-    if (pokemon.moves) {
-      pokemon.moves.forEach((move: PokemonMove) => {
-        if (move.name && !movesMap.has(move.name.toLowerCase())) {
-          // Create MoveMaster object from the move data in the Pokedex
-          const moveMaster: MoveMaster = {
-            name: move.name,
-            type: move.type || "",
-            category: move.category || "",
-            power: move.power || "",
-            accuracy: move.accuracy || "",
-            pp: move.pp || "",
-          };
-          movesMap.set(move.name.toLowerCase(), moveMaster);
-        }
-      });
-    }
-  });
+  const newDocIds = new Set(movesList.map((m) => getMoveDocId(m.id)));
+  const existingSnapshot = await getDocs(collection(db, MOVES_COLLECTION));
+  const staleDocIds = existingSnapshot.docs
+    .map((d) => d.id)
+    .filter((id) => !id.startsWith("_") && !newDocIds.has(id));
 
-  const movesList = Array.from(movesMap.values());
+  const totalSteps = staleDocIds.length + movesList.length + 1;
+  let completed = 0;
+
+  if (staleDocIds.length > 0) {
+    await commitBatchInChunks(staleDocIds, 400, (batch, staleId) => {
+      batch.delete(doc(db, MOVES_COLLECTION, staleId));
+    });
+    completed += staleDocIds.length;
+    onProgress?.(completed, totalSteps);
+  }
+
   await commitBatchInChunks(movesList, 400, (batch, move) => {
-    const docId = move.name.toLowerCase().replaceAll(/\s+/g, "-");
+    const docId = getMoveDocId(move.id);
     const docRef = doc(db, MOVES_COLLECTION, docId);
-    const { id: _, ...dataToSave } = move;
-    batch.set(docRef, dataToSave, { merge: true });
+    batch.set(docRef, structuredClone(move));
   });
+  completed += movesList.length;
+  onProgress?.(completed, totalSteps);
+
+  await updateMovesSummary(movesList);
+  completed += 1;
+  onProgress?.(completed, totalSteps);
 
   return movesList.length;
 }

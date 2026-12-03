@@ -25,8 +25,8 @@ vi.mock("@/firebase/services/pokedexService", () => ({
 
 describe("usePokedexData hooks", () => {
   const mockPokemonList = [
-    createMockPokemon({ id: "2", name: "Ivysaur", catchRate: 45 }),
-    createMockPokemon({ id: "1", name: "Bulbasaur", catchRate: 45 }),
+    createMockPokemon({ id: 2, dexId: 2, name: "Ivysaur", catchRate: 45 }),
+    createMockPokemon({ id: 1, dexId: 1, name: "Bulbasaur", catchRate: 45 }),
   ];
 
   beforeEach(() => {
@@ -97,7 +97,8 @@ describe("usePokedexData hooks", () => {
       const queryFn = call[1] as () => Promise<Pokemon>;
       vi.mocked(getPokemonById).mockResolvedValueOnce(
         createMockPokemon({
-          id: "1",
+          id: 1,
+          dexId: 1,
           name: "Bulbasaur",
         })
       );

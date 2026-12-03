@@ -33,8 +33,13 @@ describe("PokedexContext", () => {
 
   describe("with PokedexProvider", () => {
     const mockSummary: Pokemon[] = [
-      createMockPokemon({ id: "1", name: "Bulbasaur", types: ["Grass"] }),
-      createMockPokemon({ id: "2", name: "Ivysaur", types: ["Grass"] }),
+      createMockPokemon({
+        id: 1,
+        dexId: 1,
+        name: "Bulbasaur",
+        types: ["Grass"],
+      }),
+      createMockPokemon({ id: 2, dexId: 2, name: "Ivysaur", types: ["Grass"] }),
     ];
 
     it("fetches data on mount and updates state correctly", async () => {
@@ -77,11 +82,17 @@ describe("PokedexContext", () => {
 
     it("getPokemonDetails fetches and caches detailed data", async () => {
       vi.mocked(pokedexService.getPokedexSummary).mockResolvedValue([
-        createMockPokemon({ id: "1", name: "Bulbasaur", types: ["Grass"] }),
+        createMockPokemon({
+          id: 1,
+          dexId: 1,
+          name: "Bulbasaur",
+          types: ["Grass"],
+        }),
       ]);
 
       const fullDetails = createMockPokemon({
-        id: "1",
+        id: 1,
+        dexId: 1,
         name: "Bulbasaur",
         types: ["Grass", "Poison"],
         _isFullData: true,

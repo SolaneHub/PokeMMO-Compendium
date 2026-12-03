@@ -1,17 +1,16 @@
 import * as firestore from "firebase/firestore/lite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createMockPokemon } from "@/test/factories";
+import { createMockDocumentSnapshot } from "@/test/factories";
 import { setMockDocs } from "@/test/setup";
-import { MoveMaster } from "@/types/pokemon";
+import { Move } from "@/types/pokemon";
 
 import {
   deleteMove,
   getMoves,
-  importMovesFromPokedex,
+  replaceAllMoves,
   saveMove,
 } from "./movesService";
-import { getPokedexData } from "./pokedexService";
 
 vi.mock("./common", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./common")>();
@@ -21,25 +20,24 @@ vi.mock("./common", async (importOriginal) => {
   };
 });
 
-vi.mock("./pokedexService", () => ({
-  getPokedexData: vi.fn(),
-}));
-
 describe("movesService", () => {
-  const mockMove: MoveMaster = {
-    id: "tackle",
+  const mockMove: Move = {
+    id: 33,
     name: "Tackle",
     type: "Normal",
     category: "Physical",
-    power: "40",
-    accuracy: "100",
-    pp: "35",
+    power: 40,
+    accuracy: 100,
+    pp: 35,
+    priority: 0,
+    targetType: 0,
+    trueDamage: false,
   };
 
   beforeEach(() => {
     vi.clearAllMocks();
     vi.spyOn(console, "warn").mockImplementation(() => {
-      // Mock console.warn
+      // Suppress expected warnings
     });
   });
 
@@ -49,19 +47,38 @@ describe("movesService", () => {
   });
 
   describe("getMoves", () => {
-    it("returns an array of moves from firestore", async () => {
-      setMockDocs([mockMove]);
+    it("reads from _summary document when present", async () => {
+      setMockDocs([
+        {
+          id: "_summary",
+          moves: [mockMove, { id: "bad", name: 123 }],
+        },
+      ]);
 
       const result = await getMoves();
 
       expect(result.length).toBe(1);
-      const move = result[0];
-      if (!move) throw new Error("Move not found");
-      expect(move.name).toBe("Tackle");
+      expect(result[0]?.name).toBe("Tackle");
+      expect(console.warn).toHaveBeenCalled();
     });
 
-    it("filters out invalid moves and warns", async () => {
-      setMockDocs([mockMove, { id: "invalid", name: 123 }]); // Invalid name type
+    it("falls back to collection query when _summary does not exist", async () => {
+      setMockDocs([mockMove]);
+      vi.mocked(firestore.getDoc).mockResolvedValueOnce(
+        createMockDocumentSnapshot("_summary", null)
+      );
+
+      const result = await getMoves();
+
+      expect(result.length).toBe(1);
+      expect(result[0]?.name).toBe("Tackle");
+    });
+
+    it("filters out invalid moves in collection fallback and warns", async () => {
+      setMockDocs([mockMove, { id: "invalid", name: 123 }]);
+      vi.mocked(firestore.getDoc).mockResolvedValueOnce(
+        createMockDocumentSnapshot("_summary", null)
+      );
 
       const result = await getMoves();
 
@@ -77,8 +94,9 @@ describe("movesService", () => {
       expect(firestore.setDoc).toHaveBeenCalledWith(
         expect.anything(),
         expect.objectContaining({
+          id: 33,
           name: "Tackle",
-          power: "40",
+          power: 40,
         })
       );
     });
@@ -90,85 +108,40 @@ describe("movesService", () => {
       );
     });
 
-    it("generates id from name if id is missing", async () => {
-      const { id: _, ...moveNoId } = mockMove;
-      await saveMove(moveNoId as MoveMaster);
-
-      expect(firestore.doc).toHaveBeenCalledWith(
-        expect.anything(),
-        "moves",
-        "tackle"
+    it("throws error if move id is invalid", async () => {
+      const invalidMove = { ...mockMove, id: 0 };
+      await expect(saveMove(invalidMove)).rejects.toThrow(
+        "Valid numeric Move ID is required"
       );
     });
   });
 
   describe("deleteMove", () => {
     it("calls deleteDoc with correct parameters", async () => {
-      await deleteMove("tackle");
+      await deleteMove(33);
 
       expect(firestore.deleteDoc).toHaveBeenCalled();
     });
   });
 
-  describe("importMovesFromPokedex", () => {
-    it("extracts unique moves from pokedex and commits batch", async () => {
-      const mockPokedex = [
-        createMockPokemon({
-          name: "Bulbasaur",
-          moves: [
-            {
-              name: "Tackle",
-              type: "Normal",
-              category: "Physical",
-              power: "40",
-              accuracy: "100",
-              pp: "35",
-            },
-            {
-              name: "Growl",
-              type: "Normal",
-              category: "Status",
-              power: "-",
-              accuracy: "100",
-              pp: "40",
-            },
-          ],
-        }),
-        createMockPokemon({
-          name: "Squirtle",
-          moves: [
-            {
-              name: "Tackle",
-              type: "Normal",
-              category: "Physical",
-              power: "40",
-              accuracy: "100",
-              pp: "35",
-            },
-          ],
-        }),
-        createMockPokemon({
-          name: "NoMovesPokemon",
-          moves: [],
-        }),
-        createMockPokemon({
-          name: "InvalidMovePokemon",
-          moves: [{ name: "", type: "Normal" }],
-        }),
-      ];
-      vi.mocked(getPokedexData).mockResolvedValueOnce(mockPokedex);
+  describe("replaceAllMoves", () => {
+    it("writes moves in batch and updates _summary", async () => {
+      setMockDocs([{ id: "999", name: "OldMove" }]);
 
-      const count = await importMovesFromPokedex();
+      const count = await replaceAllMoves([mockMove]);
 
-      expect(count).toBe(2); // Tackle and Growl
+      expect(count).toBe(1);
       expect(firestore.writeBatch).toHaveBeenCalled();
+      expect(firestore.setDoc).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({
+          moves: [mockMove],
+        })
+      );
     });
 
-    it("returns 0 if no moves found", async () => {
-      vi.mocked(getPokedexData).mockResolvedValueOnce([]);
-
-      const count = await importMovesFromPokedex();
-
+    it("returns 0 for empty list", async () => {
+      const count = await replaceAllMoves([]);
       expect(count).toBe(0);
       expect(firestore.writeBatch).not.toHaveBeenCalled();
     });
