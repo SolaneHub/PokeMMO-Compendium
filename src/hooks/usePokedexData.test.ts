@@ -48,6 +48,7 @@ describe("usePokedexData hooks", () => {
         "pokedex:summary",
         expect.any(Function),
         {
+          enabled: true,
           ttl: 1000 * 60 * 60 * 24,
         }
       );
@@ -68,6 +69,26 @@ describe("usePokedexData hooks", () => {
       expect(firstPokemon?.name).toBe("Bulbasaur"); // Sorted by ID
       expect(secondPokemon?.name).toBe("Ivysaur");
       expect(result.pokemonMap.get("Bulbasaur")).toBeDefined();
+    });
+
+    it("passes enabled: false to useDataQuery when disabled", () => {
+      vi.mocked(dataQueryModule.useDataQuery).mockReturnValue({
+        data: undefined,
+        isLoading: false,
+        error: null,
+        refetch: vi.fn(),
+      });
+
+      renderHook(() => usePokedexSummaryQuery({ enabled: false }));
+
+      expect(dataQueryModule.useDataQuery).toHaveBeenCalledWith(
+        "pokedex:summary",
+        expect.any(Function),
+        {
+          enabled: false,
+          ttl: 1000 * 60 * 60 * 24,
+        }
+      );
     });
   });
 

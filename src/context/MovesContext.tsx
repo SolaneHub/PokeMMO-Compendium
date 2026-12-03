@@ -3,7 +3,9 @@ import {
   type ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
 } from "react";
 
 import { getMoves } from "@/firebase/services/movesService";
@@ -19,11 +21,17 @@ export interface MovesContextType {
 }
 
 const MovesContext = createContext<MovesContextType | undefined>(undefined);
+const MovesEnableContext = createContext<(() => void) | undefined>(undefined);
 
 const EMPTY_MOVES_BY_ID = new Map<number, Move>();
 const EMPTY_MOVES_BY_NAME = new Map<string, Move>();
 
 export const MovesProvider = ({ children }: { children: ReactNode }) => {
+  const [isEnabled, setIsEnabled] = useState(false);
+  const enable = useCallback(() => {
+    setIsEnabled(true);
+  }, []);
+
   const fetcher = useCallback(async () => {
     try {
       return await getMoves();
@@ -38,6 +46,7 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
     isLoading,
     refetch,
   } = useDataQuery<Move[]>("moves:master", fetcher, {
+    enabled: isEnabled,
     ttl: 1000 * 60 * 60 * 24,
   });
 
@@ -65,12 +74,20 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
   );
 
   return (
-    <MovesContext.Provider value={value}>{children}</MovesContext.Provider>
+    <MovesEnableContext.Provider value={enable}>
+      <MovesContext.Provider value={value}>{children}</MovesContext.Provider>
+    </MovesEnableContext.Provider>
   );
 };
 
 export const useMoves = () => {
   const context = useContext(MovesContext);
+  const enable = useContext(MovesEnableContext);
+
+  useEffect(() => {
+    enable?.();
+  }, [enable]);
+
   if (!context) {
     console.warn(
       "useMoves was called outside of a MovesProvider. Returning empty fallback state."

@@ -11,7 +11,6 @@ import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Shell from "@/components/Shell";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 
-const MovesLayout = lazy(() => import("@/components/layouts/MovesLayout"));
 const AdminDashboardPage = lazy(
   () => import("@/pages/admin/dashboard/AdminDashboardPage")
 );
@@ -153,15 +152,7 @@ export const routes: RouteObject[] = [
                 path: "/my-teams/:id",
                 element: (
                   <ProtectedRoute>
-                    <Suspense
-                      fallback={
-                        <div className="p-8 text-center text-slate-400">
-                          Loading...
-                        </div>
-                      }
-                    >
-                      <MovesLayout />
-                    </Suspense>
+                    <Outlet />
                   </ProtectedRoute>
                 ),
                 children: [
@@ -174,7 +165,7 @@ export const routes: RouteObject[] = [
               {
                 element: (
                   <ProtectedRoute adminOnly={true}>
-                    <MovesLayout />
+                    <Outlet />
                   </ProtectedRoute>
                 ),
                 children: [

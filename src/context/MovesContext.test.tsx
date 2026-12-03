@@ -52,6 +52,16 @@ describe("MovesContext", () => {
     consoleWarn.mockRestore();
   });
 
+  it("does not fetch moves when mounted without consumers", () => {
+    render(
+      <MovesProvider>
+        <div>No consumer</div>
+      </MovesProvider>
+    );
+
+    expect(getMoves).not.toHaveBeenCalled();
+  });
+
   it("fetches moves on mount", async () => {
     vi.mocked(getMoves).mockResolvedValueOnce(mockMoves);
 
@@ -90,9 +100,14 @@ describe("MovesContext", () => {
       // Mock console.error
     });
 
+    const Consumer = () => {
+      useMoves();
+      return <div />;
+    };
+
     render(
       <MovesProvider>
-        <div />
+        <Consumer />
       </MovesProvider>
     );
 

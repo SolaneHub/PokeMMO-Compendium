@@ -3,7 +3,9 @@ import {
   type ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
 } from "react";
 
 import { getPokemonById } from "@/firebase/services/pokedexService";
@@ -20,13 +22,15 @@ export interface PokedexContextType {
   pokemonColorMap: Record<string, string>;
   isLoading: boolean;
   fullList: Pokemon[];
-  refetch: (shouldSetLoading?: boolean) => Promise<void>;
+  refetch: () => Promise<void>;
   getPokemonDetails: (id: string | number) => Promise<Pokemon | null>;
 }
 
 export const PokedexContext = createContext<PokedexContextType | undefined>(
   undefined
 );
+
+const PokedexEnableContext = createContext<(() => void) | undefined>(undefined);
 
 interface PokedexProviderProps {
   children: ReactNode;
@@ -43,7 +47,14 @@ const emptyData = {
 };
 
 export const PokedexProvider = ({ children }: PokedexProviderProps) => {
-  const { data, isLoading, refetch } = usePokedexSummaryQuery();
+  const [isEnabled, setIsEnabled] = useState(false);
+  const enable = useCallback(() => {
+    setIsEnabled(true);
+  }, []);
+
+  const { data, isLoading, refetch } = usePokedexSummaryQuery({
+    enabled: isEnabled,
+  });
 
   const getPokemonDetails = useCallback(async (id: string | number) => {
     const idStr = id.toString();
@@ -65,7 +76,7 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
     () => ({
       ...(data || emptyData),
       isLoading,
-      refetch: async (_shouldSetLoading?: boolean) => {
+      refetch: async () => {
         await refetch();
       },
       getPokemonDetails,
@@ -74,12 +85,22 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
   );
 
   return (
-    <PokedexContext.Provider value={value}>{children}</PokedexContext.Provider>
+    <PokedexEnableContext.Provider value={enable}>
+      <PokedexContext.Provider value={value}>
+        {children}
+      </PokedexContext.Provider>
+    </PokedexEnableContext.Provider>
   );
 };
 
 export const usePokedexContext = () => {
   const context = useContext(PokedexContext);
+  const enable = useContext(PokedexEnableContext);
+
+  useEffect(() => {
+    enable?.();
+  }, [enable]);
+
   if (!context) {
     throw new Error("usePokedexContext must be used within a PokedexProvider");
   }

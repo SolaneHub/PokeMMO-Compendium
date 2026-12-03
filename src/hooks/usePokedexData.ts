@@ -7,7 +7,7 @@ import type { Pokemon } from "@/types/pokemon";
 import { extractPokedexData } from "@/utils/pokedexDataExtraction";
 import { initializePokemonColorMap } from "@/utils/pokemonMoveColors";
 
-export const usePokedexSummaryQuery = () => {
+export const usePokedexSummaryQuery = (options?: { enabled?: boolean }) => {
   return useDataQuery(
     "pokedex:summary",
     async () => {
@@ -33,6 +33,7 @@ export const usePokedexSummaryQuery = () => {
       };
     },
     {
+      enabled: options?.enabled ?? true,
       ttl: 1000 * 60 * 60 * 24, // 24 ore per dati statici di gioco
     }
   );

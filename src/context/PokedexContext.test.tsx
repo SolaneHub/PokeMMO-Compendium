@@ -1,4 +1,4 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, render, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -41,6 +41,16 @@ describe("PokedexContext", () => {
       }),
       createMockPokemon({ id: 2, dexId: 2, name: "Ivysaur", types: ["Grass"] }),
     ];
+
+    it("does not fetch pokedex summary when mounted without consumers", () => {
+      render(
+        <PokedexProvider>
+          <div>No consumer</div>
+        </PokedexProvider>
+      );
+
+      expect(pokedexService.getPokedexSummary).not.toHaveBeenCalled();
+    });
 
     it("fetches data on mount and updates state correctly", async () => {
       vi.mocked(pokedexService.getPokedexSummary).mockResolvedValue(
@@ -139,7 +149,7 @@ describe("PokedexContext", () => {
       expect(pokedexService.getPokedexSummary).toHaveBeenCalledTimes(1);
 
       await act(async () => {
-        await result.current.refetch(true); // with loading set to true
+        await result.current.refetch();
       });
 
       expect(pokedexService.getPokedexSummary).toHaveBeenCalledTimes(2);
