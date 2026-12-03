@@ -55,6 +55,9 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: "000000000000"
           VITE_FIREBASE_APP_ID: "1:000000000000:web:000000000000"
 
+      - name: Check Bundle Budget
+        run: pnpm run check:bundle
+
   # Job 2 (Unit & Integration Tests): Runs only after fast-gate passes.
   test:
     name: Unit & Integration Tests
@@ -78,18 +81,17 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Full Test Suite & Coverage
-        run: pnpm run test:coverage
+      - name: Run Full Test Suite
+        run: pnpm run test:run
 
-      - name: Upload Test Results & Coverage
-        if: always()
+      - name: Upload Test Results
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: test-reports
           path: |
             test-results.json
             test-report/
-            coverage/
           retention-days: 7
 
   # Job 3 (Firebase Emulator Tests): Verifies firestore.rules, indexes, and live queries.

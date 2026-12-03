@@ -132,4 +132,31 @@ describe("Architectural Invariants", () => {
 
     expect(broken).toEqual([]);
   });
+
+  it("forbids *.test.tsx files in src/pages/*/components/", () => {
+    const pagesDir = path.join(srcDir, "pages");
+    const violations = collectSourceFiles(pagesDir, { includeTests: true })
+      .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"))
+      .filter((rel) =>
+        /^src\/pages\/[^/]+\/components\/.*\.test\.tsx$/.test(rel)
+      );
+
+    expect(violations).toEqual([]);
+  });
+
+  it("enforces assertFirestoreDocSizeBudget in src/firebase/services/ files writing to _summary", () => {
+    const servicesDir = path.join(srcDir, "firebase", "services");
+    const violations: string[] = [];
+
+    for (const file of collectSourceFiles(servicesDir)) {
+      const content = fs.readFileSync(file, "utf8");
+      const writesSummary =
+        content.includes('"_summary"') && /\bsetDoc\s*\(/.test(content);
+      if (writesSummary && !content.includes("assertFirestoreDocSizeBudget")) {
+        violations.push(path.relative(rootDir, file).replaceAll("\\", "/"));
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
 });
