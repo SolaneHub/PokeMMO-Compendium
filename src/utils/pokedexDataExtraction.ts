@@ -33,16 +33,9 @@ export const extractPokedexData = (
       }
     }
     if (pokemon.heldItems) {
-      if (Array.isArray(pokemon.heldItems)) {
-        pokemon.heldItems.forEach((item) => itemNames.add(item));
-      } else if (typeof pokemon.heldItems === "object") {
-        Object.keys(pokemon.heldItems).forEach((item) => itemNames.add(item));
-      } else if (
-        typeof pokemon.heldItems === "string" &&
-        pokemon.heldItems !== "None"
-      ) {
-        itemNames.add(pokemon.heldItems);
-      }
+      pokemon.heldItems.forEach((item) => {
+        if (item.name) itemNames.add(item.name);
+      });
     }
   });
 
@@ -74,7 +67,7 @@ export const extractPokedexData = (
 export const getPokemonIdByName = (
   name: string,
   pokedexData: Pokemon[] | null
-): string | number | null => {
+): number | null => {
   if (!pokedexData) return null;
   const pokemon = pokedexData.find((p) => p.name === name);
   return pokemon ? pokemon.id : null;

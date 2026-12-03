@@ -18,46 +18,43 @@ describe("pokedexDataExtraction", () => {
       });
     });
 
-    it("extracts unique names, abilities, and catch rates correctly", () => {
+    it("extracts unique names, abilities, and held items correctly", () => {
       const mockData: Partial<Pokemon>[] = [
         {
           name: "Bulbasaur",
           catchRate: 45,
           abilities: { main: ["Overgrow"], hidden: "Chlorophyll" },
-          heldItems: "None",
+          heldItems: [],
         },
         {
           name: "Charmander",
           catchRate: 45,
           abilities: { main: ["Blaze"], hidden: "Solar Power" },
-          heldItems: ["Charcoal"], // Array format
+          heldItems: [{ id: 5249, name: "Charcoal" }],
         },
         {
           name: "Squirtle",
-          catchRate: "45", // String format test
+          catchRate: 45,
           abilities: { main: ["Torrent", "Rain Dish"], hidden: null },
-          heldItems: { "Mystic Water": "100%" }, // Object format test
+          heldItems: [{ id: 5243, name: "Mystic Water" }],
         },
         {
-          name: "Bulbasaur", // Duplicate to test Set logic
+          name: "Bulbasaur",
           catchRate: 45,
         },
         {
-          // Missing data gracefully handled
           name: "",
         },
       ];
 
       const result = extractPokedexData(mockData as Pokemon[]);
 
-      // Check unique Pokemon Names (sorted)
       expect(result.pokemonNames).toEqual([
         "Bulbasaur",
         "Charmander",
         "Squirtle",
       ]);
 
-      // Check Abilities (sorted)
       expect(result.abilityNames).toEqual([
         "Blaze",
         "Chlorophyll",
@@ -67,10 +64,9 @@ describe("pokedexDataExtraction", () => {
         "Torrent",
       ]);
 
-      // Check Items (sorted and includes defaults)
       expect(result.itemNames).toContain("Charcoal");
       expect(result.itemNames).toContain("Mystic Water");
-      expect(result.itemNames).toContain("Choice Band"); // A default item
+      expect(result.itemNames).toContain("Choice Band");
       expect(result.itemNames).not.toContain("None");
     });
   });
@@ -78,7 +74,7 @@ describe("pokedexDataExtraction", () => {
   describe("getPokemonIdByName", () => {
     const mockData: Partial<Pokemon>[] = [
       { id: 1, name: "Bulbasaur" },
-      { id: "4", name: "Charmander" },
+      { id: 4, name: "Charmander" },
     ];
 
     it("returns null if pokedexData is null", () => {
@@ -87,7 +83,7 @@ describe("pokedexDataExtraction", () => {
 
     it("returns the correct ID if pokemon exists", () => {
       expect(getPokemonIdByName("Bulbasaur", mockData as Pokemon[])).toBe(1);
-      expect(getPokemonIdByName("Charmander", mockData as Pokemon[])).toBe("4");
+      expect(getPokemonIdByName("Charmander", mockData as Pokemon[])).toBe(4);
     });
 
     it("returns null if pokemon does not exist", () => {
