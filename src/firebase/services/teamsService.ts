@@ -173,10 +173,6 @@ export async function getAllUserTeams(options: PaginationOptions = {}) {
   return fetchPaginatedCollectionGroupTeams(teamsQuery, limit);
 }
 
-export async function getAllPendingTeams() {
-  return getTeamsByStatus("pending");
-}
-
 export async function updateTeamStatus(
   userId: string,
   teamId: string,

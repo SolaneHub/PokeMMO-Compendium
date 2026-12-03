@@ -1,6 +1,3 @@
-import { doc, setDoc } from "firebase/firestore/lite";
-
-import { db } from "@/firebase/config";
 import {
   type TrainerRerunData,
   TrainerRerunDataSchema,
@@ -18,14 +15,4 @@ export async function getTrainerRerun(): Promise<TrainerRerunData | null> {
     "main",
     TrainerRerunDataSchema
   );
-}
-
-/**
- * Updates Trainer Rerun document.
- */
-export async function updateTrainerRerun(data: TrainerRerunData) {
-  const validatedData = TrainerRerunDataSchema.parse(data);
-  const docRef = doc(db, TRAINER_RERUN_COLLECTION, "main");
-  const cleanData = structuredClone(validatedData);
-  await setDoc(docRef, cleanData);
 }

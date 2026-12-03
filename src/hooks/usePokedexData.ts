@@ -1,7 +1,4 @@
-import {
-  getPokedexSummary,
-  getPokemonById,
-} from "@/firebase/services/pokedexService";
+import { getPokedexSummary } from "@/firebase/services/pokedexService";
 import { useDataQuery } from "@/hooks/useDataQuery";
 import type { Pokemon } from "@/types/pokemon";
 import { extractPokedexData } from "@/utils/pokedexDataExtraction";
@@ -35,26 +32,6 @@ export const usePokedexSummaryQuery = (options?: { enabled?: boolean }) => {
     {
       enabled: options?.enabled ?? true,
       ttl: 1000 * 60 * 60 * 24, // 24 ore per dati statici di gioco
-    }
-  );
-};
-
-export const usePokemonDetailsQuery = (id: string | number | undefined) => {
-  const idStr = id?.toString();
-
-  return useDataQuery(
-    `pokemon:${idStr}`,
-    async () => {
-      if (!idStr) return null;
-      const fullData = await getPokemonById(idStr);
-      if (fullData) {
-        return { ...fullData, _isFullData: true };
-      }
-      return null;
-    },
-    {
-      enabled: !!idStr,
-      ttl: Infinity, // Pokemon details don't change often
     }
   );
 };

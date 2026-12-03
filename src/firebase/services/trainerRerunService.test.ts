@@ -4,7 +4,7 @@ import * as firestore from "firebase/firestore/lite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrainerRerunData } from "@/types/trainerRerun";
 
-import { getTrainerRerun, updateTrainerRerun } from "./trainerRerunService";
+import { getTrainerRerun } from "./trainerRerunService";
 
 vi.mock("@/firebase/services/common", async (importOriginal) => {
   const actual =
@@ -82,28 +82,6 @@ describe("trainerRerunService", () => {
 
       expect(result).toBeNull();
       expect(console.warn).toHaveBeenCalled();
-    });
-  });
-
-  describe("updateTrainerRerun", () => {
-    it("calls setDoc with correct parameters", async () => {
-      await updateTrainerRerun(mockData);
-
-      expect(firestore.setDoc).toHaveBeenCalledWith(
-        expect.anything(),
-        expect.objectContaining({
-          intro: expect.objectContaining({ title: "Intro Title" }),
-        })
-      );
-    });
-
-    it("rejects malformed payload without calling setDoc", async () => {
-      const invalidData = { intro: null } as unknown as Parameters<
-        typeof updateTrainerRerun
-      >[0];
-      await expect(updateTrainerRerun(invalidData)).rejects.toThrow();
-
-      expect(firestore.setDoc).not.toHaveBeenCalled();
     });
   });
 });
