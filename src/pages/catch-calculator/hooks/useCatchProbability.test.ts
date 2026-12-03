@@ -27,7 +27,7 @@ const defaultProps = {
 };
 
 describe("useCatchProbability", () => {
-  it("returns 0 if no pokemon or no catch rate", () => {
+  it("returns 0 if no pokemon or catch rate is 0", () => {
     let { result } = renderHook(() =>
       useCatchProbability({ ...defaultProps, selectedPokemon: null })
     );
@@ -38,28 +38,18 @@ describe("useCatchProbability", () => {
         ...defaultProps,
         selectedPokemon: createMockPokemon({
           ...mockPokemon,
-          catchRate: undefined,
+          catchRate: 0,
         }),
       })
     ).result;
     expect(result.current).toBe(0);
   });
 
-  it("handles catchRate as string", () => {
+  it("returns 0 if catchRate is NaN", () => {
     const { result } = renderHook(() =>
       useCatchProbability({
         ...defaultProps,
-        selectedPokemon: { ...mockPokemon, catchRate: "45" },
-      })
-    );
-    expect(result.current).toBeGreaterThan(0);
-  });
-
-  it("returns 0 if catchRate is invalid string", () => {
-    const { result } = renderHook(() =>
-      useCatchProbability({
-        ...defaultProps,
-        selectedPokemon: { ...mockPokemon, catchRate: "invalid" },
+        selectedPokemon: { ...mockPokemon, catchRate: Number.NaN },
       })
     );
     expect(result.current).toBe(0);

@@ -110,7 +110,7 @@ describe("catchRateCalculation pure functions", () => {
   });
 
   describe("calculateCatchRate", () => {
-    it("returns 0 if no pokemon or no catch rate", () => {
+    it("returns 0 if no pokemon or catch rate is 0", () => {
       expect(
         calculateCatchRate({ ...defaultProps, selectedPokemon: null })
       ).toBe(0);
@@ -120,18 +120,10 @@ describe("catchRateCalculation pure functions", () => {
           ...defaultProps,
           selectedPokemon: createMockPokemon({
             ...mockPokemon,
-            catchRate: undefined,
+            catchRate: 0,
           }),
         })
       ).toBe(0);
-    });
-
-    it("handles catchRate as string", () => {
-      const rate = calculateCatchRate({
-        ...defaultProps,
-        selectedPokemon: { ...mockPokemon, catchRate: "45" },
-      });
-      expect(rate).toBeGreaterThan(0);
     });
 
     it("returns 100% with Master Ball", () => {

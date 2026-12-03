@@ -2,6 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { BALL_TYPES } from "@/constants/calculatorConstants";
+import { createMockPokemon } from "@/test/factories";
 import { Pokemon } from "@/types/pokemon";
 
 import { calculateCatchRate } from "./catchRateCalculation";
@@ -76,8 +77,9 @@ describe("catchRateCalculation property-based testing", () => {
           baseSpeed
         ) => {
           const targetHpPercentage = (currentHp / maxHp) * 100;
-          const pokemon: Pokemon = {
+          const pokemon: Pokemon = createMockPokemon({
             id: 1,
+            dexId: 1,
             name: "TestPokemon",
             types: ["Normal"],
             baseStats: {
@@ -90,10 +92,7 @@ describe("catchRateCalculation property-based testing", () => {
             },
             catchRate,
             abilities: { main: ["Run Away"], hidden: null },
-            moves: [],
-            evolutions: [],
-            locations: [],
-          };
+          });
 
           const result = calculateCatchRate({
             selectedPokemon: pokemon,
@@ -159,8 +158,9 @@ describe("catchRateCalculation property-based testing", () => {
           const lowerHpPercentage = (lowerHp / maxHp) * 100;
           const higherHpPercentage = (higherHp / maxHp) * 100;
 
-          const pokemon: Pokemon = {
+          const pokemon: Pokemon = createMockPokemon({
             id: 1,
+            dexId: 1,
             name: "TestPokemon",
             types: ["Normal"],
             baseStats: {
@@ -173,10 +173,7 @@ describe("catchRateCalculation property-based testing", () => {
             },
             catchRate,
             abilities: { main: ["Run Away"], hidden: null },
-            moves: [],
-            evolutions: [],
-            locations: [],
-          };
+          });
 
           const rateWithLowerHp = calculateCatchRate({
             selectedPokemon: pokemon,

@@ -89,10 +89,7 @@ export function calculateCatchRate({
 }: CatchProbabilityProps): number {
   if (selectedPokemon?.catchRate == null) return 0;
 
-  const baseCatchRate =
-    typeof selectedPokemon.catchRate === "string"
-      ? Number.parseInt(selectedPokemon.catchRate, 10)
-      : selectedPokemon.catchRate;
+  const baseCatchRate = selectedPokemon.catchRate;
 
   if (Number.isNaN(baseCatchRate)) return 0;
 

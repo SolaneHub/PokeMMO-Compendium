@@ -59,7 +59,7 @@ const CatchCalculatorPage = () => {
   useEffect(() => {
     if (selectedPokemon?.locations) {
       const isCavePokemon = selectedPokemon.locations.some((loc) =>
-        loc.method?.toLowerCase().includes("cave")
+        loc.type.toLowerCase().includes("cave")
       );
       if (isCavePokemon) {
         setIsNightOrCave(true);
@@ -95,11 +95,7 @@ const CatchCalculatorPage = () => {
     );
   })();
 
-  const baseCatchRateRaw = selectedPokemon ? selectedPokemon.catchRate : 0;
-  const baseCatchRate =
-    typeof baseCatchRateRaw === "string"
-      ? Number.parseInt(baseCatchRateRaw, 10)
-      : baseCatchRateRaw || 0;
+  const baseCatchRate = selectedPokemon?.catchRate ?? 0;
 
   const catchProbability = useCatchProbability({
     selectedPokemon,
