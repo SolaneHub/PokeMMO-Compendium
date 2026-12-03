@@ -1,84 +1,70 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import * as PokedexContext from "@/context/PokedexContext";
-import { createMockPokedexContext, createMockPokemon } from "@/test/factories";
+import { createMockPokemon, mockPokemonList } from "@/test/factories";
+import {
+  renderWithAppProviders,
+  resetMockDatabase,
+  setupMockDatabase,
+} from "@/test/harness/offlineMockHarness";
 
 import PokemonSummary from "./index";
 
-// Mocking context
-vi.mock("@/context/PokedexContext");
-
-// Mocking child components
-vi.mock("./PokemonOverview", () => ({
-  default: () => <div data-testid="overview" />,
-}));
-vi.mock("./PokemonStats", () => ({
-  default: () => <div data-testid="stats" />,
-}));
-vi.mock("./PokemonMoves", () => ({
-  default: () => <div data-testid="moves" />,
-}));
-vi.mock("./PokemonLocations", () => ({
-  default: () => <div data-testid="locations" />,
-}));
-vi.mock("./PokemonEvolutions", () => ({
-  default: () => <div data-testid="evolutions" />,
-}));
-
 describe("PokemonSummary index", () => {
-  const mockPokemon = createMockPokemon({
-    name: "Pikachu",
-    types: ["Electric"],
-    abilities: { main: ["Static"], hidden: "Lightning Rod" },
-    baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 },
-  });
-
-  const allPokemon = [
-    mockPokemon,
-    createMockPokemon({ name: "Raichu", types: ["Electric"] }),
-  ];
+  const lapras =
+    mockPokemonList.find((p) => p.name === "Lapras") ??
+    createMockPokemon({ name: "Lapras" });
+  const dewgong =
+    mockPokemonList.find((p) => p.name === "Dewgong") ??
+    createMockPokemon({ name: "Dewgong" });
 
   const defaultProps = {
-    pokemon: mockPokemon,
-    allPokemon: allPokemon,
+    pokemon: lapras,
+    allPokemon: [lapras, dewgong],
     onClose: vi.fn(),
     onSelectPokemon: vi.fn(),
   };
 
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(PokedexContext.usePokedexContext).mockReturnValue(
-      createMockPokedexContext({
-        getPokemonDetails: vi.fn().mockResolvedValue(mockPokemon),
-      })
-    );
+    resetMockDatabase();
+    setupMockDatabase();
   });
 
-  it("renders all tabs correctly", async () => {
-    render(<PokemonSummary {...defaultProps} />);
+  it("renders user-visible content across all tabs", async () => {
+    renderWithAppProviders(<PokemonSummary {...defaultProps} />);
 
-    expect(screen.getByText("Pikachu")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Lapras/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Water Absorb")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("STATS"));
+    fireEvent.click(screen.getByRole("button", { name: "STATS" }));
     await waitFor(() => {
-      expect(screen.getByTestId("stats")).toBeInTheDocument();
+      expect(screen.getByText("Base Stats")).toBeInTheDocument();
+      expect(screen.getByText("130")).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByText("MOVES"));
-    expect(screen.getByTestId("moves")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "MOVES" }));
+    await waitFor(() => {
+      expect(screen.getByText("Hydro Pump")).toBeInTheDocument();
+      expect(screen.getByText("Ice Beam")).toBeInTheDocument();
+    });
 
-    fireEvent.click(screen.getByText("LOCATIONS"));
-    expect(screen.getByTestId("locations")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "LOCATIONS" }));
+    await waitFor(() => {
+      expect(screen.getByText("Icefall Cave")).toBeInTheDocument();
+    });
 
-    fireEvent.click(screen.getByText("EVOLUTIONS"));
-    expect(screen.getByTestId("evolutions")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "EVOLUTIONS" }));
+    await waitFor(() => {
+      expect(screen.getByText("Evolution Tree")).toBeInTheDocument();
+    });
   });
 
   it("calls onClose when clicking the close button", () => {
-    render(<PokemonSummary {...defaultProps} />);
-    const closeBtn = screen.getByLabelText("Close summary");
-    fireEvent.click(closeBtn);
+    renderWithAppProviders(<PokemonSummary {...defaultProps} />);
+    fireEvent.click(screen.getByLabelText("Close summary"));
     expect(defaultProps.onClose).toHaveBeenCalled();
   });
 });

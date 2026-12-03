@@ -1,63 +1,51 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import * as AuthContext from "@/context/AuthContext";
-import { createMockAppUser, createMockAuthContext } from "@/test/factories";
+import { createMockAppUser } from "@/test/factories";
+import {
+  renderWithAppProviders,
+  resetMockDatabase,
+  setupMockDatabase,
+} from "@/test/harness/offlineMockHarness";
 
 import Home from "./Home";
 
-// Mocking dependencies
-vi.mock("@/context/AuthContext");
-vi.mock("@/pages/home/components/HomeHero", () => ({
-  default: () => <div>Hero</div>,
-}));
-vi.mock("@/pages/home/components/HomeFooter", () => ({
-  default: () => <div>Footer</div>,
-}));
-
 describe("Home Page", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    resetMockDatabase();
+    setupMockDatabase();
   });
 
-  it("renders features when user is not logged in", () => {
-    vi.mocked(AuthContext.useAuth).mockReturnValue(
-      createMockAuthContext({ currentUser: null, isAdmin: false })
-    );
+  it("renders hero, tools, footer, and login prompt when user is not logged in", async () => {
+    renderWithAppProviders(<Home />, { user: null });
 
-    render(
-      <MemoryRouter>
-        <Home />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText("Hero")).toBeInTheDocument();
-    expect(screen.getByText("Tools & Guides")).toBeInTheDocument();
     expect(
-      screen.getByText(/Log in to create, save and manage/i)
+      screen.getByRole("heading", { name: /Welcome, Trainer\./i })
     ).toBeInTheDocument();
-    expect(screen.getByText("Footer")).toBeInTheDocument();
+    expect(screen.getByText("Tools & Guides")).toBeInTheDocument();
+    expect(screen.getByText("About")).toBeInTheDocument();
+    expect(screen.getByText("Credits")).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Log in to create, save and manage/i)
+      ).toBeInTheDocument();
+    });
   });
 
-  it("renders features when user is logged in", () => {
-    vi.mocked(AuthContext.useAuth).mockReturnValue(
-      createMockAuthContext({
-        currentUser: createMockAppUser({ email: "user@test.com" }),
-      })
-    );
+  it("renders authenticated My Teams description when user is logged in", async () => {
+    renderWithAppProviders(<Home />, {
+      user: createMockAppUser({ email: "user@test.com" }),
+    });
 
-    render(
-      <MemoryRouter>
-        <Home />
-      </MemoryRouter>
-    );
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Build, save and manage your own competitive teams/i)
+      ).toBeInTheDocument();
+    });
 
     expect(
       screen.queryByText(/Log in to create, save and manage/i)
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByText(/Build, save and manage your own competitive teams/i)
-    ).toBeInTheDocument();
   });
 });
