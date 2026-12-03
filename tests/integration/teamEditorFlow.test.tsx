@@ -4,9 +4,11 @@ import {
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
+  wireMockDatabaseToFirestore,
 } from "@tests/harness/offlineMockHarness";
+import * as firestoreLite from "firebase/firestore/lite";
 import { Route, Routes } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 
 const renderTeamEditorFlow = (teamId: string) => {
@@ -104,6 +106,44 @@ describe("UserTeamEditorPage Integration Flow", () => {
       screen.getByDisplayValue(
         /lead with cloyster\. use shell smash on turn 1\./i
       )
+    ).toBeInTheDocument();
+  });
+
+  it("redirects to /my-teams and shows error toast when team is not found", async () => {
+    renderWithAppProviders(
+      <Routes>
+        <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
+        <Route path="/my-teams" element={<div>My Teams List</div>} />
+      </Routes>,
+      {
+        route: "/my-teams/non-existent-team",
+        user: { uid: "trainer-pro-1", email: "pro@example.com" },
+      }
+    );
+
+    expect(await screen.findByText("My Teams List")).toBeInTheDocument();
+    expect(screen.getByText(/team not found/i)).toBeInTheDocument();
+  });
+
+  it("shows error toast when saving team fails", async () => {
+    renderTeamEditorFlow("team-kanto-elite4-lorelei");
+
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/loading team editor\.\.\./i)
+      ).not.toBeInTheDocument();
+    });
+
+    wireMockDatabaseToFirestore();
+    vi.mocked(firestoreLite.updateDoc).mockRejectedValueOnce(
+      new Error("Save failed")
+    );
+
+    const saveButton = screen.getByRole("button", { name: /^save$/i });
+    fireEvent.click(saveButton);
+
+    expect(
+      await screen.findByText(/failed to save team\. data might be invalid\./i)
     ).toBeInTheDocument();
   });
 });

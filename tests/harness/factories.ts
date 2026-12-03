@@ -315,11 +315,13 @@ export function createMockUseUserTeamsReturn(
   return {
     teams: [],
     loading: false,
+    error: null,
+    refetch: vi.fn(async () => []),
     createTeam: vi.fn(async () => "new-id"),
     deleteTeam: vi.fn(async () => undefined),
+    updateStatus: vi.fn(async () => undefined),
     authLoading: false,
     currentUser: createMockAppUser(),
-    refreshTeams: vi.fn(async () => undefined),
     ...overrides,
   };
 }

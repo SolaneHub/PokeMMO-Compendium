@@ -136,12 +136,6 @@ export const routes: RouteObject[] = [
               },
               {
                 path: "/my-teams",
-                loader: async () => {
-                  const { myTeamsLoader } = await import(
-                    "@/pages/my-teams/myTeamsLoader"
-                  );
-                  return myTeamsLoader();
-                },
                 element: (
                   <ProtectedRoute>
                     <MyTeamsPage />

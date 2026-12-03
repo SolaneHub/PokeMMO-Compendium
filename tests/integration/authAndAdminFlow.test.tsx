@@ -14,7 +14,6 @@ import { clearQueryCache, fetchDataQuery } from "@/hooks/useDataQuery";
 import AdminDashboardPage from "@/pages/admin/dashboard/AdminDashboardPage";
 import AuthPage from "@/pages/auth/AuthPage";
 import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
-import { myTeamsLoader } from "@/pages/my-teams/myTeamsLoader";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 import { TeamSchema } from "@/types/teams";
 
@@ -29,7 +28,6 @@ const buildAppRoutes = (): RouteObject[] => [
   },
   {
     path: "/my-teams",
-    loader: myTeamsLoader,
     element: (
       <ProtectedRoute>
         <MyTeamsPage />

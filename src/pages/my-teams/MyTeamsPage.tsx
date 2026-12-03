@@ -1,16 +1,13 @@
 import { Plus, User } from "lucide-react";
 import { useState } from "react";
-import { useLoaderData, useNavigate, useRevalidator } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import PageLayout from "@/components/PageLayout";
 import Button from "@/components/ui/Button";
 import { useConfirm } from "@/context/ConfirmationContext";
-import { useToast } from "@/context/ToastContext";
-import { updateTeamStatus } from "@/firebase/services/teamsService";
 import CreateTeamModal from "@/pages/my-teams/components/CreateTeamModal";
 import TeamList from "@/pages/my-teams/components/TeamList";
 import { useUserTeams } from "@/pages/my-teams/hooks/useUserTeams";
-import type { MyTeamsLoaderData } from "@/pages/my-teams/myTeamsLoader";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 
 interface ActionResult {
@@ -21,17 +18,18 @@ interface ActionResult {
 const MyTeamsPage = () => {
   const accentColor = FEATURE_CONFIG?.["my-teams"]?.color;
   const navigate = useNavigate();
-  const revalidator = useRevalidator();
-  const {
-    teams: initialTeams,
-    user: currentUser,
-    error: loadError,
-  } = useLoaderData() as MyTeamsLoaderData;
 
-  const { createTeam, deleteTeam } = useUserTeams(initialTeams);
+  const {
+    teams,
+    loading,
+    error,
+    refetch,
+    createTeam,
+    deleteTeam,
+    updateStatus,
+  } = useUserTeams();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const confirm = useConfirm();
-  const showToast = useToast();
 
   const handleCreateTeam = async (
     _prevState: ActionResult | null,
@@ -56,7 +54,6 @@ const MyTeamsPage = () => {
   };
 
   const handleSubmitTeam = async (teamId: string) => {
-    if (!currentUser) return;
     const confirmed = await confirm({
       message:
         "Submit this team for admin approval? You won't be able to edit it while pending.",
@@ -64,33 +61,18 @@ const MyTeamsPage = () => {
       confirmText: "Submit",
     });
     if (confirmed) {
-      try {
-        await updateTeamStatus(currentUser.uid, teamId, "pending");
-        revalidator.revalidate();
-        showToast("Team submitted for approval!", "success");
-      } catch {
-        // Error handled by showing a toast notification to the user
-        showToast("Failed to submit team. Please try again.", "error");
-      }
+      await updateStatus(teamId, "pending");
     }
   };
 
   const handleCancelSubmission = async (teamId: string) => {
-    if (!currentUser) return;
     const confirmed = await confirm({
       message: "Cancel this team's submission? It will return to draft status.",
       title: "Cancel Submission",
       confirmText: "Yes, Cancel",
     });
     if (confirmed) {
-      try {
-        await updateTeamStatus(currentUser.uid, teamId, "draft");
-        revalidator.revalidate();
-        showToast("Team submission cancelled.", "info");
-      } catch {
-        // Error handled by showing a toast notification to the user
-        showToast("Failed to cancel submission. Please try again.", "error");
-      }
+      await updateStatus(teamId, "draft");
     }
   };
 
@@ -103,14 +85,7 @@ const MyTeamsPage = () => {
       cancelText: "Cancel",
     });
     if (confirmed) {
-      try {
-        await deleteTeam(teamId);
-        revalidator.revalidate();
-        showToast("Team deleted successfully.", "success");
-      } catch {
-        // Error handled by showing a toast notification to the user
-        showToast("Failed to delete team. Please try again.", "error");
-      }
+      await deleteTeam(teamId);
     }
   };
 
@@ -136,12 +111,18 @@ const MyTeamsPage = () => {
         </Button>
       </div>
 
-      {loadError && (
+      {error && (
         <div className="mb-6 rounded-xl border border-red-500/50 bg-red-900/20 p-4 text-center text-red-300">
-          <p className="font-semibold">{loadError}</p>
+          <p className="font-semibold">
+            {error.message || "Failed to load teams"}
+          </p>
           <button
             type="button"
-            onClick={() => revalidator.revalidate()}
+            onClick={() => {
+              refetch().catch(() => {
+                // Error state is handled by useDataQuery
+              });
+            }}
             className="mt-2 text-sm text-red-200 underline hover:text-white"
           >
             Retry
@@ -149,7 +130,9 @@ const MyTeamsPage = () => {
         </div>
       )}
 
-      {initialTeams.length === 0 ? (
+      {loading ? (
+        <div className="p-8 text-center text-slate-400">Loading teams...</div>
+      ) : teams.length === 0 ? (
         <div className="animate-fade-in flex flex-col items-center justify-center rounded-2xl border border-white/5 bg-[#1a1b20] py-20 text-center text-white">
           <p className="mb-4 text-xl text-slate-400">
             You haven&apos;t created any teams yet.
@@ -164,7 +147,7 @@ const MyTeamsPage = () => {
         </div>
       ) : (
         <TeamList
-          teams={initialTeams}
+          teams={teams}
           onTeamClick={(id) => navigate(`/my-teams/${id}`)}
           onDeleteTeam={handleDeleteTeam}
           onSubmitTeam={handleSubmitTeam}

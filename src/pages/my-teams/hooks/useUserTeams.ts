@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
@@ -6,43 +6,27 @@ import {
   createUserTeam,
   deleteUserTeam,
   getUserTeams,
+  updateTeamStatus,
 } from "@/firebase/services/teamsService";
+import { clearQueryCache, useDataQuery } from "@/hooks/useDataQuery";
 import type { Team } from "@/types/teams";
 
-export function useUserTeams(initialTeams?: Team[]) {
+export function useUserTeams() {
   const { currentUser, loading: authLoading } = useAuth();
   const showToast = useToast();
-  const [teams, setTeams] = useState<Team[]>(initialTeams ?? []);
-  const [loading, setLoading] = useState(!initialTeams);
+  const uid = currentUser?.uid ?? "";
+  const cacheKey = `user-teams:${uid}`;
 
-  const _fetchTeams = useCallback(async () => {
-    if (!currentUser) {
-      if (!authLoading) setLoading(false);
-      return;
-    }
-    setLoading(true);
-    try {
-      const userTeams = await getUserTeams(currentUser.uid);
-      setTeams(userTeams);
-    } catch {
-      // Error handled by showing a toast notification to the user
-      showToast("Failed to load teams", "error");
-    } finally {
-      setLoading(false);
-    }
-  }, [currentUser, authLoading, showToast]);
+  const { data, isLoading, error, refetch } = useDataQuery<Team[]>(
+    cacheKey,
+    () => {
+      if (!currentUser) return Promise.resolve([]);
+      return getUserTeams(currentUser.uid);
+    },
+    { enabled: Boolean(currentUser) }
+  );
 
-  useEffect(() => {
-    if (initialTeams !== undefined) {
-      setTeams(initialTeams);
-      setLoading(false);
-    }
-  }, [initialTeams]);
-
-  useEffect(() => {
-    if (initialTeams !== undefined) return;
-    _fetchTeams();
-  }, [_fetchTeams, initialTeams]);
+  const teams = data ?? [];
 
   const createTeam = useCallback(
     async (teamName: string) => {
@@ -57,10 +41,11 @@ export function useUserTeams(initialTeams?: Team[]) {
           status: "draft",
         };
         const teamId = await createUserTeam(currentUser.uid, newTeam);
-        showToast("Team created successfully!", "success");
-        _fetchTeams().catch(() => {
-          // Ignore background fetch errors
+        clearQueryCache(cacheKey);
+        refetch().catch(() => {
+          // Ignore background refetch errors
         });
+        showToast("Team created successfully!", "success");
         return teamId;
       } catch {
         // Error handled by showing a toast notification to the user
@@ -68,34 +53,63 @@ export function useUserTeams(initialTeams?: Team[]) {
         return null;
       }
     },
-    [currentUser, showToast, _fetchTeams]
+    [currentUser, cacheKey, refetch, showToast]
   );
 
   const deleteTeam = useCallback(
     async (teamId: string) => {
       if (!currentUser) return;
-      const previousTeams = teams;
-      setTeams((prev) => prev.filter((t) => t.id !== teamId));
       try {
         await deleteUserTeam(currentUser.uid, teamId);
-        showToast("Team deleted", "info");
+        clearQueryCache(cacheKey);
+        refetch().catch(() => {
+          // Ignore background refetch errors
+        });
+        showToast("Team deleted successfully.", "success");
       } catch {
-        // Restore previous state if deletion fails
-        setTeams(previousTeams);
-        showToast("Failed to delete team", "error");
+        // Error handled by showing a toast notification to the user
+        showToast("Failed to delete team. Please try again.", "error");
       }
     },
-    [currentUser, showToast, teams]
+    [currentUser, cacheKey, refetch, showToast]
+  );
+
+  const updateStatus = useCallback(
+    async (teamId: string, status: "pending" | "draft") => {
+      if (!currentUser) return;
+      try {
+        await updateTeamStatus(currentUser.uid, teamId, status);
+        clearQueryCache(cacheKey);
+        refetch().catch(() => {
+          // Ignore background refetch errors
+        });
+        if (status === "pending") {
+          showToast("Team submitted for approval!", "success");
+        } else {
+          showToast("Team submission cancelled.", "info");
+        }
+      } catch {
+        // Error handled by showing a toast notification to the user
+        if (status === "pending") {
+          showToast("Failed to submit team. Please try again.", "error");
+        } else {
+          showToast("Failed to cancel submission. Please try again.", "error");
+        }
+      }
+    },
+    [currentUser, cacheKey, refetch, showToast]
   );
 
   return {
     teams,
-    loading: authLoading || loading,
+    loading: authLoading || isLoading,
+    error,
+    refetch,
     createTeam,
     deleteTeam,
+    updateStatus,
     authLoading,
     currentUser,
-    refreshTeams: _fetchTeams,
   };
 }
 
