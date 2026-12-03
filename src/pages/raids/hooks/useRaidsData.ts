@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { RAIDS_COLLECTION } from "@/firebase/services/common";
 import { useCollectionData } from "@/hooks/useCollectionData";
 import { RaidSchema } from "@/types/raids";
@@ -16,10 +18,14 @@ export const useRaidsData = () => {
     }
   );
 
-  const raidsData = data || [];
-  const raidsMap = new Map(raidsData.map((r) => [r.name, r]));
-  const starLevels = [...new Set(raidsData.map((r) => r.stars))].sort(
-    (a, b) => a - b
+  const raidsData = useMemo(() => data ?? [], [data]);
+  const raidsMap = useMemo(
+    () => new Map(raidsData.map((r) => [r.name, r])),
+    [raidsData]
+  );
+  const starLevels = useMemo(
+    () => [...new Set(raidsData.map((r) => r.stars))].sort((a, b) => a - b),
+    [raidsData]
   );
 
   return {

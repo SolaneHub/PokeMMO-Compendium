@@ -11,6 +11,7 @@ import {
 
 import { db } from "@/firebase/config";
 import {
+  assertFirestoreDocSizeBudget,
   commitBatchInChunks,
   MOVES_COLLECTION,
 } from "@/firebase/services/common";
@@ -82,10 +83,15 @@ export async function getMoves(): Promise<Move[]> {
 export async function updateMovesSummary(movesList: Move[]) {
   const sorted = [...movesList].sort((a, b) => a.name.localeCompare(b.name));
   const summaryRef = doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID);
-  await setDoc(summaryRef, {
+  const payload = {
     moves: sorted,
     lastUpdated: new Date().toISOString(),
-  });
+  };
+  assertFirestoreDocSizeBudget(
+    payload,
+    `${MOVES_COLLECTION}/${MOVES_SUMMARY_DOC_ID}`
+  );
+  await setDoc(summaryRef, payload);
 }
 
 /**

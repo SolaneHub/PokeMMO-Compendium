@@ -12,6 +12,7 @@ import {
 
 import { db } from "@/firebase/config";
 import {
+  assertFirestoreDocSizeBudget,
   commitBatchInChunks,
   getPokemonDocId,
   POKEDEX_COLLECTION,
@@ -158,10 +159,15 @@ export async function updatePokedexSummary(pokemonList: Pokemon[]) {
   const summary = pokemonList.map(toPokedexSummaryEntry);
 
   const summaryRef = doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID);
-  await setDoc(summaryRef, {
+  const payload = {
     pokemonList: summary,
     lastUpdated: new Date().toISOString(),
-  });
+  };
+  assertFirestoreDocSizeBudget(
+    payload,
+    `${POKEDEX_COLLECTION}/${POKEDEX_SUMMARY_DOC_ID}`
+  );
+  await setDoc(summaryRef, payload);
 }
 
 /**

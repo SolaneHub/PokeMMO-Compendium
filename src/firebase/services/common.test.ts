@@ -4,7 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import {
+  assertFirestoreDocSizeBudget,
   commitBatchInChunks,
+  FIRESTORE_SUMMARY_BYTE_BUDGET,
   fetchQueryDocuments,
   getPokemonDocId,
 } from "./common";
@@ -148,6 +150,30 @@ describe("firebase/common", () => {
         expect.anything()
       );
       warnSpy.mockRestore();
+    });
+  });
+
+  describe("assertFirestoreDocSizeBudget", () => {
+    it("returns serialized UTF-8 byte length when within budget", () => {
+      const payload = { ok: true, text: "é" };
+      const expectedBytes = new TextEncoder().encode(
+        JSON.stringify(payload)
+      ).byteLength;
+
+      expect(assertFirestoreDocSizeBudget(payload, "test/doc", 100)).toBe(
+        expectedBytes
+      );
+      expect(FIRESTORE_SUMMARY_BYTE_BUDGET).toBe(850_000);
+    });
+
+    it("throws a descriptive Error when payload exceeds maxBytes", () => {
+      const payload = { data: "a".repeat(200) };
+
+      expect(() =>
+        assertFirestoreDocSizeBudget(payload, "pokedex/_summary", 100)
+      ).toThrowError(
+        /Firestore document "pokedex\/_summary" exceeds size budget: \d+ bytes > 100 bytes/
+      );
     });
   });
 });

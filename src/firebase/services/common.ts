@@ -25,6 +25,30 @@ export const MOVES_COLLECTION = "moves";
 export const RAIDS_COLLECTION = "raids";
 
 /**
+ * Safety budget (in UTF-8 bytes) below Firestore's 1 MiB (1,048,576 bytes) document limit.
+ */
+export const FIRESTORE_SUMMARY_BYTE_BUDGET = 850_000;
+
+/**
+ * Asserts that a serialized Firestore document payload fits within the given UTF-8 byte budget.
+ */
+export function assertFirestoreDocSizeBudget(
+  payload: unknown,
+  label: string,
+  maxBytes = FIRESTORE_SUMMARY_BYTE_BUDGET
+): number {
+  const byteLength = new TextEncoder().encode(
+    JSON.stringify(payload)
+  ).byteLength;
+  if (byteLength > maxBytes) {
+    throw new Error(
+      `Firestore document "${label}" exceeds size budget: ${byteLength} bytes > ${maxBytes} bytes`
+    );
+  }
+  return byteLength;
+}
+
+/**
  * Executes Firestore batch operations in chunks (default 400) to respect Firestore's 500 writes limit.
  */
 export async function commitBatchInChunks<T>(
