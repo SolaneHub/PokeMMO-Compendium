@@ -1,0 +1,178 @@
+import {
+  initializeTestEnvironment,
+  type RulesTestEnvironment,
+} from "@firebase/rules-unit-testing";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+
+import { auth } from "@/firebase/config";
+import {
+  createUserTeam,
+  getPublicApprovedTeams,
+  getUserTeam,
+} from "@/firebase/services/teamsService";
+import type { Team } from "@/types/teams";
+
+import rules from "../../../firestore/firestore.rules?raw";
+
+const PROJECT_ID = "demo-pokemmo-compendium";
+
+let testEnv: RulesTestEnvironment;
+let signedInUid: string;
+
+function buildTeamInput(name: string): Partial<Team> {
+  return {
+    name,
+    region: "Kanto",
+    members: [
+      {
+        name: "Cloyster",
+        item: "Focus Sash",
+        ability: "Skill Link",
+        nature: "Adamant",
+        evs: "252 Atk / 252 Spe",
+        ivs: "31/31/31/x/31/31",
+        moves: ["Shell Smash", "Icicle Spear", "Rock Blast", "Ice Shard"],
+      },
+    ],
+  };
+}
+
+describe("teamsService with Firestore Lite & Auth Emulator", () => {
+  beforeAll(async () => {
+    testEnv = await initializeTestEnvironment({
+      projectId: PROJECT_ID,
+      firestore: {
+        rules,
+        host: "127.0.0.1",
+        port: 8080,
+      },
+    });
+
+    const email = "emulator-trainer@example.com";
+    const password = "password123";
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      signedInUid = cred.user.uid;
+    } catch {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      signedInUid = cred.user.uid;
+    }
+  });
+
+  beforeEach(async () => {
+    await testEnv.clearFirestore();
+  });
+
+  afterAll(async () => {
+    await testEnv.cleanup();
+  });
+
+  it("creates a draft team via createUserTeam and reads it back via getUserTeam", async () => {
+    const teamId = await createUserTeam(
+      signedInUid,
+      buildTeamInput("Emulator Draft Team")
+    );
+    expect(teamId).toBeTruthy();
+
+    const created = await getUserTeam(signedInUid, teamId);
+    expect(created).not.toBeNull();
+    expect(created?.name).toBe("Emulator Draft Team");
+    expect(created?.status).toBe("draft");
+    expect(created?.isPublic).toBe(false);
+  });
+
+  it("queries only public approved teams and paginates with real cursors", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+
+      const approvedFixtures = [
+        { userId: "user-a", teamId: "team-01", name: "Approved 1" },
+        { userId: "user-a", teamId: "team-02", name: "Approved 2" },
+        { userId: "user-b", teamId: "team-03", name: "Approved 3" },
+        { userId: "user-b", teamId: "team-04", name: "Approved 4" },
+        { userId: "user-c", teamId: "team-05", name: "Approved 5" },
+      ];
+
+      for (const fixture of approvedFixtures) {
+        await db
+          .collection("users")
+          .doc(fixture.userId)
+          .collection("elite_four_teams")
+          .doc(fixture.teamId)
+          .set({
+            ...buildTeamInput(fixture.name),
+            status: "approved",
+            isPublic: true,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          });
+      }
+
+      // Non-public or non-approved teams that must be excluded
+      await db
+        .collection("users")
+        .doc("user-a")
+        .collection("elite_four_teams")
+        .doc("team-draft")
+        .set({
+          ...buildTeamInput("Hidden Draft"),
+          status: "draft",
+          isPublic: false,
+        });
+
+      await db
+        .collection("users")
+        .doc("user-b")
+        .collection("elite_four_teams")
+        .doc("team-approved-private")
+        .set({
+          ...buildTeamInput("Approved Private"),
+          status: "approved",
+          isPublic: false,
+        });
+    });
+
+    const page1 = await getPublicApprovedTeams({ limit: 2 });
+    expect(page1.teams).toHaveLength(2);
+    expect(page1.nextPageToken).not.toBeNull();
+    if (!page1.nextPageToken) {
+      throw new Error("Expected nextPageToken on page 1");
+    }
+
+    const page2 = await getPublicApprovedTeams({
+      limit: 2,
+      startAfter: page1.nextPageToken,
+    });
+    expect(page2.teams).toHaveLength(2);
+    expect(page2.nextPageToken).not.toBeNull();
+    if (!page2.nextPageToken) {
+      throw new Error("Expected nextPageToken on page 2");
+    }
+
+    const page3 = await getPublicApprovedTeams({
+      limit: 2,
+      startAfter: page2.nextPageToken,
+    });
+    expect(page3.teams).toHaveLength(1);
+    expect(page3.nextPageToken).toBeNull();
+
+    const allFetchedIds = [...page1.teams, ...page2.teams, ...page3.teams].map(
+      (t) => `${t.userId}/${t.id}`
+    );
+
+    expect(new Set(allFetchedIds).size).toBe(5);
+    expect(allFetchedIds).toEqual(
+      expect.arrayContaining([
+        "user-a/team-01",
+        "user-a/team-02",
+        "user-b/team-03",
+        "user-b/team-04",
+        "user-c/team-05",
+      ])
+    );
+  });
+});

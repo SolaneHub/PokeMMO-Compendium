@@ -4,11 +4,11 @@ import {
   collectionGroup,
   deleteDoc,
   doc,
-  getDoc,
   limit as firestoreLimit,
+  startAfter as firestoreStartAfter,
+  getDoc,
   orderBy,
   query,
-  startAfter as firestoreStartAfter,
   updateDoc,
   where,
 } from "firebase/firestore/lite";
@@ -19,7 +19,7 @@ import {
   TEAMS_COLLECTION,
   USERS_COLLECTION,
 } from "@/firebase/services/common";
-import { Team, TeamSchema, TeamStatus } from "@/types/teams";
+import { type Team, TeamSchema, type TeamStatus } from "@/types/teams";
 
 const getUserTeamsRef = (userId: string) => {
   return collection(db, USERS_COLLECTION, userId, TEAMS_COLLECTION);
@@ -97,7 +97,10 @@ export async function getTeamsByStatus(
       TEAMS_COLLECTION,
       startAfter.teamId
     );
-    teamsQuery = query(teamsQuery, firestoreStartAfter(startDocRef));
+    teamsQuery = query(
+      teamsQuery,
+      firestoreStartAfter(status, startDocRef.path)
+    );
   }
   teamsQuery = query(teamsQuery, firestoreLimit(limit + 1));
   const teams = await fetchQueryDocuments(teamsQuery, TeamSchema, (doc) => ({
@@ -131,7 +134,7 @@ export async function getAllUserTeams(options: PaginationOptions = {}) {
       TEAMS_COLLECTION,
       startAfter.teamId
     );
-    teamsQuery = query(teamsQuery, firestoreStartAfter(startDocRef));
+    teamsQuery = query(teamsQuery, firestoreStartAfter(startDocRef.path));
   }
   teamsQuery = query(teamsQuery, firestoreLimit(limit + 1));
   const teams = await fetchQueryDocuments(teamsQuery, TeamSchema, (doc) => ({
@@ -182,7 +185,10 @@ export async function getPublicApprovedTeams(options: PaginationOptions = {}) {
       TEAMS_COLLECTION,
       startAfter.teamId
     );
-    teamsQuery = query(teamsQuery, firestoreStartAfter(startDocRef));
+    teamsQuery = query(
+      teamsQuery,
+      firestoreStartAfter("approved", true, startDocRef.path)
+    );
   }
   if (limit) {
     teamsQuery = query(teamsQuery, firestoreLimit(limit + 1));

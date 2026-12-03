@@ -1,7 +1,7 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -22,5 +22,6 @@ export default defineConfig({
       "scripts/**/*.test.ts",
       "src/test/tools/**/*.test.ts",
     ],
+    exclude: [...configDefaults.exclude, "src/test/emulator/**"],
   },
 });
