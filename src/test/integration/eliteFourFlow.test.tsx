@@ -1,82 +1,23 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import { AuthProvider } from "@/context/AuthContext";
-import { ConfirmationProvider } from "@/context/ConfirmationContext";
-import { MovesProvider } from "@/context/MovesContext";
-import { PokedexProvider } from "@/context/PokedexContext";
-import { ToastProvider } from "@/context/ToastContext";
-import * as PokedexService from "@/firebase/services/pokedexService";
-import * as TeamsService from "@/firebase/services/teamsService";
 import EliteFourPage from "@/pages/elite-four/EliteFourPage";
 import {
-  mockApprovedTeams,
-  mockPokemonList,
+  renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
 } from "@/test/harness/offlineMockHarness";
 
-// Mock services to return data from the harness without mocking child components
-vi.mock("@/firebase/services/teamsService", async () => {
-  const actual = await vi.importActual("@/firebase/services/teamsService");
-  return {
-    ...actual,
-    getAllApprovedTeams: vi.fn(),
-  };
-});
-
-vi.mock("@/firebase/services/pokedexService", async () => {
-  const actual = await vi.importActual("@/firebase/services/pokedexService");
-  return {
-    ...actual,
-    getPokedexSummary: vi.fn(),
-    getPokedexData: vi.fn(),
-    getPokemonById: vi.fn(),
-  };
-});
-
 const renderEliteFourFlow = () => {
-  return render(
-    <MemoryRouter initialEntries={["/elite-four"]}>
-      <AuthProvider>
-        <ConfirmationProvider>
-          <ToastProvider>
-            <MovesProvider>
-              <PokedexProvider>
-                <EliteFourPage />
-              </PokedexProvider>
-            </MovesProvider>
-          </ToastProvider>
-        </ConfirmationProvider>
-      </AuthProvider>
-    </MemoryRouter>
-  );
+  return renderWithAppProviders(<EliteFourPage />, {
+    route: "/elite-four",
+  });
 };
 
 describe("EliteFourPage Integration Flow", () => {
   beforeEach(() => {
     resetMockDatabase();
     setupMockDatabase();
-
-    vi.mocked(TeamsService.getAllApprovedTeams).mockResolvedValue(
-      mockApprovedTeams
-    );
-    vi.mocked(PokedexService.getPokedexSummary).mockResolvedValue(
-      mockPokemonList
-    );
-    vi.mocked(PokedexService.getPokedexData).mockResolvedValue(mockPokemonList);
-    vi.mocked(PokedexService.getPokemonById).mockImplementation(
-      async (id: string | number) => {
-        const found = mockPokemonList.find(
-          (p) =>
-            p.id === id ||
-            p.dexId === id ||
-            p.name.toLowerCase() === id.toString().toLowerCase()
-        );
-        return found || null;
-      }
-    );
   });
 
   it("mounts with real providers and executes full user flow: Select Team -> Select Region -> Select Member -> Click Dewgong -> Asserts StrategyModal displays steps", async () => {

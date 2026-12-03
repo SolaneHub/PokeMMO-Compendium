@@ -1,115 +1,31 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { Route, Routes } from "react-router-dom";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import { AuthProvider } from "@/context/AuthContext";
-import { ConfirmationProvider } from "@/context/ConfirmationContext";
-import { MovesProvider } from "@/context/MovesContext";
-import { PokedexProvider } from "@/context/PokedexContext";
-import { ToastProvider } from "@/context/ToastContext";
-import * as PokedexService from "@/firebase/services/pokedexService";
-import * as TeamsService from "@/firebase/services/teamsService";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 import {
-  mockApprovedTeams,
-  mockPokemonList,
+  getMockDatabaseState,
+  renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
 } from "@/test/harness/offlineMockHarness";
-import { Team } from "@/types/teams";
-
-vi.mock("@/firebase/services/teamsService", async () => {
-  const actual = await vi.importActual("@/firebase/services/teamsService");
-  return {
-    ...actual,
-    getUserTeam: vi.fn(),
-    updateUserTeam: vi.fn(),
-  };
-});
-
-vi.mock("@/firebase/services/pokedexService", async () => {
-  const actual = await vi.importActual("@/firebase/services/pokedexService");
-  return {
-    ...actual,
-    getPokedexSummary: vi.fn(),
-    getPokedexData: vi.fn(),
-    getPokemonById: vi.fn(),
-  };
-});
-
-vi.mock("@/context/AuthContext", async () => {
-  const actual = await vi.importActual("@/context/AuthContext");
-  return {
-    ...actual,
-    useAuth: () => ({
-      currentUser: { uid: "trainer-pro-1", email: "pro@example.com" },
-      loading: false,
-    }),
-  };
-});
 
 const renderTeamEditorFlow = (teamId: string) => {
-  return render(
-    <MemoryRouter initialEntries={[`/my-teams/${teamId}`]}>
-      <AuthProvider>
-        <ConfirmationProvider>
-          <ToastProvider>
-            <MovesProvider>
-              <PokedexProvider>
-                <Routes>
-                  <Route
-                    path="/my-teams/:id"
-                    element={<UserTeamEditorPage />}
-                  />
-                </Routes>
-              </PokedexProvider>
-            </MovesProvider>
-          </ToastProvider>
-        </ConfirmationProvider>
-      </AuthProvider>
-    </MemoryRouter>
+  return renderWithAppProviders(
+    <Routes>
+      <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
+    </Routes>,
+    {
+      route: `/my-teams/${teamId}`,
+      user: { uid: "trainer-pro-1", email: "pro@example.com" },
+    }
   );
 };
 
 describe("UserTeamEditorPage Integration Flow", () => {
-  let currentTeamState: Team;
-
   beforeEach(() => {
     resetMockDatabase();
     setupMockDatabase();
-
-    const initialTeam = mockApprovedTeams[0];
-    if (!initialTeam) throw new Error("mockApprovedTeams[0] is undefined");
-    currentTeamState = structuredClone(initialTeam);
-
-    vi.mocked(TeamsService.getUserTeam).mockImplementation(
-      async (_userId: string, _teamId: string) => {
-        return structuredClone(currentTeamState);
-      }
-    );
-
-    vi.mocked(TeamsService.updateUserTeam).mockImplementation(
-      async (_userId: string, _teamId: string, updates: Partial<Team>) => {
-        currentTeamState = { ...currentTeamState, ...updates };
-        return Promise.resolve();
-      }
-    );
-
-    vi.mocked(PokedexService.getPokedexSummary).mockResolvedValue(
-      mockPokemonList
-    );
-    vi.mocked(PokedexService.getPokedexData).mockResolvedValue(mockPokemonList);
-    vi.mocked(PokedexService.getPokemonById).mockImplementation(
-      async (id: string | number) => {
-        const found = mockPokemonList.find(
-          (p) =>
-            p.id === id ||
-            p.dexId === id ||
-            p.name.toLowerCase() === id.toString().toLowerCase()
-        );
-        return found || null;
-      }
-    );
   });
 
   it("loads team from offline harness, allows editing team name, and saves changes", async () => {
@@ -142,20 +58,15 @@ describe("UserTeamEditorPage Integration Flow", () => {
     const saveButton = screen.getByRole("button", { name: /^save$/i });
     fireEvent.click(saveButton);
 
-    // 4. Verify save API call occurred and success notification
-    await waitFor(() => {
-      expect(TeamsService.updateUserTeam).toHaveBeenCalledWith(
-        "trainer-pro-1",
-        "team-kanto-elite4-lorelei",
-        expect.objectContaining({
-          name: "Updated Speed Clear Team",
-        })
-      );
-    });
-
+    // 4. Verify database state was updated and success notification appeared
     expect(
       await screen.findByText(/team saved successfully!/i)
     ).toBeInTheDocument();
+
+    const updatedTeam = getMockDatabaseState().teams.get(
+      "team-kanto-elite4-lorelei"
+    );
+    expect(updatedTeam?.name).toBe("Updated Speed Clear Team");
   });
 
   it("navigates into strategy editor for Dewgong under Lorelei and displays strategy steps", async () => {

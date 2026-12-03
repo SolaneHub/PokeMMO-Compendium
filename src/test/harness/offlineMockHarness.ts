@@ -1,5 +1,18 @@
+import { type RenderResult, render } from "@testing-library/react";
+import * as firebaseAuth from "firebase/auth";
+import * as firestoreLite from "firebase/firestore/lite";
+import { createElement, type ReactElement } from "react";
+import {
+  createMemoryRouter,
+  MemoryRouter,
+  type RouteObject,
+  RouterProvider,
+} from "react-router-dom";
 import { vi } from "vitest";
 
+import { AppProviders } from "@/app/Providers";
+import { auth } from "@/firebase/config";
+import type { AppUser } from "@/types/auth";
 import type { MoveMaster, Pokemon } from "@/types/pokemon";
 import { MoveMasterSchema, PokemonSchema } from "@/types/pokemon";
 import type { StrategyStep } from "@/types/strategy";
@@ -634,25 +647,117 @@ export function getMockDatabaseState(): Readonly<MockDatabaseState> {
 }
 
 /**
+ * Adds or overwrites a Team in the in-memory mock database (both teams map and rawCollections).
+ */
+export function seedMockTeam(team: Team): Team {
+  const parsed = TeamSchema.parse(team);
+  const id = parsed.id || `team-${Date.now()}`;
+  const stored: Team = { ...structuredClone(parsed), id };
+  databaseState.teams.set(id, stored);
+  let coll = databaseState.rawCollections.get("elite_four_teams");
+  if (!coll) {
+    coll = new Map<string, unknown>();
+    databaseState.rawCollections.set("elite_four_teams", coll);
+  }
+  coll.set(id, structuredClone(stored));
+  return stored;
+}
+
+interface MockConstraint {
+  type: "where" | "orderBy" | "limit" | "startAfter";
+  field?: string;
+  op?: string;
+  value?: unknown;
+}
+
+interface MockQueryLike {
+  _query?: {
+    path?: { segments?: string[] };
+    collectionGroup?: string;
+  };
+  _constraints?: MockConstraint[];
+  id?: string;
+  segments?: string[];
+  isCollectionGroup?: boolean;
+}
+
+interface MockDocRefLike {
+  id?: string;
+  path?: string;
+  segments?: string[];
+  parent?: {
+    id?: string;
+    parent?: {
+      id?: string;
+    };
+  };
+}
+
+function buildMockDocSnapshot(
+  collectionName: string,
+  id: string,
+  data: unknown
+) {
+  const userId =
+    (data && typeof data === "object" && "userId" in data
+      ? (data as { userId?: string }).userId
+      : undefined) || "mock-user-id";
+  return {
+    id,
+    data: () => structuredClone(data),
+    ref: {
+      id,
+      parent: {
+        id: collectionName,
+        parent: {
+          id: userId,
+        },
+      },
+    },
+  };
+}
+
+/**
  * Helper to build mock query snapshot compatible with Firestore lite getDocs()
  */
-export function createFirestoreQuerySnapshotFromMock(collectionName: string) {
+export function createFirestoreQuerySnapshotFromMock(
+  collectionName: string,
+  options?: {
+    userIdFilter?: string | undefined;
+    constraints?: MockConstraint[] | undefined;
+  }
+) {
   const coll = databaseState.rawCollections.get(collectionName);
-  const docsList = coll
-    ? Array.from(coll.entries()).map(([id, data]) => ({
-        id,
-        data: () => data,
-        ref: {
-          id,
-          parent: {
-            id: collectionName,
-            parent: {
-              id: (data as { userId?: string })?.userId || "mock-user-id",
-            },
-          },
-        },
-      }))
-    : [];
+  let entries = coll ? Array.from(coll.entries()) : [];
+
+  if (options?.userIdFilter) {
+    entries = entries.filter(([, data]) => {
+      const record = data as { userId?: string } | null;
+      return record?.userId === options.userIdFilter;
+    });
+  }
+
+  for (const constraint of options?.constraints ?? []) {
+    if (constraint.type === "where" && constraint.field) {
+      const field = constraint.field;
+      const value = constraint.value;
+      if (constraint.op === "==") {
+        entries = entries.filter(([, data]) => {
+          const record = data as Record<string, unknown> | null;
+          return record?.[field] === value;
+        });
+      }
+    }
+  }
+
+  const limitConstraint = options?.constraints?.find((c) => c.type === "limit");
+  if (limitConstraint && typeof limitConstraint.value === "number") {
+    entries = entries.slice(0, limitConstraint.value);
+  }
+
+  const docsList = entries.map(([id, data]) =>
+    buildMockDocSnapshot(collectionName, id, data)
+  );
 
   return {
     empty: docsList.length === 0,
@@ -663,42 +768,329 @@ export function createFirestoreQuerySnapshotFromMock(collectionName: string) {
   };
 }
 
+type FirestoreMockTarget = Partial<
+  Record<
+    | "collection"
+    | "collectionGroup"
+    | "doc"
+    | "query"
+    | "where"
+    | "orderBy"
+    | "limit"
+    | "startAfter"
+    | "getDocs"
+    | "getDoc"
+    | "addDoc"
+    | "setDoc"
+    | "updateDoc"
+    | "deleteDoc",
+    ReturnType<typeof vi.fn>
+  >
+>;
+
+let generatedDocCounter = 0;
+
 /**
- * Helper to link mock harness directly with Vitest Firestore spies
+ * Links the in-memory mock database directly to the Vitest Firestore spies
+ * (defaults to the globally mocked `firebase/firestore/lite` module).
  */
-export function wireMockDatabaseToFirestore(firestoreMock: {
-  getDocs?: ReturnType<typeof vi.fn>;
-  getDoc?: ReturnType<typeof vi.fn>;
-}) {
+export function wireMockDatabaseToFirestore(
+  firestoreMock: FirestoreMockTarget = firestoreLite as unknown as FirestoreMockTarget
+) {
+  if (firestoreMock.collection) {
+    firestoreMock.collection.mockImplementation(
+      (_db: unknown, ...segments: string[]) => ({
+        id: segments.at(-1) || "mock-collection",
+        path: segments.join("/"),
+        segments,
+        _query: { path: { segments } },
+      })
+    );
+  }
+
+  if (firestoreMock.collectionGroup) {
+    firestoreMock.collectionGroup.mockImplementation(
+      (_db: unknown, collectionId: string) => ({
+        id: collectionId,
+        isCollectionGroup: true,
+        _query: {
+          path: { segments: [collectionId] },
+          collectionGroup: collectionId,
+        },
+      })
+    );
+  }
+
+  if (firestoreMock.doc) {
+    firestoreMock.doc.mockImplementation(
+      (_db: unknown, ...segments: string[]) => {
+        const docId = segments.at(-1) || `mock-doc-${++generatedDocCounter}`;
+        const collectionId = segments.at(-2) || "pokedex";
+        const parentUserId = segments.length >= 4 ? segments[1] : undefined;
+        return {
+          id: docId,
+          path: segments.join("/"),
+          segments,
+          parent: {
+            id: collectionId,
+            parent: parentUserId ? { id: parentUserId } : undefined,
+          },
+        };
+      }
+    );
+  }
+
+  if (firestoreMock.where) {
+    firestoreMock.where.mockImplementation(
+      (field: string, op: string, value: unknown): MockConstraint => ({
+        type: "where",
+        field,
+        op,
+        value,
+      })
+    );
+  }
+
+  if (firestoreMock.orderBy) {
+    firestoreMock.orderBy.mockImplementation(
+      (field: string): MockConstraint => ({
+        type: "orderBy",
+        field,
+      })
+    );
+  }
+
+  if (firestoreMock.limit) {
+    firestoreMock.limit.mockImplementation(
+      (value: number): MockConstraint => ({
+        type: "limit",
+        value,
+      })
+    );
+  }
+
+  if (firestoreMock.startAfter) {
+    firestoreMock.startAfter.mockImplementation(
+      (): MockConstraint => ({
+        type: "startAfter",
+      })
+    );
+  }
+
+  if (firestoreMock.query) {
+    firestoreMock.query.mockImplementation(
+      (target: MockQueryLike, ...constraints: MockConstraint[]) => ({
+        ...target,
+        _query: target?._query,
+        _constraints: [
+          ...(target?._constraints ?? []),
+          ...constraints.filter(Boolean),
+        ],
+      })
+    );
+  }
+
   if (firestoreMock.getDocs) {
     firestoreMock.getDocs.mockImplementation(async (q: unknown) => {
-      // Determine collection by inspecting query if possible
-      const queryObj = q as {
-        _query?: { path?: { segments?: string[] } };
-        id?: string;
-      };
-      const pathSegments = queryObj?._query?.path?.segments || [];
+      const queryObj = q as MockQueryLike;
+      const pathSegments =
+        queryObj?._query?.path?.segments || queryObj?.segments || [];
       const collectionName =
-        pathSegments.at(-1) || queryObj?.id || "elite_four_teams";
+        queryObj?._query?.collectionGroup ||
+        pathSegments.at(-1) ||
+        queryObj?.id ||
+        "elite_four_teams";
 
-      return createFirestoreQuerySnapshotFromMock(collectionName);
+      const userIdFilter =
+        !queryObj?.isCollectionGroup &&
+        pathSegments.length === 3 &&
+        pathSegments[0] === "users"
+          ? pathSegments[1]
+          : undefined;
+
+      return createFirestoreQuerySnapshotFromMock(collectionName, {
+        userIdFilter,
+        constraints: queryObj?._constraints,
+      });
     });
   }
 
   if (firestoreMock.getDoc) {
     firestoreMock.getDoc.mockImplementation(async (docRef: unknown) => {
-      const ref = docRef as { id?: string; parent?: { id?: string } };
+      const ref = docRef as MockDocRefLike;
       const docId = ref?.id || "";
       const collectionName = ref?.parent?.id || "pokedex";
       const coll = databaseState.rawCollections.get(collectionName);
-      const data = coll?.get(docId) ?? null;
+      let data = coll?.get(docId) ?? null;
+
+      if (
+        data &&
+        ref?.segments &&
+        ref.segments.length === 4 &&
+        ref.segments[0] === "users"
+      ) {
+        const record = data as { userId?: string };
+        if (record.userId && record.userId !== ref.segments[1]) {
+          data = null;
+        }
+      }
 
       return {
         exists: () => data !== null,
-        data: () => data,
+        data: () => structuredClone(data),
         id: docId,
         ref,
       };
     });
   }
+
+  if (firestoreMock.addDoc) {
+    firestoreMock.addDoc.mockImplementation(
+      async (collRef: unknown, data: Record<string, unknown>) => {
+        const ref = collRef as MockQueryLike;
+        const segments = ref?._query?.path?.segments || ref?.segments || [];
+        const collectionName = segments.at(-1) || ref?.id || "elite_four_teams";
+        const userId =
+          segments.length === 3 && segments[0] === "users"
+            ? segments[1]
+            : undefined;
+        const newId = `mock-doc-${++generatedDocCounter}`;
+        let coll = databaseState.rawCollections.get(collectionName);
+        if (!coll) {
+          coll = new Map<string, unknown>();
+          databaseState.rawCollections.set(collectionName, coll);
+        }
+        const stored = {
+          ...structuredClone(data),
+          id: newId,
+          ...(userId ? { userId } : {}),
+        };
+        coll.set(newId, stored);
+        if (collectionName === "elite_four_teams") {
+          const parsed = TeamSchema.safeParse(stored);
+          if (parsed.success) {
+            databaseState.teams.set(newId, parsed.data);
+          }
+        }
+        return { id: newId };
+      }
+    );
+  }
+
+  if (firestoreMock.setDoc) {
+    firestoreMock.setDoc.mockImplementation(
+      async (docRef: unknown, data: Record<string, unknown>) => {
+        const ref = docRef as MockDocRefLike;
+        const docId = ref?.id || `mock-doc-${++generatedDocCounter}`;
+        const collectionName = ref?.parent?.id || "pokedex";
+        let coll = databaseState.rawCollections.get(collectionName);
+        if (!coll) {
+          coll = new Map<string, unknown>();
+          databaseState.rawCollections.set(collectionName, coll);
+        }
+        coll.set(docId, structuredClone(data));
+      }
+    );
+  }
+
+  if (firestoreMock.updateDoc) {
+    firestoreMock.updateDoc.mockImplementation(
+      async (docRef: unknown, updates: Record<string, unknown>) => {
+        const ref = docRef as MockDocRefLike;
+        const docId = ref?.id || "";
+        const collectionName = ref?.parent?.id || "elite_four_teams";
+        const coll = databaseState.rawCollections.get(collectionName);
+        const existing = coll?.get(docId);
+        if (coll && existing && typeof existing === "object") {
+          const merged = {
+            ...(existing as Record<string, unknown>),
+            ...structuredClone(updates),
+          };
+          coll.set(docId, merged);
+          if (collectionName === "elite_four_teams") {
+            const parsed = TeamSchema.safeParse(merged);
+            if (parsed.success) {
+              databaseState.teams.set(docId, parsed.data);
+            }
+          }
+        }
+      }
+    );
+  }
+
+  if (firestoreMock.deleteDoc) {
+    firestoreMock.deleteDoc.mockImplementation(async (docRef: unknown) => {
+      const ref = docRef as MockDocRefLike;
+      const docId = ref?.id || "";
+      const collectionName = ref?.parent?.id || "elite_four_teams";
+      databaseState.rawCollections.get(collectionName)?.delete(docId);
+      if (collectionName === "elite_four_teams") {
+        databaseState.teams.delete(docId);
+      }
+    });
+  }
+}
+
+/**
+ * Configures the mocked Firebase Auth state for `AuthProvider` and `getCurrentUser`.
+ */
+export function setMockAuthUser(user: AppUser | null, isAdmin = false): void {
+  const mockFirebaseUser = user
+    ? {
+        uid: user.uid,
+        email: user.email ?? null,
+        displayName: user.displayName ?? null,
+        getIdTokenResult: async () => ({
+          claims: { admin: isAdmin },
+        }),
+      }
+    : null;
+
+  (auth as unknown as { currentUser: unknown }).currentUser = mockFirebaseUser;
+
+  vi.mocked(firebaseAuth.onAuthStateChanged).mockImplementation(
+    (_auth, nextOrObserver) => {
+      const callback =
+        typeof nextOrObserver === "function"
+          ? nextOrObserver
+          : nextOrObserver.next.bind(nextOrObserver);
+      queueMicrotask(() => {
+        callback(mockFirebaseUser as unknown as firebaseAuth.User | null);
+      });
+      return () => {
+        /* noop */
+      };
+    }
+  );
+}
+
+export interface RenderWithAppProvidersOptions {
+  route?: string;
+  user?: AppUser | null;
+  isAdmin?: boolean;
+  /** Optional RouteObject[] when testing data-router features such as loaders and useRevalidator */
+  routes?: RouteObject[];
+}
+
+/**
+ * Renders a component or route tree wrapped in the real AppProviders
+ * (PokedexProvider, MovesProvider, ConfirmationProvider, AuthProvider, ToastProvider)
+ * and an in-memory router, wired to the offline mock Firestore & Auth harness.
+ */
+export function renderWithAppProviders(
+  ui: ReactElement | null,
+  options: RenderWithAppProvidersOptions = {}
+): RenderResult {
+  const { route = "/", user = null, isAdmin = false, routes } = options;
+
+  setMockAuthUser(user, isAdmin);
+  wireMockDatabaseToFirestore();
+
+  const routerNode = routes
+    ? createElement(RouterProvider, {
+        router: createMemoryRouter(routes, { initialEntries: [route] }),
+      })
+    : createElement(MemoryRouter, { initialEntries: [route] }, ui);
+
+  return render(createElement(AppProviders, null, routerNode));
 }
