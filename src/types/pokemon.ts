@@ -24,6 +24,21 @@ export const PokemonTypeSchema = z.enum([
 ]);
 export type PokemonType = z.infer<typeof PokemonTypeSchema>;
 
+export const MoveCategorySchema = z.enum(["Physical", "Special", "Status"]);
+export type MoveCategory = z.infer<typeof MoveCategorySchema>;
+
+export const MoveLearnMethodSchema = z.enum([
+  "level",
+  "TM",
+  "EGG",
+  "TUTOR",
+  "EVOLVE",
+  "PREVO",
+  "SPECIAL",
+  "EGG & ITEM",
+]);
+export type MoveLearnMethod = z.infer<typeof MoveLearnMethodSchema>;
+
 export const BaseStatsSchema = z.object({
   hp: z.number(),
   atk: z.number(),
@@ -33,119 +48,129 @@ export const BaseStatsSchema = z.object({
   spe: z.number(),
 });
 
+export const PokemonYieldsSchema = z.object({
+  exp: z.number(),
+  evHp: z.number(),
+  evAtk: z.number(),
+  evDef: z.number(),
+  evSpa: z.number(),
+  evSpd: z.number(),
+  evSpe: z.number(),
+});
+
 export const PokemonAbilitiesSchema = z.object({
   main: z.array(z.string()),
   hidden: z.string().nullable(),
 });
 
-export const PokemonMoveSchema = z.object({
+export const HeldItemSchema = z.object({
+  id: z.number(),
   name: z.string(),
-  type: z.string().optional(),
-  category: z.string().optional(),
-  power: z.union([z.number(), z.string()]).optional(),
-  accuracy: z.union([z.number(), z.string()]).optional(),
-  pp: z.union([z.number(), z.string()]).optional(),
-  effect: z.string().optional(),
-  level: z.union([z.string(), z.number()]).optional(),
 });
 
-export const MoveMasterSchema = z.object({
-  id: z.string().optional(),
+export const MoveSchema = z.object({
+  id: z.number(),
   name: z.string(),
-  type: z.string(),
-  category: z.string(),
-  power: z.union([z.number(), z.string()]),
-  accuracy: z.union([z.number(), z.string()]),
-  pp: z.union([z.number(), z.string()]),
+  type: PokemonTypeSchema,
+  category: MoveCategorySchema,
+  power: z.number(),
+  accuracy: z.number(),
+  pp: z.number(),
+  priority: z.number().default(0),
+  targetType: z.number().default(0),
+  trueDamage: z.boolean().default(false),
+});
+
+// Alias for compatibility where MoveMaster name is used
+export const MoveMasterSchema = MoveSchema;
+
+export const PokemonMoveSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  learnMethod: MoveLearnMethodSchema,
+  level: z.number().optional(),
 });
 
 export const EvolutionSchema = z.object({
+  id: z.number(),
   name: z.string(),
-  method: z.string().optional(),
-  level: z.union([z.string(), z.number()]).optional(),
+  type: z.string(),
+  val: z.number(),
+  itemName: z.string().optional(),
 });
 
 export const LocationSchema = z.object({
   region: z.string(),
-  area: z.string(),
-  rarity: z.string().optional(),
-  method: z.string().optional(),
-  requirements: z.array(z.string()).optional(),
-  levels: z.union([z.string(), z.number()]).optional(),
-  type: z.string().optional(),
+  location: z.string(),
+  type: z.string(),
+  minLevel: z.number(),
+  maxLevel: z.number(),
+  season: z.string(),
+  rarityMorning: z.string(),
+  rarityDay: z.string(),
+  rarityNight: z.string(),
+  isHorde3x: z.boolean().optional(),
+  isHorde5x: z.boolean().optional(),
+});
+
+export const PokemonFormSchema = z.object({
+  formId: z.number(),
+  id: z.number(),
+  name: z.string(),
+  isCostume: z.boolean(),
+  isReleased: z.boolean(),
 });
 
 export const PokemonSchema = z.object({
-  id: z.union([z.string(), z.number()]).nullable(),
+  id: z.number(),
+  dexId: z.number(),
   name: z.string(),
-  category: z.string().optional().nullable(),
   types: z.preprocess((val) => val || [], z.array(PokemonTypeSchema)),
-  description: z.string().optional().nullable(),
-  height: z.string().optional().nullable(),
-  weight: z.string().optional().nullable(),
-  genderRatio: z.object({ m: z.number(), f: z.number() }).optional().nullable(),
-  catchRate: z.preprocess(
-    (val) => {
-      if (val == null || val === "") return null;
-      if (typeof val === "number") return Number.isNaN(val) ? null : val;
-      if (typeof val === "string") {
-        const parsed = Number.parseInt(val, 10);
-        return Number.isNaN(parsed) ? null : parsed;
-      }
-      return null;
-    },
-    z.union([z.string(), z.number()]).optional().nullable()
-  ),
-  baseExp: z.preprocess(
-    (val) => {
-      if (val == null || val === "") return null;
-      if (typeof val === "number") return Number.isNaN(val) ? null : val;
-      if (typeof val === "string") {
-        const parsed = Number.parseInt(val, 10);
-        return Number.isNaN(parsed) ? null : parsed;
-      }
-      return null;
-    },
-    z.union([z.string(), z.number()]).optional().nullable()
-  ),
-  growthRate: z.string().optional().nullable(),
-  evYield: z.string().optional().nullable(),
-  heldItems: z
-    .union([z.string(), z.array(z.string()), z.record(z.string(), z.string())])
-    .optional()
-    .nullable(),
-  tier: z.string().optional().nullable(),
+  obtainable: z.boolean().default(true),
+  expType: z.string().default(""),
+  catchRate: z.number().default(0),
+  genderRatio: z.number().default(255),
+  height: z.number().default(0),
+  weight: z.number().default(0),
+  eggGroups: z.preprocess((val) => val || [], z.array(z.string())),
   abilities: z.preprocess(
     (val) => val || { main: [], hidden: null },
     PokemonAbilitiesSchema
   ),
-  eggGroups: z
-    .union([z.array(z.string()), z.string()])
-    .optional()
-    .nullable(),
   baseStats: z.preprocess(
     (val) => val || { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
     BaseStatsSchema
   ),
-  moves: z.preprocess((val) => val || [], z.array(PokemonMoveSchema)),
+  yields: z.preprocess(
+    (val) =>
+      val || {
+        exp: 0,
+        evHp: 0,
+        evAtk: 0,
+        evDef: 0,
+        evSpa: 0,
+        evSpd: 0,
+        evSpe: 0,
+      },
+    PokemonYieldsSchema
+  ),
+  tiers: z.preprocess((val) => val || [], z.array(z.string())),
+  heldItems: z.preprocess((val) => val || [], z.array(HeldItemSchema)),
   evolutions: z.preprocess((val) => val || [], z.array(EvolutionSchema)),
+  moves: z.preprocess((val) => val || [], z.array(PokemonMoveSchema)),
   locations: z.preprocess((val) => val || [], z.array(LocationSchema)),
-  variants: z
-    .array(
-      z.union([
-        z.string(),
-        z.object({ name: z.string(), category: z.string() }),
-      ])
-    )
-    .optional(),
-  dexId: z.union([z.number(), z.string()]).nullable().optional(),
+  forms: z.array(PokemonFormSchema).optional(),
   _isFullData: z.boolean().optional(),
 });
 
 export type BaseStats = z.infer<typeof BaseStatsSchema>;
+export type PokemonYields = z.infer<typeof PokemonYieldsSchema>;
 export type PokemonAbilities = z.infer<typeof PokemonAbilitiesSchema>;
+export type HeldItem = z.infer<typeof HeldItemSchema>;
+export type Move = z.output<typeof MoveSchema>;
+export type MoveMaster = Move;
 export type PokemonMove = z.infer<typeof PokemonMoveSchema>;
-export type MoveMaster = z.infer<typeof MoveMasterSchema>;
 export type Evolution = z.infer<typeof EvolutionSchema>;
 export type Location = z.infer<typeof LocationSchema>;
+export type PokemonForm = z.infer<typeof PokemonFormSchema>;
 export type Pokemon = z.output<typeof PokemonSchema>;
