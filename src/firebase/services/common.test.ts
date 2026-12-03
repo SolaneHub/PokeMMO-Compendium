@@ -1,8 +1,7 @@
+import { createMockQuerySnapshot } from "@tests/harness/factories";
 import * as firestore from "firebase/firestore/lite";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-
-import { createMockQuerySnapshot } from "@/test/factories";
 
 import {
   commitBatchInChunks,

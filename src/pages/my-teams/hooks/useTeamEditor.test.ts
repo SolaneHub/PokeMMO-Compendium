@@ -1,15 +1,14 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { useNavigate, useParams } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-import { useAuth } from "@/context/AuthContext";
-import { useToast } from "@/context/ToastContext";
-import { getUserTeam, updateUserTeam } from "@/firebase/services/teamsService";
 import {
   createMockAppUser,
   createMockAuthContext,
   createMockTeam,
-} from "@/test/factories";
+} from "@tests/harness/factories";
+import { useNavigate, useParams } from "react-router-dom";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
+import { getUserTeam, updateUserTeam } from "@/firebase/services/teamsService";
 
 import { useTeamEditor } from "./useTeamEditor";
 

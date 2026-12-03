@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
+      "@tests": resolve(__dirname, "./tests"),
     },
   },
   test: {
@@ -20,8 +21,9 @@ export default defineConfig({
       "src/types/**/*.test.ts",
       "src/utils/**/*.test.ts",
       "scripts/**/*.test.ts",
-      "src/test/tools/**/*.test.ts",
+      "tests/fuzz/**/*.test.ts",
+      "tests/ci/**/*.test.ts",
     ],
-    exclude: [...configDefaults.exclude, "src/test/emulator/**"],
+    exclude: [...configDefaults.exclude, "tests/emulator/**", "tests/e2e/**"],
   },
 });

@@ -1,6 +1,5 @@
+import { createMockPokemon, createMockRaid } from "@tests/harness/factories";
 import { describe, expect, it } from "vitest";
-
-import { createMockPokemon, createMockRaid } from "@/test/factories";
 
 import type { Pokemon } from "../types/pokemon";
 import {

@@ -17,6 +17,7 @@ export default defineConfig(() => ({
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
+      "@tests": resolve(__dirname, "./tests"),
     },
   },
   build: {
@@ -45,9 +46,16 @@ export default defineConfig(() => ({
   test: {
     globals: true,
     environment: "jsdom",
-    setupFiles: "./src/test/setup.ts",
-    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
-    exclude: [...configDefaults.exclude, "src/test/emulator/**"],
+    setupFiles: "./tests/harness/setup.ts",
+    include: [
+      "src/**/*.test.{ts,tsx}",
+      "tests/harness/**/*.test.{ts,tsx}",
+      "tests/integration/**/*.test.{ts,tsx}",
+      "tests/fuzz/**/*.test.ts",
+      "tests/ci/**/*.test.ts",
+      "scripts/**/*.test.ts",
+    ],
+    exclude: [...configDefaults.exclude, "tests/emulator/**", "tests/e2e/**"],
     reporters: enableTestReports ? ["default", "html", "json"] : ["default"],
     ...(enableTestReports
       ? {
@@ -63,7 +71,7 @@ export default defineConfig(() => ({
       include: ["src/**/*.{ts,tsx}"],
       exclude: [
         "node_modules/",
-        "src/test/",
+        "tests/",
         "src/vite-env.d.ts",
         "src/app/main.tsx",
       ],

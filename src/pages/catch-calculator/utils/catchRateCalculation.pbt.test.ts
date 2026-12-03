@@ -1,8 +1,7 @@
+import { createMockPokemon } from "@tests/harness/factories";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-
 import { BALL_TYPES } from "@/constants/calculatorConstants";
-import { createMockPokemon } from "@/test/factories";
 import type { Pokemon } from "@/types/pokemon";
 
 import { calculateCatchRate } from "./catchRateCalculation";

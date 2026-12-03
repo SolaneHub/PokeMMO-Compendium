@@ -1,8 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { createMockRaid } from "@tests/harness/factories";
 import { describe, expect, it, vi } from "vitest";
-
 import type { Raid } from "@/pages/raids/hooks/useRaidsData";
-import { createMockRaid } from "@/test/factories";
 
 import RaidStrategyTab from "./RaidStrategyTab";
 

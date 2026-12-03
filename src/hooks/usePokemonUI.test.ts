@@ -1,8 +1,7 @@
 import { renderHook } from "@testing-library/react";
+import { createMockPokemon } from "@tests/harness/factories";
 import { describe, expect, it } from "vitest";
-
 import { usePokemonUI } from "@/hooks/usePokemonUI";
-import { createMockPokemon } from "@/test/factories";
 
 describe("usePokemonUI", () => {
   it("restituisce i valori di default con null o undefined", () => {

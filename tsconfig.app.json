@@ -17,7 +17,8 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@tests/*": ["tests/*"]
     },
     "types": ["vitest/globals", "@testing-library/jest-dom"],
 
@@ -33,5 +34,11 @@
     "exactOptionalPropertyTypes": true,
     "useUnknownInCatchVariables": true
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "tests/harness",
+    "tests/integration",
+    "tests/emulator",
+    "tests/fuzz"
+  ]
 }

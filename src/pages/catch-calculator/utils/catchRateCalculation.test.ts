@@ -1,6 +1,5 @@
+import { createMockPokemon } from "@tests/harness/factories";
 import { describe, expect, it } from "vitest";
-
-import { createMockPokemon } from "@/test/factories";
 
 import {
   calculateBallMultiplier,

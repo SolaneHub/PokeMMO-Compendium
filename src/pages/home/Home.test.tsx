@@ -1,12 +1,11 @@
 import { screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import { createMockAppUser } from "@/test/factories";
+import { createMockAppUser } from "@tests/harness/factories";
 import {
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import Home from "./Home";
 

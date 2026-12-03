@@ -1,9 +1,8 @@
 import { render, renderHook, screen, waitFor } from "@testing-library/react";
+import { createMockMoveMaster } from "@tests/harness/factories";
 import { describe, expect, it, vi } from "vitest";
-
 import { getMoves } from "@/firebase/services/movesService";
 import { clearQueryCache } from "@/hooks/useDataQuery";
-import { createMockMoveMaster } from "@/test/factories";
 import type { MoveMaster } from "@/types/pokemon";
 
 import { MovesProvider, useMoves } from "./MovesContext";

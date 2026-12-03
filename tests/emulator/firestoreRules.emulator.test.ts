@@ -6,7 +6,7 @@ import {
 } from "@firebase/rules-unit-testing";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 
-import rules from "../../../firestore/firestore.rules?raw";
+import rules from "../../firestore/firestore.rules?raw";
 
 const PROJECT_ID = "demo-pokemmo-compendium";
 

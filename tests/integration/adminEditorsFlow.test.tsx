@@ -1,16 +1,15 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import type { RouteObject } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import { clearQueryCache } from "@/hooks/useDataQuery";
-import MoveEditorPage from "@/pages/admin/move-editor/MoveEditorPage";
-import PokedexEditorPage from "@/pages/admin/pokedex-editor/PokedexEditorPage";
 import {
   getMockDatabaseState,
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import type { RouteObject } from "react-router-dom";
+import { beforeEach, describe, expect, it } from "vitest";
+import { clearQueryCache } from "@/hooks/useDataQuery";
+import MoveEditorPage from "@/pages/admin/move-editor/MoveEditorPage";
+import PokedexEditorPage from "@/pages/admin/pokedex-editor/PokedexEditorPage";
 
 const adminUser = { uid: "admin-1", email: "admin@example.com" };
 

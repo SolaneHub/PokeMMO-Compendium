@@ -18,7 +18,7 @@ import {
 } from "@/firebase/services/teamsService";
 import type { Team } from "@/types/teams";
 
-import rules from "../../../firestore/firestore.rules?raw";
+import rules from "../../firestore/firestore.rules?raw";
 
 const PROJECT_ID = "demo-pokemmo-compendium";
 

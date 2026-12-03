@@ -1,12 +1,11 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import EliteFourPage from "@/pages/elite-four/EliteFourPage";
 import {
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import { beforeEach, describe, expect, it } from "vitest";
+import EliteFourPage from "@/pages/elite-four/EliteFourPage";
 
 const renderEliteFourFlow = () => {
   return renderWithAppProviders(<EliteFourPage />, {

@@ -1,14 +1,13 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { Route, Routes } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 import {
   getMockDatabaseState,
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import { Route, Routes } from "react-router-dom";
+import { beforeEach, describe, expect, it } from "vitest";
+import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 
 const renderTeamEditorFlow = (teamId: string) => {
   return renderWithAppProviders(

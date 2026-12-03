@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { createMockPokemon } from "@tests/harness/factories";
 import { describe, expect, it, vi } from "vitest";
-
-import { createMockPokemon } from "@/test/factories";
 import type { Pokemon } from "@/types/pokemon";
 
 import PokemonEvolutions from "./PokemonEvolutions";

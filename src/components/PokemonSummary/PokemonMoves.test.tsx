@@ -1,8 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  createMockMoveMaster,
+  createMockMovesContext,
+} from "@tests/harness/factories";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import * as MovesContext from "@/context/MovesContext";
-import { createMockMoveMaster, createMockMovesContext } from "@/test/factories";
 import type { PokemonMove } from "@/types/pokemon";
 
 import PokemonMoves from "./PokemonMoves";

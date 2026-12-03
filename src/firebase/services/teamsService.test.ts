@@ -1,8 +1,7 @@
+import { createMockQuerySnapshot } from "@tests/harness/factories";
+import { setMockDocs } from "@tests/harness/setup";
 import * as firestore from "firebase/firestore/lite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { createMockQuerySnapshot } from "@/test/factories";
-import { setMockDocs } from "@/test/setup";
 import type { TeamStatus } from "@/types/teams";
 
 import {

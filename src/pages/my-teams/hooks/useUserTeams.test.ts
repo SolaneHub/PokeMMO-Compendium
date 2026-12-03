@@ -1,6 +1,10 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
+import {
+  createMockAppUser,
+  createMockAuthContext,
+  createMockTeam,
+} from "@tests/harness/factories";
 import { describe, expect, it, vi } from "vitest";
-
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import {
@@ -8,11 +12,6 @@ import {
   deleteUserTeam,
   getUserTeams,
 } from "@/firebase/services/teamsService";
-import {
-  createMockAppUser,
-  createMockAuthContext,
-  createMockTeam,
-} from "@/test/factories";
 import type { Team } from "@/types/teams";
 
 import { useUserTeams } from "./useUserTeams";

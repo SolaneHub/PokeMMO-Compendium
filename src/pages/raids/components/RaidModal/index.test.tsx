@@ -1,12 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-
 import {
   createMockRaid,
   createMockRaidBuild,
   createMockRaidStrategy,
   mockPokemonList,
-} from "@/test/factories";
+} from "@tests/harness/factories";
+import { describe, expect, it, vi } from "vitest";
 import type { Pokemon } from "@/types/pokemon";
 
 import RaidModal from "./index";

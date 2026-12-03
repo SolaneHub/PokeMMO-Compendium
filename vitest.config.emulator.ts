@@ -9,12 +9,13 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
+      "@tests": resolve(__dirname, "./tests"),
     },
   },
   test: {
     globals: true,
     environment: "node",
-    include: ["src/test/emulator/**/*.test.ts"],
+    include: ["tests/emulator/**/*.test.ts"],
     fileParallelism: false,
     testTimeout: 15000,
     hookTimeout: 15000,

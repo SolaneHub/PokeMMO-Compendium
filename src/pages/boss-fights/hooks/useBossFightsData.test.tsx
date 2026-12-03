@@ -1,9 +1,8 @@
 import { renderHook, waitFor } from "@testing-library/react";
+import { createMockBossFight } from "@tests/harness/factories";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import { fetchCollectionData } from "@/firebase/services/common";
 import { clearQueryCache } from "@/hooks/useDataQuery";
-import { createMockBossFight } from "@/test/factories";
 import type { BossFight } from "@/types/bossFights";
 
 import { useBossFightsData } from "./useBossFightsData";

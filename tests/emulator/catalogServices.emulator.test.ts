@@ -23,7 +23,7 @@ import {
 } from "@/firebase/services/pokedexService";
 import type { Move, Pokemon } from "@/types/pokemon";
 
-import rules from "../../../firestore/firestore.rules?raw";
+import rules from "../../firestore/firestore.rules?raw";
 
 const PROJECT_ID = "demo-pokemmo-compendium";
 

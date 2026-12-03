@@ -1,18 +1,17 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  renderWithAppProviders,
+  resetMockDatabase,
+  setupMockDatabase,
+} from "@tests/harness/offlineMockHarness";
 import * as firestoreLite from "firebase/firestore/lite";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import { clearQueryCache } from "@/hooks/useDataQuery";
 import BossFightsPage from "@/pages/boss-fights/BossFightsPage";
 import PickupPage from "@/pages/pickup/PickupPage";
 import RaidsPage from "@/pages/raids/RaidsPage";
 import SuperTrainersPage from "@/pages/super-trainers/SuperTrainersPage";
 import TrainerRerunPage from "@/pages/trainer-rerun/TrainerRerunPage";
-import {
-  renderWithAppProviders,
-  resetMockDatabase,
-  setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
 
 describe("Guides Integration Flows", () => {
   beforeEach(() => {

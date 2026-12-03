@@ -8,7 +8,8 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@tests/*": ["./tests/*"]
     },
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["node", "vite/client"],
@@ -28,8 +29,10 @@
   "include": [
     "vite.config.ts",
     "vitest.config.domain.ts",
-    "eslint.config.js",
-    "scripts/**/*.ts"
+    "vitest.config.emulator.ts",
+    "playwright.config.ts",
+    "scripts/**/*.ts",
+    "tests/ci/**/*.ts"
   ],
   "exclude": ["scripts/migrations/**"]
 }

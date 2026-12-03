@@ -1,9 +1,8 @@
+import { createMockTeam } from "@tests/harness/factories";
 import { redirect } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import * as authUtils from "@/firebase/authUtils";
 import * as teamsService from "@/firebase/services/teamsService";
-import { createMockTeam } from "@/test/factories";
 import type { AppUser } from "@/types/auth";
 import type { Team } from "@/types/teams";
 

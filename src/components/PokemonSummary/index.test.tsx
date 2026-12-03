@@ -1,12 +1,11 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-import { createMockPokemon, mockPokemonList } from "@/test/factories";
+import { createMockPokemon, mockPokemonList } from "@tests/harness/factories";
 import {
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import PokemonSummary from "./index";
 

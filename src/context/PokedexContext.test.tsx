@@ -1,10 +1,9 @@
 import { act, render, renderHook, waitFor } from "@testing-library/react";
+import { createMockPokemon } from "@tests/harness/factories";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import * as pokedexService from "@/firebase/services/pokedexService";
 import { clearQueryCache } from "@/hooks/useDataQuery";
-import { createMockPokemon } from "@/test/factories";
 import type { Pokemon } from "@/types/pokemon";
 
 import { PokedexProvider, usePokedexContext } from "./PokedexContext";

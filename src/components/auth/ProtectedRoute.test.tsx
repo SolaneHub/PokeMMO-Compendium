@@ -1,9 +1,11 @@
 import { render, screen } from "@testing-library/react";
+import {
+  createMockAppUser,
+  createMockAuthContext,
+} from "@tests/harness/factories";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import * as AuthContext from "@/context/AuthContext";
-import { createMockAppUser, createMockAuthContext } from "@/test/factories";
 
 import ProtectedRoute from "./ProtectedRoute";
 

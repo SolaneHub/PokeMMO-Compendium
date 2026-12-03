@@ -1,8 +1,7 @@
 import { render, screen } from "@testing-library/react";
+import { createMockPokedexContext } from "@tests/harness/factories";
 import { describe, expect, it, vi } from "vitest";
-
 import { usePokedexContext } from "@/context/PokedexContext";
-import { createMockPokedexContext } from "@/test/factories";
 
 import MoveColoredText from "./MoveColoredText";
 

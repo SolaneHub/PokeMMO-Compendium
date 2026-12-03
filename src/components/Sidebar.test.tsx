@@ -1,9 +1,11 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+  createMockAppUser,
+  createMockAuthContext,
+} from "@tests/harness/factories";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-
 import * as AuthContext from "@/context/AuthContext";
-import { createMockAppUser, createMockAuthContext } from "@/test/factories";
 
 import Sidebar from "./Sidebar";
 

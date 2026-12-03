@@ -1,6 +1,8 @@
+import {
+  createMockMoveMaster,
+  createMockPokemon,
+} from "@tests/harness/factories";
 import { describe, expect, it } from "vitest";
-
-import { createMockMoveMaster, createMockPokemon } from "@/test/factories";
 
 import {
   buildEvolutionStages,

@@ -1,4 +1,14 @@
 import { type RenderResult, render } from "@testing-library/react";
+import {
+  mockApprovedTeams,
+  mockBossFightsList,
+  mockMovesList,
+  mockPickupRegionsList,
+  mockPokemonList,
+  mockRaidsList,
+  mockSuperTrainersList,
+  mockTrainerRerunData,
+} from "@tests/harness/factories";
 import * as firebaseAuth from "firebase/auth";
 import * as firestoreLite from "firebase/firestore/lite";
 import { createElement, type ReactElement } from "react";
@@ -9,19 +19,8 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import { vi } from "vitest";
-
 import { AppProviders } from "@/app/Providers";
 import { auth } from "@/firebase/config";
-import {
-  mockApprovedTeams,
-  mockBossFightsList,
-  mockMovesList,
-  mockPickupRegionsList,
-  mockPokemonList,
-  mockRaidsList,
-  mockSuperTrainersList,
-  mockTrainerRerunData,
-} from "@/test/factories";
 import type { AppUser } from "@/types/auth";
 import type { MoveMaster, Pokemon } from "@/types/pokemon";
 import { type Team, TeamSchema } from "@/types/teams";

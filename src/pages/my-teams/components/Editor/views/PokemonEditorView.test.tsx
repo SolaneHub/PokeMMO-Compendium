@@ -1,14 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-import * as MovesContext from "@/context/MovesContext";
-import * as PokedexContext from "@/context/PokedexContext";
 import {
   createMockMoveMaster,
   createMockMovesContext,
   createMockPokedexContext,
   createMockTeamMember,
-} from "@/test/factories";
+} from "@tests/harness/factories";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import * as MovesContext from "@/context/MovesContext";
+import * as PokedexContext from "@/context/PokedexContext";
 
 import PokemonEditorView from "./PokemonEditorView";
 

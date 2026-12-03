@@ -1,12 +1,11 @@
 import { renderHook } from "@testing-library/react";
+import { createMockPokemon } from "@tests/harness/factories";
 import { describe, expect, it, vi } from "vitest";
-
 import {
   getPokedexSummary,
   getPokemonById,
 } from "@/firebase/services/pokedexService";
 import * as dataQueryModule from "@/hooks/useDataQuery";
-import { createMockPokemon } from "@/test/factories";
 import type { Pokemon } from "@/types/pokemon";
 
 import {

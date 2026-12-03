@@ -1,13 +1,12 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import BreedingPage from "@/pages/breeding/BreedingPage";
-import CatchCalculatorPage from "@/pages/catch-calculator/CatchCalculatorPage";
 import {
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import { beforeEach, describe, expect, it } from "vitest";
+import BreedingPage from "@/pages/breeding/BreedingPage";
+import CatchCalculatorPage from "@/pages/catch-calculator/CatchCalculatorPage";
 
 const extractProbability = (): number => {
   const probText = screen.getByText(/^\d+\.\d+%$/).textContent || "0%";

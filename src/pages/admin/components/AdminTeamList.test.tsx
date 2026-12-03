@@ -1,9 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as firestoreLite from "firebase/firestore/lite";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { createMockTeam, createMockTeamMember } from "@/test/factories";
+import { createMockTeam, createMockTeamMember } from "@tests/harness/factories";
 import {
   getMockDatabaseState,
   renderWithAppProviders,
@@ -11,7 +8,9 @@ import {
   seedMockTeam,
   setupMockDatabase,
   wireMockDatabaseToFirestore,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import * as firestoreLite from "firebase/firestore/lite";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Team } from "@/types/teams";
 
 import AdminTeamList from "./AdminTeamList";

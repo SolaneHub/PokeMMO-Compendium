@@ -1,12 +1,11 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import PokedexPage from "@/pages/pokedex/PokedexPage";
 import {
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import { beforeEach, describe, expect, it } from "vitest";
+import PokedexPage from "@/pages/pokedex/PokedexPage";
 
 describe("PokedexPage Integration Flow", () => {
   beforeEach(() => {

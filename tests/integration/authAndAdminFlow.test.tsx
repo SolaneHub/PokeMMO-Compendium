@@ -1,20 +1,19 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import type { RouteObject } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
-
-import ProtectedRoute from "@/components/auth/ProtectedRoute";
-import AdminDashboardPage from "@/pages/admin/dashboard/AdminDashboardPage";
-import AuthPage from "@/pages/auth/AuthPage";
-import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
-import { myTeamsLoader } from "@/pages/my-teams/myTeamsLoader";
-import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 import {
   getMockDatabaseState,
   renderWithAppProviders,
   resetMockDatabase,
   seedMockTeam,
   setupMockDatabase,
-} from "@/test/harness/offlineMockHarness";
+} from "@tests/harness/offlineMockHarness";
+import type { RouteObject } from "react-router-dom";
+import { beforeEach, describe, expect, it } from "vitest";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import AdminDashboardPage from "@/pages/admin/dashboard/AdminDashboardPage";
+import AuthPage from "@/pages/auth/AuthPage";
+import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
+import { myTeamsLoader } from "@/pages/my-teams/myTeamsLoader";
+import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 import { TeamSchema } from "@/types/teams";
 
 const buildAppRoutes = (): RouteObject[] => [
