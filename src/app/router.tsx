@@ -46,6 +46,11 @@ const TrainerRerunPage = lazy(
 export const routes: RouteObject[] = [
   {
     element: <App />,
+    HydrateFallback: () => (
+      <div className="flex min-h-screen items-center justify-center bg-slate-900 p-8 text-slate-400">
+        Loading...
+      </div>
+    ),
     errorElement: (
       <div className="flex min-h-screen items-center justify-center bg-slate-900 p-4 text-center">
         <div className="max-w-md rounded-xl border border-red-500/50 bg-red-900/20 p-6 text-white">
@@ -54,6 +59,7 @@ export const routes: RouteObject[] = [
             Non è stato possibile caricare la pagina richiesta.
           </p>
           <button
+            type="button"
             onClick={() => window.location.assign("/")}
             className="rounded bg-red-600 px-4 py-2 font-bold hover:bg-red-700"
           >

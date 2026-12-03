@@ -33,6 +33,7 @@ if (typeof window !== "undefined") {
   }
   window.IntersectionObserver = MockIntersectionObserver;
   globalThis.IntersectionObserver = MockIntersectionObserver;
+  window.scrollTo = vi.fn();
 }
 
 // Automatically cleanup after each test

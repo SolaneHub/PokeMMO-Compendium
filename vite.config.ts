@@ -8,6 +8,8 @@ import { defineConfig } from "vite";
 import { configDefaults } from "vitest/config";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const enableTestReports =
+  process.env["CI"] === "true" || process.env["VITEST_REPORT"] === "true";
 
 export default defineConfig(() => ({
   plugins: [tailwindcss(), react()],
@@ -46,11 +48,15 @@ export default defineConfig(() => ({
     setupFiles: "./src/test/setup.ts",
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
     exclude: [...configDefaults.exclude, "src/test/emulator/**"],
-    reporters: ["default", "html", "json"],
-    outputFile: {
-      json: "./test-results.json",
-      html: "./test-report/index.html",
-    },
+    reporters: enableTestReports ? ["default", "html", "json"] : ["default"],
+    ...(enableTestReports
+      ? {
+          outputFile: {
+            json: "./test-results.json",
+            html: "./test-report/index.html",
+          },
+        }
+      : {}),
     coverage: {
       provider: "v8" as const,
       reporter: ["text", "json", "html", "lcov"],

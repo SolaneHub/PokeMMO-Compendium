@@ -15,14 +15,14 @@ These commands are used to work on the project on your computer.
 
 Use these commands to keep the code clean and organized.
 
-| Command             | Description                                                                                             |
-| :------------------ | :------------------------------------------------------------------------------------------------------ |
-| **`pnpm check`**    | Runs Biome lint, format, and import-sorting checks in a single pass (with `--error-on-warnings` in CI). |
-| `pnpm lint`         | Checks for code and CSS issues using Biome.                                                             |
-| `pnpm lint:fix`     | Auto-fixes safe lint issues using Biome.                                                                |
-| `pnpm format`       | Formats all code using Biome.                                                                           |
-| `pnpm format:check` | Checks formatting without modifying files.                                                              |
-| `pnpm fix:all`      | Runs `biome check --write .` (format + lint + organize imports).                                        |
+| Command             | Description                                                                                                                      |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------------------- |
+| **`pnpm check`**    | Runs Biome lint, format, and import-sorting checks in a single pass with `--error-on-warnings` (binding both locally and in CI). |
+| `pnpm lint`         | Checks for code and CSS issues using Biome.                                                                                      |
+| `pnpm lint:fix`     | Auto-fixes safe lint issues using Biome.                                                                                         |
+| `pnpm format`       | Formats all code using Biome.                                                                                                    |
+| `pnpm format:check` | Checks formatting without modifying files.                                                                                       |
+| `pnpm fix:all`      | Runs `biome check --write .` (format + lint + organize imports).                                                                 |
 
 ## 🧪 Testing & Verification
 
