@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to **PokéMMO Compendium** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+
+- Reorganized system tests and harnesses under root `tests/` (`harness`, `integration`, `emulator`, `e2e`, `fuzz`, `ci`) with `@tests/*` alias.
+- Added `tests/ci/architectureInvariants.test.ts` to enforce Firestore Lite usage, provider boundaries, and version/docs parity.
+- Added `.gitattributes`, `CHANGELOG.md`, `docs/README.md`, and GitHub issue templates; removed Pull Request automation (PR template, labeler, release-drafter).
+
+## [0.2.4] - 2026-12-03
+
+### Fixed
+
+- Preserved active query listeners on `clearQueryCache` and fixed Firestore `collectionGroup` pagination and `TeamSchema` alignment.
+
+### Changed
+
+- Removed duplicate `MovesLayout` provider nesting and made `Pokedex` / `Moves` loading on-demand.
+- Pruned brittle presentational UI unit tests and removed global coverage thresholds in favor of behavioral suites.
+- Simplified static Firestore rules validator and added `firestore.indexes.json` verification.
+
+### Added
+
+- Authenticated `My Teams` Playwright E2E flows with offline Auth/Firestore stubs.
+- Architectural trade-offs section in `ARCHITECTURE.md` and cleaned up broken README links.
+
+## [0.2.3] - 2026-12-03
+
+- Modularized `PokedexEditorPage`, deduplicated `offlineMockHarness` fixtures, added `dumpTransformer` fuzzer and catalog emulator tests, and hardened Biome/CI gates.
+
+## [0.2.2] - 2026-12-03
+
+- Expanded offline integration harness, extracted Playwright Firestore REST stub, and aligned documentation with quality gates.
+
+## [0.2.1] - 2026-12-02
+
+- Maintenance fixes and stability improvements.
+
+## [0.2.0] - 2026-12-01
+
+- Introduced structured testing tiers, Firestore rules hardening, and tooling upgrades.
+
+## [0.1.0] - 2026-11-01
+
+- Initial public release of PokéMMO Compendium.
