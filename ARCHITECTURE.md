@@ -84,4 +84,40 @@ La strategia di testing garantisce affidabilità, assenza di regressioni e confi
 - **Test Factories (`src/test/factories.ts`)**:
   - Funzioni generatrici di mock tipizzate al 100% per tutti i modelli di dominio, eliminando qualsiasi type assertion o cast non sicuro (`as unknown as ...`).
 - **Quality Gates Pipeline (`pnpm validate`)**:
-  - Pipeline unificata pre-commit e CI: `type-check` (TypeScript), `lint` (ESLint), `lint:style` (Stylelint), `format:check` (Prettier), `validate:data` (integrità referenziale dati statici) e `validate:rules` (sicurezza e sintassi regole Firestore).
+  - Pipeline unificata pre-commit e CI: `type-check` (TypeScript), `check` (Biome lint + format + import sorting), `test:fast`, `validate:data` (integrità referenziale dati statici) e `validate:rules` (sicurezza e sintassi regole Firestore).
+
+---
+
+## 5. Mappa Contratti Dati & Flussi
+
+### 🔄 Flusso Dati End-to-End
+
+```mermaid
+flowchart LR
+    UI["UI (Pages / Components)"] --> Context["Context / useDataQuery (TTL Cache + In-Flight Dedup)"]
+    Context --> Service["Firebase Service (Zod safeParse)"]
+    Service --> Firestore["Firestore Lite (REST SDK)"]
+```
+
+### 🗄️ Collezioni Firestore
+
+| Collezione                     | Pattern di Accesso                                      | Indice Richiesto                                                          | Regola di Scrittura                             |
+| :----------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------ | :---------------------------------------------- |
+| `users`                        | Lettura/scrittura per `uid`                             | Nessuno (document lookup)                                                 | `isOwner(uid)` + `notUpdating(protectedFields)` |
+| `users/{uid}/elite_four_teams` | `collectionGroup` (team pubblici) / subcollection `uid` | `COLLECTION_GROUP`: `(status, isPublic)` e `(status, isPublic, __name__)` | `isOwner(uid)` (o `isAdmin()`)                  |
+| `pokedex` + `_summary`         | 1-read `_summary` (catalogo) / doc lookup               | Nessuno                                                                   | `isAdmin()`                                     |
+| `moves` + `_summary`           | 1-read `_summary` (catalogo) / doc lookup               | Nessuno                                                                   | `isAdmin()`                                     |
+| `raids`                        | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
+| `super_trainers`               | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
+| `pickup`                       | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
+| `boss_fights`                  | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
+| `trainer_rerun`                | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
+
+### 🧪 Matrice dei 4 Livelli di Esecuzione Test
+
+| Livello                  | Script                               | Runtime / Scope                                                                         | Scopo                                                                |
+| :----------------------- | :----------------------------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
+| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                   | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM |
+| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`src/test/integration`)                                                 | Flussi multi-componente, context e servizi con mock                  |
+| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest                                          | Verifica regole `firestore.rules`, indici e query reali              |
+| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright / Pipeline completa (`validate` + `test:integration` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione prima del rilascio        |
