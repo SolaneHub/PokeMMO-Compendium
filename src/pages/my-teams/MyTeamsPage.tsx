@@ -140,6 +140,7 @@ const MyTeamsPage = () => {
         <div className="mb-6 rounded-xl border border-red-500/50 bg-red-900/20 p-4 text-center text-red-300">
           <p className="font-semibold">{loadError}</p>
           <button
+            type="button"
             onClick={() => revalidator.revalidate()}
             className="mt-2 text-sm text-red-200 underline hover:text-white"
           >
@@ -154,6 +155,7 @@ const MyTeamsPage = () => {
             You haven&apos;t created any teams yet.
           </p>
           <button
+            type="button"
             onClick={() => setShowCreateModal(true)}
             className="text-blue-400 hover:text-blue-300 hover:underline"
           >

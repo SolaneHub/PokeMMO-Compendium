@@ -187,14 +187,22 @@ const UserTeamEditorPage = () => {
               Roster
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {team.members.map((member, idx) => (
-                <RosterSlotCard
-                  key={`roster-slot-${idx}-${member?.name || "empty"}`}
-                  idx={idx}
-                  member={member}
-                  onClick={() => handleNavigate("roster", idx)}
-                />
-              ))}
+              {(() => {
+                const slotCounts = new Map<string, number>();
+                return team.members.map((member, idx) => {
+                  const baseKey = member?.name || "empty";
+                  const count = (slotCounts.get(baseKey) ?? 0) + 1;
+                  slotCounts.set(baseKey, count);
+                  return (
+                    <RosterSlotCard
+                      key={`roster-slot-${baseKey}-${count}`}
+                      idx={idx}
+                      member={member}
+                      onClick={() => handleNavigate("roster", idx)}
+                    />
+                  );
+                });
+              })()}
             </div>
           </div>
 

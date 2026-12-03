@@ -122,9 +122,9 @@ const BuildDetails = ({ build }: { build: RaidBuild }) => {
 
       {build.moves && build.moves.length > 0 && (
         <div className="flex flex-wrap gap-1.5 border-t border-white/5 bg-[#0f1014] p-2.5">
-          {build.moves.map((m: string, k: number) => (
+          {build.moves.map((m: string) => (
             <span
-              key={`${m}-${k}`}
+              key={m}
               className="rounded border border-white/5 bg-white/5 px-1.5 py-0.5 text-xs font-medium text-slate-300"
             >
               {m}
@@ -157,7 +157,8 @@ const PlayerBuildCard = ({ build }: PlayerBuildCardProps) => {
         <div className="flex flex-wrap gap-1 border-b border-white/5 bg-black/20 p-1.5">
           {options.map((opt: RaidBuild, idx: number) => (
             <button
-              key={`${opt.name}-${idx}`}
+              type="button"
+              key={opt.name}
               onClick={() => setSelectedIndex(idx)}
               className={`flex-1 cursor-pointer rounded px-2 py-1 text-center text-[10px] font-bold uppercase transition-all ${
                 selectedIndex === idx

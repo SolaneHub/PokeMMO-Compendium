@@ -22,6 +22,7 @@ const MyRoster = ({ members, onEditSlot }: MyRosterProps) => {
       <div className="grid grid-cols-3 gap-2">
         {members.map((member, idx) => (
           <button
+            type="button"
             key={member?.name ? `member-${member.name}` : `empty-slot-${idx}`}
             className="group relative flex aspect-square cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-[#0f1014] transition-all hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10"
             onClick={() => onEditSlot(idx)}

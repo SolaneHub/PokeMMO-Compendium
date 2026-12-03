@@ -129,6 +129,7 @@ const AdminDashboardPage = () => {
       <div className="mb-6 flex gap-2 border-b border-slate-700 pb-px">
         {tabs.map((tab) => (
           <button
+            type="button"
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`relative px-4 pb-3 text-sm font-bold transition-all ${

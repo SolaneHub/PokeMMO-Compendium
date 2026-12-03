@@ -17,12 +17,14 @@ vi.mock("@/components/ui/Slider", () => ({
     onChange: (v: number) => void;
   }) => (
     <div data-testid="slider">
-      <label>{label}</label>
-      <input
-        type="range"
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
+      <label>
+        {label}
+        <input
+          type="range"
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+        />
+      </label>
     </div>
   ),
 }));
@@ -30,15 +32,27 @@ vi.mock("@/components/ui/Slider", () => ({
 vi.mock("@/pages/catch-calculator/components/BallSelector", () => ({
   default: ({ onSelect }: { onSelect: (v: string) => void }) => (
     <div data-testid="ball-selector">
-      <button onClick={() => onSelect("Fast Ball")}>Select Fast Ball</button>
-      <button onClick={() => onSelect("Dream Ball")}>Select Dream Ball</button>
-      <button onClick={() => onSelect("Repeat Ball")}>
+      <button type="button" onClick={() => onSelect("Fast Ball")}>
+        Select Fast Ball
+      </button>
+      <button type="button" onClick={() => onSelect("Dream Ball")}>
+        Select Dream Ball
+      </button>
+      <button type="button" onClick={() => onSelect("Repeat Ball")}>
         Select Repeat Ball
       </button>
-      <button onClick={() => onSelect("Nest Ball")}>Select Nest Ball</button>
-      <button onClick={() => onSelect("Dusk Ball")}>Select Dusk Ball</button>
-      <button onClick={() => onSelect("Quick Ball")}>Select Quick Ball</button>
-      <button onClick={() => onSelect("Timer Ball")}>Select Timer Ball</button>
+      <button type="button" onClick={() => onSelect("Nest Ball")}>
+        Select Nest Ball
+      </button>
+      <button type="button" onClick={() => onSelect("Dusk Ball")}>
+        Select Dusk Ball
+      </button>
+      <button type="button" onClick={() => onSelect("Quick Ball")}>
+        Select Quick Ball
+      </button>
+      <button type="button" onClick={() => onSelect("Timer Ball")}>
+        Select Timer Ball
+      </button>
     </div>
   ),
 }));

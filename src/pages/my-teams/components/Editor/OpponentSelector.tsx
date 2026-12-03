@@ -29,6 +29,7 @@ const OpponentSelector = ({
         <div className="flex flex-wrap gap-2">
           {regions.map((r) => (
             <button
+              type="button"
               key={r}
               onClick={() => onSelectRegion(r)}
               className={`rounded border px-3 py-1.5 text-sm font-medium transition-all ${
@@ -51,6 +52,7 @@ const OpponentSelector = ({
         <div className="flex flex-wrap gap-2">
           {availableMembers.map((m, idx) => (
             <button
+              type="button"
               key={m.name}
               onClick={() => onSelectMember(idx)}
               className={`rounded border px-3 py-1.5 text-sm font-medium transition-all ${

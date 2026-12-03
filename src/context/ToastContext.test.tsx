@@ -26,7 +26,10 @@ describe("ToastContext", () => {
     const TestComponent = () => {
       const showToast = useToast();
       return (
-        <button onClick={() => showToast("Test Message", "success", 1000)}>
+        <button
+          type="button"
+          onClick={() => showToast("Test Message", "success", 1000)}
+        >
           Show Toast
         </button>
       );
@@ -58,13 +61,16 @@ describe("ToastContext", () => {
       const showToast = useToast();
       return (
         <div>
-          <button onClick={() => showToast("Success Msg", "success")}>
+          <button
+            type="button"
+            onClick={() => showToast("Success Msg", "success")}
+          >
             Btn Success
           </button>
-          <button onClick={() => showToast("Error Msg", "error")}>
+          <button type="button" onClick={() => showToast("Error Msg", "error")}>
             Btn Error
           </button>
-          <button onClick={() => showToast("Info Msg", "info")}>
+          <button type="button" onClick={() => showToast("Info Msg", "info")}>
             Btn Info
           </button>
         </div>

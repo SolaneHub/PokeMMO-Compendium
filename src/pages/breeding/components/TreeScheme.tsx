@@ -81,6 +81,7 @@ function TreeScheme({
         {/* Zoom Controls */}
         <div className="ml-4 flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-black/40 p-1">
           <button
+            type="button"
             onClick={() => setZoomLevel((z) => Math.max(z - 0.1, 0.3))}
             className="rounded p-1.5 transition-colors hover:bg-white/10"
           >
@@ -90,6 +91,7 @@ function TreeScheme({
             {Math.round(zoomLevel * 100)}%
           </span>
           <button
+            type="button"
             onClick={() => setZoomLevel((z) => Math.min(z + 0.1, 2))}
             className="rounded p-1.5 transition-colors hover:bg-white/10"
           >
@@ -97,6 +99,7 @@ function TreeScheme({
           </button>
           <div className="mx-1 h-4 w-px bg-white/10" />
           <button
+            type="button"
             onClick={() => setZoomLevel(1)}
             className="rounded p-1.5 transition-colors hover:bg-white/10"
             title="Reset Zoom"
@@ -126,7 +129,7 @@ function TreeScheme({
               const rowKey = rowItems.map((item) => item.join("")).join("-");
               return (
                 <div
-                  key={`row-${rowKey}-${rowIndex}`}
+                  key={`row-${rowKey}`}
                   className="flex justify-center"
                   style={{ gap: `${config?.rowGap || 0}px` }}
                 >
@@ -143,7 +146,7 @@ function TreeScheme({
                               : "before:absolute before:top-1/2 before:right-0 before:left-0 before:-z-10 before:mx-[calc(var(--node-size)/2)] before:h-px before:bg-white/20 before:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-z-10 after:h-[calc(var(--vertical-gap)+var(--node-size)/2+10px)] after:w-px after:-translate-x-1/2 after:bg-white/20 after:content-['']"
                           } `}
                           style={{ gap: `${config?.pairGap || 0}px` }}
-                          key={`${rowIndex}-pair-${i / 2}`}
+                          key={`${rowKey}-pair-${rowItems[i]?.join("-") ?? ""}`}
                         >
                           <div className="relative z-2 flex items-center justify-center">
                             <StatCircle

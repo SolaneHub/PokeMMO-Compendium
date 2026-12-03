@@ -22,6 +22,7 @@ vi.mock("@/components/PokemonCard", () => ({
     deferRender?: boolean;
   }) => (
     <button
+      type="button"
       data-defer-render={deferRender ? "true" : "false"}
       onClick={() => {
         if (onSelect && pokemon) onSelect(pokemon);

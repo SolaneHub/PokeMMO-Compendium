@@ -95,7 +95,6 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
             value={step.warning || ""}
             onChange={(e) => update("warning", e.target.value || undefined)}
             className="w-full bg-transparent text-sm font-medium text-red-200 placeholder:text-red-400/50 focus:outline-none"
-            autoFocus
           />
           <button
             type="button"
@@ -144,7 +143,7 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
             )}
             {step.variations?.map((variation: StrategyVariation, i: number) => (
               <div
-                key={`variation-${variation.type}-${i}`}
+                key={`variation-${variation.type}-${variation.name ?? ""}`}
                 className="relative pl-3"
               >
                 <div className="absolute top-0 bottom-0 left-0 w-px bg-purple-500/20" />

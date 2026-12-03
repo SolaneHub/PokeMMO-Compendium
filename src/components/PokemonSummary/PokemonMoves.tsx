@@ -128,7 +128,7 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
             {/* Rows */}
             <div className="flex flex-col">
               {filteredMoves.length > 0 ? (
-                filteredMoves.map((move, i) => {
+                filteredMoves.map((move) => {
                   const master =
                     movesById.get(move.id) ??
                     movesByName.get(move.name.toLowerCase());
@@ -144,7 +144,7 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
 
                   return (
                     <div
-                      key={`${move.id}-${move.learnMethod}-${move.level ?? ""}-${i}`}
+                      key={`${move.id}-${move.learnMethod}-${move.level ?? ""}`}
                       className={`grid ${gridTemplate} items-center justify-items-center border-b border-white/5 px-3 py-2 transition-colors last:border-b-0 hover:bg-white/5`}
                     >
                       {/* LEARN */}

@@ -44,11 +44,8 @@ const TrainerRerunPage = () => {
 
       {intro.description.length > 1 && (
         <section className="mt-4 mb-8 text-white">
-          {intro.description.slice(1).map((paragraph, index) => (
-            <p
-              key={`intro-p-${paragraph.substring(0, 20)}-${index}`}
-              className="mb-2 text-slate-300"
-            >
+          {intro.description.slice(1).map((paragraph) => (
+            <p key={`intro-p-${paragraph}`} className="mb-2 text-slate-300">
               {paragraph}
             </p>
           ))}

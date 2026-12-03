@@ -44,7 +44,6 @@ const CreateTeamModal = ({ onClose, onSubmit }: CreateTeamModalProps) => {
                   type="text"
                   placeholder="e.g. My Kanto Farm Team"
                   className="w-full rounded-lg border border-white/10 bg-[#0f1014] p-3 text-white transition-colors outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                  autoFocus
                   required
                 />
               </div>

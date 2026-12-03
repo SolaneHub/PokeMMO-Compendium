@@ -41,6 +41,7 @@ class ErrorBoundary extends React.Component<
             {this.state.error?.message || "Unknown error"}
           </p>
           <button
+            type="button"
             onClick={() => this.setState({ hasError: false, error: null })}
             className="mt-4 rounded bg-red-600 px-4 py-2 text-sm font-bold hover:bg-red-700"
           >

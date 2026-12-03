@@ -50,11 +50,8 @@ const CategoryGroup = ({ category, items }: CategoryGroupProps) => {
         {category.replaceAll(/([A-Z])/g, " $1").trim()}:
       </h6>
       <ul className="list-inside list-disc space-y-1 text-sm text-slate-300">
-        {items.map((item, itemIdx) => (
-          <li
-            key={`${category}-${item}-${itemIdx}`}
-            className="flex items-center gap-2"
-          >
+        {items.map((item) => (
+          <li key={`${category}-${item}`} className="flex items-center gap-2">
             <ItemImage item={item} className="h-4 w-4" />
             {item}
           </li>

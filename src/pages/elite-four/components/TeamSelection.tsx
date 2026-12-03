@@ -20,6 +20,7 @@ function TeamSelection({
         const isSelected = selectedTeamId === team.id;
         return (
           <button
+            type="button"
             key={team.id}
             onClick={() => team.id && onTeamClick(team.id)}
             style={{

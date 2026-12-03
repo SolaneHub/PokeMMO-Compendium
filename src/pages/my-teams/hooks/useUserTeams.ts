@@ -13,7 +13,7 @@ export function useUserTeams(initialTeams?: Team[]) {
   const { currentUser, loading: authLoading } = useAuth();
   const showToast = useToast();
   const [teams, setTeams] = useState<Team[]>(initialTeams ?? []);
-  const [loading, setLoading] = useState(initialTeams ? false : true);
+  const [loading, setLoading] = useState(!initialTeams);
 
   const _fetchTeams = useCallback(async () => {
     if (!currentUser) {

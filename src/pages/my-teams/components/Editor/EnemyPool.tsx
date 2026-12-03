@@ -47,6 +47,7 @@ const EnemyPool = ({
             return (
               <div key={pName} className="group/item flex gap-1">
                 <button
+                  type="button"
                   onClick={() => onSelectEnemy(pName)}
                   className={`flex flex-1 items-center gap-3 rounded-lg border p-2 text-left transition-all ${
                     selectedEnemyPokemon === pName

@@ -14,13 +14,14 @@ const ButtonSelect = <T extends string | number>({
   return (
     <div className="space-y-3">
       {label && (
-        <label className="ml-1 text-sm font-medium text-slate-500">
+        <span className="ml-1 block text-sm font-medium text-slate-500">
           {label}
-        </label>
+        </span>
       )}
       <div className="grid grid-cols-5 gap-2">
         {options.map((option) => (
           <button
+            type="button"
             key={option}
             onClick={() => onChange(option)}
             className={`relative flex h-12 flex-col items-center justify-center rounded-xl text-lg font-bold text-white transition-all duration-200 ${

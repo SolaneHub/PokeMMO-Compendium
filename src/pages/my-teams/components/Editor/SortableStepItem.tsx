@@ -16,9 +16,9 @@ interface SortableStepItemProps {
   readonly isFirst?: boolean;
   readonly isLast?: boolean;
   readonly draggable?: boolean;
-  readonly onDragStart?: (e: React.DragEvent<HTMLDivElement>) => void;
-  readonly onDragOver?: (e: React.DragEvent<HTMLDivElement>) => void;
-  readonly onDrop?: (e: React.DragEvent<HTMLDivElement>) => void;
+  readonly onDragStart?: (e: React.DragEvent<HTMLLIElement>) => void;
+  readonly onDragOver?: (e: React.DragEvent<HTMLLIElement>) => void;
+  readonly onDrop?: (e: React.DragEvent<HTMLLIElement>) => void;
 }
 
 export function SortableStepItem({
@@ -36,7 +36,7 @@ export function SortableStepItem({
   onDrop,
 }: SortableStepItemProps) {
   return (
-    <div
+    <li
       draggable={draggable}
       onDragStart={onDragStart}
       onDragOver={onDragOver}
@@ -45,13 +45,10 @@ export function SortableStepItem({
     >
       <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-3">
-          <div
-            className="flex items-center gap-1 text-slate-500"
-            aria-label="Reorder controls"
-          >
+          <div className="flex items-center gap-1 text-slate-500">
             <div
               className="cursor-grab text-slate-600 transition-colors hover:text-blue-400 active:cursor-grabbing"
-              aria-label="Drag to reorder step"
+              title="Drag to reorder step"
             >
               <GripVertical size={20} />
             </div>
@@ -81,6 +78,7 @@ export function SortableStepItem({
           </h4>
         </div>
         <button
+          type="button"
           className="rounded-lg border border-red-600/20 bg-red-600/10 px-3 py-1.5 text-xs font-bold text-red-400 transition-all hover:bg-red-600 hover:text-white"
           aria-label={`Remove step ${index + 1}`}
           onClick={onRemove}
@@ -89,6 +87,6 @@ export function SortableStepItem({
         </button>
       </div>
       <StepForm step={step} onChange={onChange} />
-    </div>
+    </li>
   );
 }

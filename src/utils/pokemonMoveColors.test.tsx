@@ -84,7 +84,7 @@ describe("pokemonMoveColors", () => {
 
     it("renders known moves with styled span", () => {
       const text = "Use Flamethrower on the enemy";
-      const { container } = render(<>{renderColoredText(text, {})}</>);
+      const { container } = render(renderColoredText(text, {}));
 
       const span = container.querySelector("span");
       expect(span).toBeTruthy();
@@ -99,7 +99,7 @@ describe("pokemonMoveColors", () => {
         Char: "short-gradient",
         Charizard: "custom-red-gradient",
       };
-      const { container } = render(<>{renderColoredText(text, mockMap)}</>);
+      const { container } = render(renderColoredText(text, mockMap));
 
       const span = container.querySelector("span");
       expect(span).toBeTruthy();
@@ -111,7 +111,7 @@ describe("pokemonMoveColors", () => {
     it("renders both moves and pokemon in the same text", () => {
       const text = "Charizard uses Earthquake";
       const mockMap = { Charizard: "custom-red" };
-      const { container } = render(<>{renderColoredText(text, mockMap)}</>);
+      const { container } = render(renderColoredText(text, mockMap));
 
       const spans = container.querySelectorAll("span");
       expect(spans.length).toBe(2);
@@ -121,7 +121,7 @@ describe("pokemonMoveColors", () => {
 
     it("is case insensitive for matching but preserves original casing in result", () => {
       const text = "flamethrower is strong";
-      const { container } = render(<>{renderColoredText(text, {})}</>);
+      const { container } = render(renderColoredText(text, {}));
       const span = container.querySelector("span");
       expect(span?.textContent).toBe("flamethrower");
     });
@@ -132,7 +132,7 @@ describe("pokemonMoveColors", () => {
         "Nidoran♀": "purple-gradient",
         "Nidoran♂": "blue-gradient",
       };
-      const { container } = render(<>{renderColoredText(text, mockMap)}</>);
+      const { container } = render(renderColoredText(text, mockMap));
       const spans = container.querySelectorAll("span");
       expect(spans.length).toBe(4);
       expect(spans[0]?.textContent).toBe("Nidoran♀");

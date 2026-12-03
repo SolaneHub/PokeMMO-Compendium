@@ -78,6 +78,7 @@ const StatCircle = ({
         className="h-full w-full drop-shadow-sm"
         viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
         {ivColors.map((color, idx) => {
           const startAngle = idx * sectorAngle;
@@ -91,7 +92,7 @@ const StatCircle = ({
           );
           return (
             <path
-              key={`${color}-${idx}`}
+              key={`${color}-${pathData}`}
               d={pathData}
               fill={color}
               stroke="rgba(0,0,0,0.2)"

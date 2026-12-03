@@ -53,6 +53,7 @@ const AddEnemyPokemonModal = ({
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {filteredPokemon.map((pokemon) => (
             <button
+              type="button"
               key={pokemon.id}
               onClick={() => {
                 onAdd(pokemon.name);
@@ -107,6 +108,7 @@ const AddEnemyPokemonModal = ({
         <div className="flex shrink-0 items-center justify-between border-b border-white/5 p-4 text-white">
           <h2 className="text-xl font-bold">Add Enemy Pokémon</h2>
           <button
+            type="button"
             onClick={onClose}
             className="text-slate-400 transition-colors hover:text-white"
           >

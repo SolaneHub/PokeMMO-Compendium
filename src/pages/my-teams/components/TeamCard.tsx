@@ -116,11 +116,14 @@ const TeamCard = ({
               )}
             </div>
           ))}
-          {Array.from({
-            length: Math.max(0, 6 - (team.members?.length || 0)),
-          }).map((_, idx) => (
+          {Array.from(
+            {
+              length: Math.max(0, 6 - (team.members?.length || 0)),
+            },
+            (_, i) => `slot-${(team.members?.length || 0) + i + 1}`
+          ).map((slotKey) => (
             <div
-              key={`empty-slot-${team.id}-${idx}`}
+              key={`empty-${team.id}-${slotKey}`}
               className="h-11 w-11 shrink-0 rounded-full border border-dashed border-white/10 bg-white/5 opacity-30"
             ></div>
           ))}

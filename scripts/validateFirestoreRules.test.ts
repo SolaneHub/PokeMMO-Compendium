@@ -44,7 +44,7 @@ describe("checkFirestoreRulesContent", () => {
   });
 
   it("rileva parentesi graffe sbilanciate", () => {
-    const invalidRules = realRules + "\n}";
+    const invalidRules = `${realRules}\n}`;
     const errors = checkFirestoreRulesContent(
       invalidRules,
       EXPECTED_COLLECTIONS

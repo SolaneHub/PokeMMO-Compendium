@@ -14,6 +14,7 @@ function ViewTeamBuildButton({
   return (
     <div className="flex animate-[fade-in_0.3s_ease-out] justify-center">
       <button
+        type="button"
         onClick={onOpen}
         style={{
           borderColor: accentColor,

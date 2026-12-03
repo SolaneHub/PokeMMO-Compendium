@@ -19,8 +19,12 @@ vi.mock("@/components/ui/ConfirmationModal", () => ({
     <div data-testid="confirmation-modal">
       <h1>{title}</h1>
       <p>{message}</p>
-      <button onClick={onConfirm}>Confirm Btn</button>
-      <button onClick={onCancel}>Cancel Btn</button>
+      <button type="button" onClick={onConfirm}>
+        Confirm Btn
+      </button>
+      <button type="button" onClick={onCancel}>
+        Cancel Btn
+      </button>
     </div>
   ),
 }));
@@ -42,6 +46,7 @@ describe("ConfirmationContext", () => {
       const confirm = useConfirm();
       return (
         <button
+          type="button"
           onClick={async () => {
             result = await confirm({
               title: "Are you sure?",
@@ -83,6 +88,7 @@ describe("ConfirmationContext", () => {
       const confirm = useConfirm();
       return (
         <button
+          type="button"
           onClick={async () => {
             result = await confirm({ title: "Sure?", message: "Cancel this?" });
           }}
@@ -119,6 +125,7 @@ describe("ConfirmationContext", () => {
       return (
         <div>
           <button
+            type="button"
             onClick={async () => {
               await confirm({ title: "Title 1", message: "Msg 1" });
             }}
@@ -126,6 +133,7 @@ describe("ConfirmationContext", () => {
             Open 1
           </button>
           <button
+            type="button"
             onClick={async () => {
               result2 = await confirm({ title: "Title 2", message: "Msg 2" });
             }}

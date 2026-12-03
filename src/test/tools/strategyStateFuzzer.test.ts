@@ -144,7 +144,7 @@ describe("Strategy State Machine Fuzzer", () => {
             const traverse = (stepList?: StrategyStep[]) => {
               if (!stepList) return;
               for (const s of stepList) {
-                if (s && s.id) ids.add(s.id);
+                if (s?.id) ids.add(s.id);
                 if (s?.variations) {
                   for (const v of s.variations) {
                     if (v?.steps) traverse(v.steps);

@@ -78,6 +78,7 @@ const TargetSection = ({
             >
               {filteredPokemon.map((p) => (
                 <button
+                  type="button"
                   key={p.name}
                   onClick={() => {
                     setSelectedPokemonName(p.name);

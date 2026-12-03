@@ -47,23 +47,27 @@ const MoveColoredText = ({ text }: MoveColoredTextProps) => {
 
   const parts = text.split(TOKEN_PATTERN);
 
+  const partCounts = new Map<string, number>();
+
   return (
     <span>
-      {parts.map((part, index) => {
+      {parts.map((part) => {
+        const occurrence = (partCounts.get(part) ?? 0) + 1;
+        partCounts.set(part, occurrence);
+        const key = `${part.substring(0, 10)}-${occurrence}`;
+
         if (TOKEN_MAP[part]) {
           const { component: Icon, color } = TOKEN_MAP[part];
           return (
             <Icon
-              key={`${part}-${index}`}
+              key={key}
               size={16}
               className={`mx-1 mb-0.5 inline-block ${color}`}
             />
           );
         } else if (part) {
           return (
-            <span key={`${part.substring(0, 10)}-${index}`}>
-              {renderColoredText(part, pokemonColorMap)}
-            </span>
+            <span key={key}>{renderColoredText(part, pokemonColorMap)}</span>
           );
         }
         return null;

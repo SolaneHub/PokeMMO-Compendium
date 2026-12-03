@@ -14,7 +14,9 @@ vi.mock("@/components/Sidebar", () => ({
     setIsOpen: (v: boolean) => void;
   }) => (
     <div data-testid="sidebar" className={isOpen ? "open" : "closed"}>
-      <button onClick={() => setIsOpen(false)}>Close</button>
+      <button type="button" onClick={() => setIsOpen(false)}>
+        Close
+      </button>
     </div>
   ),
 }));

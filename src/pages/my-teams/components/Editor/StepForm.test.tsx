@@ -16,10 +16,15 @@ vi.mock("./VariationForm", () => ({
   }) => (
     <div data-testid="variation-form">
       <span>{variation.name}</span>
-      <button onClick={() => onChange({ ...variation, name: "Updated" })}>
+      <button
+        type="button"
+        onClick={() => onChange({ ...variation, name: "Updated" })}
+      >
         Change Var
       </button>
-      <button onClick={onRemove}>Remove Var</button>
+      <button type="button" onClick={onRemove}>
+        Remove Var
+      </button>
     </div>
   ),
 }));

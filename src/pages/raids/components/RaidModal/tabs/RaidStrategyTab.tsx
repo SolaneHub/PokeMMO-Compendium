@@ -41,6 +41,7 @@ const RaidStrategyTab = ({
             {currentRaid.teamStrategies.map(
               (strategy: RaidStrategy, idx: number) => (
                 <button
+                  type="button"
                   key={strategy.id || idx}
                   className={`cursor-pointer rounded-md border border-white/5 bg-[#0f1014] p-2 text-sm font-semibold transition-all hover:bg-white/10 ${
                     selectedStrategyIndex === idx
@@ -71,6 +72,7 @@ const RaidStrategyTab = ({
             <div className="mb-3 flex flex-wrap gap-2">
               {roleOptions.map((roleKey) => (
                 <button
+                  type="button"
                   key={roleKey}
                   className={`min-w-20 flex-1 cursor-pointer rounded-md border border-white/5 bg-[#0f1014] px-1.5 py-2.5 text-sm font-semibold transition-all hover:bg-white/10 ${
                     effectiveSelectedRole === roleKey
@@ -88,6 +90,7 @@ const RaidStrategyTab = ({
               <>
                 <div className="flex items-center justify-between rounded-t-lg border border-b-0 border-white/5 bg-white/5 p-2">
                   <button
+                    type="button"
                     className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#0f1014] transition-all hover:border-blue-500 hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-white/10 disabled:hover:bg-[#0f1014]"
                     disabled={selectedTurnIndex === 0}
                     aria-label="Previous turn"
@@ -116,6 +119,7 @@ const RaidStrategyTab = ({
                     </span>
                   </div>
                   <button
+                    type="button"
                     className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#0f1014] transition-all hover:border-blue-500 hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-white/10 disabled:hover:bg-[#0f1014]"
                     disabled={
                       selectedTurnIndex >= movesForSelectedRole.length - 1
@@ -136,29 +140,37 @@ const RaidStrategyTab = ({
                   </button>
                 </div>
                 <ul className="mt-0 flex list-none flex-col gap-1 rounded-b-lg border border-white/5 bg-[#0f1014] p-2.5">
-                  {movesForSelectedRole.map((item, idx) => (
-                    <li key={`${item}-${idx}`}>
-                      <button
-                        className={`relative flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-left text-sm transition-colors ${
-                          idx === selectedTurnIndex
-                            ? "border border-blue-500/30 bg-blue-600/10"
-                            : "hover:bg-white/5"
-                        } `}
-                        onClick={() => setSelectedTurnIndex(idx)}
-                      >
-                        <span
-                          className={`mr-3 min-w-6.25 font-mono text-[10px] ${
-                            idx === selectedTurnIndex
-                              ? "font-bold text-blue-400"
-                              : "text-slate-500"
-                          }`}
-                        >
-                          T{idx + 1}:
-                        </span>
-                        <span className="flex-1">{item}</span>
-                      </button>
-                    </li>
-                  ))}
+                  {(() => {
+                    const moveCounts = new Map<string, number>();
+                    return movesForSelectedRole.map((item, idx) => {
+                      const count = (moveCounts.get(item) ?? 0) + 1;
+                      moveCounts.set(item, count);
+                      return (
+                        <li key={`${item}-${count}`}>
+                          <button
+                            type="button"
+                            className={`relative flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-left text-sm transition-colors ${
+                              idx === selectedTurnIndex
+                                ? "border border-blue-500/30 bg-blue-600/10"
+                                : "hover:bg-white/5"
+                            } `}
+                            onClick={() => setSelectedTurnIndex(idx)}
+                          >
+                            <span
+                              className={`mr-3 min-w-6.25 font-mono text-[10px] ${
+                                idx === selectedTurnIndex
+                                  ? "font-bold text-blue-400"
+                                  : "text-slate-500"
+                              }`}
+                            >
+                              T{idx + 1}:
+                            </span>
+                            <span className="flex-1">{item}</span>
+                          </button>
+                        </li>
+                      );
+                    });
+                  })()}
                 </ul>
               </>
             )}

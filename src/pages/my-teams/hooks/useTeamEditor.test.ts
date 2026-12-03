@@ -167,7 +167,7 @@ describe("useTeamEditor", () => {
       });
 
       const steps = result.current.team?.strategies?.["Pikachu"]?.["Gengar"];
-      if (!steps || !steps[0]) throw new Error("Steps not found");
+      if (!steps?.[0]) throw new Error("Steps not found");
       expect(steps[0].id).toBeDefined();
       expect(typeof steps[0].id).toBe("string");
     });

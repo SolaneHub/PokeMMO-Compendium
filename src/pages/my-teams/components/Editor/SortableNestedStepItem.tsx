@@ -16,9 +16,9 @@ interface SortableNestedStepItemProps {
   readonly isFirst?: boolean;
   readonly isLast?: boolean;
   readonly draggable?: boolean;
-  readonly onDragStart?: (e: React.DragEvent<HTMLDivElement>) => void;
-  readonly onDragOver?: (e: React.DragEvent<HTMLDivElement>) => void;
-  readonly onDrop?: (e: React.DragEvent<HTMLDivElement>) => void;
+  readonly onDragStart?: (e: React.DragEvent<HTMLLIElement>) => void;
+  readonly onDragOver?: (e: React.DragEvent<HTMLLIElement>) => void;
+  readonly onDrop?: (e: React.DragEvent<HTMLLIElement>) => void;
 }
 
 export function SortableNestedStepItem({
@@ -36,7 +36,7 @@ export function SortableNestedStepItem({
   onDrop,
 }: SortableNestedStepItemProps) {
   return (
-    <div
+    <li
       draggable={draggable}
       onDragStart={onDragStart}
       onDragOver={onDragOver}
@@ -45,13 +45,10 @@ export function SortableNestedStepItem({
     >
       <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-3">
-          <div
-            className="flex items-center gap-1 text-slate-500"
-            aria-label="Reorder controls"
-          >
+          <div className="flex items-center gap-1 text-slate-500">
             <div
               className="cursor-grab text-slate-600 transition-colors hover:text-purple-400 active:cursor-grabbing"
-              aria-label={`Drag to reorder nested step ${index + 1}`}
+              title={`Drag to reorder nested step ${index + 1}`}
             >
               <GripVertical size={20} />
             </div>
@@ -89,6 +86,6 @@ export function SortableNestedStepItem({
         </button>
       </div>
       <StepForm step={step} onChange={onChange} />
-    </div>
+    </li>
   );
 }

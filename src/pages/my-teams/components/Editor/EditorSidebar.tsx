@@ -60,6 +60,7 @@ const SidebarSection = ({
   return (
     <div className="mb-2">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase hover:bg-white/5"
       >
@@ -308,6 +309,7 @@ const EditorSidebar = ({
                           <div className="ml-4 border-l border-white/5 pl-2">
                             {/* Button to Add Enemy */}
                             <button
+                              type="button"
                               onClick={() => onAddEnemy(member)}
                               className="mb-1 flex w-full items-center gap-2 rounded px-2 py-1 text-xs text-slate-500 hover:bg-white/5 hover:text-blue-400"
                             >

@@ -19,6 +19,7 @@ const TeamHeader = ({
     <div className="animate-fade-in sticky top-4 z-40 mb-6 flex items-center justify-between rounded-xl border border-white/5 bg-[#0f1014] p-4 text-white shadow-2xl backdrop-blur-md">
       <div className="flex items-center gap-4">
         <button
+          type="button"
           onClick={() => navigate("/my-teams")}
           className="rounded-full p-2 transition hover:bg-white/10"
           aria-label="Go back to my teams"
@@ -35,6 +36,7 @@ const TeamHeader = ({
         </div>
       </div>
       <button
+        type="button"
         onClick={onSave}
         disabled={saving}
         className="flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2 text-sm font-bold shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-500 active:scale-95 disabled:opacity-50"

@@ -26,6 +26,7 @@ const Tabs = <T extends string>({
 
         return (
           <button
+            type="button"
             key={id}
             className={`relative min-w-[80px] flex-1 py-3.5 text-sm font-semibold tracking-wide whitespace-nowrap transition-colors ${
               activeTab === id

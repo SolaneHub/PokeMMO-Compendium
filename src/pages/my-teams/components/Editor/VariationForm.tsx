@@ -54,24 +54,18 @@ const VariationForm = ({
     }
   };
 
-  const handleDragStart = (
-    index: number,
-    e: React.DragEvent<HTMLDivElement>
-  ) => {
+  const handleDragStart = (index: number, e: React.DragEvent<HTMLElement>) => {
     setDraggedIndex(index);
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/plain", `${index}`);
   };
 
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDragOver = (e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
   };
 
-  const handleDrop = (
-    targetIndex: number,
-    e: React.DragEvent<HTMLDivElement>
-  ) => {
+  const handleDrop = (targetIndex: number, e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
     if (draggedIndex === null || draggedIndex === targetIndex) return;
 
@@ -102,6 +96,7 @@ const VariationForm = ({
           Variation Logic
         </h4>
         <button
+          type="button"
           onClick={onRemove}
           className="text-slate-500 transition-colors hover:text-red-400"
         >

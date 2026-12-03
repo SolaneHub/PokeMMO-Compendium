@@ -60,13 +60,13 @@ const BallSelector = ({ selectedBall, onSelect }: BallSelectorProps) => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-[#15161a] py-2 pr-3 pl-9 text-sm text-white focus:border-blue-500 focus:outline-none"
-              autoFocus
             />
           </div>
         </div>
         <div className="scrollbar-thin scrollbar-thumb-slate-700 max-h-60 overflow-y-auto p-1 text-white">
           {filteredBalls.map((ball) => (
             <button
+              type="button"
               key={ball.name}
               onClick={() => {
                 onSelect(ball.name);

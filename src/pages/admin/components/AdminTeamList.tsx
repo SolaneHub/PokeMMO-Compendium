@@ -151,6 +151,7 @@ const AdminTeamList = ({ status }: AdminTeamListProps) => {
         <h3 className="mb-2 text-lg font-bold">Error loading teams</h3>
         <p className="text-sm opacity-80">{error.message}</p>
         <button
+          type="button"
           onClick={() => setRetryTrigger((prev) => prev + 1)}
           className="mt-4 rounded bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700"
         >

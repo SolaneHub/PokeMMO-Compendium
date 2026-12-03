@@ -66,6 +66,7 @@ const StrategyModal = ({
             {currentPokemonObject.name}
           </h2>
           <button
+            type="button"
             onClick={onClose}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-black/10 text-xl leading-none font-bold text-slate-900 transition-colors hover:bg-black/20"
             aria-label="Close modal"
@@ -79,6 +80,7 @@ const StrategyModal = ({
           <div className="flex flex-col gap-4">
             {strategyHistory.length > 0 && (
               <button
+                type="button"
                 className="group mb-2 flex items-center gap-2 self-start rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium transition-all hover:bg-white/10"
                 onClick={onBack}
               >
@@ -92,10 +94,13 @@ const StrategyModal = ({
                 No strategy available for this Pokémon.
               </p>
             ) : (
-              currentStrategyView.map((item, index) => {
+              currentStrategyView.map((item) => {
                 return (
                   <div
-                    key={`step-${index}-${item.type}`}
+                    key={
+                      item.id ??
+                      `${item.type}-${item.player ?? ""}-${item.warning ?? ""}`
+                    }
                     className="flex animate-[fade-in_0.3s_ease-out] flex-col"
                   >
                     {(item.type === "main" || item.type === "step") && (
@@ -119,9 +124,10 @@ const StrategyModal = ({
 
                     {item.variations && (
                       <div className="my-2 flex flex-col gap-2.5 border-l-2 border-white/5 pl-4">
-                        {item.variations.map((v, vi) => (
+                        {item.variations.map((v) => (
                           <button
-                            key={`variation-${vi}-${v.name}`}
+                            type="button"
+                            key={`${v.name}-${v.type}`}
                             className="group w-full rounded-xl border border-white/5 bg-[#25272e] p-3 text-left transition-all hover:border-blue-500/50 hover:bg-[#2d3038] hover:text-blue-200"
                             onClick={() => onStepClick(v)}
                           >

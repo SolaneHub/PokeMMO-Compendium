@@ -114,6 +114,7 @@ const PokemonSummary = ({
             {pokemon.name}
           </h2>
           <button
+            type="button"
             onClick={onClose}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-black/10 text-xl leading-none font-bold text-slate-900 transition-colors hover:bg-black/20"
             aria-label="Close summary"

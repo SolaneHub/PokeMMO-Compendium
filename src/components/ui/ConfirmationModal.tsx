@@ -47,6 +47,7 @@ const ConfirmationModal = ({
             {title}
           </h2>
           <button
+            type="button"
             onClick={onCancel}
             className="transition-colors hover:text-slate-300"
           >
@@ -60,12 +61,14 @@ const ConfirmationModal = ({
         {/* Modal Footer */}
         <div className="flex justify-end gap-3 border-t border-white/5 p-4">
           <button
+            type="button"
             onClick={onCancel}
             className="rounded-lg bg-white/5 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10"
           >
             {cancelText}
           </button>
           <button
+            type="button"
             onClick={onConfirm}
             className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-700"
           >

@@ -107,7 +107,7 @@ function getColorData(
     .join("|");
 
   const pattern = new RegExp(
-    String.raw`(?<![a-zA-Z0-9♀♂])(${escapedNames})(?![a-zA-Z0-9♀♂])`,
+    `(?<![a-zA-Z0-9♀♂])(${escapedNames})(?![a-zA-Z0-9♀♂])`,
     "gi"
   );
 
@@ -197,9 +197,15 @@ export const renderColoredText = (
   const parts = text.split(pattern);
   if (parts.length <= 1) return text;
 
+  const partCounts = new Map<string, number>();
+
   return (
     <>
       {parts.map((part, i) => {
+        const occurrence = (partCounts.get(part) ?? 0) + 1;
+        partCounts.set(part, occurrence);
+        const key = `${part}-${occurrence}`;
+
         // If it's a match (even indices are non-matches, odd indices are matches because of the capturing group in split)
         // Actually, split with capturing group returns [non-match, match, non-match, match, ...]
         if (i % 2 === 1) {
@@ -221,13 +227,13 @@ export const renderColoredText = (
                 };
 
             return (
-              <span key={`${part}-${i}`} style={style}>
+              <span key={key} style={style}>
                 {part}
               </span>
             );
           }
         }
-        return <React.Fragment key={`${part}-${i}`}>{part}</React.Fragment>;
+        return <React.Fragment key={key}>{part}</React.Fragment>;
       })}
     </>
   );

@@ -15,12 +15,14 @@ vi.mock("@/components/ui/Slider", () => ({
     onChange: (v: number) => void;
   }) => (
     <div data-testid="slider">
-      <label>{label}</label>
-      <input
-        type="range"
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
+      <label>
+        {label}
+        <input
+          type="range"
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+        />
+      </label>
     </div>
   ),
 }));

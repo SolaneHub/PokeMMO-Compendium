@@ -71,6 +71,7 @@ function RaidsPage() {
           const isSelected = selectedStar === star;
           return (
             <button
+              type="button"
               key={star}
               onClick={() => handleStarClick(star)}
               style={{

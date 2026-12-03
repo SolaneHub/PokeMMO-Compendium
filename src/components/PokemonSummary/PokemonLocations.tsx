@@ -244,7 +244,7 @@ const PokemonLocations = ({ locations }: PokemonLocationsProps) => {
               </div>
 
               {/* Rows */}
-              {filteredLocations.map((loc, i) => {
+              {filteredLocations.map((loc) => {
                 const seasonList = (loc.season || "Any")
                   .split(",")
                   .map((s) => s.trim())
@@ -252,7 +252,7 @@ const PokemonLocations = ({ locations }: PokemonLocationsProps) => {
 
                 return (
                   <div
-                    key={`${loc.region}-${loc.location}-${loc.type}-${loc.season}-${i}`}
+                    key={`${loc.region}-${loc.location}-${loc.type}-${loc.season}-${loc.rarityMorning ?? ""}`}
                     className={`grid ${gridTemplate} items-center border-b border-white/5 p-2 transition-colors last:border-b-0 hover:bg-white/10`}
                   >
                     <div className="flex flex-col items-center gap-0.5">
