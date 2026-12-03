@@ -6,6 +6,7 @@ import {
   getDocs,
   query,
   setDoc,
+  writeBatch,
 } from "firebase/firestore/lite";
 
 import { db } from "@/firebase/config";
@@ -150,21 +151,24 @@ export async function getPokemonById(
   return null;
 }
 
-/**
- * Updates the Pokedex summary metadata.
- */
-export async function updatePokedexSummary(pokemonList: Pokemon[]) {
-  const summary = pokemonList.map(toPokedexSummaryEntry);
-
-  const summaryRef = doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID);
+function buildPokedexSummaryPayload(pokemonList: Pokemon[]) {
   const payload = {
-    pokemonList: summary,
+    pokemonList: pokemonList.map(toPokedexSummaryEntry),
     lastUpdated: new Date().toISOString(),
   };
   assertFirestoreDocSizeBudget(
     payload,
     `${POKEDEX_COLLECTION}/${POKEDEX_SUMMARY_DOC_ID}`
   );
+  return payload;
+}
+
+/**
+ * Updates the Pokedex summary metadata.
+ */
+export async function updatePokedexSummary(pokemonList: Pokemon[]) {
+  const summaryRef = doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID);
+  const payload = buildPokedexSummaryPayload(pokemonList);
   await setDoc(summaryRef, payload);
 }
 
@@ -183,6 +187,7 @@ export async function replaceAllPokedex(
   const validatedPokedex = pokedexArray.map((pokemon) =>
     PokemonSchema.parse(pokemon)
   );
+  const summaryPayload = buildPokedexSummaryPayload(validatedPokedex);
 
   const newDocIds = new Set(validatedPokedex.map((p) => getPokemonDocId(p.id)));
   const existingSnapshot = await getDocs(collection(db, POKEDEX_COLLECTION));
@@ -205,17 +210,22 @@ export async function replaceAllPokedex(
   const chunkSize = 100;
   for (let i = 0; i < validatedPokedex.length; i += chunkSize) {
     const chunk = validatedPokedex.slice(i, i + chunkSize);
-    await commitBatchInChunks(chunk, chunkSize, (batch, pokemon) => {
+    const batch = writeBatch(db);
+    for (const pokemon of chunk) {
       const docId = getPokemonDocId(pokemon.id);
       const docRef = doc(db, POKEDEX_COLLECTION, docId);
       const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
       batch.set(docRef, cleanPokemon);
-    });
+    }
+    await batch.commit();
     completed += chunk.length;
     onProgress?.(completed, totalSteps);
   }
 
-  await updatePokedexSummary(validatedPokedex);
+  await setDoc(
+    doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID),
+    summaryPayload
+  );
   completed += 1;
   onProgress?.(completed, totalSteps);
 
@@ -237,13 +247,24 @@ export async function savePokedexEntry(
   const docId = getPokemonDocId(validated.id);
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
   const { _isFullData: _, ...cleanPokemon } = structuredClone(validated);
+
+  const summaryPayload = currentPokedex
+    ? buildPokedexSummaryPayload(
+        currentPokedex.some((p) => p.id === validated.id)
+          ? currentPokedex.map((p) =>
+              p.id === validated.id ? cleanPokemon : p
+            )
+          : [...currentPokedex, cleanPokemon]
+      )
+    : null;
+
   await setDoc(docRef, cleanPokemon);
 
-  if (currentPokedex) {
-    const updated = currentPokedex.some((p) => p.id === validated.id)
-      ? currentPokedex.map((p) => (p.id === validated.id ? cleanPokemon : p))
-      : [...currentPokedex, cleanPokemon];
-    await updatePokedexSummary(updated);
+  if (summaryPayload) {
+    await setDoc(
+      doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID),
+      summaryPayload
+    );
   }
 }
 
@@ -256,12 +277,22 @@ export async function deletePokedexEntry(
 ) {
   const docId = getPokemonDocId(id);
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
+
+  const summaryPayload = currentPokedex
+    ? buildPokedexSummaryPayload(
+        currentPokedex.filter(
+          (p) =>
+            p.id !== (typeof id === "number" ? id : Number.parseInt(id, 10))
+        )
+      )
+    : null;
+
   await deleteDoc(docRef);
 
-  if (currentPokedex) {
-    const numericId = typeof id === "number" ? id : Number.parseInt(id, 10);
-    await updatePokedexSummary(
-      currentPokedex.filter((p) => p.id !== numericId)
+  if (summaryPayload) {
+    await setDoc(
+      doc(db, POKEDEX_COLLECTION, POKEDEX_SUMMARY_DOC_ID),
+      summaryPayload
     );
   }
 }

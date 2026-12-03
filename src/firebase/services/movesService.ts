@@ -77,12 +77,8 @@ export async function getMoves(): Promise<Move[]> {
   return moves;
 }
 
-/**
- * Updates the Moves '_summary' metadata document.
- */
-export async function updateMovesSummary(movesList: Move[]) {
+function buildMovesSummaryPayload(movesList: Move[]) {
   const sorted = [...movesList].sort((a, b) => a.name.localeCompare(b.name));
-  const summaryRef = doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID);
   const payload = {
     moves: sorted,
     lastUpdated: new Date().toISOString(),
@@ -91,6 +87,15 @@ export async function updateMovesSummary(movesList: Move[]) {
     payload,
     `${MOVES_COLLECTION}/${MOVES_SUMMARY_DOC_ID}`
   );
+  return payload;
+}
+
+/**
+ * Updates the Moves '_summary' metadata document.
+ */
+export async function updateMovesSummary(movesList: Move[]) {
+  const summaryRef = doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID);
+  const payload = buildMovesSummaryPayload(movesList);
   await setDoc(summaryRef, payload);
 }
 
@@ -106,13 +111,22 @@ export async function saveMove(move: Move, currentMoves?: Move[]) {
   const docId = getMoveDocId(validated.id);
   const docRef = doc(db, MOVES_COLLECTION, docId);
   const cleanMove = structuredClone(validated);
+
+  const summaryPayload = currentMoves
+    ? buildMovesSummaryPayload(
+        currentMoves.some((m) => m.id === validated.id)
+          ? currentMoves.map((m) => (m.id === validated.id ? cleanMove : m))
+          : [...currentMoves, cleanMove]
+      )
+    : null;
+
   await setDoc(docRef, cleanMove);
 
-  if (currentMoves) {
-    const updated = currentMoves.some((m) => m.id === validated.id)
-      ? currentMoves.map((m) => (m.id === validated.id ? cleanMove : m))
-      : [...currentMoves, cleanMove];
-    await updateMovesSummary(updated);
+  if (summaryPayload) {
+    await setDoc(
+      doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID),
+      summaryPayload
+    );
   }
 }
 
@@ -122,11 +136,23 @@ export async function saveMove(move: Move, currentMoves?: Move[]) {
 export async function deleteMove(id: number | string, currentMoves?: Move[]) {
   const docId = getMoveDocId(id);
   const docRef = doc(db, MOVES_COLLECTION, docId);
+
+  const summaryPayload = currentMoves
+    ? buildMovesSummaryPayload(
+        currentMoves.filter(
+          (m) =>
+            m.id !== (typeof id === "number" ? id : Number.parseInt(id, 10))
+        )
+      )
+    : null;
+
   await deleteDoc(docRef);
 
-  if (currentMoves) {
-    const numericId = typeof id === "number" ? id : Number.parseInt(id, 10);
-    await updateMovesSummary(currentMoves.filter((m) => m.id !== numericId));
+  if (summaryPayload) {
+    await setDoc(
+      doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID),
+      summaryPayload
+    );
   }
 }
 
@@ -143,6 +169,7 @@ export async function replaceAllMoves(
   }
 
   const validatedMoves = movesList.map((move) => MoveSchema.parse(move));
+  const summaryPayload = buildMovesSummaryPayload(validatedMoves);
 
   const newDocIds = new Set(validatedMoves.map((m) => getMoveDocId(m.id)));
   const existingSnapshot = await getDocs(collection(db, MOVES_COLLECTION));
@@ -169,7 +196,7 @@ export async function replaceAllMoves(
   completed += validatedMoves.length;
   onProgress?.(completed, totalSteps);
 
-  await updateMovesSummary(validatedMoves);
+  await setDoc(doc(db, MOVES_COLLECTION, MOVES_SUMMARY_DOC_ID), summaryPayload);
   completed += 1;
   onProgress?.(completed, totalSteps);
 

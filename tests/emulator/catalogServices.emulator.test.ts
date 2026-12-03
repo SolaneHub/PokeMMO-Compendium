@@ -326,4 +326,27 @@ describe("pokedexService & movesService with Firestore Lite & Auth Emulator", ()
     const moves = await getMoves();
     expect(moves.map((m) => m.name)).toEqual(["Tackle"]);
   });
+
+  it("fails before writing or deleting individual docs when _summary exceeds byte budget", async () => {
+    await signInAsAdmin();
+
+    const existingPokemon = buildPokemon(1, "Bulbasaur");
+    await savePokedexEntry(existingPokemon);
+
+    const oversizedPokemon = buildPokemon(2, "A".repeat(900_000));
+
+    await expect(replaceAllPokedex([oversizedPokemon])).rejects.toThrow(
+      "exceeds size budget"
+    );
+
+    // Individual document must not be written and existing doc must not be deleted
+    expect(await getPokemonById(2)).toBeNull();
+    expect((await getPokemonById(1))?.name).toBe("Bulbasaur");
+
+    await expect(
+      savePokedexEntry(oversizedPokemon, [existingPokemon])
+    ).rejects.toThrow("exceeds size budget");
+
+    expect(await getPokemonById(2)).toBeNull();
+  });
 });
