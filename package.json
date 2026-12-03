@@ -26,7 +26,7 @@
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run build && pnpm run test:e2e",
+    "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run test:emulator && pnpm run build && pnpm run test:e2e",
     "build": "pnpm run type-check && vite build",
     "validate:data": "tsx --tsconfig ./tsconfig.app.json scripts/validateGameData.ts",
     "validate:rules": "tsx --tsconfig ./tsconfig.app.json scripts/validateFirestoreRules.ts"

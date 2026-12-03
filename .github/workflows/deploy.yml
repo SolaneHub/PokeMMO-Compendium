@@ -27,11 +27,23 @@ jobs:
           node-version: 22.22.2
           cache: "pnpm"
 
+      - name: Setup Java ☕
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
       - name: Install Dependencies 🔧
         run: pnpm install --frozen-lockfile
 
       - name: Validate 🔍
         run: pnpm run validate
+
+      - name: Integration Tests 🧪
+        run: pnpm run test:integration
+
+      - name: Emulator Tests 🔥
+        run: pnpm run test:emulator
 
       - name: Build 🏗️
         run: pnpm run build
@@ -43,6 +55,12 @@ jobs:
           VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+
+      - name: Install Playwright Chromium 🎭
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run E2E Tests 🧪
+        run: pnpm run test:e2e
 
       - name: Upload Build Artifact 📦
         uses: actions/upload-artifact@v4
@@ -76,3 +94,15 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POKEMMO_COMPENDIUM }}
           projectId: pokemmo-compendium
           channelId: live
+
+      - name: Deploy Firestore Rules & Indexes 🔥
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POKEMMO_COMPENDIUM }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-sa.json
+        run: |
+          printf '%s' "$FIREBASE_SA_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          npx -y firebase-tools@latest deploy --only firestore --project pokemmo-compendium --non-interactive
+
+      - name: Cleanup Firebase Service Account 🧹
+        if: always()
+        run: rm -f "${{ runner.temp }}/firebase-sa.json"
