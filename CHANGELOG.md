@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-03
+
+### Added
+
+- Firestore `_summary` UTF-8 byte budget guard (`assertFirestoreDocSizeBudget`, 850 KB limit) and `scripts/checkBundleBudget.ts` gate in CI/deploy/pre-release.
+- Idempotent `scripts/migrations/migrateLegacyMoves.ts` script (`--dry-run` / `--execute`) for legacy `move1..move4` cleanup.
+- Playwright E2E coverage for Admin flows (`tests/e2e/admin.spec.ts`) on desktop and mobile Chromium.
+
+### Changed
+
+- Normalized legacy `move1..move4` at the `TeamMemberSchema` Zod boundary and removed UI-layer fallback logic.
+- Pruned brittle presentational component unit tests and enforced `src/pages/*/components/*.test.tsx` and `_summary` budget invariants in `tests/ci/architectureInvariants.test.ts`.
+- Decomposed monolithic editor components in `my-teams/` and `admin/` and aligned `ARCHITECTURE.md` and `docs/COMMANDS.md`.
+
+### Fixed
+
+- Memoized derived maps/lists in `useRaidsData` and fixed stale-fetch tab race condition in `AdminTeamList`.
+
 ## [0.2.5] - 2026-12-03
 
 ### Changed
