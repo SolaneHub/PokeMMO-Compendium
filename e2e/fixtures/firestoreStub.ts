@@ -352,6 +352,13 @@ export function assertNoRuntimeErrors(page: Page): void {
 const FIRESTORE_DOC_PREFIX =
   "projects/pokemmo-compendium/databases/(default)/documents";
 
+function getDocPrefixFromUrl(url: string): string {
+  const match = /\/v1\/(projects\/[^/]+\/databases\/[^/]+\/documents)/.exec(
+    url
+  );
+  return match?.[1] ?? FIRESTORE_DOC_PREFIX;
+}
+
 function matchesAnyCollection(
   pathOrUrl: string,
   collections: string[]
@@ -378,7 +385,12 @@ export async function setupNetworkStubs(
   });
   page.on("console", (msg) => {
     if (msg.type() === "error") {
-      consoleErrors.push(`console.error: ${msg.text()}`);
+      const loc = msg.location().url;
+      consoleErrors.push(
+        loc
+          ? `console.error: ${msg.text()} (${loc})`
+          : `console.error: ${msg.text()}`
+      );
     }
   });
 
@@ -472,13 +484,14 @@ export async function setupNetworkStubs(
       }
 
       const readTime = "2026-01-01T00:00:00Z";
+      const docPrefix = getDocPrefixFromUrl(url);
       let queryResults: Record<string, unknown>[] = [];
 
       if (collectionId === "elite_four_teams") {
         queryResults = [
           {
             document: toFirestoreDoc(
-              `${FIRESTORE_DOC_PREFIX}/users/stub-user-1/elite_four_teams/team-kanto-1`,
+              `${docPrefix}/users/stub-user-1/elite_four_teams/team-kanto-1`,
               MOCK_ELITE_FOUR_TEAM
             ),
             readTime,
@@ -488,7 +501,7 @@ export async function setupNetworkStubs(
         queryResults = [
           {
             document: toFirestoreDoc(
-              `${FIRESTORE_DOC_PREFIX}/boss_fights/cynthia-sinnoh`,
+              `${docPrefix}/boss_fights/cynthia-sinnoh`,
               MOCK_BOSS_FIGHT
             ),
             readTime,
@@ -498,7 +511,7 @@ export async function setupNetworkStubs(
         queryResults = [
           {
             document: toFirestoreDoc(
-              `${FIRESTORE_DOC_PREFIX}/raids/pikachu-raid`,
+              `${docPrefix}/raids/pikachu-raid`,
               MOCK_RAID
             ),
             readTime,
@@ -508,7 +521,7 @@ export async function setupNetworkStubs(
         queryResults = [
           {
             document: toFirestoreDoc(
-              `${FIRESTORE_DOC_PREFIX}/pickup/kanto`,
+              `${docPrefix}/pickup/kanto`,
               MOCK_PICKUP_REGION
             ),
             readTime,
@@ -517,7 +530,7 @@ export async function setupNetworkStubs(
       } else if (collectionId === "pokedex") {
         queryResults = MOCK_POKEMON.map((p) => ({
           document: toFirestoreDoc(
-            `${FIRESTORE_DOC_PREFIX}/pokedex/${String(p.id).padStart(3, "0")}`,
+            `${docPrefix}/pokedex/${String(p.id).padStart(3, "0")}`,
             p as unknown as Record<string, unknown>
           ),
           readTime,
@@ -576,13 +589,37 @@ export async function setupNetworkStubs(
     });
   });
 
-  await page.route("https://raw.githubusercontent.com/**", async (route) => {
+  await page.route(
+    "**/{firebaseinstallations,www}.googleapis.com/**",
+    async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({}),
+      });
+    }
+  );
+
+  const fulfillPlaceholderSvg = async (
+    route: Parameters<Parameters<Page["route"]>[1]>[0]
+  ) => {
     await route.fulfill({
       status: 200,
       contentType: "image/svg+xml",
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
     });
-  });
+  };
+
+  await page.route(
+    "https://raw.githubusercontent.com/**",
+    fulfillPlaceholderSvg
+  );
+  await page.route(
+    "https://archives.bulbagarden.net/**",
+    fulfillPlaceholderSvg
+  );
+  await page.route("https://img.pokemondb.net/**", fulfillPlaceholderSvg);
+  await page.route("https://placehold.co/**", fulfillPlaceholderSvg);
 }
 
 export async function assertNoHorizontalOverflow(page: Page): Promise<void> {
