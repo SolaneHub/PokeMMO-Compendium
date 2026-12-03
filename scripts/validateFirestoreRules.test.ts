@@ -56,9 +56,7 @@ describe("checkFirestoreRulesContent", () => {
       invalidRules,
       EXPECTED_COLLECTIONS
     );
-    expect(errors).toContain(
-      "Manca la dichiarazione: service cloud.firestore"
-    );
+    expect(errors).toContain("Manca la dichiarazione: service cloud.firestore");
   });
 
   it("rileva parentesi graffe sbilanciate", () => {
@@ -107,7 +105,9 @@ describe("checkFirestoreRulesContent", () => {
     );
     expect(
       errors.some((err) =>
-        err.includes("non protetta in scrittura con 'allow write: if isAdmin();'")
+        err.includes(
+          "non protetta in scrittura con 'allow write: if isAdmin();'"
+        )
       )
     ).toBe(true);
   });

@@ -232,7 +232,9 @@ if (process.argv[1]?.endsWith("validateFirestoreRules.ts")) {
   console.log("========================================");
 
   if (errors.length > 0) {
-    console.error(`❌ Trovati ${errors.length} errori nelle regole/indici Firestore:`);
+    console.error(
+      `❌ Trovati ${errors.length} errori nelle regole/indici Firestore:`
+    );
     for (const err of errors) {
       console.error(`  - ${err}`);
     }
