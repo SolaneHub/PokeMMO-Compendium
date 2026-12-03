@@ -155,7 +155,7 @@ _Advanced editor for building and refining user teams._
 
 ### Prerequisites
 
-- **Node.js** (>=22.22.2)
+- **Node.js** (>=24.12.0)
 - **pnpm** (>=10.33.0)
 
 ### Installation
