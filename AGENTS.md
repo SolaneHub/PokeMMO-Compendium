@@ -27,6 +27,7 @@
 - **`src/constants/`**: Application constants.
 - **`src/firebase/`**: Firebase configuration and domain-specific services.
 - **`src/firebase/services/`**: Split services for Firestore operations (Teams, Pokedex, Moves, etc.).
+- **`tests/`**: System test suites and harnesses separated from `src/` (`tests/harness/`, `tests/integration/`, `tests/emulator/`, `tests/e2e/`, `tests/fuzz/`, `tests/ci/`).
 
 ## Key Files
 
@@ -71,15 +72,16 @@
   pnpm pre-release
   ```
 
-  - `pnpm test:fast`: Fast algorithmic domain tests on pure Node (`vitest.config.domain.ts`).
-  - `pnpm test:integration`: Integration tests (`src/test/integration`).
+  - `pnpm test:fast`: Fast algorithmic domain & CI invariant tests on pure Node (`vitest.config.domain.ts`).
+  - `pnpm test:ci`: Architectural invariant tests (`tests/ci`).
+  - `pnpm test:integration`: Integration tests (`tests/integration`).
   - `pnpm test:emulator`: Firestore & Auth rules/queries tests against Firebase Emulator.
   - `pnpm test:e2e`: End-to-end tests with Playwright.
   - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `test:emulator`, `build`, `test:e2e`).
 
 ## Development Conventions
 
-- **Path Aliases:** Use `@/` to refer to the `src/` directory (configured in `vite.config.ts`).
+- **Path Aliases:** Use `@/` for `src/` and `@tests/` for `tests/` (configured in `vite.config.ts` and `tsconfig.*.json`).
 - **Styling:** Use Tailwind CSS utility classes.
 - **Data Handling:**
   - **Game & User Data:** Stored in Firebase Firestore. Accessed via domain-specific services in `src/firebase/services/`.

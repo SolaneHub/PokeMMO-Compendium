@@ -81,7 +81,7 @@ La strategia di testing garantisce affidabilità, assenza di regressioni e confi
   - Suite basata su **Vitest**, **JSDOM** e **React Testing Library** focalizzata su flussi multi-componente, context e servizi con mock (i micro-unit test UI ridondanti sono stati potati a favore di test di integrazione ed E2E ad alto segnale).
 - **Property-Based Testing (PBT)**:
   - Utilizzo di `fast-check` per testare le formule matematiche critiche (calcolo probabilità catch rate e alberi genealogici di breeding) con centinaia di combinazioni generate casualmente.
-- **Test Factories (`src/test/factories.ts`)**:
+- **Test Factories (`tests/harness/factories.ts`)**:
   - Funzioni generatrici di mock tipizzate al 100% per tutti i modelli di dominio, eliminando qualsiasi type assertion o cast non sicuro (`as unknown as ...`).
 - **Quality Gates Pipeline (`pnpm validate`)**:
   - Pipeline unificata pre-commit e CI: `type-check` (TypeScript), `check` (Biome lint + format + import sorting), `test:fast`, `validate:data` (integrità referenziale dati statici) e `validate:rules` (sicurezza e sintassi regole Firestore).
@@ -115,12 +115,12 @@ flowchart LR
 
 ### 🧪 Matrice dei 4 Livelli di Esecuzione Test e CI
 
-| Livello                  | Script                               | Runtime / Scope                                                                                                                                                  | Scopo                                                                                         |
-| :----------------------- | :----------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
-| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                                                                                            | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM                          |
-| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`src/test/integration`)                                                                                                                          | Flussi multi-componente, context e servizi con mock                                           |
-| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest (`ci.yml` & `pre-release`)                                                                                        | Verifica regole `firestore.rules`, indici e query reali                                       |
-| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright (su PR verso `production`, inclusi flussi autenticati) / Pipeline completa (`validate` + `test:integration` + `test:emulator` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione (rotte pubbliche e autenticate) prima del rilascio |
+| Livello                  | Script                               | Runtime / Scope                                                                                                                                                                             | Scopo                                                                                         |
+| :----------------------- | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------- |
+| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                                                                                                                       | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM                          |
+| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`tests/integration`)                                                                                                                                                        | Flussi multi-componente, context e servizi con mock                                           |
+| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest (`ci.yml` & `pre-release`)                                                                                                                   | Verifica regole `firestore.rules`, indici e query reali                                       |
+| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright (smoke su push `main`, suite completa su `production` inclusi flussi autenticati) / Pipeline completa (`validate` + `test:integration` + `test:emulator` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione (rotte pubbliche e autenticate) prima del rilascio |
 
 - **Deploy Automatico (`deploy.yml`)**: Su push verso `production`, la pipeline esegue il deploy automatico su Firebase Hosting e pubblica `firestore.rules` e `firestore.indexes.json`.
 

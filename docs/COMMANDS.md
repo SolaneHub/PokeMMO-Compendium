@@ -35,7 +35,8 @@ Commands for unit, integration, emulator, E2E, and security/data verification.
 | `pnpm type-check:watch` | Verifica statica TypeScript in modalità watch (`tsc --noEmit --watch`).                                           |
 | `pnpm test`             | Avvia Vitest in modalità watch interattiva.                                                                       |
 | `pnpm test:fast`        | Esecuzione ultra-rapida dei test algoritmici di dominio su runtime Node puro (`vitest.config.domain.ts`).         |
-| `pnpm test:integration` | Esecuzione dei test di integrazione (`src/test/integration`).                                                     |
+| `pnpm test:ci`          | Esecuzione dei test sulle invarianti architetturali (`tests/ci`).                                                 |
+| `pnpm test:integration` | Esecuzione dei test di integrazione (`tests/integration`).                                                        |
 | `pnpm test:emulator`    | Esecuzione dei test contro Firebase Emulator (`firestore`, `auth`) con `vitest.config.emulator.ts`.               |
 | `pnpm test:e2e`         | Esecuzione dei test end-to-end con Playwright.                                                                    |
 | `pnpm pre-release`      | Pipeline completa pre-rilascio: `validate`, `test:integration`, `test:emulator`, `build` e `test:e2e`.            |
