@@ -3,7 +3,7 @@ import {
   Calculator,
   Crown,
   Lock,
-  LucideIcon,
+  type LucideIcon,
   Package,
   RefreshCw,
   Shield,

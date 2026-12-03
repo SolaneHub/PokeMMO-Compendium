@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { StrategyStep, StrategyVariation } from "@/types/strategy";
+import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 
 import StrategyModal from "./StrategyModal";
 

@@ -1,6 +1,6 @@
-import { Raid, RaidStrategy } from "@/types/raids";
+import type { Raid, RaidStrategy } from "@/types/raids";
 
-import { Pokemon } from "../types/pokemon";
+import type { Pokemon } from "../types/pokemon";
 
 const PREFIX_VARIANTS = new Set([
   "Heat Rotom",

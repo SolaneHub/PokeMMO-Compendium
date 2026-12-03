@@ -3,7 +3,7 @@ import {
   getPokemonById,
 } from "@/firebase/services/pokedexService";
 import { useDataQuery } from "@/hooks/useDataQuery";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import { extractPokedexData } from "@/utils/pokedexDataExtraction";
 import { initializePokemonColorMap } from "@/utils/pokemonMoveColors";
 

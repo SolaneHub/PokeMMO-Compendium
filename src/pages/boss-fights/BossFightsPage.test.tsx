@@ -9,7 +9,7 @@ import {
   createMockPokedexContext,
   createMockPokemon,
 } from "@/test/factories";
-import { BossFight } from "@/types/bossFights";
+import type { BossFight } from "@/types/bossFights";
 
 import BossFightsPage from "./BossFightsPage";
 

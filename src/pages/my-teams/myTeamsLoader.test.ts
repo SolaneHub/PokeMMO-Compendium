@@ -4,8 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as authUtils from "@/firebase/authUtils";
 import * as teamsService from "@/firebase/services/teamsService";
 import { createMockTeam } from "@/test/factories";
-import { AppUser } from "@/types/auth";
-import { Team } from "@/types/teams";
+import type { AppUser } from "@/types/auth";
+import type { Team } from "@/types/teams";
 
 import { myTeamsLoader } from "./myTeamsLoader";
 

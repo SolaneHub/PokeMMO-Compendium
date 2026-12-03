@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
+import { type PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
 
 import TypeBadge from "./TypeBadge";
 

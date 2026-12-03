@@ -4,7 +4,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { useStrategyNavigation } from "@/hooks/useStrategyNavigation";
-import { StrategyStep, StrategyVariation } from "@/types/strategy";
+import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 
 // Arbitrary generator for recursive StrategyStep and StrategyVariation trees
 const generateStrategyArbitrary = () => {

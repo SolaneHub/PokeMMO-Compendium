@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { Pokemon } from "@/types/pokemon";
-import { Raid, RaidBuild, RaidStrategy } from "@/types/raids";
+import type { Pokemon } from "@/types/pokemon";
+import type { Raid, RaidBuild, RaidStrategy } from "@/types/raids";
 
 import RaidModal from "./index";
 

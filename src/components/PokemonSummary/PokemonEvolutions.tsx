@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { Fragment, useMemo } from "react";
 
 import { useMoves } from "@/context/MovesContext";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import { buildEvolutionStages } from "@/utils/pokemonFormatters";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 

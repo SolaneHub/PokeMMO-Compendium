@@ -17,7 +17,7 @@ import {
   createMockTeam,
   createMockTeamMember,
 } from "@/test/factories";
-import { Team } from "@/types/teams";
+import type { Team } from "@/types/teams";
 
 import EliteFourPage from "./EliteFourPage";
 

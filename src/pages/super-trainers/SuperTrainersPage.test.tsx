@@ -9,7 +9,7 @@ import {
   createMockPokemon,
   createMockSuperTrainer,
 } from "@/test/factories";
-import { SuperTrainer } from "@/types/superTrainers";
+import type { SuperTrainer } from "@/types/superTrainers";
 
 import SuperTrainersPage from "./SuperTrainersPage";
 

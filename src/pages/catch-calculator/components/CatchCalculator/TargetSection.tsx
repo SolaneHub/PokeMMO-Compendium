@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
-import React from "react";
+import type React from "react";
 
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 interface TargetSectionProps {
   searchTerm: string;

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as PokedexContext from "@/context/PokedexContext";
 import { createMockPokedexContext, createMockPokemon } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import PokedexPage from "./PokedexPage";
 

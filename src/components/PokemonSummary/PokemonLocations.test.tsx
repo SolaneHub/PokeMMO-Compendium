@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { Location } from "@/types/pokemon";
+import type { Location } from "@/types/pokemon";
 
 import PokemonLocations from "./PokemonLocations";
 

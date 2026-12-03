@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { AuthProvider } from "@/context/AuthContext";
 import { ConfirmationProvider } from "@/context/ConfirmationContext";

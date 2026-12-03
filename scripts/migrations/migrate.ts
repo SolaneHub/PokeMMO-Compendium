@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import {
   collection,
   deleteField,
@@ -16,9 +15,9 @@ import {
   POKEDEX_COLLECTION,
 } from "../../src/firebase/services/common";
 import { updateTrainerRerun } from "../../src/firebase/services/trainerRerunService";
-import { BossFight } from "../../src/types/bossFights";
-import { Pokemon } from "../../src/types/pokemon";
-import { TrainerRerunData } from "../../src/types/trainerRerun";
+import type { BossFight } from "../../src/types/bossFights";
+import type { Pokemon } from "../../src/types/pokemon";
+import type { TrainerRerunData } from "../../src/types/trainerRerun";
 
 /**
  * Verifies the number of Pokedex documents in Firestore.

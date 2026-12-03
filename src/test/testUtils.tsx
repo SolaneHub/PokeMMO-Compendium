@@ -1,5 +1,10 @@
-import { render, RenderOptions, RenderResult } from "@testing-library/react";
-import React, { ReactElement } from "react";
+import {
+  type RenderOptions,
+  type RenderResult,
+  render,
+} from "@testing-library/react";
+import type React from "react";
+import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 
 import { AuthProvider } from "@/context/AuthContext";

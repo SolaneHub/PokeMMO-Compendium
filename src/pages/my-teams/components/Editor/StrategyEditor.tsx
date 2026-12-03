@@ -1,8 +1,9 @@
 import { Plus, Sword } from "lucide-react";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 
 import Button from "@/components/ui/Button";
-import { StrategyStep } from "@/types/strategy";
+import type { StrategyStep } from "@/types/strategy";
 
 import { SortableStepItem } from "./SortableStepItem";
 

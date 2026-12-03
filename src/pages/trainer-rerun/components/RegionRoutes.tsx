@@ -1,5 +1,5 @@
 import RouteCard from "@/pages/trainer-rerun/components/RouteCard";
-import { RegionRoute } from "@/types/trainerRerun";
+import type { RegionRoute } from "@/types/trainerRerun";
 
 interface RegionRoutesProps {
   regions: RegionRoute[];

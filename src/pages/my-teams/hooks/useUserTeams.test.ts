@@ -13,7 +13,7 @@ import {
   createMockAuthContext,
   createMockTeam,
 } from "@/test/factories";
-import { Team } from "@/types/teams";
+import type { Team } from "@/types/teams";
 
 import { useUserTeams } from "./useUserTeams";
 
@@ -137,7 +137,7 @@ describe("useUserTeams", () => {
 
       const { result } = renderHook(() => useUserTeams());
 
-      let teamId;
+      let teamId: string | null | undefined;
       await act(async () => {
         teamId = await result.current.createTeam("New Team");
       });
@@ -162,7 +162,7 @@ describe("useUserTeams", () => {
 
       const { result } = renderHook(() => useUserTeams());
 
-      let teamId;
+      let teamId: string | null | undefined;
       await act(async () => {
         teamId = await result.current.createTeam("New Team");
       });

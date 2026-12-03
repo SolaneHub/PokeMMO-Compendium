@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createMockPokemon, createMockRaid } from "@/test/factories";
 
-import { Pokemon } from "../types/pokemon";
+import type { Pokemon } from "../types/pokemon";
 import {
   getActiveStrategyFromRaid,
   getFamilyName,

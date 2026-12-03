@@ -1,19 +1,19 @@
 import type { DocumentSnapshot, QuerySnapshot } from "firebase/firestore/lite";
 import { vi } from "vitest";
 
-import { AuthContextType } from "@/context/AuthContext";
-import { MovesContextType } from "@/context/MovesContext";
-import { PokedexContextType } from "@/context/PokedexContext";
-import { UseTeamEditorReturn } from "@/pages/my-teams/hooks/useTeamEditor";
-import { UseUserTeamsReturn } from "@/pages/my-teams/hooks/useUserTeams";
-import { AppUser } from "@/types/auth";
-import { BossFight, BossFightTeam } from "@/types/bossFights";
-import { PickupLocation, PickupRegion } from "@/types/pickup";
-import { MoveMaster, Pokemon } from "@/types/pokemon";
-import { Raid, RaidBuild, RaidStrategy } from "@/types/raids";
-import { SuperTrainer, SuperTrainerTeam } from "@/types/superTrainers";
-import { Team, TeamMember } from "@/types/teams";
-import { TrainerRerunData } from "@/types/trainerRerun";
+import type { AuthContextType } from "@/context/AuthContext";
+import type { MovesContextType } from "@/context/MovesContext";
+import type { PokedexContextType } from "@/context/PokedexContext";
+import type { UseTeamEditorReturn } from "@/pages/my-teams/hooks/useTeamEditor";
+import type { UseUserTeamsReturn } from "@/pages/my-teams/hooks/useUserTeams";
+import type { AppUser } from "@/types/auth";
+import type { BossFight, BossFightTeam } from "@/types/bossFights";
+import type { PickupLocation, PickupRegion } from "@/types/pickup";
+import type { MoveMaster, Pokemon } from "@/types/pokemon";
+import type { Raid, RaidBuild, RaidStrategy } from "@/types/raids";
+import type { SuperTrainer, SuperTrainerTeam } from "@/types/superTrainers";
+import type { Team, TeamMember } from "@/types/teams";
+import type { TrainerRerunData } from "@/types/trainerRerun";
 
 export function createMockBossFightTeam(
   overrides?: Partial<BossFightTeam>

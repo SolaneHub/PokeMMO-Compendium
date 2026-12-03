@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
-import React from "react";
+import type React from "react";
 
-import { StrategyStep } from "@/types/strategy";
+import type { StrategyStep } from "@/types/strategy";
 
 import StepForm from "./StepForm";
 

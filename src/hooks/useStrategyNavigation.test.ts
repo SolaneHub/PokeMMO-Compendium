@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { StrategyStep, StrategyVariation } from "@/types/strategy";
+import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 
 import { useStrategyNavigation } from "./useStrategyNavigation";
 

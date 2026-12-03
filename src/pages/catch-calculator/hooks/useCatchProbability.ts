@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
 import {
+  type CatchProbabilityProps,
   calculateCatchRate,
-  CatchProbabilityProps,
 } from "@/pages/catch-calculator/utils/catchRateCalculation";
 
 export function useCatchProbability({

@@ -11,9 +11,12 @@ import StrategyEditor from "@/pages/my-teams/components/Editor/StrategyEditor";
 import PokemonEditorView from "@/pages/my-teams/components/Editor/views/PokemonEditorView";
 import RosterSlotCard from "@/pages/my-teams/components/RosterSlotCard";
 import { useTeamEditor } from "@/pages/my-teams/hooks/useTeamEditor";
-import { StrategyStep } from "@/types/strategy";
-import { TeamMember } from "@/types/teams";
-import { EliteFourMember, eliteFourMembers } from "@/utils/eliteFourMembers";
+import type { StrategyStep } from "@/types/strategy";
+import type { TeamMember } from "@/types/teams";
+import {
+  type EliteFourMember,
+  eliteFourMembers,
+} from "@/utils/eliteFourMembers";
 
 const REGIONS = ["Kanto", "Johto", "Hoenn", "Sinnoh", "Unova"];
 
@@ -142,7 +145,7 @@ const UserTeamEditorPage = () => {
 
   if (!team) return null;
 
-  let mainContent;
+  let mainContent: React.ReactNode = null;
   if (activeView === "settings") {
     mainContent = (
       <div className="animate-fade-in custom-scrollbar flex h-full flex-col overflow-y-auto bg-linear-to-br from-[#1a1b20] to-[#25262b] p-4 text-white lg:p-8">

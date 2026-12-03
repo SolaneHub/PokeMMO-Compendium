@@ -1,4 +1,4 @@
-import { Pokemon } from "../types/pokemon";
+import type { Pokemon } from "../types/pokemon";
 
 interface PokedexSummary {
   pokemonNames: string[];
@@ -26,7 +26,9 @@ export const extractPokedexData = (
     }
     if (pokemon.abilities) {
       if (pokemon.abilities.main) {
-        pokemon.abilities.main.forEach((ability) => abilityNames.add(ability));
+        pokemon.abilities.main.forEach((ability) => {
+          abilityNames.add(ability);
+        });
       }
       if (pokemon.abilities.hidden) {
         abilityNames.add(pokemon.abilities.hidden);
@@ -55,7 +57,9 @@ export const extractPokedexData = (
     "Rocky Helmet",
     "Water Gem",
   ];
-  commonItems.forEach((item) => itemNames.add(item));
+  commonItems.forEach((item) => {
+    itemNames.add(item);
+  });
 
   return {
     pokemonNames: Array.from(pokemonNames).sort((a, b) => a.localeCompare(b)),

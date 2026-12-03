@@ -13,7 +13,7 @@ import {
   getTeamsByStatus,
   updateTeamStatus,
 } from "@/firebase/services/teamsService";
-import { Team, TeamStatus } from "@/types/teams";
+import type { Team, TeamStatus } from "@/types/teams";
 
 interface AdminTeamListProps {
   status: TeamStatus | "all";

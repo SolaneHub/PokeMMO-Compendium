@@ -161,11 +161,13 @@ _Advanced editor for building and refining user teams._
 ### Installation
 
 1.  **Clone the repository:**
+
     ```bash
     git clone https://github.com/SolaneHub/PokeMMO-Compendium.git
     cd PokeMMO-Compendium
     ```
 2.  **Install dependencies:**
+
     ```bash
     pnpm install
     ```

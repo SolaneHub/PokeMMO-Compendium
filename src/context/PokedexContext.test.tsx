@@ -1,11 +1,11 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as pokedexService from "@/firebase/services/pokedexService";
 import { clearQueryCache } from "@/hooks/useDataQuery";
 import { createMockPokemon } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import { PokedexProvider, usePokedexContext } from "./PokedexContext";
 
@@ -106,7 +106,7 @@ describe("PokedexContext", () => {
       });
 
       // Call getPokemonDetails
-      let details;
+      let details: unknown;
       await act(async () => {
         details = await result.current.getPokemonDetails("1");
       });

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import TrainerStrategySection from "@/components/TrainerStrategySection";
 import { createMockPokemon } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 const mockPokemonMap = new Map<string, Pokemon>([
   [

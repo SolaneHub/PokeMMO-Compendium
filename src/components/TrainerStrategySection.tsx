@@ -2,10 +2,10 @@ import { useState } from "react";
 
 import PokemonCard from "@/components/PokemonCard";
 import Button from "@/components/ui/Button";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import {
   getPokemonBackgroundStyle,
-  PokemonType,
+  type PokemonType,
   typeBackgrounds,
 } from "@/utils/pokemonColors";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";

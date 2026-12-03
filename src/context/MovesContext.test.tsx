@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { getMoves } from "@/firebase/services/movesService";
 import { clearQueryCache } from "@/hooks/useDataQuery";
 import { createMockMoveMaster } from "@/test/factories";
-import { MoveMaster } from "@/types/pokemon";
+import type { MoveMaster } from "@/types/pokemon";
 
 import { MovesProvider, useMoves } from "./MovesContext";
 

@@ -6,6 +6,7 @@ import PageLayout from "@/components/PageLayout";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import GoogleSignInButton from "@/pages/auth/components/GoogleSignInButton";
+
 interface AuthPageProps {
   isSignup?: boolean;
 }

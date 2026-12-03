@@ -7,7 +7,7 @@ import {
 } from "@/firebase/services/pokedexService";
 import * as dataQueryModule from "@/hooks/useDataQuery";
 import { createMockPokemon } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import {
   usePokedexSummaryQuery,

@@ -1,4 +1,4 @@
-import { PokemonType } from "./pokemonColors";
+import type { PokemonType } from "./pokemonColors";
 
 const TYPE_CHART: Record<string, Record<string, number>> = {
   Normal: { Rock: 0.5, Ghost: 0, Steel: 0.5 },

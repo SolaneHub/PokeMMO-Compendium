@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { StrategyStep, StrategyVariation } from "@/types/strategy";
+import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 
 export function useStrategyNavigation() {
   const [currentStrategyView, setCurrentStrategyView] = useState<

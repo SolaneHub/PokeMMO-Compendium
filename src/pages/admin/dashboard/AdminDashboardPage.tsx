@@ -13,10 +13,10 @@ import { useToast } from "@/context/ToastContext";
 import { replaceAllMoves } from "@/firebase/services/movesService";
 import { replaceAllPokedex } from "@/firebase/services/pokedexService";
 import AdminTeamList from "@/pages/admin/components/AdminTeamList";
-import { TeamStatus } from "@/types/teams";
+import type { TeamStatus } from "@/types/teams";
 import {
-  RawDumpMonster,
-  RawDumpSkill,
+  type RawDumpMonster,
+  type RawDumpSkill,
   transformDumpMonsters,
   transformDumpSkills,
 } from "@/utils/dumpTransformer";

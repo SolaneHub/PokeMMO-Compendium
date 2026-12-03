@@ -1,9 +1,9 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
-import { PokemonType, typeBackgrounds } from "./pokemonColors";
+import { type PokemonType, typeBackgrounds } from "./pokemonColors";
 import {
   getMoveGradient,
   getPokemonGradient,

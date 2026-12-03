@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import {
   generateDualTypeGradient,
   typeBackgrounds,

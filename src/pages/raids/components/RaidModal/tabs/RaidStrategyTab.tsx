@@ -1,5 +1,5 @@
-import { Raid } from "@/pages/raids/hooks/useRaidsData";
-import { RaidStrategy } from "@/types/raids";
+import type { Raid } from "@/pages/raids/hooks/useRaidsData";
+import type { RaidStrategy } from "@/types/raids";
 
 interface RaidStrategyTabProps {
   currentRaid: Raid;

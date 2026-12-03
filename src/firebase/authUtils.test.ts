@@ -1,7 +1,7 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { describe, expect, it, vi } from "vitest";
 
-import { AppUser } from "@/types/auth";
+import type { AppUser } from "@/types/auth";
 
 import { getCurrentUser } from "./authUtils";
 

@@ -1,6 +1,6 @@
 import {
   createContext,
-  ReactNode,
+  type ReactNode,
   useCallback,
   useContext,
   useMemo,
@@ -9,7 +9,7 @@ import {
 import { getPokemonById } from "@/firebase/services/pokedexService";
 import { fetchDataQuery } from "@/hooks/useDataQuery";
 import { usePokedexSummaryQuery } from "@/hooks/usePokedexData";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 export interface PokedexContextType {
   pokemonNames: string[];

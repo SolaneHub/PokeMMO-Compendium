@@ -4,7 +4,7 @@ import Tabs from "@/components/ui/Tabs";
 import TypeBadge from "@/components/ui/TypeBadge";
 import { usePokedexContext } from "@/context/PokedexContext";
 import { usePokemonUI } from "@/hooks/usePokemonUI";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
 import { formatHeight, formatWeight } from "@/utils/pokemonFormatters";
 import { getPokemonVariants } from "@/utils/pokemonHelpers";

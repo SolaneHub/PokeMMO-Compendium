@@ -1,7 +1,7 @@
 import { onAuthStateChanged } from "firebase/auth";
 
 import { auth } from "@/firebase/config";
-import { AppUser } from "@/types/auth";
+import type { AppUser } from "@/types/auth";
 
 /**
  * Returns the current user as a promise.

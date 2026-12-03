@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import ItemImage from "@/components/ui/ItemImage";
-import { RaidBuild } from "@/types/raids";
+import type { RaidBuild } from "@/types/raids";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
 interface PlayerBuildCardProps {

@@ -1,4 +1,4 @@
-import { EliteFourMember } from "@/utils/eliteFourMembers";
+import type { EliteFourMember } from "@/utils/eliteFourMembers";
 import { getDualShadow, typeBackgrounds } from "@/utils/pokemonColors";
 
 import EliteMemberCard from "./EliteMemberCard";

@@ -1,8 +1,8 @@
 import {
   collection,
+  type DocumentData,
   deleteDoc,
   doc,
-  DocumentData,
   getDoc,
   getDocs,
   query,
@@ -16,7 +16,7 @@ import {
   getPokemonDocId,
   POKEDEX_COLLECTION,
 } from "@/firebase/services/common";
-import { Pokemon, PokemonSchema } from "@/types/pokemon";
+import { type Pokemon, PokemonSchema } from "@/types/pokemon";
 
 const POKEDEX_SUMMARY_DOC_ID = "_summary";
 

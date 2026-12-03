@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as MovesContext from "@/context/MovesContext";
 import { createMockMoveMaster, createMockMovesContext } from "@/test/factories";
-import { Move } from "@/types/pokemon";
+import type { Move } from "@/types/pokemon";
 
 import MoveEditorPage from "./MoveEditorPage";
 

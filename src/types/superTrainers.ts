@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { StrategyStepSchema } from "@/types/strategy";
-import { PokemonType } from "@/utils/pokemonColors";
+import type { PokemonType } from "@/utils/pokemonColors";
 
 export const SuperTrainerTeamSchema = z.object({
   pokemonNames: z.array(z.string()).default([]),

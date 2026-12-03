@@ -1,10 +1,11 @@
 import { Save, Search } from "lucide-react";
-import React, { memo, useState } from "react";
+import type React from "react";
+import { memo, useState } from "react";
 
 import Button from "@/components/ui/Button";
 import { useMoves } from "@/context/MovesContext";
 import { usePokedexContext } from "@/context/PokedexContext";
-import { TeamMember } from "@/types/teams";
+import type { TeamMember } from "@/types/teams";
 import { getPokemonIdByName } from "@/utils/pokedexDataExtraction";
 
 const NATURES = [

@@ -39,18 +39,21 @@
 ## Build and Run
 
 - **Development:**
+
   ```bash
   pnpm dev
   ```
 
   - Starts the Vite frontend (localhost:5173).
 - **Production Build:**
+
   ```bash
   pnpm build
   ```
 
   - Builds the app to the `dist/` folder.
 - **Linting & Formatting:**
+
   ```bash
   pnpm lint
   pnpm format

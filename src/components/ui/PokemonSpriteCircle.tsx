@@ -16,7 +16,6 @@ const PokemonSpriteCircle = ({
     spriteUrl || (pokemonName ? getSpriteUrlByName(pokemonName) : null);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHasError(false);
   }, [finalSpriteUrl]);
 

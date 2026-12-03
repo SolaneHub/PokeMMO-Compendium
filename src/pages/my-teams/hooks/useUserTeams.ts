@@ -7,7 +7,7 @@ import {
   deleteUserTeam,
   getUserTeams,
 } from "@/firebase/services/teamsService";
-import { Team } from "@/types/teams";
+import type { Team } from "@/types/teams";
 
 export function useUserTeams(initialTeams?: Team[]) {
   const { currentUser, loading: authLoading } = useAuth();

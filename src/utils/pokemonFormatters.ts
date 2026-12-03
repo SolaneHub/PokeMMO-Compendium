@@ -1,4 +1,4 @@
-import { Evolution, Move, Pokemon, PokemonYields } from "@/types/pokemon";
+import type { Evolution, Move, Pokemon, PokemonYields } from "@/types/pokemon";
 
 export function formatHeight(decimeters: number | null | undefined): string {
   if (decimeters == null || decimeters <= 0) return "-";

@@ -1,5 +1,5 @@
 import { BALL_TYPES, STATUS_CONDITIONS } from "@/constants/calculatorConstants";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 export interface CatchProbabilityProps {
   selectedPokemon: Pokemon | null;
@@ -123,7 +123,7 @@ export function calculateCatchRate({
 
   // Final Catch Rate logic
   const y = 65536 / Math.sqrt(Math.sqrt(255 / x));
-  const finalCatchRate = Math.pow(y / 65536, 4) * 100;
+  const finalCatchRate = (y / 65536) ** 4 * 100;
 
   return Math.min(finalCatchRate, 100);
 }

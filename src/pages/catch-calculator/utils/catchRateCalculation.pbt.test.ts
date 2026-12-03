@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { BALL_TYPES } from "@/constants/calculatorConstants";
 import { createMockPokemon } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import { calculateCatchRate } from "./catchRateCalculation";
 

@@ -3,7 +3,11 @@ import FeatureCard from "@/components/ui/FeatureCard";
 import { useAuth } from "@/context/AuthContext";
 import HomeFooter from "@/pages/home/components/HomeFooter";
 import HomeHero from "@/pages/home/components/HomeHero";
-import { Feature, FEATURE_CONFIG, FeatureKey } from "@/utils/featureConfig";
+import {
+  FEATURE_CONFIG,
+  type Feature,
+  type FeatureKey,
+} from "@/utils/featureConfig";
 
 function Home() {
   const { currentUser } = useAuth();

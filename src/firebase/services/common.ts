@@ -4,12 +4,12 @@ import {
   getDoc,
   getDocs,
   type Query,
-  query,
   type QueryDocumentSnapshot,
-  WriteBatch,
+  query,
+  type WriteBatch,
   writeBatch,
 } from "firebase/firestore/lite";
-import { z } from "zod";
+import type { z } from "zod";
 
 import { db } from "@/firebase/config";
 
@@ -35,7 +35,9 @@ export async function commitBatchInChunks<T>(
   for (let i = 0; i < items.length; i += chunkSize) {
     const batch = writeBatch(db);
     const chunk = items.slice(i, i + chunkSize);
-    chunk.forEach((item) => operation(batch, item));
+    chunk.forEach((item) => {
+      operation(batch, item);
+    });
     await batch.commit();
   }
 }

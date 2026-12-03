@@ -1,10 +1,9 @@
-/* eslint-disable no-console */
 import fs from "node:fs";
 import path from "node:path";
 
 import {
-  RawDumpMonster,
-  RawDumpSkill,
+  type RawDumpMonster,
+  type RawDumpSkill,
   transformDumpMonsters,
   transformDumpSkills,
 } from "../../src/utils/dumpTransformer";
@@ -46,8 +45,9 @@ async function main() {
     console.log(`✅ Parsed ${moves.length} moves from ${resolved}`);
 
     if (!dryRun) {
-      const { replaceAllMoves } =
-        await import("../../src/firebase/services/movesService");
+      const { replaceAllMoves } = await import(
+        "../../src/firebase/services/movesService"
+      );
       const count = await replaceAllMoves(moves, (done, total) => {
         console.log(`  [moves] ${done}/${total}`);
       });
@@ -64,8 +64,9 @@ async function main() {
     console.log(`✅ Parsed ${pokemon.length} Pokémon from ${resolved}`);
 
     if (!dryRun) {
-      const { replaceAllPokedex } =
-        await import("../../src/firebase/services/pokedexService");
+      const { replaceAllPokedex } = await import(
+        "../../src/firebase/services/pokedexService"
+      );
       const count = await replaceAllPokedex(pokemon, (done, total) => {
         console.log(`  [pokedex] ${done}/${total}`);
       });

@@ -1,4 +1,4 @@
-import { Team } from "@/types/teams";
+import type { Team } from "@/types/teams";
 
 import TeamCard from "./TeamCard";
 

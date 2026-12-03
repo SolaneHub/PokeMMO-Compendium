@@ -7,7 +7,7 @@ import {
   createMockPickupRegion,
   createMockPokedexContext,
 } from "@/test/factories";
-import { PickupRegion } from "@/types/pickup";
+import type { PickupRegion } from "@/types/pickup";
 
 import PickupPage from "./PickupPage";
 

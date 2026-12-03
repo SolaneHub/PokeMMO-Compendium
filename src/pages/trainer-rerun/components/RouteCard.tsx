@@ -1,4 +1,4 @@
-import { Route } from "@/types/trainerRerun";
+import type { Route } from "@/types/trainerRerun";
 
 interface RouteCardProps {
   route: Route;

@@ -1,7 +1,7 @@
 import { Moon, Sun, Sunrise } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { Location } from "@/types/pokemon";
+import type { Location } from "@/types/pokemon";
 
 interface PokemonLocationsProps {
   locations: Location[];

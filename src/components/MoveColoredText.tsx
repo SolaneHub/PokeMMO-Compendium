@@ -3,7 +3,7 @@ import {
   Backpack,
   Fish,
   Lock,
-  LucideIcon,
+  type LucideIcon,
   RefreshCw,
   Swords,
 } from "lucide-react";

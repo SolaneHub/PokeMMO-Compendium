@@ -1,4 +1,4 @@
-import { PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
+import { type PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
 
 interface TypeBadgeProps {
   type: PokemonType;

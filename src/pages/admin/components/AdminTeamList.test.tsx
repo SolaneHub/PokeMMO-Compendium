@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as TeamsService from "@/firebase/services/teamsService";
 import { createMockTeamMember } from "@/test/factories";
-import { Team } from "@/types/teams";
+import type { Team } from "@/types/teams";
 
 import AdminTeamList from "./AdminTeamList";
 

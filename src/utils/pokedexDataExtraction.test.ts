@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import {
   extractPokedexData,

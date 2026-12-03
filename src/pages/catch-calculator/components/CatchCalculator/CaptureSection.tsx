@@ -2,7 +2,7 @@ import { Trophy } from "lucide-react";
 
 import Slider from "@/components/ui/Slider";
 import BallSelector from "@/pages/catch-calculator/components/BallSelector";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 interface CaptureSectionProps {
   ballType: string;

@@ -1,6 +1,6 @@
 import TypeBadge from "@/components/ui/TypeBadge";
-import { BaseStats } from "@/types/pokemon";
-import { PokemonType } from "@/utils/pokemonColors";
+import type { BaseStats } from "@/types/pokemon";
+import type { PokemonType } from "@/utils/pokemonColors";
 
 interface PokemonStatsProps {
   stats: BaseStats;

@@ -1,6 +1,6 @@
 import {
   createContext,
-  ReactNode,
+  type ReactNode,
   useCallback,
   useContext,
   useMemo,
@@ -8,7 +8,7 @@ import {
 
 import { getMoves } from "@/firebase/services/movesService";
 import { useDataQuery } from "@/hooks/useDataQuery";
-import { Move } from "@/types/pokemon";
+import type { Move } from "@/types/pokemon";
 
 export interface MovesContextType {
   moves: Move[];

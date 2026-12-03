@@ -6,7 +6,7 @@ import PokemonGrid from "@/components/PokemonGrid";
 import PokemonSummary from "@/components/PokemonSummary";
 import SearchBar from "@/components/ui/SearchBar";
 import { usePokedexContext } from "@/context/PokedexContext";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 import { getPokedexMainList } from "@/utils/pokemonHelpers";
 

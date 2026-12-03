@@ -1,6 +1,6 @@
 import PlayerBuildCard from "@/components/PlayerBuildCard";
-import { Pokemon } from "@/types/pokemon";
-import { RaidBuild } from "@/types/raids";
+import type { Pokemon } from "@/types/pokemon";
+import type { RaidBuild } from "@/types/raids";
 
 interface RaidBuildsTabProps {
   recommendedList: RaidBuild[];

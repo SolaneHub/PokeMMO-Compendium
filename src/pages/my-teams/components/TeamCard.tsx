@@ -1,8 +1,8 @@
-import { Edit, Map, Send, Trash2, XCircle } from "lucide-react";
+import { Edit, Map as MapIcon, Send, Trash2, XCircle } from "lucide-react";
 
 import Button from "@/components/ui/Button";
 import StatusBadge from "@/components/ui/StatusBadge";
-import { Team } from "@/types/teams";
+import type { Team } from "@/types/teams";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
 interface TeamCardProps {
@@ -58,7 +58,7 @@ const TeamCard = ({
             </h3>
             <div className="mt-1 flex items-center gap-2 text-sm text-slate-400">
               <div className="flex items-center gap-1">
-                <Map size={14} /> <span>Elite Four Team</span>
+                <MapIcon size={14} /> <span>Elite Four Team</span>
               </div>
               <span>•</span> <StatusBadge status={status} />
             </div>

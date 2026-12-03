@@ -1,6 +1,6 @@
 import InfoCard from "@/components/ui/InfoCard";
 import ItemImage from "@/components/ui/ItemImage";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import {
   formatEvYield,
   formatGenderRatio,

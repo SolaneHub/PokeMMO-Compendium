@@ -1,4 +1,4 @@
-import { z } from "zod";
+import type { z } from "zod";
 
 import { fetchCollectionData } from "@/firebase/services/common";
 import { useDataQuery } from "@/hooks/useDataQuery";

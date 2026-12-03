@@ -8,7 +8,7 @@ import {
   Home,
   LogIn,
   LogOut,
-  LucideIcon,
+  type LucideIcon,
   Package,
   RefreshCw,
   Skull,

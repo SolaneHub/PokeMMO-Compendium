@@ -1,6 +1,6 @@
-import { Map, Shield } from "lucide-react";
+import { Map as MapIcon, Shield } from "lucide-react";
 
-import { EliteFourMember } from "@/utils/eliteFourMembers";
+import type { EliteFourMember } from "@/utils/eliteFourMembers";
 
 interface OpponentSelectorProps {
   regions: string[];
@@ -24,7 +24,7 @@ const OpponentSelector = ({
       {/* Region Selector */}
       <div>
         <h3 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase">
-          <Map size={16} /> Region
+          <MapIcon size={16} /> Region
         </h3>
         <div className="flex flex-wrap gap-2">
           {regions.map((r) => (

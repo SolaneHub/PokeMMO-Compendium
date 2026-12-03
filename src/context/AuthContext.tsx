@@ -8,7 +8,7 @@ import {
 } from "firebase/auth";
 import {
   createContext,
-  ReactNode,
+  type ReactNode,
   useContext,
   useEffect,
   useMemo,
@@ -16,7 +16,7 @@ import {
 } from "react";
 
 import { auth } from "@/firebase/config";
-import { AppUser } from "@/types/auth";
+import type { AppUser } from "@/types/auth";
 
 export interface AuthContextType {
   currentUser: AppUser | null;

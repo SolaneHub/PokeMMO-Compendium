@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { createMockTeam, createMockTeamMember } from "@/test/factories";
-import { EliteFourMember } from "@/utils/eliteFourMembers";
+import type { EliteFourMember } from "@/utils/eliteFourMembers";
 
 import EditorSidebar from "./EditorSidebar";
 

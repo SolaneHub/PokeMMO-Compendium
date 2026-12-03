@@ -1,4 +1,4 @@
-import { PokemonType } from "./pokemonColors";
+import type { PokemonType } from "./pokemonColors";
 
 export interface EliteFourMember {
   name: string;

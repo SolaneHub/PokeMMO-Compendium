@@ -2,8 +2,8 @@ import { redirect } from "react-router-dom";
 
 import { getCurrentUser } from "@/firebase/authUtils";
 import { getUserTeams } from "@/firebase/services/teamsService";
-import { AppUser } from "@/types/auth";
-import { Team } from "@/types/teams";
+import type { AppUser } from "@/types/auth";
+import type { Team } from "@/types/teams";
 
 export interface MyTeamsLoaderData {
   teams: Team[];

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import {
   getDualShadow,
   getPokemonBackgroundStyle,

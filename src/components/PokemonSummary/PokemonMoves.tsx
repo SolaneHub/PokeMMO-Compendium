@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 
 import { useMoves } from "@/context/MovesContext";
-import { MoveLearnMethod, PokemonMove } from "@/types/pokemon";
-import { PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
+import type { MoveLearnMethod, PokemonMove } from "@/types/pokemon";
+import { type PokemonType, typeBackgrounds } from "@/utils/pokemonColors";
 
 interface PokemonMovesProps {
   moves: PokemonMove[];

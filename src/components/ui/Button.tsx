@@ -1,5 +1,5 @@
-import { Loader2, LucideIcon } from "lucide-react";
-import { ReactNode } from "react";
+import { Loader2, type LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 
 interface ButtonProps {

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMockDocumentSnapshot } from "@/test/factories";
 import { setMockDocs } from "@/test/setup";
-import { TrainerRerunData } from "@/types/trainerRerun";
+import type { TrainerRerunData } from "@/types/trainerRerun";
 
 import { getTrainerRerun, updateTrainerRerun } from "./trainerRerunService";
 

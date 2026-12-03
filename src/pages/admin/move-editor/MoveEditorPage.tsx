@@ -9,7 +9,7 @@ import { useConfirm } from "@/context/ConfirmationContext";
 import { useMoves } from "@/context/MovesContext";
 import { useToast } from "@/context/ToastContext";
 import { deleteMove, saveMove } from "@/firebase/services/movesService";
-import { Move, MoveCategory, PokemonType } from "@/types/pokemon";
+import type { Move, MoveCategory, PokemonType } from "@/types/pokemon";
 
 const createEmptyMove = (nextId: number): Move => ({
   id: nextId,

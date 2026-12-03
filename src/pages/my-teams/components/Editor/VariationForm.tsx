@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 
 import { usePokedexContext } from "@/context/PokedexContext";
-import { StrategyStep, StrategyVariation } from "@/types/strategy";
+import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 import { generateId } from "@/utils/idUtils";
 
 import { SortableNestedStepItem } from "./SortableNestedStepItem";

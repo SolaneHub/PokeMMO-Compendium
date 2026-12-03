@@ -1,27 +1,27 @@
-name-template: 'v$RESOLVED_VERSION'
-tag-template: 'v$RESOLVED_VERSION'
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
 categories:
-  - title: '🚀 Features'
+  - title: "🚀 Features"
     labels:
-      - 'Type: Feature'
-  - title: '🐛 Bug Fixes'
+      - "Type: Feature"
+  - title: "🐛 Bug Fixes"
     labels:
-      - 'Type: Bug'
-  - title: '🎨 UX/UI'
+      - "Type: Bug"
+  - title: "🎨 UX/UI"
     labels:
-      - 'Type: UX/UI'
-  - title: '🛠️ Maintenance'
+      - "Type: UX/UI"
+  - title: "🛠️ Maintenance"
     labels:
-      - 'Type: Chore'
-      - 'Type: Refactor'
-  - title: '📝 Documentation'
+      - "Type: Chore"
+      - "Type: Refactor"
+  - title: "📝 Documentation"
     labels:
-      - 'Type: Docs'
-  - title: '🧪 Testing'
+      - "Type: Docs"
+  - title: "🧪 Testing"
     labels:
-      - 'Type: Test'
+      - "Type: Test"
 
-change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
 
 template: |
   ## What's Changed
@@ -33,15 +33,15 @@ template: |
 version-resolver:
   major:
     labels:
-      - 'Priority: Critical'
+      - "Priority: Critical"
   minor:
     labels:
-      - 'Type: Feature'
+      - "Type: Feature"
   patch:
     labels:
-      - 'Type: Bug'
-      - 'Type: Chore'
-      - 'Type: Refactor'
-      - 'Type: Test'
-      - 'Type: UX/UI'
+      - "Type: Bug"
+      - "Type: Chore"
+      - "Type: Refactor"
+      - "Type: Test"
+      - "Type: UX/UI"
     default: true

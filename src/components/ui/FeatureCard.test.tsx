@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { Map } from "lucide-react";
+import { Map as MapIcon } from "lucide-react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
@@ -13,7 +13,7 @@ describe("FeatureCard component", () => {
           title="Interactive Map"
           description="Find all items in regions."
           link="/map"
-          icon={Map}
+          icon={MapIcon}
           color="#3b82f6"
         />
       </MemoryRouter>
@@ -34,7 +34,7 @@ describe("FeatureCard component", () => {
           title="Map"
           description="Desc"
           link="/map"
-          icon={Map}
+          icon={MapIcon}
           color="#123456"
         />
       </MemoryRouter>

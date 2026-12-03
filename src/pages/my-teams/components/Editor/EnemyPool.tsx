@@ -1,8 +1,8 @@
 import { Plus, Sword, Trash2 } from "lucide-react";
 
 import Button from "@/components/ui/Button";
-import { StrategyStep } from "@/types/strategy";
-import { EliteFourMember } from "@/utils/eliteFourMembers";
+import type { StrategyStep } from "@/types/strategy";
+import type { EliteFourMember } from "@/utils/eliteFourMembers";
 
 interface EnemyPoolProps {
   selectedMember: EliteFourMember | null;

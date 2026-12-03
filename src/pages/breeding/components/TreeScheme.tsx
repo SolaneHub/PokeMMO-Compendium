@@ -1,5 +1,5 @@
 import { Minus, Plus, RefreshCcw } from "lucide-react";
-import { CSSProperties, useMemo, useState } from "react";
+import { type CSSProperties, useMemo, useState } from "react";
 
 import StatCircle from "@/components/ui/StatCircle";
 import { STAT_COLOR_MAP } from "@/constants/breedingConstants";

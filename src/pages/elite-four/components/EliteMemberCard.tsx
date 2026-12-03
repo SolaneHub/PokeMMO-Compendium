@@ -1,4 +1,4 @@
-import { EliteFourMember } from "@/utils/eliteFourMembers";
+import type { EliteFourMember } from "@/utils/eliteFourMembers";
 
 interface EliteMemberCardProps {
   member: EliteFourMember;

@@ -14,7 +14,7 @@ import {
   commitBatchInChunks,
   MOVES_COLLECTION,
 } from "@/firebase/services/common";
-import { Move, MoveSchema } from "@/types/pokemon";
+import { type Move, MoveSchema } from "@/types/pokemon";
 
 const MOVES_SUMMARY_DOC_ID = "_summary";
 

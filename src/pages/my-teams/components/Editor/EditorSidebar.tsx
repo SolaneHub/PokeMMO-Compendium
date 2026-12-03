@@ -1,20 +1,21 @@
 import {
   ChevronDown,
   ChevronRight,
-  LucideIcon,
-  Map,
+  type LucideIcon,
+  Map as MapIcon,
   Settings,
   Shield,
   Swords,
   Trash2,
   Users,
 } from "lucide-react";
-import React, { ReactNode, useState } from "react";
+import type React from "react";
+import { type ReactNode, useState } from "react";
 
 import Button from "@/components/ui/Button";
 import { useConfirm } from "@/context/ConfirmationContext";
-import { Team, TeamMember } from "@/types/teams";
-import { EliteFourMember } from "@/utils/eliteFourMembers";
+import type { Team, TeamMember } from "@/types/teams";
+import type { EliteFourMember } from "@/utils/eliteFourMembers";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
 const PokemonIcon = ({
@@ -282,7 +283,7 @@ const EditorSidebar = ({
                 ) : (
                   <ChevronRight size={14} />
                 )}
-                <Map size={14} className="text-slate-500" /> {region}
+                <MapIcon size={14} className="text-slate-500" /> {region}
               </button>
               {expandedRegions[region] && (
                 <div className="ml-4 border-l border-white/5 pl-2">

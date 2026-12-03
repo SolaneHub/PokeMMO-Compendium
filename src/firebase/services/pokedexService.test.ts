@@ -1,5 +1,13 @@
 import * as firestore from "firebase/firestore/lite";
-import { afterEach, beforeEach, describe, expect, it, Mock, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  type Mock,
+  vi,
+} from "vitest";
 
 import {
   createMockDocumentSnapshot,

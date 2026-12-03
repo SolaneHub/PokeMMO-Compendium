@@ -1,4 +1,4 @@
-import { Region } from "@/utils/regionData";
+import type { Region } from "@/utils/regionData";
 
 interface RegionCardProps {
   region: Region;

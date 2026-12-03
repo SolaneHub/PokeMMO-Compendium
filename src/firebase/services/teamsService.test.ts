@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMockQuerySnapshot } from "@/test/factories";
 import { setMockDocs } from "@/test/setup";
-import { TeamStatus } from "@/types/teams";
+import type { TeamStatus } from "@/types/teams";
 
 import {
   createUserTeam,

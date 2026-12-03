@@ -13,7 +13,7 @@ import {
   savePokedexEntry,
   updatePokedexSummary,
 } from "@/firebase/services/pokedexService";
-import {
+import type {
   BaseStats,
   Evolution,
   Location,

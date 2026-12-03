@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +10,7 @@ import { pickupPokemonBuilds } from "../src/constants/pickupBuilds";
 import { standardPokemonList } from "../src/constants/standardPokemonList";
 import { PokemonTypeSchema } from "../src/types/pokemon";
 import { eliteFourMembers } from "../src/utils/eliteFourMembers";
-import { Feature, FEATURE_CONFIG } from "../src/utils/featureConfig";
+import { FEATURE_CONFIG, type Feature } from "../src/utils/featureConfig";
 import { getSpriteUrlByName } from "../src/utils/pokemonImageHelper";
 import { moveTypeMap } from "../src/utils/pokemonMoveColors";
 import { pokemonRegions } from "../src/utils/regionData";

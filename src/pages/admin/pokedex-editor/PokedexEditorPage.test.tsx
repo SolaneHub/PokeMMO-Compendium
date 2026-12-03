@@ -10,7 +10,7 @@ import {
   createMockPokedexContext,
   createMockPokemon,
 } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import PokedexEditorPage from "./PokedexEditorPage";
 
