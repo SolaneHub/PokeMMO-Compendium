@@ -15,14 +15,14 @@ These commands are used to work on the project on your computer.
 
 Use these commands to keep the code clean and organized.
 
-| Command             | Description                                                          |
-| :------------------ | :------------------------------------------------------------------- |
-| **`pnpm check`**    | Runs Biome lint, format, and import-sorting checks in a single pass. |
-| `pnpm lint`         | Checks for code and CSS issues using Biome.                          |
-| `pnpm lint:fix`     | Auto-fixes safe lint issues using Biome.                             |
-| `pnpm format`       | Formats all code using Biome.                                        |
-| `pnpm format:check` | Checks formatting without modifying files.                           |
-| `pnpm fix:all`      | Runs `biome check --write .` (format + lint + organize imports).     |
+| Command             | Description                                                                                             |
+| :------------------ | :------------------------------------------------------------------------------------------------------ |
+| **`pnpm check`**    | Runs Biome lint, format, and import-sorting checks in a single pass (with `--error-on-warnings` in CI). |
+| `pnpm lint`         | Checks for code and CSS issues using Biome.                                                             |
+| `pnpm lint:fix`     | Auto-fixes safe lint issues using Biome.                                                                |
+| `pnpm format`       | Formats all code using Biome.                                                                           |
+| `pnpm format:check` | Checks formatting without modifying files.                                                              |
+| `pnpm fix:all`      | Runs `biome check --write .` (format + lint + organize imports).                                        |
 
 ## 🧪 Testing & Verification
 
@@ -36,7 +36,7 @@ Commands for unit, integration, emulator, E2E, and security/data verification.
 | `pnpm test:integration` | Esecuzione dei test di integrazione (`src/test/integration`).                                                     |
 | `pnpm test:emulator`    | Esecuzione dei test contro Firebase Emulator (`firestore`, `auth`) con `vitest.config.emulator.ts`.               |
 | `pnpm test:e2e`         | Esecuzione dei test end-to-end con Playwright.                                                                    |
-| `pnpm pre-release`      | Pipeline completa pre-rilascio: `validate`, `test:integration`, `build` e `test:e2e`.                             |
+| `pnpm pre-release`      | Pipeline completa pre-rilascio: `validate`, `test:integration`, `test:emulator`, `build` e `test:e2e`.            |
 | `pnpm test:run`         | Esecuzione headless dell'intera suite di test con Vitest.                                                         |
 | `pnpm test:domain`      | Alias di `test:fast` per i test algoritmici di dominio.                                                           |
 | `pnpm test:coverage`    | Generazione report di copertura del codice.                                                                       |

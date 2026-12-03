@@ -51,13 +51,31 @@
   pnpm build
   ```
 
-  - Builds the app to the `dist/` folder.
-- **Linting & Formatting:**
+  - Runs `pnpm run type-check` and builds the app to the `dist/` folder.
+- **Quality & Validation:**
 
   ```bash
-  pnpm lint
-  pnpm format
+  pnpm check
+  pnpm validate
   ```
+
+  - `pnpm check`: Runs Biome lint, format, and import-sorting checks.
+  - `pnpm validate`: Unified pre-commit/CI gate (`type-check`, `check`, `test:fast`, `validate:data`, `validate:rules`).
+- **Testing & Pre-Release:**
+
+  ```bash
+  pnpm test:fast
+  pnpm test:integration
+  pnpm test:emulator
+  pnpm test:e2e
+  pnpm pre-release
+  ```
+
+  - `pnpm test:fast`: Fast algorithmic domain tests on pure Node (`vitest.config.domain.ts`).
+  - `pnpm test:integration`: Integration tests (`src/test/integration`).
+  - `pnpm test:emulator`: Firestore & Auth rules/queries tests against Firebase Emulator.
+  - `pnpm test:e2e`: End-to-end tests with Playwright.
+  - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `test:emulator`, `build`, `test:e2e`).
 
 ## Development Conventions
 

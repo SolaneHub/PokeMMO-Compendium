@@ -113,11 +113,20 @@ flowchart LR
 | `boss_fights`                  | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
 | `trainer_rerun`                | Lettura collezione / doc lookup                         | Nessuno                                                                   | `isAdmin()`                                     |
 
-### 🧪 Matrice dei 4 Livelli di Esecuzione Test
+### 🧪 Matrice dei 4 Livelli di Esecuzione Test e CI
 
-| Livello                  | Script                               | Runtime / Scope                                                                         | Scopo                                                                |
-| :----------------------- | :----------------------------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                   | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM |
-| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`src/test/integration`)                                                 | Flussi multi-componente, context e servizi con mock                  |
-| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest                                          | Verifica regole `firestore.rules`, indici e query reali              |
-| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright / Pipeline completa (`validate` + `test:integration` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione prima del rilascio        |
+| Livello                  | Script                               | Runtime / Scope                                                                                                                      | Scopo                                                                |
+| :----------------------- | :----------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
+| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                                                                | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM |
+| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`src/test/integration`)                                                                                              | Flussi multi-componente, context e servizi con mock                  |
+| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest (`ci.yml` & `pre-release`)                                                            | Verifica regole `firestore.rules`, indici e query reali              |
+| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright (su PR verso `production`) / Pipeline completa (`validate` + `test:integration` + `test:emulator` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione prima del rilascio        |
+
+- **Deploy Automatico (`deploy.yml`)**: Su push verso `production`, la pipeline esegue il deploy automatico su Firebase Hosting e pubblica `firestore.rules` e `firestore.indexes.json`.
+
+### 🔑 Contratti e Invarianti Chiave
+
+- **Cache O(1) e TTL (`src/hooks/useDataQuery.ts`)**: Cache in-memory basata su `Map` con limite `MAX_CACHE_SIZE = 200` (eviction O(1) della chiave più vecchia in ordine di inserimento) e `DEFAULT_QUERY_TTL` di 5 minuti, con deduplicazione delle promise in-flight.
+- **Transizioni Pure (`src/utils/strategyStateMachine.ts`)**: State machine pura e immutabile per la navigazione delle strategie (`createInitialStrategyState`, `initializeStrategyState`, `navigateToVariationState`, `navigateBackState`, `resetStrategyState`).
+- **Flusso Auth & Admin**: Gating client-side tramite `ProtectedRoute` accoppiato alla verifica server-side del custom claim JWT `admin` (`request.auth.token.admin == true` in `firestore.rules`).
+- **Pipeline di Import (`dumpTransformer`)**: Trasformazione e normalizzazione deterministica dei dump di gioco prima della validazione Zod e persistenza su Firestore.
