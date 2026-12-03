@@ -11,11 +11,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { auth } from "@/firebase/config";
 import {
+  deleteMove,
   getMoves,
   replaceAllMoves,
   saveMove,
 } from "@/firebase/services/movesService";
 import {
+  deletePokedexEntry,
+  getPokedexData,
   getPokedexSummary,
   getPokemonById,
   replaceAllPokedex,
@@ -245,5 +248,82 @@ describe("pokedexService & movesService with Firestore Lite & Auth Emulator", ()
     const moves = await getMoves();
     expect(moves.map((m) => m.name)).toEqual(["Flamethrower", "Tackle"]);
     expect(moves.find((m) => m.id === 9999)).toBeUndefined();
+  });
+
+  it("validates required inputs, deletes entries, and handles empty/malformed replaceAll payloads", async () => {
+    await signInAsAdmin();
+
+    const invalidPokemon = buildPokemon(0, "NoId");
+    await expect(savePokedexEntry(invalidPokemon)).rejects.toThrow(
+      "Valid numeric Pokemon ID is required"
+    );
+    await expect(savePokedexEntry(buildPokemon(1, ""))).rejects.toThrow(
+      "Pokemon name is required"
+    );
+
+    const invalidMove = buildMove(0, "NoId");
+    await expect(saveMove(invalidMove)).rejects.toThrow(
+      "Valid numeric Move ID is required"
+    );
+    await expect(saveMove(buildMove(33, ""))).rejects.toThrow(
+      "Move name is required"
+    );
+
+    expect(await replaceAllMoves([])).toBe(0);
+    await expect(
+      replaceAllMoves([
+        buildMove(33, "Tackle"),
+        { id: "bad" } as unknown as Move,
+      ])
+    ).rejects.toThrow();
+    await expect(
+      replaceAllPokedex([
+        buildPokemon(1, "Bulbasaur"),
+        { id: "bad" } as unknown as Pokemon,
+      ])
+    ).rejects.toThrow();
+
+    await savePokedexEntry(buildPokemon(25, "Pikachu"));
+    expect(await getPokemonById(25)).not.toBeNull();
+    await deletePokedexEntry(25);
+    expect(await getPokemonById(25)).toBeNull();
+
+    await saveMove(buildMove(85, "Thunderbolt"));
+    await deleteMove(85);
+    const movesAfterDelete = await getMoves();
+    expect(movesAfterDelete.find((m) => m.id === 85)).toBeUndefined();
+  });
+
+  it("falls back to collection query when _summary is missing or malformed and discards invalid Zod docs", async () => {
+    await signInAsAdmin();
+
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await db.collection("pokedex").doc("1").set(buildPokemon(1, "Bulbasaur"));
+      await db
+        .collection("pokedex")
+        .doc("invalid-mon")
+        .set({ id: "invalid-1", name: 12345, types: "NotAnArray" });
+      await db
+        .collection("pokedex")
+        .doc("_summary")
+        .set({ pokemonList: "not-an-array" });
+
+      await db.collection("moves").doc("33").set(buildMove(33, "Tackle"));
+      await db
+        .collection("moves")
+        .doc("invalid-move")
+        .set({ id: "invalid", name: 123 });
+    });
+
+    const pokedex = await getPokedexData();
+    expect(pokedex.map((p) => p.name)).toEqual(["Bulbasaur"]);
+    expect(await getPokemonById("invalid-mon")).toBeNull();
+
+    const summary = await getPokedexSummary();
+    expect(summary.map((p) => p.name)).toEqual(["Bulbasaur"]);
+
+    const moves = await getMoves();
+    expect(moves.map((m) => m.name)).toEqual(["Tackle"]);
   });
 });

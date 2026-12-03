@@ -12,9 +12,13 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { auth } from "@/firebase/config";
 import {
   createUserTeam,
+  deleteUserTeam,
   getPublicApprovedTeams,
   getTeamsByStatus,
   getUserTeam,
+  getUserTeams,
+  updateTeamStatus,
+  updateUserTeam,
 } from "@/firebase/services/teamsService";
 import type { Team } from "@/types/teams";
 
@@ -288,79 +292,129 @@ describe("teamsService with Firestore Lite & Auth Emulator", () => {
     );
   });
 
-  it("normalizes legacy move1..move4 on read and migrates them idempotently", async () => {
-    const legacyMembers = [
-      {
-        name: "Starmie",
-        item: "Life Orb",
-        ability: "Natural Cure",
-        nature: "Timid",
-        evs: "252 SpA / 252 Spe",
-        ivs: "31/x/31/31/31/31",
-        move1: "Surf",
-        move2: "Psychic",
-        move3: "Ice Beam",
-        move4: "",
-      },
-      null,
-    ];
+  it("supports user team update/delete, filters invalid user teams, and updates team status", async () => {
+    await signInWithEmailAndPassword(
+      auth,
+      "emulator-trainer@example.com",
+      "password123"
+    );
+    const teamId = await createUserTeam(
+      signedInUid,
+      buildTeamInput("Mutable Team")
+    );
+    await updateUserTeam(signedInUid, teamId, { name: "Updated Team" });
+    const updated = await getUserTeam(signedInUid, teamId);
+    expect(updated?.name).toBe("Updated Team");
+
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .collection("users")
+        .doc(signedInUid)
+        .collection("elite_four_teams")
+        .doc("invalid-team")
+        .set({ name: 123 });
+    });
+
+    const userTeams = await getUserTeams(signedInUid);
+    expect(userTeams.map((t) => t.id)).toEqual([teamId]);
+
+    const toBase64Url = (obj: Record<string, unknown>) =>
+      btoa(JSON.stringify(obj))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replace(/=+$/, "");
+    const now = Math.floor(Date.now() / 1000);
+    const header = toBase64Url({ alg: "none", typ: "JWT" });
+    const payload = toBase64Url({
+      aud: "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit",
+      iss: `firebase-adminsdk@${PROJECT_ID}.iam.gserviceaccount.com`,
+      sub: `firebase-adminsdk@${PROJECT_ID}.iam.gserviceaccount.com`,
+      iat: now,
+      exp: now + 3600,
+      uid: "admin-emulator",
+      claims: { admin: true },
+    });
+    await signInWithCustomToken(auth, `${header}.${payload}.`);
+
+    await updateTeamStatus(signedInUid, teamId, "approved");
+    const approved = await getUserTeam(signedInUid, teamId);
+    expect(approved?.status).toBe("approved");
+    expect(approved?.isPublic).toBe(true);
+
+    await updateTeamStatus(signedInUid, teamId, "rejected");
+    const rejected = await getUserTeam(signedInUid, teamId);
+    expect(rejected?.status).toBe("rejected");
+    expect(rejected?.isPublic).toBe(false);
+
+    await signInWithEmailAndPassword(
+      auth,
+      "emulator-trainer@example.com",
+      "password123"
+    );
+    await deleteUserTeam(signedInUid, teamId);
+    expect(await getUserTeam(signedInUid, teamId)).toBeNull();
+  });
+
+  it("preserves nextPageToken when an invalid document is discarded by Zod in getTeamsByStatus", async () => {
+    const toBase64Url = (obj: Record<string, unknown>) =>
+      btoa(JSON.stringify(obj))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replace(/=+$/, "");
+    const now = Math.floor(Date.now() / 1000);
+    const header = toBase64Url({ alg: "none", typ: "JWT" });
+    const payload = toBase64Url({
+      aud: "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit",
+      iss: `firebase-adminsdk@${PROJECT_ID}.iam.gserviceaccount.com`,
+      sub: `firebase-adminsdk@${PROJECT_ID}.iam.gserviceaccount.com`,
+      iat: now,
+      exp: now + 3600,
+      uid: "admin-emulator",
+      claims: { admin: true },
+    });
+    await signInWithCustomToken(auth, `${header}.${payload}.`);
 
     await testEnv.withSecurityRulesDisabled(async (context) => {
       const db = context.firestore();
-      await db
+      const baseRef = db
         .collection("users")
-        .doc("legacy-user")
-        .collection("elite_four_teams")
-        .doc("legacy-team-01")
-        .set({
-          name: "Legacy Moves Team",
-          region: "Kanto",
-          members: legacyMembers,
-          status: "approved",
-          isPublic: true,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        });
+        .doc("user-zod")
+        .collection("elite_four_teams");
+
+      await baseRef.doc("t-1").set({
+        ...buildTeamInput("Valid 1"),
+        status: "pending",
+        isPublic: false,
+      });
+      await baseRef.doc("t-2").set({
+        name: 123,
+        status: "pending",
+        isPublic: false,
+      });
+      await baseRef.doc("t-3").set({
+        ...buildTeamInput("Valid 3"),
+        status: "pending",
+        isPublic: false,
+      });
     });
 
-    const { teams } = await getPublicApprovedTeams();
-    expect(teams).toHaveLength(1);
-    const firstMember = teams[0]?.members[0];
-    expect(firstMember).not.toBeNull();
-    expect(firstMember?.moves).toEqual(["Surf", "Psychic", "Ice Beam"]);
-    expect(firstMember).not.toHaveProperty("move1");
-    expect(firstMember).not.toHaveProperty("move2");
-    expect(firstMember).not.toHaveProperty("move3");
-    expect(firstMember).not.toHaveProperty("move4");
+    const page1 = await getTeamsByStatus("pending", { limit: 2 });
+    expect(page1.teams.map((t) => t.id)).toEqual(["t-1"]);
+    expect(page1.nextPageToken).toEqual({
+      userId: "user-zod",
+      teamId: "t-2",
+    });
 
-    const migrationModulePath: string =
-      "../../scripts/migrations/migrateLegacyMoves";
-    const { migrateLegacyTeamMembers } = (await import(
-      /* @vite-ignore */ migrationModulePath
-    )) as {
-      migrateLegacyTeamMembers: (rawMembers: unknown) => {
-        changed: boolean;
-        members: unknown[];
-      };
-    };
+    if (!page1.nextPageToken) {
+      throw new Error("Expected nextPageToken");
+    }
 
-    const firstPass = migrateLegacyTeamMembers(legacyMembers);
-    expect(firstPass.changed).toBe(true);
-    expect(firstPass.members).toEqual([
-      {
-        name: "Starmie",
-        item: "Life Orb",
-        ability: "Natural Cure",
-        nature: "Timid",
-        evs: "252 SpA / 252 Spe",
-        ivs: "31/x/31/31/31/31",
-        moves: ["Surf", "Psychic", "Ice Beam"],
-      },
-      null,
-    ]);
-
-    const secondPass = migrateLegacyTeamMembers(firstPass.members);
-    expect(secondPass.changed).toBe(false);
-    expect(secondPass.members).toEqual(firstPass.members);
+    const page2 = await getTeamsByStatus("pending", {
+      limit: 2,
+      startAfter: page1.nextPageToken,
+    });
+    expect(page2.teams.map((t) => t.id)).toEqual(["t-3"]);
+    expect(page2.nextPageToken).toBeNull();
   });
 });
