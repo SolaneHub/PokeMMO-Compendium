@@ -8,11 +8,9 @@ import {
 } from "../src/constants/calculatorConstants";
 import { pickupPokemonBuilds } from "../src/constants/pickupBuilds";
 import { standardPokemonList } from "../src/constants/standardPokemonList";
-import { PokemonTypeSchema } from "../src/types/pokemon";
 import { eliteFourMembers } from "../src/utils/eliteFourMembers";
 import { FEATURE_CONFIG, type Feature } from "../src/utils/featureConfig";
 import { getSpriteUrlByName } from "../src/utils/pokemonImageHelper";
-import { moveTypeMap } from "../src/utils/pokemonMoveColors";
 import { pokemonRegions } from "../src/utils/regionData";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -97,22 +95,7 @@ export function validateGameDataRecords(
     }
   }
 
-  // 3. Validazione moveTypeMap (Costante mosse)
-  for (const [moveName, moveType] of Object.entries(moveTypeMap)) {
-    const src = `moveTypeMap[${moveName}]`;
-    validateStringField(moveName, "moveName", src);
-    validateStringField(moveType, "moveType", src);
-
-    const typeResult = PokemonTypeSchema.safeParse(moveType);
-    if (!typeResult.success || moveType === "" || moveType === "Various") {
-      addError(
-        src,
-        `Move type '${moveType}' for move '${moveName}' is not a valid PokemonType.`
-      );
-    }
-  }
-
-  // 4. Validazione pickupPokemonBuilds
+  // 3. Validazione pickupPokemonBuilds
   const pickupPokemonNames = new Set<string>();
   for (const build of pickupPokemonBuilds) {
     const src = `pickupPokemonBuilds[${build.name}]`;
@@ -245,7 +228,6 @@ if (process.argv[1]?.replace(/\\/g, "/").endsWith("validateGameData.ts")) {
   console.log("🔍 Avvio validazione programmaticità dati di gioco...\n");
   console.log("➡️ Validazione pokemonRegions...");
   console.log("➡️ Validazione eliteFourMembers...");
-  console.log("➡️ Validazione moveTypeMap...");
   console.log("➡️ Validazione pickupPokemonBuilds...");
   console.log("➡️ Validazione FEATURE_CONFIG...");
   console.log("➡️ Validazione BALL_TYPES & STATUS_CONDITIONS...");

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { memo } from "react";
 
+import { useMoves } from "@/context/MovesContext";
 import { usePokedexContext } from "@/context/PokedexContext";
 import { renderColoredText } from "@/utils/pokemonMoveColors";
 
@@ -39,6 +40,7 @@ const TOKEN_PATTERN = new RegExp(
 
 const MoveColoredText = ({ text }: MoveColoredTextProps) => {
   const { pokemonColorMap, isLoading } = usePokedexContext();
+  const { movesByName } = useMoves();
 
   if (!text) return null;
   if (isLoading) {
@@ -67,7 +69,9 @@ const MoveColoredText = ({ text }: MoveColoredTextProps) => {
           );
         } else if (part) {
           return (
-            <span key={key}>{renderColoredText(part, pokemonColorMap)}</span>
+            <span key={key}>
+              {renderColoredText(part, pokemonColorMap, movesByName)}
+            </span>
           );
         }
         return null;

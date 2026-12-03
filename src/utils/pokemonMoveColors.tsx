@@ -6,99 +6,57 @@ import {
   typeBackgrounds,
 } from "@/utils/pokemonColors";
 
-export const moveTypeMap: Record<string, string> = {
-  Explosion: "Normal",
-  Protect: "Normal",
-  "Shell Smash": "Normal",
-  Softboiled: "Normal",
-  "Swords Dance": "Normal",
-  Flamethrower: "Fire",
-  "Sunny Day": "Fire",
-  "Energy Ball": "Grass",
-  "Hidden Power Grass": "Grass",
-  Scald: "Water",
-  Surf: "Water",
-  Thunder: "Electric",
-  "Thunder Punch": "Electric",
-  Thunderbolt: "Electric",
-  "Shock Wave": "Electric",
-  "Hidden Power Ice": "Ice",
-  "Ice Beam": "Ice",
-  "Ice Punch": "Ice",
-  "Icicle Spear": "Ice",
-  "Belly Drum": "Fighting",
-  "Close Combat": "Fighting",
-  "Drain Punch": "Fighting",
-  "Dynamic Punch": "Fighting",
-  "Hidden Power Fighting": "Fighting",
-  Toxic: "Poison",
-  Earthquake: "Ground",
-  "Earth Power": "Ground",
-  "Calm Mind": "Psychic",
-  "Nasty Plot": "Psychic",
-  Trick: "Psychic",
-  "Stealth Rock": "Rock",
-  "Stone Edge": "Rock",
-  "Shadow Ball": "Ghost",
-  "Dragon Dance": "Dragon",
-  "Dragon Pulse": "Dragon",
-  "Dual Chop": "Dragon",
-  Crunch: "Dark",
-  "Beat Up": "Dark",
-  "Dark Pulse": "Dark",
-  "Hone Claws": "Dark",
-  "Sucker Punch": "Dark",
-  "Iron Head": "Steel",
-};
+type MoveLookupEntry = { name: string; type: string };
+type MovesByNameMap = Map<string, MoveLookupEntry>;
 
-// Pre-computed lowercase map for O(1) move gradient lookups
-const LOWERCASE_MOVE_GRADIENT_MAP = new Map<string, string>();
-for (const [moveName, moveType] of Object.entries(moveTypeMap)) {
-  const gradient =
-    moveType && moveType in typeBackgrounds
-      ? (typeBackgrounds as Record<string, string>)[moveType] ||
-        typeBackgrounds[""]
-      : typeBackgrounds[""];
-  LOWERCASE_MOVE_GRADIENT_MAP.set(moveName.toLowerCase(), gradient);
-}
-
-// Pre-sorted move names (longest first)
-const SORTED_MOVE_NAMES = Object.keys(moveTypeMap).sort(
-  (a, b) => b.length - a.length
-);
-
-// Cache for compiled pattern and color lookup map based on pokemonColorMap
+// Cache for compiled pattern and color lookup map based on (pokemonColorMap, movesByName)
 interface CachedColorData {
   pattern: RegExp;
   colorLookupMap: Map<string, string>;
 }
 
-const colorDataCache = new WeakMap<Record<string, string>, CachedColorData>();
-// Fallback cache for empty or non-object references if needed
-let lastEmptyMapCache: CachedColorData | null = null;
+const EMPTY_MOVES_MAP: MovesByNameMap = new Map();
+
+const colorDataCache = new WeakMap<
+  Record<string, string>,
+  WeakMap<MovesByNameMap, CachedColorData | null>
+>();
 
 function getColorData(
-  pokemonColorMap: Record<string, string>
-): CachedColorData {
+  pokemonColorMap: Record<string, string>,
+  movesByName?: MovesByNameMap
+): CachedColorData | null {
   const isObject = pokemonColorMap && typeof pokemonColorMap === "object";
-  const isEmpty = isObject && Object.keys(pokemonColorMap).length === 0;
-
-  if (isEmpty && lastEmptyMapCache) {
-    return lastEmptyMapCache;
-  }
+  const effectiveMovesMap = movesByName ?? EMPTY_MOVES_MAP;
 
   if (isObject) {
-    const cached = colorDataCache.get(pokemonColorMap);
-    if (cached) {
-      return cached;
+    const innerCache = colorDataCache.get(pokemonColorMap);
+    if (innerCache?.has(effectiveMovesMap)) {
+      return innerCache.get(effectiveMovesMap) ?? null;
     }
   }
 
-  const pokemonNames = Object.keys(pokemonColorMap || {}).sort(
-    (a, b) => b.length - a.length
-  );
+  const pokemonNames = Object.keys(pokemonColorMap || {});
+  const moveNames: string[] = [];
+  for (const move of effectiveMovesMap.values()) {
+    if (move?.name) {
+      moveNames.push(move.name);
+    }
+  }
 
-  const allNames = [...SORTED_MOVE_NAMES, ...pokemonNames];
+  if (pokemonNames.length === 0 && moveNames.length === 0) {
+    if (isObject) {
+      let innerCache = colorDataCache.get(pokemonColorMap);
+      if (!innerCache) {
+        innerCache = new WeakMap();
+        colorDataCache.set(pokemonColorMap, innerCache);
+      }
+      innerCache.set(effectiveMovesMap, null);
+    }
+    return null;
+  }
+
+  const allNames = [...moveNames, ...pokemonNames];
   // Sort all names by length descending to match longest tokens first
   allNames.sort((a, b) => b.length - a.length);
 
@@ -117,20 +75,26 @@ function getColorData(
   for (const [name, gradient] of Object.entries(pokemonColorMap || {})) {
     colorLookupMap.set(name.toLowerCase(), gradient);
   }
-  for (const [
-    lowerMoveName,
-    gradient,
-  ] of LOWERCASE_MOVE_GRADIENT_MAP.entries()) {
-    colorLookupMap.set(lowerMoveName, gradient);
+  for (const move of effectiveMovesMap.values()) {
+    if (!move?.name) continue;
+    const moveType = move.type;
+    const gradient =
+      moveType && moveType in typeBackgrounds
+        ? (typeBackgrounds as Record<string, string>)[moveType] ||
+          typeBackgrounds[""]
+        : typeBackgrounds[""];
+    colorLookupMap.set(move.name.toLowerCase(), gradient);
   }
 
   const result: CachedColorData = { pattern, colorLookupMap };
 
   if (isObject) {
-    colorDataCache.set(pokemonColorMap, result);
-    if (isEmpty) {
-      lastEmptyMapCache = result;
+    let innerCache = colorDataCache.get(pokemonColorMap);
+    if (!innerCache) {
+      innerCache = new WeakMap();
+      colorDataCache.set(pokemonColorMap, innerCache);
     }
+    innerCache.set(effectiveMovesMap, result);
   }
 
   return result;
@@ -165,17 +129,6 @@ export function initializePokemonColorMap(pokedexData: Pokemon[]) {
   return newPokemonColorMap;
 }
 
-export const getMoveGradient = (moveName: string): string => {
-  const moveType = moveTypeMap[moveName];
-  if (moveType && moveType in typeBackgrounds) {
-    return (
-      (typeBackgrounds as Record<string, string>)[moveType] ||
-      typeBackgrounds[""]
-    );
-  }
-  return typeBackgrounds[""];
-};
-
 export const getPokemonGradient = (
   pokemonName: string,
   pokemonColorMap: Record<string, string>
@@ -188,11 +141,15 @@ export const getPokemonGradient = (
  */
 export const renderColoredText = (
   text: string,
-  pokemonColorMap: Record<string, string>
+  pokemonColorMap: Record<string, string>,
+  movesByName?: Map<string, { name: string; type: string }>
 ): React.ReactNode => {
   if (!text) return text;
 
-  const { pattern, colorLookupMap } = getColorData(pokemonColorMap);
+  const colorData = getColorData(pokemonColorMap, movesByName);
+  if (!colorData) return text;
+
+  const { pattern, colorLookupMap } = colorData;
 
   const parts = text.split(pattern);
   if (parts.length <= 1) return text;

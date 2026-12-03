@@ -5,7 +5,6 @@ import type { Pokemon } from "@/types/pokemon";
 
 import { type PokemonType, typeBackgrounds } from "./pokemonColors";
 import {
-  getMoveGradient,
   getPokemonGradient,
   initializePokemonColorMap,
   renderColoredText,
@@ -54,17 +53,6 @@ describe("pokemonMoveColors", () => {
     });
   });
 
-  describe("getMoveGradient", () => {
-    it("returns correct gradient for known move", () => {
-      // Flamethrower is Fire
-      expect(getMoveGradient("Flamethrower")).toBe(typeBackgrounds["Fire"]);
-    });
-
-    it("returns default gradient for unknown move", () => {
-      expect(getMoveGradient("Unknown Move")).toBe(typeBackgrounds[""]);
-    });
-  });
-
   describe("getPokemonGradient", () => {
     it("returns gradient from map if it exists", () => {
       const mockMap = { Charizard: "some-gradient" };
@@ -78,13 +66,27 @@ describe("pokemonMoveColors", () => {
   });
 
   describe("renderColoredText", () => {
+    const mockMovesByName = new Map([
+      ["flamethrower", { name: "Flamethrower", type: "Fire" }],
+      ["earthquake", { name: "Earthquake", type: "Ground" }],
+      ["ice beam", { name: "Ice Beam", type: "Ice" }],
+    ]);
+
     it("returns original text if empty", () => {
       expect(renderColoredText("", {})).toBe("");
     });
 
-    it("renders known moves with styled span", () => {
+    it("returns original text directly when both maps are empty", () => {
       const text = "Use Flamethrower on the enemy";
-      const { container } = render(renderColoredText(text, {}));
+      expect(renderColoredText(text, {})).toBe(text);
+      expect(renderColoredText(text, {}, new Map())).toBe(text);
+    });
+
+    it("renders known moves from movesByName with styled span", () => {
+      const text = "Use Flamethrower on the enemy";
+      const { container } = render(
+        renderColoredText(text, {}, mockMovesByName)
+      );
 
       const span = container.querySelector("span");
       expect(span).toBeTruthy();
@@ -111,7 +113,9 @@ describe("pokemonMoveColors", () => {
     it("renders both moves and pokemon in the same text", () => {
       const text = "Charizard uses Earthquake";
       const mockMap = { Charizard: "custom-red" };
-      const { container } = render(renderColoredText(text, mockMap));
+      const { container } = render(
+        renderColoredText(text, mockMap, mockMovesByName)
+      );
 
       const spans = container.querySelectorAll("span");
       expect(spans.length).toBe(2);
@@ -121,7 +125,9 @@ describe("pokemonMoveColors", () => {
 
     it("is case insensitive for matching but preserves original casing in result", () => {
       const text = "flamethrower is strong";
-      const { container } = render(renderColoredText(text, {}));
+      const { container } = render(
+        renderColoredText(text, {}, mockMovesByName)
+      );
       const span = container.querySelector("span");
       expect(span?.textContent).toBe("flamethrower");
     });
@@ -132,7 +138,9 @@ describe("pokemonMoveColors", () => {
         "Nidoran♀": "purple-gradient",
         "Nidoran♂": "blue-gradient",
       };
-      const { container } = render(renderColoredText(text, mockMap));
+      const { container } = render(
+        renderColoredText(text, mockMap, mockMovesByName)
+      );
       const spans = container.querySelectorAll("span");
       expect(spans.length).toBe(4);
       expect(spans[0]?.textContent).toBe("Nidoran♀");
