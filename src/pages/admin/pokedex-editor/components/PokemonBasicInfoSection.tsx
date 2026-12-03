@@ -1,4 +1,10 @@
-import { POKEMON_TYPES } from "@/constants/calculatorConstants";
+import PokemonMetadataFields from "@/pages/admin/pokedex-editor/components/PokemonMetadataFields";
+import PokemonTypeSelector from "@/pages/admin/pokedex-editor/components/PokemonTypeSelector";
+import {
+  parseCommaSeparatedList,
+  parseIntOrZero,
+  togglePokemonType,
+} from "@/pages/admin/pokedex-editor/components/pokemonBasicInfoHelpers";
 import type { Pokemon, PokemonType } from "@/types/pokemon";
 
 interface PokemonBasicInfoSectionProps {
@@ -11,12 +17,7 @@ const PokemonBasicInfoSection = ({
   onUpdateField,
 }: PokemonBasicInfoSectionProps) => {
   const handleToggleType = (type: PokemonType) => {
-    const next = formData.types.includes(type)
-      ? formData.types.filter((t) => t !== type)
-      : formData.types.length < 2
-        ? [...formData.types, type]
-        : [formData.types[1] ?? type, type];
-    onUpdateField("types", next);
+    onUpdateField("types", togglePokemonType(formData.types, type));
   };
 
   return (
@@ -35,7 +36,7 @@ const PokemonBasicInfoSection = ({
             type="number"
             value={formData.id}
             onChange={(e) =>
-              onUpdateField("id", Number.parseInt(e.target.value, 10) || 0)
+              onUpdateField("id", parseIntOrZero(e.target.value))
             }
             className="w-full rounded bg-slate-800 p-2 text-sm text-white"
             required
@@ -53,7 +54,7 @@ const PokemonBasicInfoSection = ({
             type="number"
             value={formData.dexId}
             onChange={(e) =>
-              onUpdateField("dexId", Number.parseInt(e.target.value, 10) || 0)
+              onUpdateField("dexId", parseIntOrZero(e.target.value))
             }
             className="w-full rounded bg-slate-800 p-2 text-sm text-white"
             required
@@ -77,158 +78,16 @@ const PokemonBasicInfoSection = ({
       </div>
 
       {/* Types */}
-      <div>
-        <span className="mb-2 block text-xs font-bold text-slate-400 uppercase">
-          Types (max 2)
-        </span>
-        <div className="flex flex-wrap gap-1.5">
-          {POKEMON_TYPES.map((type) => {
-            const selected = formData.types.includes(type as PokemonType);
-            return (
-              <button
-                key={type}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => handleToggleType(type as PokemonType)}
-                className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
-                  selected
-                    ? "bg-blue-600 text-white"
-                    : "bg-slate-800 text-slate-400 hover:text-white"
-                }`}
-              >
-                {type}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <PokemonTypeSelector
+        selectedTypes={formData.types}
+        onToggleType={handleToggleType}
+      />
 
       {/* Metadata */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <div>
-          <label
-            htmlFor="pokemon-catch-rate"
-            className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-          >
-            Catch Rate
-          </label>
-          <input
-            id="pokemon-catch-rate"
-            type="number"
-            value={formData.catchRate}
-            onChange={(e) =>
-              onUpdateField(
-                "catchRate",
-                Number.parseInt(e.target.value, 10) || 0
-              )
-            }
-            className="w-full rounded bg-slate-800 p-2 text-sm text-white"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="pokemon-gender-ratio"
-            className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-          >
-            Gender Ratio (0-255)
-          </label>
-          <input
-            id="pokemon-gender-ratio"
-            type="number"
-            value={formData.genderRatio}
-            onChange={(e) =>
-              onUpdateField(
-                "genderRatio",
-                Number.parseInt(e.target.value, 10) || 0
-              )
-            }
-            className="w-full rounded bg-slate-800 p-2 text-sm text-white"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="pokemon-height"
-            className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-          >
-            Height (dm)
-          </label>
-          <input
-            id="pokemon-height"
-            type="number"
-            value={formData.height}
-            onChange={(e) =>
-              onUpdateField("height", Number.parseInt(e.target.value, 10) || 0)
-            }
-            className="w-full rounded bg-slate-800 p-2 text-sm text-white"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="pokemon-weight"
-            className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-          >
-            Weight (hg)
-          </label>
-          <input
-            id="pokemon-weight"
-            type="number"
-            value={formData.weight}
-            onChange={(e) =>
-              onUpdateField("weight", Number.parseInt(e.target.value, 10) || 0)
-            }
-            className="w-full rounded bg-slate-800 p-2 text-sm text-white"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div>
-          <label
-            htmlFor="pokemon-exp-type"
-            className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-          >
-            Growth Rate
-          </label>
-          <input
-            id="pokemon-exp-type"
-            value={formData.expType}
-            onChange={(e) => onUpdateField("expType", e.target.value)}
-            className="w-full rounded bg-slate-800 p-2 text-sm text-white"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="pokemon-tiers"
-            className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-          >
-            Tiers (comma-separated)
-          </label>
-          <input
-            id="pokemon-tiers"
-            value={formData.tiers.join(", ")}
-            onChange={(e) =>
-              onUpdateField(
-                "tiers",
-                e.target.value
-                  .split(",")
-                  .map((s) => s.trim())
-                  .filter(Boolean)
-              )
-            }
-            className="w-full rounded bg-slate-800 p-2 text-sm text-white"
-          />
-        </div>
-        <div className="flex items-end pb-2">
-          <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-300">
-            <input
-              type="checkbox"
-              checked={formData.obtainable}
-              onChange={(e) => onUpdateField("obtainable", e.target.checked)}
-            />
-            Obtainable in PokéMMO
-          </label>
-        </div>
-      </div>
+      <PokemonMetadataFields
+        formData={formData}
+        onUpdateField={onUpdateField}
+      />
 
       {/* Abilities & Egg Groups */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -245,10 +104,7 @@ const PokemonBasicInfoSection = ({
             onChange={(e) =>
               onUpdateField("abilities", {
                 ...formData.abilities,
-                main: e.target.value
-                  .split(",")
-                  .map((s) => s.trim())
-                  .filter(Boolean),
+                main: parseCommaSeparatedList(e.target.value),
               })
             }
             className="w-full rounded bg-slate-800 p-2 text-sm text-white"
@@ -286,10 +142,7 @@ const PokemonBasicInfoSection = ({
             onChange={(e) =>
               onUpdateField(
                 "eggGroups",
-                e.target.value
-                  .split(",")
-                  .map((s) => s.trim())
-                  .filter(Boolean)
+                parseCommaSeparatedList(e.target.value)
               )
             }
             className="w-full rounded bg-slate-800 p-2 text-sm text-white"
