@@ -102,4 +102,88 @@ describe("checkFirestoreRulesContent", () => {
       "Rilevata lettura pubblica non protetta su /users/{userId}"
     );
   });
+
+  it("rileva la mancanza di divieto esplicito su permissions o banned in create /users/{userId}", () => {
+    const invalidRules = realRules.replace(
+      "!('permissions' in request.resource.data) &&",
+      ""
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regola create in /users/{userId} non vieta esplicitamente il campo 'permissions'"
+    );
+  });
+
+  it("rileva l'assenza di validazione isValidUserProfileFields su create/update di /users/{userId}", () => {
+    const invalidRules = realRules.replace(
+      "isValidUserProfileFields(request.resource.data);",
+      "true;"
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regole create/update in /users/{userId} devono validare displayName ed email tramite isValidUserProfileFields"
+    );
+  });
+
+  it("rileva la mancanza dei campi obbligatori hasAll in create elite_four_teams", () => {
+    const invalidRules = realRules.replace(
+      "request.resource.data.keys().hasAll(['name', 'members', 'status', 'isPublic']) &&",
+      ""
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regola create in elite_four_teams deve richiedere ['name', 'members', 'status', 'isPublic']"
+    );
+  });
+
+  it("rileva la mancanza di blocco su campi riservati (adminNotes, approvedBy) in create elite_four_teams", () => {
+    const invalidRules = realRules.replace(
+      "!('adminNotes' in request.resource.data) &&",
+      ""
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regola create in elite_four_teams non vieta esplicitamente il campo riservato 'adminNotes'"
+    );
+  });
+
+  it("rileva la rimozione del blocco su team già approved in update elite_four_teams", () => {
+    const invalidRules = realRules.replace(
+      "resource.data.status != 'approved' &&",
+      ""
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regola update in elite_four_teams deve bloccare la modifica di team già 'approved'"
+    );
+  });
+
+  it("rileva l'assenza di validazione isValidTeamFields su create/update di elite_four_teams", () => {
+    const invalidRules = realRules.replace(
+      "isValidTeamFields(request.resource.data) &&",
+      "true &&"
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regole create/update in elite_four_teams devono validare name e members tramite isValidTeamFields"
+    );
+  });
 });

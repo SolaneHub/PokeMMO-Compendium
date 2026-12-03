@@ -20,25 +20,39 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasAny(protectedFields) == false;
     }
 
+    // Valida i campi profilo utente (usato sia in create che in update)
+    function isValidUserProfileFields(data) {
+      return (!('displayName' in data) || (data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100)) &&
+             (!('email' in data) || (data.email is string && data.email.size() >= 3 && data.email.size() <= 254));
+    }
+
+    // Valida i campi del team Elite Four (usato sia in create che in update)
+    function isValidTeamFields(data) {
+      return (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 120)) &&
+             (!('members' in data) || (data.members is list && data.members.size() <= 6));
+    }
+
     // --- REGOLE COLLEZIONI ---
 
     // 1. Users Collection
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
 
-      // CREATE: L'utente può creare il profilo ma NON può settare ruoli o flag admin
+      // CREATE: L'utente può creare il profilo ma NON può settare ruoli, permessi o flag admin/ban
       allow create: if isOwner(userId) &&
         request.resource.data.keys().hasAll(['displayName', 'email', 'createdAt']) &&
-        request.resource.data.displayName is string &&
-        request.resource.data.email is string &&
         request.resource.data.createdAt is timestamp &&
+        isValidUserProfileFields(request.resource.data) &&
         !('admin' in request.resource.data) &&
         !('role' in request.resource.data) &&
-        !('isSuperUser' in request.resource.data);
+        !('isSuperUser' in request.resource.data) &&
+        !('permissions' in request.resource.data) &&
+        !("banned" in request.resource.data);
 
-      // UPDATE: L'utente può aggiornare solo campi specifici
+      // UPDATE: L'utente può aggiornare solo campi specifici rispettando i vincoli di tipo e lunghezza
       allow update: if isOwner(userId) &&
-        notUpdating(['admin', 'role', 'permissions', 'createdAt', 'banned']);
+        notUpdating(['admin', 'role', 'permissions', 'createdAt', 'banned', 'isSuperUser']) &&
+        isValidUserProfileFields(request.resource.data);
 
       // DELETE: Solo l'utente stesso o un admin
       allow delete: if isOwner(userId) || isAdmin();
@@ -48,7 +62,11 @@ service cloud.firestore {
     match /users/{userId}/elite_four_teams/{teamId} {
       allow read: if isOwner(userId) || isAdmin();
       
-      allow create: if isOwner(userId) && 
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasAll(['name', 'members', 'status', 'isPublic']) &&
+        isValidTeamFields(request.resource.data) &&
+        !('adminNotes' in request.resource.data) &&
+        !('approvedBy' in request.resource.data) &&
         request.resource.data.status in ['draft', 'pending'] &&
         request.resource.data.isPublic == false;
       
@@ -58,7 +76,8 @@ service cloud.firestore {
         resource.data.status != 'approved' &&
         request.resource.data.status in ['draft', 'pending'] &&
         request.resource.data.isPublic == false &&
-        notUpdating(['createdAt', 'ownerId', 'adminNotes', 'approvedBy'])
+        notUpdating(['createdAt', 'ownerId', 'adminNotes', 'approvedBy']) &&
+        isValidTeamFields(request.resource.data)
       );
       
       allow delete: if isOwner(userId) || isAdmin();

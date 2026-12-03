@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -84,13 +83,7 @@ export function checkFirestoreRulesContent(
     );
   }
 
-  if (!rulesContent.includes("!('admin' in request.resource.data)")) {
-    addError(
-      "Regola create in /users/{userId} non vieta esplicitamente il campo 'admin'"
-    );
-  }
-
-  // 7. Verifica isolamento in lettura di /users/{userId}
+  // 7. Verifica isolamento, create e update di /users/{userId}
   const usersBlockMatch = rulesContent.match(
     /match\s+\/users\/\{userId\}\s*\{([\s\S]*?)\n\s*\}/
   );
@@ -104,6 +97,119 @@ export function checkFirestoreRulesContent(
     if (!usersBlock.includes("allow read: if isOwner(userId) || isAdmin();")) {
       addError(
         "Regola match /users/{userId} non contiene 'allow read: if isOwner(userId) || isAdmin();'"
+      );
+    }
+
+    const forbiddenUserCreateFields = [
+      "admin",
+      "role",
+      "isSuperUser",
+      "permissions",
+      "banned",
+    ];
+    for (const field of forbiddenUserCreateFields) {
+      const forbiddenRegex = new RegExp(
+        `!\\(\\s*['"]${field}['"]\\s+in\\s+request\\.resource\\.data\\s*\\)`
+      );
+      if (!forbiddenRegex.test(usersBlock)) {
+        addError(
+          `Regola create in /users/{userId} non vieta esplicitamente il campo '${field}'`
+        );
+      }
+    }
+
+    const userCreateMatch = usersBlock.match(/allow\s+create\s*:([\s\S]*?);/);
+    const userUpdateMatch = usersBlock.match(/allow\s+update\s*:([\s\S]*?);/);
+    if (
+      !rulesContent.includes("function isValidUserProfileFields(data)") ||
+      !userCreateMatch?.[1]?.includes("isValidUserProfileFields(") ||
+      !userUpdateMatch?.[1]?.includes("isValidUserProfileFields(")
+    ) {
+      addError(
+        "Regole create/update in /users/{userId} devono validare displayName ed email tramite isValidUserProfileFields"
+      );
+    }
+  }
+
+  // 8. Verifica vincoli create/update su /users/{userId}/elite_four_teams/{teamId}
+  const teamsBlockMatch = rulesContent.match(
+    /match\s+\/users\/\{userId\}\/elite_four_teams\/\{teamId\}\s*\{([\s\S]*?)\n\s*\}/
+  );
+  if (!teamsBlockMatch?.[1]) {
+    addError(
+      "Blocco match /users/{userId}/elite_four_teams/{teamId} non trovato"
+    );
+  } else {
+    const teamsBlock = teamsBlockMatch[1];
+    const teamCreateMatch = teamsBlock.match(/allow\s+create\s*:([\s\S]*?);/);
+    const teamUpdateMatch = teamsBlock.match(/allow\s+update\s*:([\s\S]*?);/);
+
+    if (!teamCreateMatch?.[1]) {
+      addError(
+        "Regola allow create mancante in /users/{userId}/elite_four_teams/{teamId}"
+      );
+    } else {
+      const createRule = teamCreateMatch[1];
+      if (
+        !/request\.resource\.data\.keys\(\)\.hasAll\(\s*\[\s*['"]name['"]\s*,\s*['"]members['"]\s*,\s*['"]status['"]\s*,\s*['"]isPublic['"]\s*\]\s*\)/.test(
+          createRule
+        )
+      ) {
+        addError(
+          "Regola create in elite_four_teams deve richiedere ['name', 'members', 'status', 'isPublic']"
+        );
+      }
+      for (const reservedField of ["adminNotes", "approvedBy"]) {
+        const reservedRegex = new RegExp(
+          `!\\(\\s*['"]${reservedField}['"]\\s+in\\s+request\\.resource\\.data\\s*\\)`
+        );
+        if (!reservedRegex.test(createRule)) {
+          addError(
+            `Regola create in elite_four_teams non vieta esplicitamente il campo riservato '${reservedField}'`
+          );
+        }
+      }
+      if (
+        !createRule.includes(
+          "request.resource.data.status in ['draft', 'pending']"
+        ) ||
+        !createRule.includes("request.resource.data.isPublic == false")
+      ) {
+        addError(
+          "Regola create in elite_four_teams deve imporre status in ['draft', 'pending'] e isPublic == false"
+        );
+      }
+    }
+
+    if (!teamUpdateMatch?.[1]) {
+      addError(
+        "Regola allow update mancante in /users/{userId}/elite_four_teams/{teamId}"
+      );
+    } else {
+      const updateRule = teamUpdateMatch[1];
+      if (!updateRule.includes("resource.data.status != 'approved'")) {
+        addError(
+          "Regola update in elite_four_teams deve bloccare la modifica di team già 'approved'"
+        );
+      }
+      if (
+        !updateRule.includes(
+          "notUpdating(['createdAt', 'ownerId', 'adminNotes', 'approvedBy'])"
+        )
+      ) {
+        addError(
+          "Regola update in elite_four_teams deve proteggere ['createdAt', 'ownerId', 'adminNotes', 'approvedBy']"
+        );
+      }
+    }
+
+    if (
+      !rulesContent.includes("function isValidTeamFields(data)") ||
+      !teamCreateMatch?.[1]?.includes("isValidTeamFields(") ||
+      !teamUpdateMatch?.[1]?.includes("isValidTeamFields(")
+    ) {
+      addError(
+        "Regole create/update in elite_four_teams devono validare name e members tramite isValidTeamFields"
       );
     }
   }
@@ -161,8 +267,7 @@ if (process.argv[1]?.endsWith("validateFirestoreRules.ts")) {
   const commonContent = fs.readFileSync(commonPath, "utf-8");
   const collectionRegex = /export const [A-Z0-9_]+_COLLECTION = "([^"]+)";/g;
   const expectedCollections: string[] = [];
-  let match: RegExpExecArray | null;
-  while ((match = collectionRegex.exec(commonContent)) !== null) {
+  for (const match of commonContent.matchAll(collectionRegex)) {
     if (match[1]) {
       expectedCollections.push(match[1]);
     }
