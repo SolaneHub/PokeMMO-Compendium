@@ -275,6 +275,29 @@ describe("useDataQuery", () => {
     expect(reFetchKey200).not.toHaveBeenCalled();
   });
 
+  it("refreshes LRU position when overwriting an existing key and evicts the next oldest entry", async () => {
+    // Populate MAX_CACHE_SIZE (200) entries: key-0 .. key-199
+    for (let i = 0; i < 200; i++) {
+      await fetchDataQuery(`lru-key-${i}`, async () => `val-${i}`);
+    }
+
+    // Overwrite existing lru-key-0 (ttl: 0 forces a write through setCacheEntry)
+    await fetchDataQuery("lru-key-0", async () => "updated-val-0", { ttl: 0 });
+
+    // Insert 201st entry; lru-key-1 should be evicted while lru-key-0 stays cached
+    await fetchDataQuery("lru-key-200", async () => "val-200");
+
+    const reFetchKey0 = vi.fn().mockResolvedValue("refetched-0");
+    const cachedKey0 = await fetchDataQuery("lru-key-0", reFetchKey0);
+    expect(cachedKey0).toBe("updated-val-0");
+    expect(reFetchKey0).not.toHaveBeenCalled();
+
+    const reFetchKey1 = vi.fn().mockResolvedValue("refetched-1");
+    const fetchedKey1 = await fetchDataQuery("lru-key-1", reFetchKey1);
+    expect(fetchedKey1).toBe("refetched-1");
+    expect(reFetchKey1).toHaveBeenCalledTimes(1);
+  });
+
   it("handles dynamic queryKey changes cleanly for uncached and cached keys", async () => {
     const queryFn = vi.fn().mockImplementation(async (key: string) => {
       return `data-for-${key}`;

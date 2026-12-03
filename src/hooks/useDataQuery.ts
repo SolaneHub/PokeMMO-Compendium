@@ -27,17 +27,11 @@ function notifyListeners(queryKey: string, data: unknown) {
 }
 
 function setCacheEntry<T>(queryKey: string, data: T): void {
-  // If cache exceeds limit, remove oldest entries based on timestamp
-  if (cache.size >= MAX_CACHE_SIZE && !cache.has(queryKey)) {
-    let oldestKey: string | null = null;
-    let oldestTimestamp = Infinity;
-    for (const [key, entry] of cache.entries()) {
-      if (entry.timestamp < oldestTimestamp) {
-        oldestTimestamp = entry.timestamp;
-        oldestKey = key;
-      }
-    }
-    if (oldestKey) {
+  if (cache.has(queryKey)) {
+    cache.delete(queryKey);
+  } else if (cache.size >= MAX_CACHE_SIZE) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) {
       cache.delete(oldestKey);
     }
   }

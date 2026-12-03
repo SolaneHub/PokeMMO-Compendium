@@ -1,19 +1,21 @@
-// @vitest-environment jsdom
-import { act, renderHook } from "@testing-library/react";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
-import { useStrategyNavigation } from "@/hooks/useStrategyNavigation";
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
+import {
+  createInitialStrategyState,
+  initializeStrategyState,
+  navigateBackState,
+  navigateToVariationState,
+  resetStrategyState,
+} from "@/utils/strategyStateMachine";
 
 // Arbitrary generator for recursive StrategyStep and StrategyVariation trees
 const generateStrategyArbitrary = () => {
-  let stepIdCounter = 0;
-  const nextId = () =>
-    `step_${++stepIdCounter}_${Math.random().toString(36).substring(2, 7)}`;
+  const stepIdArb = fc.nat().map((n) => `step_${n}`);
 
   const leafStepArb = fc.record<StrategyStep>({
-    id: fc.string({ minLength: 1 }).map(() => nextId()),
+    id: stepIdArb,
     type: fc.constantFrom("move", "switch", "item", "text", "faint"),
     description: fc.option(fc.string({ minLength: 1, maxLength: 50 }), {
       nil: undefined,
@@ -48,7 +50,7 @@ const generateStrategyArbitrary = () => {
     });
 
     return fc.record<StrategyStep>({
-      id: fc.string({ minLength: 1 }).map(() => nextId()),
+      id: stepIdArb,
       type: fc.constantFrom("move", "switch", "item", "text", "faint"),
       description: fc.option(fc.string({ minLength: 1, maxLength: 50 }), {
         nil: undefined,
@@ -102,6 +104,7 @@ type ActionCommand =
   | {
       type: "NAVIGATE";
       pickFromCurrent: boolean;
+      variationIndex: number;
       fallbackVar: StrategyVariation;
     }
   | { type: "BACK" }
@@ -112,6 +115,7 @@ const arbitraryActionCommand: fc.Arbitrary<ActionCommand> = fc.oneof(
   fc.record({
     type: fc.constant("NAVIGATE" as const),
     pickFromCurrent: fc.boolean(),
+    variationIndex: fc.nat(),
     fallbackVar: arbitraryFuzzVariation,
   }),
   fc.constant({ type: "BACK" as const }),
@@ -129,12 +133,10 @@ describe("Strategy State Machine Fuzzer", () => {
         generateStrategyArbitrary(),
         fc.array(arbitraryActionCommand, { minLength: 1, maxLength: 50 }),
         (initialSteps, commands) => {
-          const { result } = renderHook(() => useStrategyNavigation());
+          let state = createInitialStrategyState();
 
           // Initially initialize with generated strategy
-          act(() => {
-            result.current.initializeStrategy(initialSteps);
-          });
+          state = initializeStrategyState(initialSteps);
 
           // Helper to gather all reachable step IDs in a tree
           const collectAllStepIds = (steps: StrategyStep[]): Set<string> => {
@@ -158,73 +160,72 @@ describe("Strategy State Machine Fuzzer", () => {
 
           // Track state execution
           for (const cmd of commands) {
-            act(() => {
-              switch (cmd.type) {
-                case "NAVIGATE": {
-                  let targetVariation: StrategyVariation | null = null;
-                  if (
-                    cmd.pickFromCurrent &&
-                    result.current.currentStrategyView.length > 0
-                  ) {
-                    for (const step of result.current.currentStrategyView) {
-                      if (step?.variations && step.variations.length > 0) {
-                        const randomVar =
-                          step.variations[
-                            Math.floor(Math.random() * step.variations.length)
-                          ];
-                        if (randomVar) {
-                          targetVariation = randomVar;
-                          break;
-                        }
+            switch (cmd.type) {
+              case "NAVIGATE": {
+                let targetVariation: StrategyVariation | null = null;
+                if (
+                  cmd.pickFromCurrent &&
+                  state.currentStrategyView.length > 0
+                ) {
+                  for (const step of state.currentStrategyView) {
+                    if (step?.variations && step.variations.length > 0) {
+                      const selectedVar =
+                        step.variations[
+                          cmd.variationIndex % step.variations.length
+                        ];
+                      if (selectedVar) {
+                        targetVariation = selectedVar;
+                        break;
                       }
                     }
                   }
-                  if (!targetVariation) {
-                    targetVariation = cmd.fallbackVar;
-                  }
+                }
+                if (!targetVariation) {
+                  targetVariation = cmd.fallbackVar;
+                }
 
-                  // Fuzz navigateToStep: must never throw unhandled exception
-                  expect(() => {
-                    result.current.navigateToStep(
-                      targetVariation as StrategyVariation
-                    );
-                  }).not.toThrow();
-                  break;
-                }
-                case "BACK": {
-                  expect(() => {
-                    result.current.navigateBack();
-                  }).not.toThrow();
-                  break;
-                }
-                case "RESET": {
-                  expect(() => {
-                    result.current.resetStrategy();
-                  }).not.toThrow();
-                  break;
-                }
-                case "INITIALIZE": {
-                  expect(() => {
-                    result.current.initializeStrategy(
-                      cmd.useNull ? null : initialSteps
-                    );
-                  }).not.toThrow();
-                  break;
-                }
+                // Fuzz navigateToVariationState: must never throw unhandled exception
+                expect(() => {
+                  state = navigateToVariationState(
+                    state,
+                    targetVariation as StrategyVariation
+                  );
+                }).not.toThrow();
+                break;
               }
-            });
+              case "BACK": {
+                expect(() => {
+                  state = navigateBackState(state);
+                }).not.toThrow();
+                break;
+              }
+              case "RESET": {
+                expect(() => {
+                  state = resetStrategyState();
+                }).not.toThrow();
+                break;
+              }
+              case "INITIALIZE": {
+                expect(() => {
+                  state = initializeStrategyState(
+                    cmd.useNull ? null : initialSteps
+                  );
+                }).not.toThrow();
+                break;
+              }
+            }
 
             // --- Assert Invariants After Each Action ---
 
             // Invariant 1: History length is non-negative and matches breadcrumbs
-            const historyLen = result.current.strategyHistory.length;
-            const breadcrumbsLen = result.current.breadcrumbs.length;
+            const historyLen = state.strategyHistory.length;
+            const breadcrumbsLen = state.breadcrumbs.length;
             expect(historyLen).toBeGreaterThanOrEqual(0);
             expect(breadcrumbsLen).toBeGreaterThanOrEqual(0);
             expect(historyLen).toBe(breadcrumbsLen);
 
             // Invariant 2: Active steps always reference valid IDs (defined and non-empty string)
-            const currentView = result.current.currentStrategyView;
+            const currentView = state.currentStrategyView;
             expect(Array.isArray(currentView)).toBe(true);
             for (const step of currentView) {
               expect(step).toBeDefined();
@@ -233,7 +234,7 @@ describe("Strategy State Machine Fuzzer", () => {
             }
 
             // Invariant 3: History items are all valid step arrays
-            for (const histView of result.current.strategyHistory) {
+            for (const histView of state.strategyHistory) {
               expect(Array.isArray(histView)).toBe(true);
               for (const step of histView) {
                 expect(step).toBeDefined();
@@ -244,27 +245,20 @@ describe("Strategy State Machine Fuzzer", () => {
           }
 
           // Resetting returns to initial empty state without leaving dangling references
-          act(() => {
-            result.current.resetStrategy();
-          });
-          expect(result.current.currentStrategyView).toEqual([]);
-          expect(result.current.strategyHistory).toEqual([]);
-          expect(result.current.breadcrumbs).toEqual([]);
+          state = resetStrategyState();
+          expect(state.currentStrategyView).toEqual([]);
+          expect(state.strategyHistory).toEqual([]);
+          expect(state.breadcrumbs).toEqual([]);
 
           // Re-initializing to initialSteps restores valid step 0 references
-          act(() => {
-            result.current.initializeStrategy(initialSteps);
-          });
-          expect(result.current.currentStrategyView).toBe(initialSteps);
-          expect(result.current.strategyHistory).toEqual([]);
-          expect(result.current.breadcrumbs).toEqual([]);
-          if (
-            initialSteps.length > 0 &&
-            result.current.currentStrategyView[0]?.id
-          ) {
-            expect(
-              initialValidIds.has(result.current.currentStrategyView[0].id)
-            ).toBe(true);
+          state = initializeStrategyState(initialSteps);
+          expect(state.currentStrategyView).toBe(initialSteps);
+          expect(state.strategyHistory).toEqual([]);
+          expect(state.breadcrumbs).toEqual([]);
+          if (initialSteps.length > 0 && state.currentStrategyView[0]?.id) {
+            expect(initialValidIds.has(state.currentStrategyView[0].id)).toBe(
+              true
+            );
           }
         }
       ),

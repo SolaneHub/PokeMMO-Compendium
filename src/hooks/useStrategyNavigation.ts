@@ -1,50 +1,40 @@
 import { useCallback, useState } from "react";
 
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
+import {
+  createInitialStrategyState,
+  initializeStrategyState,
+  navigateBackState,
+  navigateToVariationState,
+  resetStrategyState,
+  type StrategyNavigationState,
+} from "@/utils/strategyStateMachine";
 
 export function useStrategyNavigation() {
-  const [currentStrategyView, setCurrentStrategyView] = useState<
-    StrategyStep[]
-  >([]);
-  const [strategyHistory, setStrategyHistory] = useState<StrategyStep[][]>([]);
-  const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
-
-  const initializeStrategy = useCallback((strategy: StrategyStep[] | null) => {
-    setCurrentStrategyView(strategy || []);
-    setStrategyHistory([]);
-    setBreadcrumbs([]);
-  }, []);
-
-  const navigateToStep = useCallback(
-    (item: StrategyVariation) => {
-      if (item?.steps && Array.isArray(item.steps)) {
-        setStrategyHistory((prev) => [...prev, currentStrategyView]);
-        setBreadcrumbs((prev) => [...prev, item.name || "Next"]);
-        setCurrentStrategyView(item.steps);
-      }
-    },
-    [currentStrategyView]
+  const [state, setState] = useState<StrategyNavigationState>(
+    createInitialStrategyState
   );
 
+  const initializeStrategy = useCallback((strategy: StrategyStep[] | null) => {
+    setState(initializeStrategyState(strategy));
+  }, []);
+
+  const navigateToStep = useCallback((item: StrategyVariation) => {
+    setState((prev) => navigateToVariationState(prev, item));
+  }, []);
+
   const navigateBack = useCallback(() => {
-    const previousView = strategyHistory.at(-1);
-    if (previousView) {
-      setCurrentStrategyView(previousView);
-      setStrategyHistory((prev) => prev.slice(0, -1));
-      setBreadcrumbs((prev) => prev.slice(0, -1));
-    }
-  }, [strategyHistory]);
+    setState((prev) => navigateBackState(prev));
+  }, []);
 
   const resetStrategy = useCallback(() => {
-    setCurrentStrategyView([]);
-    setStrategyHistory([]);
-    setBreadcrumbs([]);
+    setState(resetStrategyState());
   }, []);
 
   return {
-    currentStrategyView,
-    strategyHistory,
-    breadcrumbs,
+    currentStrategyView: state.currentStrategyView,
+    strategyHistory: state.strategyHistory,
+    breadcrumbs: state.breadcrumbs,
     initializeStrategy,
     navigateToStep,
     navigateBack,
