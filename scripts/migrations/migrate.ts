@@ -12,6 +12,7 @@ import { db } from "../../src/firebase/config";
 import {
   BOSS_FIGHTS_COLLECTION,
   commitBatchInChunks,
+  getPokemonDocId,
   POKEDEX_COLLECTION,
 } from "../../src/firebase/services/common";
 import { updateTrainerRerun } from "../../src/firebase/services/trainerRerunService";
@@ -132,9 +133,13 @@ export async function migratePokedexToFirestore(sourcePokedexData: Pokemon[]) {
       sourcePokedexData,
       batchSize,
       (batch, pokemon) => {
-        if (pokemon.id) {
-          const docRef = doc(db, POKEDEX_COLLECTION, pokemon.id.toString());
-          const cleanPokemon = structuredClone(pokemon);
+        if (pokemon.id > 0) {
+          const docRef = doc(
+            db,
+            POKEDEX_COLLECTION,
+            getPokemonDocId(pokemon.id)
+          );
+          const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
           batch.set(docRef, cleanPokemon);
           totalMigrated++;
         }

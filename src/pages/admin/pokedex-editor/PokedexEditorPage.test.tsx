@@ -25,15 +25,14 @@ vi.mock("@/firebase/services/pokedexService");
 
 describe("PokedexEditorPage", () => {
   const mockPokemon: Pokemon = createMockPokemon({
-    id: "bulbasaur",
+    id: 1,
+    dexId: 1,
     name: "Bulbasaur",
-    dexId: "1",
     types: ["Grass"],
     moves: [],
     evolutions: [],
     locations: [],
-    variants: [],
-    abilities: { main: [], hidden: "" },
+    abilities: { main: [], hidden: null },
     baseStats: { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 },
   });
 

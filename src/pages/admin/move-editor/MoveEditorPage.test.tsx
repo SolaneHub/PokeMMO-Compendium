@@ -3,12 +3,11 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as MovesContext from "@/context/MovesContext";
-import { createMockMovesContext } from "@/test/factories";
-import { MoveMaster } from "@/types/pokemon";
+import { createMockMoveMaster, createMockMovesContext } from "@/test/factories";
+import { Move } from "@/types/pokemon";
 
 import MoveEditorPage from "./MoveEditorPage";
 
-// Mocking dependencies
 vi.mock("@/context/MovesContext");
 vi.mock("@/context/ToastContext", () => ({
   useToast: () => vi.fn(),
@@ -19,16 +18,16 @@ vi.mock("@/context/ConfirmationContext", () => ({
 vi.mock("@/firebase/services/movesService");
 
 describe("MoveEditorPage", () => {
-  const mockMoves: MoveMaster[] = [
-    {
-      id: "m1",
+  const mockMoves: Move[] = [
+    createMockMoveMaster({
+      id: 85,
       name: "Thunderbolt",
       type: "Electric",
       category: "Special",
-      power: "90",
-      accuracy: "100",
-      pp: "15",
-    },
+      power: 90,
+      accuracy: 100,
+      pp: 15,
+    }),
   ];
 
   beforeEach(() => {
@@ -50,7 +49,7 @@ describe("MoveEditorPage", () => {
     expect(document.title).toContain("Move Editor");
 
     const select = screen.getByDisplayValue("-- Create New Move --");
-    fireEvent.change(select, { target: { value: "m1" } });
+    fireEvent.change(select, { target: { value: "85" } });
 
     expect(screen.getByDisplayValue("Thunderbolt")).toBeInTheDocument();
   });

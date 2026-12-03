@@ -1,16 +1,9 @@
-import {
-  ChevronDown,
-  ChevronUp,
-  Plus,
-  RefreshCw,
-  Save,
-  Search,
-  Trash2,
-} from "lucide-react";
+import { Plus, RefreshCw, Save, Search, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import Button from "@/components/ui/Button";
 import PageTitle from "@/components/ui/PageTitle";
+import { POKEMON_TYPES } from "@/constants/calculatorConstants";
 import { useConfirm } from "@/context/ConfirmationContext";
 import { useMoves } from "@/context/MovesContext";
 import { usePokedexContext } from "@/context/PokedexContext";
@@ -18,702 +11,143 @@ import { useToast } from "@/context/ToastContext";
 import {
   deletePokedexEntry,
   savePokedexEntry,
-  updatePokedexData,
   updatePokedexSummary,
 } from "@/firebase/services/pokedexService";
 import {
   BaseStats,
   Evolution,
   Location,
-  MoveMaster,
+  MoveLearnMethod,
   Pokemon,
   PokemonMove,
+  PokemonType,
+  PokemonYields,
 } from "@/types/pokemon";
-import { generateId } from "@/utils/idUtils";
-
-// Extended interface for editor with temp IDs
-interface EditorMove extends PokemonMove {
-  tempId: string;
-}
 
 const INITIAL_POKEMON_STATE: Pokemon = {
-  id: "",
+  id: 0,
+  dexId: 0,
   name: "",
-  category: "",
   types: [],
-  description: "",
-  height: "",
-  weight: "",
-  genderRatio: { m: 0, f: 0 },
-  catchRate: "",
-  baseExp: "",
-  growthRate: "",
-  evYield: "",
-  heldItems: [],
-  tier: "",
-  abilities: { main: [], hidden: "" },
+  obtainable: true,
+  expType: "Medium Fast",
+  catchRate: 45,
+  genderRatio: 127,
+  height: 0,
+  weight: 0,
   eggGroups: [],
+  abilities: { main: [], hidden: null },
   baseStats: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-  moves: [],
+  yields: {
+    exp: 0,
+    evHp: 0,
+    evAtk: 0,
+    evDef: 0,
+    evSpa: 0,
+    evSpd: 0,
+    evSpe: 0,
+  },
+  tiers: ["Untiered"],
+  heldItems: [],
   evolutions: [],
+  moves: [],
   locations: [],
-  variants: [],
-  dexId: "",
 };
 
-// Helper function to propagate moves from a base pokemon to its evolutions
-const propagateMovesToEvolutions = (
-  basePokemon: Pokemon,
-  allPokemon: Pokemon[],
-  visited: Set<string> = new Set()
-): Pokemon[] => {
-  const baseName = basePokemon.name.toLowerCase().trim();
-  if (!baseName || visited.has(baseName)) return [];
-  visited.add(baseName);
-
-  if (!basePokemon.evolutions || basePokemon.evolutions.length === 0) return [];
-
-  // Copy all move properties including level
-  const baseMoves = basePokemon.moves.map(({ name, ...rest }) => ({
-    name,
-    ...rest,
-  }));
-
-  const updates: Pokemon[] = [];
-
-  basePokemon.evolutions.forEach((evo) => {
-    // Find evolution in allPokemon list
-    const evoPokemon = allPokemon.find(
-      (p) => p.name.toLowerCase().trim() === evo.name.toLowerCase().trim()
-    );
-
-    if (evoPokemon) {
-      const evoName = evoPokemon.name.toLowerCase().trim();
-      // Avoid infinite loop if an evolution points back to a parent or itself
-      if (visited.has(evoName)) return;
-
-      const newMovesList: PokemonMove[] = [];
-      const evolutionExistingMoves = [...(evoPokemon.moves || [])];
-
-      // For each move in base pokemon, add to evolution's move list
-      baseMoves.forEach((bm) => {
-        const existingMoveInEvoIdx = evolutionExistingMoves.findIndex(
-          (m) => m.name.toLowerCase().trim() === bm.name.toLowerCase().trim()
-        );
-
-        if (existingMoveInEvoIdx === -1) {
-          // If it's a new move from base, add it with the base level
-          newMovesList.push({ ...bm });
-        } else {
-          // Overwrite with base move data (including level) as requested
-          newMovesList.push({ ...bm });
-          // Remove from temporary list to track what's left
-          evolutionExistingMoves.splice(existingMoveInEvoIdx, 1);
-        }
-      });
-
-      // Add remaining moves that are unique to the evolution
-      newMovesList.push(...evolutionExistingMoves);
-
-      // Check if there was an actual change to avoid unnecessary updates
-      const isDifferent =
-        JSON.stringify(evoPokemon.moves) !== JSON.stringify(newMovesList);
-
-      const updatedEvo: Pokemon = { ...evoPokemon, moves: newMovesList };
-      if (isDifferent) {
-        updates.push(updatedEvo);
-      }
-
-      // Recursively propagate to the next levels of evolution
-      updates.push(
-        ...propagateMovesToEvolutions(updatedEvo, allPokemon, visited)
-      );
-    }
-  });
-
-  // Filter unique updates by ID
-  const uniqueUpdates: Record<string, Pokemon> = {};
-  updates.forEach((p) => {
-    if (p.id) uniqueUpdates[p.id.toString()] = p;
-  });
-
-  return Object.values(uniqueUpdates);
-};
-
-const SortableMoveItem = ({
-  move,
-  idx,
-  totalMoves,
-  handleMoveNameChange,
-  removeMove,
-  moveMove,
-  setFormData,
-}: {
-  move: EditorMove;
-  idx: number;
-  totalMoves: number;
-  handleMoveNameChange: (idx: number, name: string) => void;
-  removeMove: (idx: number) => void;
-  moveMove: (idx: number, direction: "up" | "down") => void;
-  setFormData: React.Dispatch<React.SetStateAction<Pokemon>>;
-  masterMoves: MoveMaster[];
-}) => {
-  return (
-    <div className="flex items-center gap-2 rounded bg-slate-700/30 p-2">
-      <div className="flex items-center">
-        <button
-          type="button"
-          onClick={() => moveMove(idx, "up")}
-          disabled={idx === 0}
-          aria-label="Move move up"
-          className="rounded p-1 text-slate-500 transition-colors hover:text-blue-400 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:text-slate-500"
-        >
-          <ChevronUp size={16} />
-        </button>
-        <button
-          type="button"
-          onClick={() => moveMove(idx, "down")}
-          disabled={idx === totalMoves - 1}
-          aria-label="Move move down"
-          className="rounded p-1 text-slate-500 transition-colors hover:text-blue-400 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:text-slate-500"
-        >
-          <ChevronDown size={16} />
-        </button>
-      </div>
-      <input
-        placeholder="Lvl"
-        className="w-12 rounded bg-slate-700 p-1 text-sm text-white"
-        value={move.level || ""}
-        onChange={(e) => {
-          setFormData((prev) => {
-            const newMoves = [...prev.moves];
-            const targetMove = newMoves[idx];
-            if (targetMove) {
-              newMoves[idx] = { ...targetMove, level: e.target.value };
-            }
-            return { ...prev, moves: newMoves };
-          });
-        }}
-      />
-      <input
-        placeholder="Move Name"
-        className="min-w-30 flex-1 rounded bg-slate-700 p-1 text-sm text-white"
-        list="master-moves-list"
-        value={move.name}
-        onChange={(e) => handleMoveNameChange(idx, e.target.value)}
-      />
-      <input
-        placeholder="Type"
-        className="w-20 rounded bg-slate-700 p-1 text-sm text-white"
-        value={move.type || ""}
-        onChange={(e) => {
-          setFormData((prev) => {
-            const newMoves = [...prev.moves];
-            const targetMove = newMoves[idx];
-            if (targetMove) {
-              newMoves[idx] = { ...targetMove, type: e.target.value };
-            }
-            return { ...prev, moves: newMoves };
-          });
-        }}
-      />
-      <select
-        className="w-24 rounded bg-slate-700 p-1 text-sm text-white outline-none focus:ring-1 focus:ring-blue-500"
-        value={move.category || ""}
-        onChange={(e) => {
-          setFormData((prev) => {
-            const newMoves = [...prev.moves];
-            const targetMove = newMoves[idx];
-            if (targetMove) {
-              newMoves[idx] = { ...targetMove, category: e.target.value };
-            }
-            return { ...prev, moves: newMoves };
-          });
-        }}
-      >
-        <option value="">Category</option>
-        <option value="Physical">Physical</option>
-        <option value="Special">Special</option>
-        <option value="Status">Status</option>
-      </select>
-      <input
-        placeholder="Pwr"
-        className="w-12 rounded bg-slate-700 p-1 text-sm text-white"
-        value={move.power || ""}
-        onChange={(e) => {
-          setFormData((prev) => {
-            const newMoves = [...prev.moves];
-            const targetMove = newMoves[idx];
-            if (targetMove) {
-              newMoves[idx] = { ...targetMove, power: e.target.value };
-            }
-            return { ...prev, moves: newMoves };
-          });
-        }}
-      />
-      <input
-        placeholder="PP"
-        className="w-12 rounded bg-slate-700 p-1 text-sm text-white"
-        value={move.pp || ""}
-        onChange={(e) => {
-          setFormData((prev) => {
-            const newMoves = [...prev.moves];
-            const targetMove = newMoves[idx];
-            if (targetMove) {
-              newMoves[idx] = { ...targetMove, pp: e.target.value };
-            }
-            return { ...prev, moves: newMoves };
-          });
-        }}
-      />
-      <input
-        placeholder="Acc"
-        className="w-12 rounded bg-slate-700 p-1 text-sm text-white"
-        value={move.accuracy || ""}
-        onChange={(e) => {
-          setFormData((prev) => {
-            const newMoves = [...prev.moves];
-            const targetMove = newMoves[idx];
-            if (targetMove) {
-              newMoves[idx] = { ...targetMove, accuracy: e.target.value };
-            }
-            return { ...prev, moves: newMoves };
-          });
-        }}
-      />
-      <button
-        onClick={() => removeMove(idx)}
-        className="text-red-400 hover:text-red-300"
-      >
-        <Trash2 size={16} />
-      </button>
-    </div>
-  );
-};
+const LEARN_METHODS: MoveLearnMethod[] = [
+  "level",
+  "TM",
+  "EGG",
+  "TUTOR",
+  "EVOLVE",
+  "PREVO",
+  "SPECIAL",
+  "EGG & ITEM",
+];
 
 const PokedexEditorPage = () => {
   const {
-    fullList,
-    isLoading: pokedexLoading,
+    fullList: pokedex,
+    isLoading: loading,
     refetch,
     getPokemonDetails,
   } = usePokedexContext();
-  const { moves: masterMoves, isLoading: movesLoading } = useMoves();
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
-  const [formData, setFormData] = useState<Pokemon>(INITIAL_POKEMON_STATE);
-  const [isSaving, setIsSaving] = useState(false);
-  const [isFetchingFull, setIsFetchingFull] = useState(false);
+  const { moves: masterMoves, movesByName } = useMoves();
   const showToast = useToast();
   const confirm = useConfirm();
 
+  const [selectedPokemonId, setSelectedPokemonId] = useState<number | null>(
+    null
+  );
+  const [searchTerm, setSearchTerm] = useState("");
+  const [formData, setFormData] = useState<Pokemon>(INITIAL_POKEMON_STATE);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isLoadingDetails, setIsLoadingDetails] = useState(false);
+
+  const filteredList = (pokedex || []).filter(
+    (p) =>
+      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      String(p.id).includes(searchTerm)
+  );
+
   useEffect(() => {
-    if (selectedPokemon) {
-      const pokemonData = {
-        ...INITIAL_POKEMON_STATE,
-        ...structuredClone(selectedPokemon),
-      };
+    let active = true;
+    const loadSelected = async () => {
+      if (selectedPokemonId == null) {
+        setFormData(INITIAL_POKEMON_STATE);
+        return;
+      }
 
-      // Handle the string-to-array conversions
-      if (typeof pokemonData.heldItems === "string") {
-        pokemonData.heldItems = pokemonData.heldItems
-          .split(",")
-          .map((item: string) => item.trim())
-          .filter((item: string) => item !== "");
-      } else if (
-        pokemonData.heldItems &&
-        typeof pokemonData.heldItems === "object" &&
-        !Array.isArray(pokemonData.heldItems)
-      ) {
-        // Convert object { "Item": "5%" } to array ["Item (5%)"] for the editor input
-        pokemonData.heldItems = Object.entries(pokemonData.heldItems).map(
-          ([item, rate]) => (rate ? `${item} (${rate})` : item)
+      setIsLoadingDetails(true);
+      const details = await getPokemonDetails(selectedPokemonId);
+      if (!active) return;
+
+      if (details) {
+        setFormData(structuredClone(details));
+      } else {
+        const fallback = pokedex.find((p) => p.id === selectedPokemonId);
+        setFormData(
+          fallback ? structuredClone(fallback) : INITIAL_POKEMON_STATE
         );
-      } else if (!Array.isArray(pokemonData.heldItems)) {
-        pokemonData.heldItems = [];
       }
-
-      if (typeof pokemonData.eggGroups === "string") {
-        pokemonData.eggGroups = pokemonData.eggGroups
-          .split(",")
-          .map((item: string) => item.trim())
-          .filter((item: string) => item !== "");
-      } else if (!Array.isArray(pokemonData.eggGroups)) {
-        pokemonData.eggGroups = [];
-      }
-
-      // Ensure all required nested structures are properly initialized
-      pokemonData.baseStats = {
-        ...INITIAL_POKEMON_STATE.baseStats,
-        ...pokemonData.baseStats,
-      };
-      pokemonData.abilities = {
-        ...INITIAL_POKEMON_STATE.abilities,
-        ...pokemonData.abilities,
-      };
-      pokemonData.genderRatio = {
-        ...INITIAL_POKEMON_STATE.genderRatio,
-        ...pokemonData.genderRatio,
-        m: pokemonData.genderRatio?.m ?? 0,
-        f: pokemonData.genderRatio?.f ?? 0,
-      };
-      pokemonData.types = pokemonData.types || [];
-
-      // Add temp IDs to moves for sorting
-      pokemonData.moves = (pokemonData.moves || []).map(
-        (m: PokemonMove, i: number) => ({
-          ...m,
-          tempId: (m as EditorMove).tempId || generateId(`move-${i}`),
-        })
-      );
-
-      pokemonData.evolutions = pokemonData.evolutions || [];
-      pokemonData.locations = pokemonData.locations || [];
-      pokemonData.variants = pokemonData.variants || [];
-
-      setFormData(pokemonData);
-    } else {
-      setFormData(INITIAL_POKEMON_STATE);
-    }
-  }, [selectedPokemon]);
-
-  const filteredList =
-    fullList?.filter((p) =>
-      p.name.toLowerCase().includes(searchTerm.toLowerCase())
-    ) || [];
-
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleNestedChange = (
-    parent: keyof Pokemon,
-    key: string,
-    value: unknown
-  ) => {
-    setFormData((prev) => {
-      const parentData = prev[parent];
-      return {
-        ...prev,
-        [parent]: {
-          ...(parentData as object),
-          [key]: value,
-        },
-      };
-    });
-  };
-
-  const handleArrayChange = (key: keyof Pokemon, value: string) => {
-    const array = value.split(",").map((item) => item.trim());
-    setFormData((prev) => ({ ...prev, [key]: array }));
-  };
-
-  const handleNestedArrayChange = (
-    parent: keyof Pokemon,
-    key: string,
-    value: string
-  ) => {
-    const array = value.split(",").map((item) => item.trim());
-    setFormData((prev) => {
-      const nested = prev[parent] || {};
-      return {
-        ...prev,
-        [parent]: {
-          ...(nested as object),
-          [key]: array,
-        },
-      };
-    });
-  };
-
-  const addEvolution = (name: string) => {
-    const newEvo: Evolution = { name, level: "Level ?" };
-    setFormData((prev) => ({
-      ...prev,
-      evolutions: [...(prev.evolutions || []), newEvo],
-    }));
-  };
-
-  const removeEvolution = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      evolutions: (prev.evolutions || []).filter((_, i) => i !== index),
-    }));
-  };
-
-  const addMove = () => {
-    const newMove: EditorMove = {
-      name: "",
-      type: "",
-      level: "",
-      tempId: generateId("new"),
+      setIsLoadingDetails(false);
     };
-    setFormData((prev) => ({
-      ...prev,
-      moves: [...(prev.moves || []), newMove],
-    }));
-  };
 
-  const removeMove = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      moves: (prev.moves || []).filter((_, i) => i !== index),
-    }));
-  };
-
-  const handleMoveNameChange = (idx: number, name: string) => {
-    const newMoves = [...formData.moves];
-    const targetMove = newMoves[idx];
-    if (!targetMove) return;
-
-    const masterMove = masterMoves.find((m) => m.name === name);
-
-    if (masterMove) {
-      newMoves[idx] = {
-        ...targetMove,
-        name: masterMove.name,
-        type: masterMove.type,
-        category: masterMove.category,
-        power: masterMove.power,
-        accuracy: masterMove.accuracy,
-        pp: masterMove.pp,
-      };
-    } else {
-      newMoves[idx] = { ...targetMove, name };
-    }
-
-    setFormData((prev) => ({ ...prev, moves: newMoves }));
-  };
-
-  const moveMove = (idx: number, direction: "up" | "down") => {
-    setFormData((prev) => {
-      const moves = [...prev.moves];
-      const targetIndex = direction === "up" ? idx - 1 : idx + 1;
-      if (targetIndex < 0 || targetIndex >= moves.length) return prev;
-
-      const [movedMove] = moves.splice(idx, 1);
-      if (movedMove) {
-        moves.splice(targetIndex, 0, movedMove);
-      }
-      return { ...prev, moves };
-    });
-  };
-
-  const addLocation = () => {
-    const newLoc: Location = {
-      region: "",
-      area: "",
-      rarity: "",
-      method: "",
-      levels: "",
+    loadSelected();
+    return () => {
+      active = false;
     };
-    setFormData((prev) => ({
-      ...prev,
-      locations: [...(prev.locations || []), newLoc],
-    }));
-  };
+  }, [selectedPokemonId, getPokemonDetails, pokedex]);
 
-  const removeLocation = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      locations: (prev.locations || []).filter((_, i) => i !== index),
-    }));
-  };
-
-  const handleSave = async () => {
-    if (!formData.name) {
-      showToast("Pokémon name is required!", "error");
+  const handleSave = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!formData.name || formData.id <= 0) {
+      showToast("Valid numeric ID and Name are required.", "error");
       return;
     }
 
     setIsSaving(true);
     try {
-      // Remove temp IDs before saving
-      const dataToSave = {
-        ...formData,
-        moves: (formData.moves as EditorMove[]).map(
-          ({ tempId: _tempId, ...rest }) => rest
-        ),
-      };
-
-      // Convert heldItems array back to object if rates are detected in parentheses
-      if (Array.isArray(dataToSave.heldItems)) {
-        const hasRates = dataToSave.heldItems.some(
-          (item) => item.includes("(") && item.includes(")")
-        );
-        if (hasRates) {
-          const heldItemsObject: Record<string, string> = {};
-          dataToSave.heldItems.forEach((itemStr) => {
-            const lastParenOpen = itemStr.lastIndexOf("(");
-            const lastParenClose = itemStr.lastIndexOf(")");
-
-            if (
-              lastParenOpen !== -1 &&
-              lastParenClose > lastParenOpen &&
-              lastParenOpen > 0
-            ) {
-              const name = itemStr.substring(0, lastParenOpen).trim();
-              const rate = itemStr
-                .substring(lastParenOpen + 1, lastParenClose)
-                .trim();
-              if (name && rate) {
-                heldItemsObject[name] = rate;
-              } else if (itemStr.trim()) {
-                heldItemsObject[itemStr.trim()] = "";
-              }
-            } else if (itemStr.trim()) {
-              heldItemsObject[itemStr.trim()] = "";
-            }
-          });
-          dataToSave.heldItems = heldItemsObject;
-        }
-      }
-
-      await savePokedexEntry(dataToSave);
-
-      // Update summary metadata
-      const newFullList = [...(fullList || [])];
-      const idx = newFullList.findIndex((p) => p.id === dataToSave.id);
-      if (idx === -1) {
-        newFullList.push(dataToSave);
-      } else {
-        newFullList[idx] = dataToSave;
-      }
-      await updatePokedexSummary(newFullList);
-
+      await savePokedexEntry(formData);
+      const updatedList = pokedex.some((p) => p.id === formData.id)
+        ? pokedex.map((p) => (p.id === formData.id ? formData : p))
+        : [...pokedex, formData];
+      await updatePokedexSummary(updatedList);
+      await refetch();
       showToast(`${formData.name} saved successfully!`, "success");
-      refetch();
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
-      showToast(`Error saving: ${message}`, "error");
+    } catch (error) {
+      console.error("Error saving Pokemon:", error);
+      showToast("Failed to save Pokemon.", "error");
     } finally {
       setIsSaving(false);
     }
   };
-
-  const handleSyncMovesToEvolutions = async () => {
-    if (!formData.name) {
-      showToast("Pokémon name is required!", "error");
-      return;
-    }
-
-    setIsSaving(true);
-    try {
-      // Remove temp IDs before syncing
-      const dataToSync = {
-        ...formData,
-        moves: (formData.moves as EditorMove[]).map(
-          ({ tempId: _tempId, ...rest }) => rest
-        ),
-      };
-
-      const evolutionUpdates = propagateMovesToEvolutions(
-        dataToSync,
-        fullList || []
-      );
-
-      if (evolutionUpdates.length > 0) {
-        await updatePokedexData(evolutionUpdates);
-
-        // Update summary metadata for all affected pokemon
-        const newFullList = [...(fullList || [])];
-        evolutionUpdates.forEach((update) => {
-          const idx = newFullList.findIndex((p) => p.id === update.id);
-          if (idx !== -1) newFullList[idx] = { ...newFullList[idx], ...update };
-        });
-        await updatePokedexSummary(newFullList);
-
-        showToast(
-          `Synced moves to ${evolutionUpdates.length} evolutions!`,
-          "success"
-        );
-        refetch();
-      } else {
-        showToast("No evolutions to sync or already up to date.", "info");
-      }
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
-      showToast(`Error syncing: ${message}`, "error");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const handleAlignAllEvolutions = async () => {
-    if (!fullList) return;
-    const confirmed = await confirm({
-      title: "Align Evolutions",
-      message:
-        "Are you sure you want to align moves for ALL evolutions in the Pokedex? This may take a while.",
-      confirmText: "Align All",
-      cancelText: "Cancel",
-    });
-    if (!confirmed) return;
-
-    setIsSaving(true);
-    try {
-      const allUpdates: Record<string, Pokemon> = {};
-
-      // We iterate through all pokemon and propagate moves
-      fullList.forEach((pokemon) => {
-        const updates = propagateMovesToEvolutions(pokemon, fullList);
-        updates.forEach((u) => {
-          if (u.id) allUpdates[u.id.toString()] = u;
-        });
-      });
-
-      const updateArray = Object.values(allUpdates);
-      if (updateArray.length > 0) {
-        await updatePokedexData(updateArray);
-
-        // Update summary metadata
-        const newFullList = [...(fullList || [])];
-        updateArray.forEach((update) => {
-          const idx = newFullList.findIndex((p) => p.id === update.id);
-          if (idx !== -1) newFullList[idx] = { ...newFullList[idx], ...update };
-        });
-        await updatePokedexSummary(newFullList);
-
-        showToast(
-          `Aligned moves for ${updateArray.length} entries!`,
-          "success"
-        );
-        refetch();
-      } else {
-        showToast("All evolutions are already aligned!", "info");
-      }
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
-      showToast(`Error aligning: ${message}`, "error");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  // Robust check: Is this Pokemon an evolution of someone ELSE?
-  const currentName = formData.name.toLowerCase().trim();
-  const isEvolution =
-    !!currentName &&
-    (fullList || []).some((p) => {
-      const parentName = p.name.toLowerCase().trim();
-      // A Pokemon is NOT an evolution of ITSELF (avoid self-disabling)
-      if (parentName === currentName) return false;
-
-      return p.evolutions?.some(
-        (e) =>
-          e.name.toLowerCase().trim() === currentName &&
-          e.level?.toString().toLowerCase().trim() !== "base"
-      );
-    });
 
   const handleDelete = async () => {
-    if (!selectedPokemon?.id) return;
+    if (!formData.id) return;
     const confirmed = await confirm({
       title: "Delete Pokemon",
-      message: `Are you sure you want to delete ${selectedPokemon.name}?`,
+      message: `Are you sure you want to delete ${formData.name}?`,
       confirmText: "Delete",
       cancelText: "Cancel",
     });
@@ -721,726 +155,879 @@ const PokedexEditorPage = () => {
 
     setIsSaving(true);
     try {
-      await deletePokedexEntry(selectedPokemon.id);
-
-      // Update summary metadata
-      const newFullList = (fullList || []).filter(
-        (p) => p.id !== selectedPokemon.id
-      );
-      await updatePokedexSummary(newFullList);
-
-      showToast("Pokémon deleted!", "info");
-      setSelectedPokemon(null);
-      refetch();
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
-      showToast(`Error deleting: ${message}`, "error");
+      await deletePokedexEntry(formData.id);
+      const updatedList = pokedex.filter((p) => p.id !== formData.id);
+      await updatePokedexSummary(updatedList);
+      await refetch();
+      setSelectedPokemonId(null);
+      setFormData(INITIAL_POKEMON_STATE);
+      showToast(`${formData.name} deleted.`, "success");
+    } catch (error) {
+      console.error("Error deleting Pokemon:", error);
+      showToast("Failed to delete Pokemon.", "error");
     } finally {
       setIsSaving(false);
     }
   };
 
-  const handleSelectPokemon = async (p: Pokemon) => {
-    if (!p.id) return;
-    setIsFetchingFull(true);
-    try {
-      const fullData = await getPokemonDetails(p.id);
-      setSelectedPokemon(fullData || p);
-    } catch (error) {
-      console.error("Error selecting pokemon:", error);
-      setSelectedPokemon(p);
-    } finally {
-      setIsFetchingFull(false);
-    }
+  const handleStatChange = (stat: keyof BaseStats, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      baseStats: {
+        ...prev.baseStats,
+        [stat]: Number.parseInt(value, 10) || 0,
+      },
+    }));
+  };
+
+  const handleYieldChange = (field: keyof PokemonYields, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      yields: {
+        ...prev.yields,
+        [field]: Number.parseInt(value, 10) || 0,
+      },
+    }));
+  };
+
+  const handleToggleType = (type: PokemonType) => {
+    setFormData((prev) => {
+      const exists = prev.types.includes(type);
+      const next = exists
+        ? prev.types.filter((t) => t !== type)
+        : prev.types.length < 2
+          ? [...prev.types, type]
+          : [prev.types[1] ?? type, type];
+      return { ...prev, types: next };
+    });
+  };
+
+  const addMove = () => {
+    const newMove: PokemonMove = {
+      id: 0,
+      name: "",
+      learnMethod: "level",
+      level: 1,
+    };
+    setFormData((prev) => ({ ...prev, moves: [...prev.moves, newMove] }));
+  };
+
+  const updateMove = (idx: number, patch: Partial<PokemonMove>) => {
+    setFormData((prev) => {
+      const next = [...prev.moves];
+      const existing = next[idx];
+      if (!existing) return prev;
+      const merged = { ...existing, ...patch };
+      if (patch.name) {
+        const master = movesByName.get(patch.name.toLowerCase());
+        if (master) merged.id = master.id;
+      }
+      next[idx] = merged;
+      return { ...prev, moves: next };
+    });
+  };
+
+  const removeMove = (idx: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      moves: prev.moves.filter((_, i) => i !== idx),
+    }));
+  };
+
+  const addEvolution = () => {
+    const newEvo: Evolution = { id: 0, name: "", type: "LEVEL", val: 16 };
+    setFormData((prev) => ({
+      ...prev,
+      evolutions: [...prev.evolutions, newEvo],
+    }));
+  };
+
+  const updateEvolution = (idx: number, patch: Partial<Evolution>) => {
+    setFormData((prev) => {
+      const next = [...prev.evolutions];
+      const existing = next[idx];
+      if (!existing) return prev;
+      next[idx] = { ...existing, ...patch };
+      return { ...prev, evolutions: next };
+    });
+  };
+
+  const removeEvolution = (idx: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      evolutions: prev.evolutions.filter((_, i) => i !== idx),
+    }));
+  };
+
+  const addLocation = () => {
+    const newLoc: Location = {
+      region: "Kanto",
+      location: "",
+      type: "Grass",
+      minLevel: 1,
+      maxLevel: 5,
+      season: "Any",
+      rarityMorning: "Common",
+      rarityDay: "Common",
+      rarityNight: "Common",
+    };
+    setFormData((prev) => ({
+      ...prev,
+      locations: [...prev.locations, newLoc],
+    }));
+  };
+
+  const updateLocation = (idx: number, patch: Partial<Location>) => {
+    setFormData((prev) => {
+      const next = [...prev.locations];
+      const existing = next[idx];
+      if (!existing) return prev;
+      next[idx] = { ...existing, ...patch };
+      return { ...prev, locations: next };
+    });
+  };
+
+  const removeLocation = (idx: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      locations: prev.locations.filter((_, i) => i !== idx),
+    }));
   };
 
   return (
-    <div className="container mx-auto min-h-screen w-full flex-1 p-6 text-white">
-      <PageTitle title="Admin: Pokedex Editor" />
-
-      <div className="mb-8 flex flex-col items-center justify-between gap-4 md:flex-row">
-        <h1 className="text-3xl font-bold text-white">Pokedex Editor</h1>
-        <div className="flex flex-wrap gap-4">
-          <Button
-            variant="secondary"
-            onClick={handleSyncMovesToEvolutions}
-            disabled={isSaving || !selectedPokemon || isEvolution}
-            icon={RefreshCw}
-          >
-            Sync Evolutions
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={handleAlignAllEvolutions}
-            disabled={isSaving || isEvolution}
-            icon={RefreshCw}
-          >
-            Align All
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setSelectedPokemon(null);
-              setFormData(INITIAL_POKEMON_STATE);
-            }}
-            icon={Plus}
-          >
-            New Pokémon
-          </Button>
-          <Button
-            variant="primary"
-            onClick={handleSave}
-            disabled={isSaving}
-            icon={Save}
-          >
-            {isSaving ? "Saving..." : "Save Entry"}
-          </Button>
-          {selectedPokemon && (
-            <Button variant="danger" onClick={handleDelete} icon={Trash2}>
-              Delete
-            </Button>
-          )}
-        </div>
+    <div className="mx-auto max-w-7xl p-4 text-white">
+      <PageTitle title="Pokedex Editor" />
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Pokedex Editor</h1>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={Plus}
+          onClick={() => {
+            setSelectedPokemonId(null);
+            const nextId =
+              pokedex.length > 0
+                ? Math.max(...pokedex.map((p) => p.id)) + 1
+                : 1;
+            setFormData({
+              ...INITIAL_POKEMON_STATE,
+              id: nextId,
+              dexId: nextId,
+            });
+          }}
+        >
+          New Pokemon
+        </Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-        {/* Left: Search & List */}
-        <div className="lg:col-span-1">
-          <div className="sticky top-6 space-y-4">
-            <div className="relative">
-              <Search
-                className="absolute top-1/2 left-3 -translate-y-1/2 text-slate-400"
-                size={18}
-              />
-              <input
-                type="text"
-                placeholder="Search..."
-                className="w-full rounded-lg border border-slate-600 bg-slate-700 py-2 pr-4 pl-10 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-
-            <div className="custom-scrollbar max-h-[calc(100vh-200px)] overflow-y-auto rounded-lg bg-slate-800 p-2">
-              {pokedexLoading || movesLoading ? (
-                <div className="p-4 text-center text-white">Loading...</div>
-              ) : (
-                filteredList.map((p) => (
-                  <button
-                    key={p.id}
-                    disabled={isFetchingFull}
-                    className={`mb-1 w-full rounded px-3 py-2 text-left text-white transition-colors ${
-                      selectedPokemon?.id === p.id
-                        ? "bg-blue-600"
-                        : "bg-slate-700/50 hover:bg-slate-700"
-                    } ${isFetchingFull ? "cursor-wait opacity-50" : ""}`}
-                    onClick={() => handleSelectPokemon(p)}
-                  >
-                    <span className="font-mono text-[10px] opacity-50">
-                      {p.id}
-                    </span>
-                    <div className="font-bold">{p.name}</div>
-                  </button>
-                ))
-              )}
-            </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Sidebar List */}
+        <div className="rounded-xl border border-white/10 bg-[#1a1b20] p-4 lg:col-span-3">
+          <div className="relative mb-3">
+            <Search
+              size={16}
+              className="absolute top-2.5 left-3 text-slate-400"
+            />
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full rounded-lg bg-slate-800 py-2 pr-3 pl-9 text-sm text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
+            />
           </div>
+
+          {loading ? (
+            <div className="py-8 text-center text-sm text-slate-400">
+              Loading...
+            </div>
+          ) : (
+            <div className="max-h-[70vh] space-y-1 overflow-y-auto">
+              {filteredList.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setSelectedPokemonId(p.id)}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                    selectedPokemonId === p.id
+                      ? "bg-blue-600 text-white"
+                      : "hover:bg-white/5"
+                  }`}
+                >
+                  <span className="truncate font-medium">{p.name}</span>
+                  <span className="font-mono text-xs text-slate-400">
+                    #{String(p.id).padStart(3, "0")}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Right: Form */}
-        <div className="space-y-6 lg:col-span-3">
-          <div className="rounded-xl bg-slate-800 p-6 text-white shadow-xl">
-            <h2 className="mb-6 border-b border-slate-700 pb-2 text-xl font-bold">
-              Basic Information
-            </h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-              <div>
-                <label
-                  htmlFor="pokedex-id"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  ID (Doc ID)
-                </label>
-                <input
-                  id="pokedex-id"
-                  name="id"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.id || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="pokedex-dexId"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Dex ID
-                </label>
-                <input
-                  id="pokedex-dexId"
-                  name="dexId"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.dexId || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div className="md:col-span-2">
-                <label
-                  htmlFor="pokedex-name"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Name
-                </label>
-                <input
-                  id="pokedex-name"
-                  name="name"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                />
-              </div>
+        {/* Editor Form */}
+        <div className="rounded-xl border border-white/10 bg-[#1a1b20] p-6 lg:col-span-9">
+          {isLoadingDetails ? (
+            <div className="flex h-40 items-center justify-center gap-2 text-slate-400">
+              <RefreshCw className="animate-spin" size={18} />
+              <span>Loading details...</span>
             </div>
+          ) : (
+            <form onSubmit={handleSave} className="space-y-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h2 className="text-lg font-bold">
+                  {formData.name || "New Pokemon"}
+                </h2>
+                <div className="flex gap-2">
+                  {selectedPokemonId != null && (
+                    <Button
+                      type="button"
+                      variant="danger"
+                      size="sm"
+                      icon={Trash2}
+                      onClick={handleDelete}
+                      disabled={isSaving}
+                    >
+                      Delete
+                    </Button>
+                  )}
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    icon={Save}
+                    disabled={isSaving}
+                  >
+                    {isSaving ? "Saving..." : "Save"}
+                  </Button>
+                </div>
+              </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div>
-                <label
-                  htmlFor="pokedex-category"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Category
-                </label>
-                <input
-                  id="pokedex-category"
-                  name="category"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.category || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="pokedex-types"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Types (comma separated)
-                </label>
-                <input
-                  id="pokedex-types"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.types.join(", ")}
-                  onChange={(e) => handleArrayChange("types", e.target.value)}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="pokedex-tier"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Tier
-                </label>
-                <input
-                  id="pokedex-tier"
-                  name="tier"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.tier || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <label
-                htmlFor="pokedex-description"
-                className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-              >
-                Description
-              </label>
-              <textarea
-                id="pokedex-description"
-                name="description"
-                rows={2}
-                className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                value={formData.description || ""}
-                onChange={handleInputChange}
-              />
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-slate-800 p-6 text-white shadow-xl">
-            <h2 className="mb-6 border-b border-slate-700 pb-2 text-xl font-bold">
-              Training & Physical
-            </h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-              <div>
-                <label
-                  htmlFor="pokedex-height"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Height
-                </label>
-                <input
-                  id="pokedex-height"
-                  name="height"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.height || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="pokedex-weight"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Weight
-                </label>
-                <input
-                  id="pokedex-weight"
-                  name="weight"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.weight || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="pokedex-catchRate"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Catch Rate
-                </label>
-                <input
-                  id="pokedex-catchRate"
-                  name="catchRate"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.catchRate || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="base-exp-input"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Base Exp
-                </label>
-                <input
-                  id="base-exp-input"
-                  name="baseExp"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.baseExp || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="growth-rate-input"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  Growth Rate
-                </label>
-                <input
-                  id="growth-rate-input"
-                  name="growthRate"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.growthRate || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="ev-yield-input"
-                  className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                >
-                  EV Yield
-                </label>
-                <input
-                  id="ev-yield-input"
-                  name="evYield"
-                  className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                  value={formData.evYield || ""}
-                  onChange={handleInputChange}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-slate-800 p-6 text-white shadow-xl">
-            <h2 className="mb-6 border-b border-slate-700 pb-2 text-xl font-bold">
-              Abilities & Breeding
-            </h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="space-y-4">
+              {/* Core Info */}
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                 <div>
                   <label
-                    htmlFor="main-abilities-input"
+                    htmlFor="pokemon-id"
                     className="mb-1 block text-xs font-bold text-slate-400 uppercase"
                   >
-                    Main Abilities (comma separated)
+                    ID
                   </label>
                   <input
-                    id="main-abilities-input"
-                    className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                    value={formData.abilities?.main?.join(", ") || ""}
+                    id="pokemon-id"
+                    type="number"
+                    value={formData.id}
                     onChange={(e) =>
-                      handleNestedArrayChange(
-                        "abilities",
-                        "main",
-                        e.target.value
-                      )
+                      setFormData((prev) => ({
+                        ...prev,
+                        id: Number.parseInt(e.target.value, 10) || 0,
+                      }))
                     }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                    required
                   />
                 </div>
                 <div>
                   <label
-                    htmlFor="hidden-ability-input"
+                    htmlFor="pokemon-dex-id"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Dex ID
+                  </label>
+                  <input
+                    id="pokemon-dex-id"
+                    type="number"
+                    value={formData.dexId}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        dexId: Number.parseInt(e.target.value, 10) || 0,
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                    required
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label
+                    htmlFor="pokemon-name"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="pokemon-name"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Types */}
+              <div>
+                <span className="mb-2 block text-xs font-bold text-slate-400 uppercase">
+                  Types (max 2)
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {POKEMON_TYPES.map((type) => {
+                    const selected = formData.types.includes(
+                      type as PokemonType
+                    );
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => handleToggleType(type as PokemonType)}
+                        className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+                          selected
+                            ? "bg-blue-600 text-white"
+                            : "bg-slate-800 text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Metadata */}
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <div>
+                  <label
+                    htmlFor="pokemon-catch-rate"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Catch Rate
+                  </label>
+                  <input
+                    id="pokemon-catch-rate"
+                    type="number"
+                    value={formData.catchRate}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        catchRate: Number.parseInt(e.target.value, 10) || 0,
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="pokemon-gender-ratio"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Gender Ratio (0-255)
+                  </label>
+                  <input
+                    id="pokemon-gender-ratio"
+                    type="number"
+                    value={formData.genderRatio}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        genderRatio: Number.parseInt(e.target.value, 10) || 0,
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="pokemon-height"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Height (dm)
+                  </label>
+                  <input
+                    id="pokemon-height"
+                    type="number"
+                    value={formData.height}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        height: Number.parseInt(e.target.value, 10) || 0,
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="pokemon-weight"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Weight (hg)
+                  </label>
+                  <input
+                    id="pokemon-weight"
+                    type="number"
+                    value={formData.weight}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        weight: Number.parseInt(e.target.value, 10) || 0,
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div>
+                  <label
+                    htmlFor="pokemon-exp-type"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Growth Rate
+                  </label>
+                  <input
+                    id="pokemon-exp-type"
+                    value={formData.expType}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        expType: e.target.value,
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="pokemon-tiers"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Tiers (comma-separated)
+                  </label>
+                  <input
+                    id="pokemon-tiers"
+                    value={formData.tiers.join(", ")}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        tiers: e.target.value
+                          .split(",")
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+                <div className="flex items-end pb-2">
+                  <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={formData.obtainable}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          obtainable: e.target.checked,
+                        }))
+                      }
+                    />
+                    Obtainable in PokéMMO
+                  </label>
+                </div>
+              </div>
+
+              {/* Abilities & Egg Groups */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div>
+                  <label
+                    htmlFor="pokemon-main-abilities"
+                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
+                  >
+                    Main Abilities (comma-separated)
+                  </label>
+                  <input
+                    id="pokemon-main-abilities"
+                    value={formData.abilities.main.join(", ")}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        abilities: {
+                          ...prev.abilities,
+                          main: e.target.value
+                            .split(",")
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        },
+                      }))
+                    }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="pokemon-hidden-ability"
                     className="mb-1 block text-xs font-bold text-slate-400 uppercase"
                   >
                     Hidden Ability
                   </label>
                   <input
-                    id="hidden-ability-input"
-                    className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                    value={formData.abilities?.hidden || ""}
+                    id="pokemon-hidden-ability"
+                    value={formData.abilities.hidden || ""}
                     onChange={(e) =>
-                      handleNestedChange("abilities", "hidden", e.target.value)
+                      setFormData((prev) => ({
+                        ...prev,
+                        abilities: {
+                          ...prev.abilities,
+                          hidden: e.target.value.trim() || null,
+                        },
+                      }))
                     }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
                   />
                 </div>
-              </div>
-              <div className="space-y-4">
                 <div>
                   <label
-                    htmlFor="egg-groups-input"
+                    htmlFor="pokemon-egg-groups"
                     className="mb-1 block text-xs font-bold text-slate-400 uppercase"
                   >
-                    Egg Groups (comma separated)
+                    Egg Groups (comma-separated)
                   </label>
                   <input
-                    id="egg-groups-input"
-                    className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                    value={
-                      Array.isArray(formData.eggGroups)
-                        ? formData.eggGroups.join(", ")
-                        : formData.eggGroups || ""
-                    }
+                    id="pokemon-egg-groups"
+                    value={formData.eggGroups.join(", ")}
                     onChange={(e) =>
-                      handleArrayChange("eggGroups", e.target.value)
+                      setFormData((prev) => ({
+                        ...prev,
+                        eggGroups: e.target.value
+                          .split(",")
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      }))
                     }
+                    className="w-full rounded bg-slate-800 p-2 text-sm text-white"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="gender-m-input"
-                      className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                    >
-                      Gender Ratio M (%)
-                    </label>
-                    <input
-                      id="gender-m-input"
-                      type="number"
-                      className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                      value={formData.genderRatio?.m ?? 0}
-                      onChange={(e) =>
-                        handleNestedChange(
-                          "genderRatio",
-                          "m",
-                          Number.parseFloat(e.target.value) || 0
-                        )
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="gender-f-input"
-                      className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                    >
-                      Gender Ratio F (%)
-                    </label>
-                    <input
-                      id="gender-f-input"
-                      type="number"
-                      className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                      value={formData.genderRatio?.f ?? 0}
-                      onChange={(e) =>
-                        handleNestedChange(
-                          "genderRatio",
-                          "f",
-                          Number.parseFloat(e.target.value) || 0
-                        )
-                      }
-                    />
-                  </div>
-                </div>
               </div>
-            </div>
-          </div>
 
-          <div className="rounded-xl bg-slate-800 p-6 text-white shadow-xl">
-            <h2 className="mb-6 border-b border-slate-700 pb-2 text-xl font-bold">
-              Base Stats
-            </h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
-              {(
-                ["hp", "atk", "def", "spa", "spd", "spe"] as (keyof BaseStats)[]
-              ).map((stat) => (
-                <div key={stat}>
-                  <label
-                    htmlFor={`stat-${stat}-input`}
-                    className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-                  >
-                    {stat}
-                  </label>
-                  <input
-                    id={`stat-${stat}-input`}
-                    type="number"
-                    className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                    value={formData.baseStats[stat]}
-                    onChange={(e) =>
-                      handleNestedChange(
-                        "baseStats",
-                        stat,
-                        Number.parseInt(e.target.value) || 0
-                      )
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-slate-800 p-6 text-white shadow-xl">
-            <h2 className="mb-6 border-b border-slate-700 pb-2 text-xl font-bold">
-              Other
-            </h2>
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="held-items-input"
-                className="mb-1 block text-xs font-bold text-slate-400 uppercase"
-              >
-                Held Items (comma separated)
-              </label>
-              <input
-                id="held-items-input"
-                className="w-full rounded bg-slate-700 p-2 text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                value={(() => {
-                  if (Array.isArray(formData.heldItems)) {
-                    return formData.heldItems.join(", ");
-                  }
-                  if (typeof formData.heldItems === "string") {
-                    return formData.heldItems;
-                  }
-                  return "";
-                })()}
-                onChange={(e) => handleArrayChange("heldItems", e.target.value)}
-              />
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-slate-800 p-6 text-white shadow-xl">
-            <h2 className="mb-4 text-xl font-bold">Moves</h2>
-            <div className="flex flex-col gap-2">
-              <datalist id="master-moves-list">
-                {masterMoves.map((m) => (
-                  <option key={m.id} value={m.name} />
-                ))}
-              </datalist>
-
-              <div className="flex flex-col gap-2">
-                {(formData.moves as EditorMove[]).map((move, idx) => (
-                  <SortableMoveItem
-                    key={move.tempId}
-                    move={move}
-                    idx={idx}
-                    totalMoves={formData.moves.length}
-                    handleMoveNameChange={handleMoveNameChange}
-                    removeMove={removeMove}
-                    moveMove={moveMove}
-                    setFormData={setFormData}
-                    masterMoves={masterMoves}
-                  />
-                ))}
-              </div>
-            </div>
-            <button
-              onClick={addMove}
-              className="mt-4 flex items-center gap-1 text-xs font-bold text-blue-400 uppercase hover:text-blue-300"
-            >
-              <Plus size={14} /> Add Move
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 text-white md:grid-cols-2">
-            <div className="rounded-xl bg-slate-800 p-6 shadow-xl">
-              <h2 className="mb-4 text-xl font-bold">Evolutions</h2>
-              <div className="space-y-2">
-                {formData.evolutions?.map((evo, idx) => (
-                  <div
-                    key={`evo-${evo.name}-${idx}`}
-                    className="flex items-center gap-2"
-                  >
-                    <label htmlFor={`evo-${idx}-name`} className="sr-only">
-                      Evolution Name {idx + 1}
-                    </label>
-                    <input
-                      id={`evo-${idx}-name`}
-                      className="flex-1 rounded bg-slate-700 p-2 text-sm text-white"
-                      value={evo.name}
-                      onChange={(e) => {
-                        const newEvos = [...formData.evolutions];
-                        const target = newEvos[idx];
-                        if (target) {
-                          target.name = e.target.value;
-                          setFormData((prev) => ({
-                            ...prev,
-                            evolutions: newEvos,
-                          }));
-                        }
-                      }}
-                    />
-                    <input
-                      className="w-24 rounded bg-slate-700 p-2 text-sm text-white"
-                      value={evo.level || ""}
-                      onChange={(e) => {
-                        const newEvos = [...formData.evolutions];
-                        const target = newEvos[idx];
-                        if (target) {
-                          target.level = e.target.value;
-                          setFormData((prev) => ({
-                            ...prev,
-                            evolutions: newEvos,
-                          }));
-                        }
-                      }}
-                    />
-                    <button
-                      onClick={() => removeEvolution(idx)}
-                      className="text-red-400 hover:text-red-300"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                ))}
-                <button
-                  onClick={() => addEvolution("New Evo")}
-                  className="mt-2 flex items-center gap-1 text-xs font-bold text-blue-400 uppercase hover:text-blue-300"
-                >
-                  <Plus size={14} /> Add Evolution
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-slate-800 p-6 shadow-xl">
-              <h2 className="mb-4 text-xl font-bold">Locations</h2>
-              <div className="space-y-4">
-                {formData.locations?.map((loc, idx) => (
-                  <div
-                    key={`loc-${loc.region}-${loc.area}-${idx}`}
-                    className="relative rounded border border-white/5 bg-slate-700/50 p-3"
-                  >
-                    <button
-                      onClick={() => removeLocation(idx)}
-                      className="absolute top-2 right-2 text-red-400 hover:text-red-300"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                    <div className="space-y-2">
-                      <div className="grid grid-cols-2 gap-2">
+              {/* Base Stats */}
+              <div>
+                <h3 className="mb-2 text-xs font-bold text-slate-400 uppercase">
+                  Base Stats
+                </h3>
+                <div className="grid grid-cols-3 gap-2 md:grid-cols-6">
+                  {(["hp", "atk", "def", "spa", "spd", "spe"] as const).map(
+                    (stat) => (
+                      <div key={stat}>
+                        <label
+                          htmlFor={`stat-${stat}`}
+                          className="mb-1 block text-[10px] font-bold text-slate-400 uppercase"
+                        >
+                          {stat}
+                        </label>
                         <input
-                          placeholder="Region"
-                          className="rounded bg-slate-700 p-1 text-xs text-white"
-                          value={loc.region}
-                          onChange={(e) => {
-                            const newLocs = [...formData.locations];
-                            const target = newLocs[idx];
-                            if (target) {
-                              target.region = e.target.value;
-                              setFormData((prev) => ({
-                                ...prev,
-                                locations: newLocs,
-                              }));
-                            }
-                          }}
-                        />
-                        <input
-                          placeholder="Location (Area)"
-                          className="rounded bg-slate-700 p-1 text-xs text-white"
-                          value={loc.area}
-                          onChange={(e) => {
-                            const newLocs = [...formData.locations];
-                            const target = newLocs[idx];
-                            if (target) {
-                              target.area = e.target.value;
-                              setFormData((prev) => ({
-                                ...prev,
-                                locations: newLocs,
-                              }));
-                            }
-                          }}
+                          id={`stat-${stat}`}
+                          type="number"
+                          value={formData.baseStats[stat]}
+                          onChange={(e) =>
+                            handleStatChange(stat, e.target.value)
+                          }
+                          className="w-full rounded bg-slate-800 p-2 text-sm text-white"
                         />
                       </div>
-                      <div className="grid grid-cols-3 gap-2">
-                        <input
-                          placeholder="Method"
-                          className="rounded bg-slate-700 p-1 text-xs text-white"
-                          value={loc.method || ""}
-                          onChange={(e) => {
-                            const newLocs = [...formData.locations];
-                            const target = newLocs[idx];
-                            if (target) {
-                              target.method = e.target.value;
-                              setFormData((prev) => ({
-                                ...prev,
-                                locations: newLocs,
-                              }));
-                            }
-                          }}
-                        />
-                        <input
-                          placeholder="Rarity"
-                          className="rounded bg-slate-700 p-1 text-xs text-white"
-                          value={loc.rarity || ""}
-                          onChange={(e) => {
-                            const newLocs = [...formData.locations];
-                            const target = newLocs[idx];
-                            if (target) {
-                              target.rarity = e.target.value;
-                              setFormData((prev) => ({
-                                ...prev,
-                                locations: newLocs,
-                              }));
-                            }
-                          }}
-                        />
-                        <input
-                          placeholder="Levels"
-                          className="rounded bg-slate-700 p-1 text-xs text-white"
-                          value={loc.levels || ""}
-                          onChange={(e) => {
-                            const newLocs = [...formData.locations];
-                            const target = newLocs[idx];
-                            if (target) {
-                              target.levels = e.target.value;
-                              setFormData((prev) => ({
-                                ...prev,
-                                locations: newLocs,
-                              }));
-                            }
-                          }}
-                        />
-                      </div>
+                    )
+                  )}
+                </div>
+              </div>
+
+              {/* Yields */}
+              <div>
+                <h3 className="mb-2 text-xs font-bold text-slate-400 uppercase">
+                  EXP & EV Yields
+                </h3>
+                <div className="grid grid-cols-4 gap-2 md:grid-cols-7">
+                  {(
+                    [
+                      ["exp", "EXP"],
+                      ["evHp", "HP"],
+                      ["evAtk", "Atk"],
+                      ["evDef", "Def"],
+                      ["evSpa", "SpA"],
+                      ["evSpd", "SpD"],
+                      ["evSpe", "Spe"],
+                    ] as const
+                  ).map(([field, label]) => (
+                    <div key={field}>
+                      <label
+                        htmlFor={`yield-${field}`}
+                        className="mb-1 block text-[10px] font-bold text-slate-400 uppercase"
+                      >
+                        {label}
+                      </label>
+                      <input
+                        id={`yield-${field}`}
+                        type="number"
+                        value={formData.yields[field]}
+                        onChange={(e) =>
+                          handleYieldChange(field, e.target.value)
+                        }
+                        className="w-full rounded bg-slate-800 p-2 text-sm text-white"
+                      />
                     </div>
-                  </div>
-                ))}
-                <button
-                  onClick={addLocation}
-                  className="mt-2 flex items-center gap-1 text-xs font-bold text-blue-400 uppercase hover:text-blue-300"
-                >
-                  <Plus size={14} /> Add Location
-                </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
+
+              {/* Evolutions */}
+              <div>
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-slate-400 uppercase">
+                    Evolutions ({formData.evolutions.length})
+                  </h3>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    icon={Plus}
+                    onClick={addEvolution}
+                  >
+                    Add Evolution
+                  </Button>
+                </div>
+                <div className="space-y-2">
+                  {formData.evolutions.map((evo, idx) => (
+                    <div
+                      key={`${evo.id}-${idx}`}
+                      className="grid grid-cols-12 items-center gap-2 rounded bg-slate-800/50 p-2"
+                    >
+                      <input
+                        type="number"
+                        placeholder="ID"
+                        value={evo.id}
+                        onChange={(e) =>
+                          updateEvolution(idx, {
+                            id: Number.parseInt(e.target.value, 10) || 0,
+                          })
+                        }
+                        className="col-span-2 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Name"
+                        value={evo.name}
+                        onChange={(e) =>
+                          updateEvolution(idx, { name: e.target.value })
+                        }
+                        className="col-span-3 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Type (LEVEL, ITEM...)"
+                        value={evo.type}
+                        onChange={(e) =>
+                          updateEvolution(idx, { type: e.target.value })
+                        }
+                        className="col-span-3 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        type="number"
+                        placeholder="Val"
+                        value={evo.val}
+                        onChange={(e) =>
+                          updateEvolution(idx, {
+                            val: Number.parseInt(e.target.value, 10) || 0,
+                          })
+                        }
+                        className="col-span-1 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Item Name"
+                        value={evo.itemName || ""}
+                        onChange={(e) =>
+                          updateEvolution(idx, {
+                            itemName: e.target.value || undefined,
+                          })
+                        }
+                        className="col-span-2 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeEvolution(idx)}
+                        className="col-span-1 flex justify-center text-red-400 hover:text-red-300"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Moves */}
+              <div>
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-slate-400 uppercase">
+                    Moves ({formData.moves.length})
+                  </h3>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    icon={Plus}
+                    onClick={addMove}
+                  >
+                    Add Move
+                  </Button>
+                </div>
+                <datalist id="master-moves-list">
+                  {masterMoves.map((m) => (
+                    <option key={m.id} value={m.name} />
+                  ))}
+                </datalist>
+                <div className="max-h-60 space-y-2 overflow-y-auto">
+                  {formData.moves.map((mv, idx) => (
+                    <div
+                      key={`${mv.id}-${mv.learnMethod}-${idx}`}
+                      className="grid grid-cols-12 items-center gap-2 rounded bg-slate-800/50 p-2"
+                    >
+                      <select
+                        value={mv.learnMethod}
+                        onChange={(e) =>
+                          updateMove(idx, {
+                            learnMethod: e.target.value as MoveLearnMethod,
+                          })
+                        }
+                        className="col-span-3 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      >
+                        {LEARN_METHODS.map((method) => (
+                          <option key={method} value={method}>
+                            {method}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="number"
+                        placeholder="Lvl"
+                        value={mv.level ?? ""}
+                        onChange={(e) =>
+                          updateMove(idx, {
+                            level: e.target.value
+                              ? Number.parseInt(e.target.value, 10)
+                              : undefined,
+                          })
+                        }
+                        className="col-span-2 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        list="master-moves-list"
+                        placeholder="Move Name"
+                        value={mv.name}
+                        onChange={(e) =>
+                          updateMove(idx, { name: e.target.value })
+                        }
+                        className="col-span-6 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeMove(idx)}
+                        className="col-span-1 flex justify-center text-red-400 hover:text-red-300"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Locations */}
+              <div>
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-slate-400 uppercase">
+                    Locations ({formData.locations.length})
+                  </h3>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    icon={Plus}
+                    onClick={addLocation}
+                  >
+                    Add Location
+                  </Button>
+                </div>
+                <div className="max-h-60 space-y-2 overflow-y-auto">
+                  {formData.locations.map((loc, idx) => (
+                    <div
+                      key={`${loc.region}-${loc.location}-${idx}`}
+                      className="grid grid-cols-12 items-center gap-2 rounded bg-slate-800/50 p-2"
+                    >
+                      <input
+                        placeholder="Region"
+                        value={loc.region}
+                        onChange={(e) =>
+                          updateLocation(idx, { region: e.target.value })
+                        }
+                        className="col-span-2 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Location"
+                        value={loc.location}
+                        onChange={(e) =>
+                          updateLocation(idx, { location: e.target.value })
+                        }
+                        className="col-span-4 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Method"
+                        value={loc.type}
+                        onChange={(e) =>
+                          updateLocation(idx, { type: e.target.value })
+                        }
+                        className="col-span-2 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        type="number"
+                        placeholder="Min"
+                        value={loc.minLevel}
+                        onChange={(e) =>
+                          updateLocation(idx, {
+                            minLevel: Number.parseInt(e.target.value, 10) || 1,
+                          })
+                        }
+                        className="col-span-1 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        type="number"
+                        placeholder="Max"
+                        value={loc.maxLevel}
+                        onChange={(e) =>
+                          updateLocation(idx, {
+                            maxLevel: Number.parseInt(e.target.value, 10) || 1,
+                          })
+                        }
+                        className="col-span-1 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Rarity"
+                        value={loc.rarityDay}
+                        onChange={(e) =>
+                          updateLocation(idx, {
+                            rarityMorning: e.target.value,
+                            rarityDay: e.target.value,
+                            rarityNight: e.target.value,
+                          })
+                        }
+                        className="col-span-1 rounded bg-slate-700 p-1.5 text-xs text-white"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeLocation(idx)}
+                        className="col-span-1 flex justify-center text-red-400 hover:text-red-300"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </div>
