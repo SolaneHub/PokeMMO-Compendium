@@ -23,13 +23,28 @@ service cloud.firestore {
     // Valida i campi profilo utente (usato sia in create che in update)
     function isValidUserProfileFields(data) {
       return (!('displayName' in data) || (data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100)) &&
-             (!('email' in data) || (data.email is string && data.email.size() >= 3 && data.email.size() <= 254));
+             (!('email' in data) || (data.email is string && data.email.size() >= 3 && data.email.size() <= 254)) &&
+             (!('photoURL' in data) || data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 500)) &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp) &&
+             (!('uid' in data) || (data.uid is string && data.uid.size() <= 128)) &&
+             (!('userId' in data) || (data.userId is string && data.userId.size() <= 128)) &&
+             (!('ownerId' in data) || (data.ownerId is string && data.ownerId.size() <= 128));
     }
 
     // Valida i campi del team Elite Four (usato sia in create che in update)
     function isValidTeamFields(data) {
       return (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 120)) &&
-             (!('members' in data) || (data.members is list && data.members.size() <= 6));
+             (!('members' in data) || (data.members is list && data.members.size() <= 6)) &&
+             (!('region' in data) || data.region == null || (data.region is string && data.region.size() <= 60)) &&
+             (!('id' in data) || (data.id is string && data.id.size() <= 128)) &&
+             (!('userId' in data) || (data.userId is string && data.userId.size() <= 128)) &&
+             (!('ownerId' in data) || (data.ownerId is string && data.ownerId.size() <= 128)) &&
+             (!('isPublic' in data) || data.isPublic is bool) &&
+             (!('status' in data) || data.status is string) &&
+             (!('strategies' in data) || (data.strategies is map && data.strategies.size() <= 50)) &&
+             (!('enemyPools' in data) || (data.enemyPools is map && data.enemyPools.size() <= 50)) &&
+             (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000)) &&
+             (!('approvedBy' in data) || (data.approvedBy is string && data.approvedBy.size() <= 128));
     }
 
     // --- REGOLE COLLEZIONI ---
@@ -41,17 +56,19 @@ service cloud.firestore {
       // CREATE: L'utente può creare il profilo ma NON può settare ruoli, permessi o flag admin/ban
       allow create: if isOwner(userId) &&
         request.resource.data.keys().hasAll(['displayName', 'email', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['displayName', 'email', 'createdAt', 'updatedAt', 'photoURL', 'uid', 'userId', 'ownerId']) &&
         request.resource.data.createdAt is timestamp &&
         isValidUserProfileFields(request.resource.data) &&
         !('admin' in request.resource.data) &&
         !('role' in request.resource.data) &&
         !('isSuperUser' in request.resource.data) &&
         !('permissions' in request.resource.data) &&
-        !("banned" in request.resource.data);
+        !('banned' in request.resource.data);
 
       // UPDATE: L'utente può aggiornare solo campi specifici rispettando i vincoli di tipo e lunghezza
       allow update: if isOwner(userId) &&
         notUpdating(['admin', 'role', 'permissions', 'createdAt', 'banned', 'isSuperUser']) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt', 'photoURL']) &&
         isValidUserProfileFields(request.resource.data);
 
       // DELETE: Solo l'utente stesso o un admin
@@ -64,19 +81,25 @@ service cloud.firestore {
       
       allow create: if isOwner(userId) &&
         request.resource.data.keys().hasAll(['name', 'members', 'status', 'isPublic']) &&
+        request.resource.data.keys().hasOnly(['id', 'userId', 'ownerId', 'name', 'region', 'members', 'strategies', 'enemyPools', 'status', 'isPublic', 'createdAt', 'updatedAt']) &&
         isValidTeamFields(request.resource.data) &&
         !('adminNotes' in request.resource.data) &&
         !('approvedBy' in request.resource.data) &&
         request.resource.data.status in ['draft', 'pending'] &&
         request.resource.data.isPublic == false;
       
-      allow update: if (isAdmin() && 
-        request.resource.data.status in ['draft', 'pending', 'approved', 'rejected']) || (
-        isOwner(userId) && 
+      allow update: if (
+        isAdmin() &&
+        request.resource.data.status in ['draft', 'pending', 'approved', 'rejected'] &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['id', 'userId', 'ownerId', 'name', 'region', 'members', 'strategies', 'enemyPools', 'status', 'isPublic', 'createdAt', 'updatedAt', 'adminNotes', 'approvedBy']) &&
+        isValidTeamFields(request.resource.data)
+      ) || (
+        isOwner(userId) &&
         resource.data.status != 'approved' &&
         request.resource.data.status in ['draft', 'pending'] &&
         request.resource.data.isPublic == false &&
         notUpdating(['createdAt', 'ownerId', 'adminNotes', 'approvedBy']) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['id', 'userId', 'name', 'region', 'members', 'strategies', 'enemyPools', 'status', 'isPublic', 'updatedAt']) &&
         isValidTeamFields(request.resource.data)
       );
       
@@ -85,7 +108,7 @@ service cloud.firestore {
 
     // 3. Collection Group Query (Public Feed)
     match /{path=**}/elite_four_teams/{teamId} {
-      allow read: if resource.data.status == 'approved' || isAdmin();
+      allow read: if (resource.data.status == 'approved' && resource.data.isPublic == true) || isAdmin();
     }
 
     // --- STATIC DATA COLLECTIONS (Game Data) ---

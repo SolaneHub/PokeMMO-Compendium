@@ -139,6 +139,34 @@ describe("Firestore Security Rules (Emulator)", () => {
         })
       );
     });
+
+    it("denies arbitrary non-whitelisted fields on user create and update", async () => {
+      const aliceDb = testEnv.authenticatedContext("alice").firestore();
+
+      await assertFails(
+        aliceDb.collection("users").doc("alice").set({
+          displayName: "Alice",
+          email: "alice@example.com",
+          createdAt: new Date(),
+          arbitraryInjectedField: "malicious",
+        })
+      );
+
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.firestore().collection("users").doc("alice").set({
+          displayName: "Alice",
+          email: "alice@example.com",
+          createdAt: new Date(),
+        });
+      });
+
+      await assertFails(
+        aliceDb.collection("users").doc("alice").update({
+          displayName: "Alice Updated",
+          arbitraryInjectedField: "malicious",
+        })
+      );
+    });
   });
 
   describe("Elite Four teams lifecycle", () => {
@@ -232,10 +260,33 @@ describe("Firestore Security Rules (Emulator)", () => {
           })
       );
     });
+
+    it("denies arbitrary non-whitelisted fields on elite_four_teams create and update", async () => {
+      const aliceDb = testEnv.authenticatedContext("alice").firestore();
+      const teamsCol = aliceDb
+        .collection("users")
+        .doc("alice")
+        .collection("elite_four_teams");
+
+      await assertFails(
+        teamsCol
+          .doc("bad-extra-create")
+          .set(makeValidTeam({ arbitraryField: "not-allowed" }))
+      );
+
+      await assertSucceeds(teamsCol.doc("valid-team").set(makeValidTeam()));
+
+      await assertFails(
+        teamsCol.doc("valid-team").update({
+          name: "Updated Name",
+          arbitraryField: "not-allowed",
+        })
+      );
+    });
   });
 
   describe("Public feed collectionGroup('elite_four_teams')", () => {
-    it("allows reading approved teams and denies reading other users' draft/pending teams", async () => {
+    it("allows reading public approved teams and denies reading private approved or draft/pending teams", async () => {
       await testEnv.withSecurityRulesDisabled(async (context) => {
         const db = context.firestore();
         const aliceTeams = db
@@ -244,8 +295,11 @@ describe("Firestore Security Rules (Emulator)", () => {
           .collection("elite_four_teams");
 
         await aliceTeams
-          .doc("approved-team")
+          .doc("approved-public-team")
           .set(makeValidTeam({ status: "approved", isPublic: true }));
+        await aliceTeams
+          .doc("approved-private-team")
+          .set(makeValidTeam({ status: "approved", isPublic: false }));
         await aliceTeams
           .doc("draft-team")
           .set(makeValidTeam({ status: "draft", isPublic: false }));
@@ -256,11 +310,49 @@ describe("Firestore Security Rules (Emulator)", () => {
 
       const unauthDb = testEnv.unauthenticatedContext().firestore();
       const bobDb = testEnv.authenticatedContext("bob").firestore();
+      const adminDb = testEnv
+        .authenticatedContext("admin-1", { admin: true })
+        .firestore();
 
       await assertSucceeds(
         unauthDb
           .collectionGroup("elite_four_teams")
           .where("status", "==", "approved")
+          .where("isPublic", "==", true)
+          .get()
+      );
+
+      await assertFails(
+        unauthDb
+          .collectionGroup("elite_four_teams")
+          .where("status", "==", "approved")
+          .get()
+      );
+
+      await assertFails(
+        unauthDb
+          .collection("users")
+          .doc("alice")
+          .collection("elite_four_teams")
+          .doc("approved-private-team")
+          .get()
+      );
+
+      await assertFails(
+        bobDb
+          .collection("users")
+          .doc("alice")
+          .collection("elite_four_teams")
+          .doc("approved-private-team")
+          .get()
+      );
+
+      await assertSucceeds(
+        adminDb
+          .collection("users")
+          .doc("alice")
+          .collection("elite_four_teams")
+          .doc("approved-private-team")
           .get()
       );
 

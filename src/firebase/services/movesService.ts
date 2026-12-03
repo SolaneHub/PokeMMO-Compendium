@@ -96,14 +96,15 @@ export async function saveMove(move: Move, currentMoves?: Move[]) {
   if (!move.id || move.id <= 0) {
     throw new Error("Valid numeric Move ID is required");
   }
-  const docId = getMoveDocId(move.id);
+  const validated = MoveSchema.parse(move);
+  const docId = getMoveDocId(validated.id);
   const docRef = doc(db, MOVES_COLLECTION, docId);
-  const cleanMove = structuredClone(move);
+  const cleanMove = structuredClone(validated);
   await setDoc(docRef, cleanMove);
 
   if (currentMoves) {
-    const updated = currentMoves.some((m) => m.id === move.id)
-      ? currentMoves.map((m) => (m.id === move.id ? cleanMove : m))
+    const updated = currentMoves.some((m) => m.id === validated.id)
+      ? currentMoves.map((m) => (m.id === validated.id ? cleanMove : m))
       : [...currentMoves, cleanMove];
     await updateMovesSummary(updated);
   }

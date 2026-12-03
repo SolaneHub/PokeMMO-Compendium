@@ -79,7 +79,7 @@ describe("checkFirestoreRulesContent", () => {
   });
 
   it("rileva campi mancanti nella funzione notUpdating (es. rimozione di 'admin' o 'banned')", () => {
-    const invalidRules = realRules.replace("'banned'", "'otherField'");
+    const invalidRules = realRules.replaceAll("'banned'", "'otherField'");
     const errors = checkFirestoreRulesContent(
       invalidRules,
       EXPECTED_COLLECTIONS
@@ -184,6 +184,34 @@ describe("checkFirestoreRulesContent", () => {
     );
     expect(errors).toContain(
       "Regole create/update in elite_four_teams devono validare name e members tramite isValidTeamFields"
+    );
+  });
+
+  it("rileva l'assenza di isPublic == true nella regola collectionGroup elite_four_teams", () => {
+    const invalidRules = realRules.replace(
+      "resource.data.status == 'approved' && resource.data.isPublic == true",
+      "resource.data.status == 'approved'"
+    );
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regola collectionGroup elite_four_teams deve richiedere sia status == 'approved' che isPublic == true"
+    );
+  });
+
+  it("rileva l'assenza di hasOnly su /users/{userId} e su elite_four_teams", () => {
+    const invalidRules = realRules.replaceAll(".hasOnly(", ".hasAny(");
+    const errors = checkFirestoreRulesContent(
+      invalidRules,
+      EXPECTED_COLLECTIONS
+    );
+    expect(errors).toContain(
+      "Regole create/update in /users/{userId} devono limitare i campi consentiti tramite hasOnly"
+    );
+    expect(errors).toContain(
+      "Regole create/update in elite_four_teams devono limitare i campi consentiti tramite hasOnly"
     );
   });
 });

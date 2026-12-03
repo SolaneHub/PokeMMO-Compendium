@@ -129,6 +129,15 @@ export function checkFirestoreRulesContent(
         "Regole create/update in /users/{userId} devono validare displayName ed email tramite isValidUserProfileFields"
       );
     }
+
+    if (
+      !userCreateMatch?.[1]?.includes(".hasOnly(") ||
+      !userUpdateMatch?.[1]?.includes(".hasOnly(")
+    ) {
+      addError(
+        "Regole create/update in /users/{userId} devono limitare i campi consentiti tramite hasOnly"
+      );
+    }
   }
 
   // 8. Verifica vincoli create/update su /users/{userId}/elite_four_teams/{teamId}
@@ -210,6 +219,33 @@ export function checkFirestoreRulesContent(
     ) {
       addError(
         "Regole create/update in elite_four_teams devono validare name e members tramite isValidTeamFields"
+      );
+    }
+
+    if (
+      !teamCreateMatch?.[1]?.includes(".hasOnly(") ||
+      !teamUpdateMatch?.[1]?.includes(".hasOnly(")
+    ) {
+      addError(
+        "Regole create/update in elite_four_teams devono limitare i campi consentiti tramite hasOnly"
+      );
+    }
+  }
+
+  // 8b. Verifica collectionGroup elite_four_teams (richiede status == 'approved' e isPublic == true)
+  const collectionGroupMatch = rulesContent.match(
+    /match\s+\/\{path=\*\*\}\/elite_four_teams\/\{teamId\}\s*\{([\s\S]*?)\n\s*\}/
+  );
+  if (!collectionGroupMatch?.[1]) {
+    addError("Blocco match /{path=**}/elite_four_teams/{teamId} non trovato");
+  } else {
+    const cgBlock = collectionGroupMatch[1];
+    if (
+      !cgBlock.includes("resource.data.status == 'approved'") ||
+      !cgBlock.includes("resource.data.isPublic == true")
+    ) {
+      addError(
+        "Regola collectionGroup elite_four_teams deve richiedere sia status == 'approved' che isPublic == true"
       );
     }
   }

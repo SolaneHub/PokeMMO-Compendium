@@ -238,9 +238,10 @@ export async function savePokedexEntry(pokemon: Pokemon) {
   if (!pokemon.id || pokemon.id <= 0) {
     throw new Error("Valid numeric Pokemon ID is required");
   }
-  const docId = getPokemonDocId(pokemon.id);
+  const validated = PokemonSchema.parse(pokemon);
+  const docId = getPokemonDocId(validated.id);
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
-  const { _isFullData: _, ...cleanPokemon } = structuredClone(pokemon);
+  const { _isFullData: _, ...cleanPokemon } = structuredClone(validated);
   await setDoc(docRef, cleanPokemon);
 }
 
@@ -251,9 +252,10 @@ export async function updatePokedexEntry(
   id: string | number,
   updates: Partial<Pokemon>
 ) {
+  const validatedUpdates = PokemonSchema.partial().parse(updates);
   const docId = getPokemonDocId(id);
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
-  await updateDoc(docRef, updates as DocumentData);
+  await updateDoc(docRef, validatedUpdates as DocumentData);
 }
 
 /**

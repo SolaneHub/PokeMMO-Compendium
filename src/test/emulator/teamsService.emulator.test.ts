@@ -4,6 +4,7 @@ import {
 } from "@firebase/rules-unit-testing";
 import {
   createUserWithEmailAndPassword,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -12,6 +13,7 @@ import { auth } from "@/firebase/config";
 import {
   createUserTeam,
   getPublicApprovedTeams,
+  getTeamsByStatus,
   getUserTeam,
 } from "@/firebase/services/teamsService";
 import type { Team } from "@/types/teams";
@@ -172,6 +174,116 @@ describe("teamsService with Firestore Lite & Auth Emulator", () => {
         "user-b/team-03",
         "user-b/team-04",
         "user-c/team-05",
+      ])
+    );
+  });
+
+  it("queries teams by status with getTeamsByStatus using cursor pagination and collectionGroup index", async () => {
+    // Sign in as an admin user in Auth Emulator so collectionGroup status queries are authorized
+    const toBase64Url = (obj: Record<string, unknown>) =>
+      btoa(JSON.stringify(obj))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replace(/=+$/, "");
+    const now = Math.floor(Date.now() / 1000);
+    const header = toBase64Url({ alg: "none", typ: "JWT" });
+    const payload = toBase64Url({
+      aud: "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit",
+      iss: `firebase-adminsdk@${PROJECT_ID}.iam.gserviceaccount.com`,
+      sub: `firebase-adminsdk@${PROJECT_ID}.iam.gserviceaccount.com`,
+      iat: now,
+      exp: now + 3600,
+      uid: "admin-emulator",
+      claims: { admin: true },
+    });
+    await signInWithCustomToken(auth, `${header}.${payload}.`);
+
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+
+      const pendingFixtures = [
+        { userId: "user-a", teamId: "pend-01", name: "Pending 1" },
+        { userId: "user-a", teamId: "pend-02", name: "Pending 2" },
+        { userId: "user-b", teamId: "pend-03", name: "Pending 3" },
+        { userId: "user-c", teamId: "pend-04", name: "Pending 4" },
+        { userId: "user-c", teamId: "pend-05", name: "Pending 5" },
+      ];
+
+      for (const fixture of pendingFixtures) {
+        await db
+          .collection("users")
+          .doc(fixture.userId)
+          .collection("elite_four_teams")
+          .doc(fixture.teamId)
+          .set({
+            ...buildTeamInput(fixture.name),
+            status: "pending",
+            isPublic: false,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          });
+      }
+
+      // Non-pending teams that must be excluded
+      await db
+        .collection("users")
+        .doc("user-a")
+        .collection("elite_four_teams")
+        .doc("draft-01")
+        .set({
+          ...buildTeamInput("Excluded Draft"),
+          status: "draft",
+          isPublic: false,
+        });
+
+      await db
+        .collection("users")
+        .doc("user-b")
+        .collection("elite_four_teams")
+        .doc("approved-01")
+        .set({
+          ...buildTeamInput("Excluded Approved"),
+          status: "approved",
+          isPublic: true,
+        });
+    });
+
+    const page1 = await getTeamsByStatus("pending", { limit: 2 });
+    expect(page1.teams).toHaveLength(2);
+    expect(page1.nextPageToken).not.toBeNull();
+    if (!page1.nextPageToken) {
+      throw new Error("Expected nextPageToken on page 1");
+    }
+
+    const page2 = await getTeamsByStatus("pending", {
+      limit: 2,
+      startAfter: page1.nextPageToken,
+    });
+    expect(page2.teams).toHaveLength(2);
+    expect(page2.nextPageToken).not.toBeNull();
+    if (!page2.nextPageToken) {
+      throw new Error("Expected nextPageToken on page 2");
+    }
+
+    const page3 = await getTeamsByStatus("pending", {
+      limit: 2,
+      startAfter: page2.nextPageToken,
+    });
+    expect(page3.teams).toHaveLength(1);
+    expect(page3.nextPageToken).toBeNull();
+
+    const allFetchedIds = [...page1.teams, ...page2.teams, ...page3.teams].map(
+      (t) => `${t.userId}/${t.id}`
+    );
+
+    expect(new Set(allFetchedIds).size).toBe(5);
+    expect(allFetchedIds).toEqual(
+      expect.arrayContaining([
+        "user-a/pend-01",
+        "user-a/pend-02",
+        "user-b/pend-03",
+        "user-c/pend-04",
+        "user-c/pend-05",
       ])
     );
   });
