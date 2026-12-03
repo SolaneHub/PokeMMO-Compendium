@@ -140,6 +140,46 @@ export const MOCK_POKEMON: MockPokemon[] = [
   },
 ];
 
+export interface MockMove {
+  id: number;
+  name: string;
+  type: string;
+  category: "Physical" | "Special" | "Status";
+  power: number;
+  accuracy: number;
+  pp: number;
+  priority: number;
+  targetType: number;
+  trueDamage: boolean;
+}
+
+export const MOCK_MOVES: MockMove[] = [
+  {
+    id: 33,
+    name: "Tackle",
+    type: "Normal",
+    category: "Physical",
+    power: 40,
+    accuracy: 100,
+    pp: 35,
+    priority: 0,
+    targetType: 0,
+    trueDamage: false,
+  },
+  {
+    id: 85,
+    name: "Thunderbolt",
+    type: "Electric",
+    category: "Special",
+    power: 90,
+    accuracy: 100,
+    pp: 15,
+    priority: 0,
+    targetType: 0,
+    trueDamage: false,
+  },
+];
+
 export const MOCK_ELITE_FOUR_TEAM = {
   name: "Kanto Budget Team",
   region: "Kanto",
@@ -171,6 +211,14 @@ export const MOCK_ELITE_FOUR_TEAM = {
       ],
     },
   },
+};
+
+export const MOCK_PENDING_TEAM = {
+  ...MOCK_ELITE_FOUR_TEAM,
+  name: "Sinnoh Pending Team",
+  region: "Sinnoh",
+  status: "pending",
+  isPublic: false,
 };
 
 export const MOCK_BOSS_FIGHT = {
@@ -355,7 +403,14 @@ export interface AuthenticatedUserOptions {
   uid: string;
   email?: string;
   displayName?: string;
+  isAdmin?: boolean;
   teams?: Record<string, Record<string, unknown>>;
+}
+
+export interface AdminTeamStubEntry {
+  userId: string;
+  id: string;
+  data: Record<string, unknown>;
 }
 
 export interface NetworkStubOptions {
@@ -363,6 +418,8 @@ export interface NetworkStubOptions {
   failCollections?: string[];
   /** Optional authenticated user session and per-user team documents. */
   authenticatedUser?: AuthenticatedUserOptions;
+  /** Optional collection-group teams for admin dashboard queries. */
+  adminTeams?: AdminTeamStubEntry[];
 }
 
 function resolveFirebaseApiKey(): string {
@@ -381,7 +438,7 @@ function resolveFirebaseApiKey(): string {
   return "stub-api-key";
 }
 
-function createStubJwt(uid: string, email: string): string {
+function createStubJwt(uid: string, email: string, isAdmin = false): string {
   const encode = (obj: Record<string, unknown>) =>
     Buffer.from(JSON.stringify(obj)).toString("base64url");
   const nowSec = Math.floor(Date.now() / 1000);
@@ -396,6 +453,7 @@ function createStubJwt(uid: string, email: string): string {
     exp: nowSec + 3600,
     email,
     email_verified: true,
+    ...(isAdmin ? { admin: true } : {}),
     firebase: {
       identities: { email: [email] },
       sign_in_provider: "google.com",
@@ -441,6 +499,40 @@ function matchesAnyCollection(
   );
 }
 
+interface StructuredWhereFilter {
+  fieldFilter?: {
+    field?: { fieldPath?: string };
+    op?: string;
+    value?: FirestoreValue;
+  };
+  compositeFilter?: {
+    op?: string;
+    filters?: StructuredWhereFilter[];
+  };
+}
+
+function matchesStructuredWhere(
+  data: Record<string, unknown>,
+  whereClause?: StructuredWhereFilter
+): boolean {
+  if (!whereClause) return true;
+  if (whereClause.fieldFilter) {
+    const fieldPath = whereClause.fieldFilter.field?.fieldPath;
+    const op = whereClause.fieldFilter.op;
+    const val = whereClause.fieldFilter.value;
+    if (fieldPath && op === "EQUAL" && val) {
+      return data[fieldPath] === fromFirestoreValue(val);
+    }
+    return true;
+  }
+  if (whereClause.compositeFilter?.filters) {
+    return whereClause.compositeFilter.filters.every((f) =>
+      matchesStructuredWhere(data, f)
+    );
+  }
+  return true;
+}
+
 export async function setupNetworkStubs(
   page: Page,
   options: NetworkStubOptions = {}
@@ -448,6 +540,59 @@ export async function setupNetworkStubs(
   const failCollections = options.failCollections ?? [];
   const authenticatedUser = options.authenticatedUser;
   const userTeamsStore = new Map<string, Record<string, unknown>>();
+  const adminTeamsStore = new Map<
+    string,
+    { userId: string; id: string; data: Record<string, unknown> }
+  >();
+  let pokedexSummaryList: Record<string, unknown>[] = structuredClone(
+    MOCK_POKEMON
+  ) as unknown as Record<string, unknown>[];
+  const pokedexByIdStore = new Map<string, Record<string, unknown>>(
+    MOCK_POKEMON.map((p) => [
+      String(p.id).padStart(3, "0"),
+      structuredClone(p) as unknown as Record<string, unknown>,
+    ])
+  );
+  let movesSummaryList: Record<string, unknown>[] = structuredClone(
+    MOCK_MOVES
+  ) as unknown as Record<string, unknown>[];
+  const movesByIdStore = new Map<string, Record<string, unknown>>(
+    MOCK_MOVES.map((m) => [
+      String(m.id),
+      structuredClone(m) as unknown as Record<string, unknown>,
+    ])
+  );
+
+  const initialAdminTeams: AdminTeamStubEntry[] =
+    options.adminTeams ??
+    (authenticatedUser?.isAdmin
+      ? [
+          {
+            userId: "stub-user-1",
+            id: "team-pending-1",
+            data: structuredClone(MOCK_PENDING_TEAM),
+          },
+          {
+            userId: "stub-user-1",
+            id: "team-kanto-1",
+            data: structuredClone(MOCK_ELITE_FOUR_TEAM),
+          },
+        ]
+      : [
+          {
+            userId: "stub-user-1",
+            id: "team-kanto-1",
+            data: structuredClone(MOCK_ELITE_FOUR_TEAM),
+          },
+        ]);
+
+  for (const entry of initialAdminTeams) {
+    adminTeamsStore.set(`${entry.userId}/${entry.id}`, {
+      userId: entry.userId,
+      id: entry.id,
+      data: structuredClone(entry.data),
+    });
+  }
 
   if (authenticatedUser) {
     const initialTeams = authenticatedUser.teams ?? {
@@ -465,7 +610,11 @@ export async function setupNetworkStubs(
     const email =
       authenticatedUser.email ?? `${authenticatedUser.uid}@example.com`;
     const displayName = authenticatedUser.displayName ?? "Test Trainer";
-    const stubJwt = createStubJwt(authenticatedUser.uid, email);
+    const stubJwt = createStubJwt(
+      authenticatedUser.uid,
+      email,
+      Boolean(authenticatedUser.isAdmin)
+    );
     const expirationTime = Date.now() + 3_600_000;
     const storageKey = `firebase:authUser:${apiKey}:[DEFAULT]`;
     const authUserPayload = {
@@ -545,10 +694,10 @@ export async function setupNetworkStubs(
     ): Record<string, unknown> | null => {
       const cleanPath = docPath.split("?")[0] ?? docPath;
       if (cleanPath.endsWith("/documents/pokedex/_summary")) {
-        return { pokemonList: MOCK_POKEMON };
+        return { pokemonList: pokedexSummaryList };
       }
       if (cleanPath.endsWith("/documents/moves/_summary")) {
-        return { moves: [] };
+        return { moves: movesSummaryList };
       }
       if (cleanPath.endsWith("/documents/trainer_rerun/main")) {
         return { ...MOCK_TRAINER_RERUN };
@@ -562,12 +711,23 @@ export async function setupNetworkStubs(
           return teamData ? structuredClone(teamData) : null;
         }
       }
+      const moveMatch = /\/documents\/moves\/([^/?]+)$/.exec(cleanPath);
+      if (moveMatch?.[1]) {
+        const found = movesByIdStore.get(moveMatch[1]);
+        return found ? structuredClone(found) : null;
+      }
       const pokemonMatch = /\/documents\/pokedex\/([^/?]+)$/.exec(cleanPath);
       if (pokemonMatch?.[1]) {
-        const numericId = Number.parseInt(pokemonMatch[1], 10);
+        const paddedId = pokemonMatch[1].padStart(3, "0");
         const found =
-          MOCK_POKEMON.find((p) => p.id === numericId) ?? MOCK_POKEMON[0];
-        return found ? { ...found } : null;
+          pokedexByIdStore.get(paddedId) ??
+          pokedexByIdStore.get(pokemonMatch[1]) ??
+          MOCK_POKEMON.find(
+            (p) => p.id === Number.parseInt(pokemonMatch[1], 10)
+          );
+        return found
+          ? (structuredClone(found) as Record<string, unknown>)
+          : null;
       }
       return null;
     };
@@ -612,9 +772,11 @@ export async function setupNetworkStubs(
       const body = request.postDataJSON() as {
         structuredQuery?: {
           from?: { collectionId?: string; allDescendants?: boolean }[];
+          where?: StructuredWhereFilter;
         };
       } | null;
       const collectionId = body?.structuredQuery?.from?.[0]?.collectionId;
+      const whereClause = body?.structuredQuery?.where;
 
       if (collectionId && failCollections.includes(collectionId)) {
         await fulfillServerError(collectionId);
@@ -630,25 +792,27 @@ export async function setupNetworkStubs(
           authenticatedUser &&
           url.includes(`/documents/users/${authenticatedUser.uid}:runQuery`)
         ) {
-          queryResults = Array.from(userTeamsStore.entries()).map(
-            ([teamId, teamData]) => ({
+          queryResults = Array.from(userTeamsStore.entries())
+            .filter(([, teamData]) =>
+              matchesStructuredWhere(teamData, whereClause)
+            )
+            .map(([teamId, teamData]) => ({
               document: toFirestoreDoc(
                 `${docPrefix}/users/${authenticatedUser.uid}/elite_four_teams/${teamId}`,
                 teamData
               ),
               readTime,
-            })
-          );
+            }));
         } else {
-          queryResults = [
-            {
+          queryResults = Array.from(adminTeamsStore.values())
+            .filter((entry) => matchesStructuredWhere(entry.data, whereClause))
+            .map((entry) => ({
               document: toFirestoreDoc(
-                `${docPrefix}/users/stub-user-1/elite_four_teams/team-kanto-1`,
-                MOCK_ELITE_FOUR_TEAM
+                `${docPrefix}/users/${entry.userId}/elite_four_teams/${entry.id}`,
+                entry.data
               ),
               readTime,
-            },
-          ];
+            }));
         }
       } else if (collectionId === "boss_fights") {
         queryResults = [
@@ -708,30 +872,90 @@ export async function setupNetworkStubs(
 
     if (authenticatedUser && request.method() === "PATCH") {
       const cleanUrl = url.split("?")[0] ?? url;
-      const userTeamMatch = new RegExp(
-        `/documents/users/${authenticatedUser.uid}/elite_four_teams/([^/]+)$`
-      ).exec(cleanUrl);
-      if (userTeamMatch?.[1]) {
-        const teamId = userTeamMatch[1];
-        const body = request.postDataJSON() as {
-          fields?: Record<string, FirestoreValue>;
-        } | null;
-        const existing = userTeamsStore.get(teamId) ?? {};
-        const updates: Record<string, unknown> = {};
-        for (const [k, v] of Object.entries(body?.fields ?? {})) {
-          updates[k] = fromFirestoreValue(v);
-        }
-        const merged = { ...existing, ...updates };
-        userTeamsStore.set(teamId, merged);
+      const body = request.postDataJSON() as {
+        fields?: Record<string, FirestoreValue>;
+      } | null;
+      const updates: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(body?.fields ?? {})) {
+        updates[k] = fromFirestoreValue(v);
+      }
+      const projectPathMatch = /\/v1\/(projects\/[^?]+)/.exec(url);
 
-        const projectPathMatch = /\/v1\/(projects\/[^?]+)/.exec(url);
+      const teamPatchMatch =
+        /\/documents\/users\/([^/]+)\/elite_four_teams\/([^/]+)$/.exec(
+          cleanUrl
+        );
+      if (teamPatchMatch?.[1] && teamPatchMatch?.[2]) {
+        const teamUserId = teamPatchMatch[1];
+        const teamId = teamPatchMatch[2];
+        const storeKey = `${teamUserId}/${teamId}`;
+        const existingAdminEntry = adminTeamsStore.get(storeKey);
+        const existingUserTeam =
+          teamUserId === authenticatedUser.uid
+            ? userTeamsStore.get(teamId)
+            : undefined;
+        const merged = {
+          ...(existingAdminEntry?.data ?? existingUserTeam ?? {}),
+          ...updates,
+        };
+
+        if (existingAdminEntry) {
+          adminTeamsStore.set(storeKey, {
+            userId: teamUserId,
+            id: teamId,
+            data: merged,
+          });
+        }
+        if (teamUserId === authenticatedUser.uid) {
+          userTeamsStore.set(teamId, merged);
+        }
+
         const fullDocName =
           projectPathMatch?.[1] ??
-          `${FIRESTORE_DOC_PREFIX}/users/${authenticatedUser.uid}/elite_four_teams/${teamId}`;
+          `${FIRESTORE_DOC_PREFIX}/users/${teamUserId}/elite_four_teams/${teamId}`;
         await route.fulfill({
           status: 200,
           contentType: "application/json",
           body: JSON.stringify(toFirestoreDoc(fullDocName, merged)),
+        });
+        return;
+      }
+
+      const pokedexPatchMatch = /\/documents\/pokedex\/([^/]+)$/.exec(cleanUrl);
+      if (pokedexPatchMatch?.[1]) {
+        const docId = pokedexPatchMatch[1];
+        if (docId === "_summary" && Array.isArray(updates["pokemonList"])) {
+          pokedexSummaryList = updates["pokemonList"] as Record<
+            string,
+            unknown
+          >[];
+        } else {
+          pokedexByIdStore.set(docId, updates);
+        }
+        const fullDocName =
+          projectPathMatch?.[1] ?? `${FIRESTORE_DOC_PREFIX}/pokedex/${docId}`;
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(toFirestoreDoc(fullDocName, updates)),
+        });
+        return;
+      }
+
+      const movesPatchMatch = /\/documents\/moves\/([^/]+)$/.exec(cleanUrl);
+      if (movesPatchMatch?.[1]) {
+        const docId = movesPatchMatch[1];
+        if (docId === "_summary" && Array.isArray(updates["moves"])) {
+          movesSummaryList = updates["moves"] as Record<string, unknown>[];
+        } else {
+          movesByIdStore.set(docId, updates);
+        }
+        const fullDocName =
+          projectPathMatch?.[1] ?? `${FIRESTORE_DOC_PREFIX}/moves/${docId}`;
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(toFirestoreDoc(fullDocName, updates)),
         });
         return;
       }
@@ -769,6 +993,9 @@ export async function setupNetworkStubs(
                 `${authenticatedUser.uid}@example.com`,
               displayName: authenticatedUser.displayName ?? "Test Trainer",
               emailVerified: true,
+              ...(authenticatedUser.isAdmin
+                ? { customAttributes: JSON.stringify({ admin: true }) }
+                : {}),
               providerUserInfo: [
                 {
                   providerId: "google.com",
@@ -806,7 +1033,11 @@ export async function setupNetworkStubs(
     if (authenticatedUser) {
       const email =
         authenticatedUser.email ?? `${authenticatedUser.uid}@example.com`;
-      const stubJwt = createStubJwt(authenticatedUser.uid, email);
+      const stubJwt = createStubJwt(
+        authenticatedUser.uid,
+        email,
+        Boolean(authenticatedUser.isAdmin)
+      );
       await route.fulfill({
         status: 200,
         contentType: "application/json",

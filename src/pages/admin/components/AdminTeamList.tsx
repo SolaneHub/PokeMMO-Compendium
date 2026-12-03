@@ -1,5 +1,5 @@
 import { Check, Edit, RotateCcw, Trash2, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import Button from "@/components/ui/Button";
@@ -33,9 +33,11 @@ const AdminTeamList = ({ status }: AdminTeamListProps) => {
   const confirm = useConfirm();
   const showToast = useToast();
   const [retryTrigger, setRetryTrigger] = useState(0);
+  const requestIdRef = useRef(0);
   const navigate = useNavigate();
 
   const fetchInitialTeams = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
     setLoading(true);
     setError(null);
     try {
@@ -43,18 +45,23 @@ const AdminTeamList = ({ status }: AdminTeamListProps) => {
         status === "all"
           ? await getAllUserTeams({ limit: 50 })
           : await getTeamsByStatus(status, { limit: 50 });
+      if (requestId !== requestIdRef.current) return;
       setTeams(result.teams);
       setNextToken(result.nextPageToken);
       setHasMore(Boolean(result.nextPageToken));
     } catch (err) {
+      if (requestId !== requestIdRef.current) return;
       setError(err as Error);
     } finally {
-      setLoading(false);
+      if (requestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   }, [status]);
 
   const handleLoadMore = async () => {
     if (!nextToken || loadingMore) return;
+    const requestId = requestIdRef.current;
     setLoadingMore(true);
     try {
       const result =
@@ -64,18 +71,25 @@ const AdminTeamList = ({ status }: AdminTeamListProps) => {
               limit: 50,
               startAfter: nextToken,
             });
+      if (requestId !== requestIdRef.current) return;
       setTeams((prev) => [...prev, ...result.teams]);
       setNextToken(result.nextPageToken);
       setHasMore(Boolean(result.nextPageToken));
     } catch {
+      if (requestId !== requestIdRef.current) return;
       showToast("Failed to load more teams", "error");
     } finally {
-      setLoadingMore(false);
+      if (requestId === requestIdRef.current) {
+        setLoadingMore(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchInitialTeams();
+    void fetchInitialTeams();
+    return () => {
+      requestIdRef.current += 1;
+    };
   }, [fetchInitialTeams, retryTrigger]);
 
   const handleStatusChange = async (team: Team, newStatus: TeamStatus) => {
