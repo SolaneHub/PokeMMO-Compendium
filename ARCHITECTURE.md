@@ -136,8 +136,6 @@ flowchart LR
 
 ## 6. Compromessi Architetturali e Tensioni Attuali
 
-- **Budget byte su `_summary` (`pokedex` e `moves`)**: Il pattern 1-read riduce costi e latenza aggregando i cataloghi in un singolo documento `_summary`. Un guard automatico (`assertFirestoreDocSizeBudget`, soglia 850 KB rispetto al limite rigido di 1 MiB Firestore) previene scritture oltre budget; una crescita ulteriore richiederebbe comunque sharding o paginazione.
-- **Tensione `myTeamsLoader` vs `useDataQuery`**: `myTeamsLoader` carica i team utente tramite React Router loader anziché `useDataQuery`, bypassando la cache TTL e la deduplicazione in-flight condivisa dal resto dell'app.
-- **Tensione `moveTypeMap` statico vs `MovesContext`**: `pokemonMoveColors.tsx` mantiene un `moveTypeMap` statico di 42 mosse per il rendering sincrono dei badge, introducendo una duplicazione parziale rispetto al catalogo dinamico di `MovesContext`.
+- **Budget byte su `_summary` (`pokedex` e `moves`)**: Il pattern 1-read riduce costi e latenza aggregando i cataloghi in un singolo documento `_summary`. Il pre-check atomico (`buildPokedexSummaryPayload` / `buildMovesSummaryPayload` con `assertFirestoreDocSizeBudget`, soglia 850 KB rispetto al limite rigido di 1 MiB Firestore) valida l'intero payload prima di qualsiasi scrittura; una crescita ulteriore richiederebbe comunque sharding o paginazione.
 - **Duplicazione intenzionale `standardPokemonList.ts` vs Firestore `pokedex`**: La lista statica client-side garantisce calcoli istantanei e zero dipendenze di rete per tool come Breeding/Catch Calculator, accettando il costo di dover mantenere allineate due fonti quando cambiano i dati di gioco.
 - **Trade-off `offlineMockHarness` vs Firebase Emulator**: L'harness offline in-memory consente test di integrazione rapidi senza avviare Java/Firebase CLI, ma simula la semantica Firestore; la verifica reale di `firestore.rules`, indici e query rimane delegata a `pnpm test:emulator`.

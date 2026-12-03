@@ -20,7 +20,7 @@
 - **`src/app/`**: Application entry point, global styles, central routing and providers.
 - **`src/pages/`**: Feature-specific page components.
 - **`src/components/`**: Atomic components (atoms, molecules, organisms, templates).
-- **`src/context/`**: React contexts and providers (Auth, Toast, Confirmation).
+- **`src/context/`**: React contexts and providers (Auth, Pokedex, Moves, Toast, Confirmation).
 - **`src/hooks/`**: Custom hooks.
 - **`src/types/`**: Domain schemas and TypeScript types (Pokemon, Strategy, TrainerRerun, BossFights, etc.).
 - **`src/utils/`**: Helper functions and utilities.
