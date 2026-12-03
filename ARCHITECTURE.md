@@ -25,10 +25,10 @@ L'architettura del codice è rigorosamente suddivisa in layer indipendenti a res
 
 ### 🔄 State & Context Layer (`src/context/`)
 
-- Contesti React dedicati alla gestione delle macro-aree dell'applicazione:
+- Contesti React dedicati alla gestione delle macro-aree dell'applicazione (composti in `src/app/Providers.tsx`):
   - `AuthContext`: Stato di sessione utente Firebase e privilegi amministrativi.
-  - `PokedexContext`: Database indicizzato Pokémon con lookup maps (`pokemonMap`, `pokemonColorMap`).
-  - `MovesContext`: Catalogo e type-mapping delle mosse Pokémon.
+  - `PokedexContext`: Database indicizzato Pokémon con lookup maps (`pokemonMap`, `pokemonColorMap`), caricato **on-demand** alla prima richiesta invece che al boot dell'app.
+  - `MovesContext`: Catalogo e type-mapping delle mosse Pokémon, anch'esso caricato **on-demand** per evitare fetch inutili sulle rotte che non lo usano.
   - `ToastContext` & `ConfirmationContext`: Interfaccia reattiva per notifiche e dialoghi di conferma.
 
 ### ⚡ Caching & In-Flight Query Engine (`src/hooks/useDataQuery.ts`)
@@ -75,10 +75,10 @@ Il modello di sicurezza implementa il principio del **Defense-in-Depth** su due 
 
 La strategia di testing garantisce affidabilità, assenza di regressioni e confidenza prima del rilascio:
 
-- **Algorithmic Domain Tests (`pnpm test:domain`)**:
+- **Algorithmic Domain Tests (`pnpm test:fast`)**:
   - Test unitari algoritmici ultra-veloci (<400ms) eseguiti direttamente su **Node runtime puro** (`vitest.config.domain.ts`) senza l'overhead di JSDOM.
-- **Headless Component & Integration Tests (`pnpm test:run`)**:
-  - Suite completa basata su **Vitest**, **JSDOM** e **React Testing Library** per testare l'interazione dei componenti, il ciclo di vita e i mock delle chiamate dati.
+- **Integration Tests (`pnpm test:integration`)**:
+  - Suite basata su **Vitest**, **JSDOM** e **React Testing Library** focalizzata su flussi multi-componente, context e servizi con mock (i micro-unit test UI ridondanti sono stati potati a favore di test di integrazione ed E2E ad alto segnale).
 - **Property-Based Testing (PBT)**:
   - Utilizzo di `fast-check` per testare le formule matematiche critiche (calcolo probabilità catch rate e alberi genealogici di breeding) con centinaia di combinazioni generate casualmente.
 - **Test Factories (`src/test/factories.ts`)**:
@@ -115,12 +115,12 @@ flowchart LR
 
 ### 🧪 Matrice dei 4 Livelli di Esecuzione Test e CI
 
-| Livello                  | Script                               | Runtime / Scope                                                                                                                      | Scopo                                                                |
-| :----------------------- | :----------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                                                                | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM |
-| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`src/test/integration`)                                                                                              | Flussi multi-componente, context e servizi con mock                  |
-| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest (`ci.yml` & `pre-release`)                                                            | Verifica regole `firestore.rules`, indici e query reali              |
-| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright (su PR verso `production`) / Pipeline completa (`validate` + `test:integration` + `test:emulator` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione prima del rilascio        |
+| Livello                  | Script                               | Runtime / Scope                                                                                                                                                  | Scopo                                                                                         |
+| :----------------------- | :----------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| **1. Fast / Domain**     | `pnpm test:fast`                     | Node puro (`vitest.config.domain.ts`)                                                                                                                            | Test unitari algoritmici e property-based (`fast-check`) senza JSDOM                          |
+| **2. Integration**       | `pnpm test:integration`              | Vitest + JSDOM (`src/test/integration`)                                                                                                                          | Flussi multi-componente, context e servizi con mock                                           |
+| **3. Emulator**          | `pnpm test:emulator`                 | Firebase Emulator (`firestore, auth`) + Vitest (`ci.yml` & `pre-release`)                                                                                        | Verifica regole `firestore.rules`, indici e query reali                                       |
+| **4. E2E / Pre-Release** | `pnpm test:e2e` / `pnpm pre-release` | Playwright (su PR verso `production`, inclusi flussi autenticati) / Pipeline completa (`validate` + `test:integration` + `test:emulator` + `build` + `test:e2e`) | Verifica end-to-end su build di produzione (rotte pubbliche e autenticate) prima del rilascio |
 
 - **Deploy Automatico (`deploy.yml`)**: Su push verso `production`, la pipeline esegue il deploy automatico su Firebase Hosting e pubblica `firestore.rules` e `firestore.indexes.json`.
 
@@ -130,3 +130,12 @@ flowchart LR
 - **Transizioni Pure (`src/utils/strategyStateMachine.ts`)**: State machine pura e immutabile per la navigazione delle strategie (`createInitialStrategyState`, `initializeStrategyState`, `navigateToVariationState`, `navigateBackState`, `resetStrategyState`).
 - **Flusso Auth & Admin**: Gating client-side tramite `ProtectedRoute` accoppiato alla verifica server-side del custom claim JWT `admin` (`request.auth.token.admin == true` in `firestore.rules`).
 - **Pipeline di Import (`dumpTransformer`)**: Trasformazione e normalizzazione deterministica dei dump di gioco prima della validazione Zod e persistenza su Firestore.
+
+---
+
+## 6. Compromessi Architetturali e Tensioni Attuali
+
+- **Rischio limite 1 MB su `_summary` (`pokedex` e `moves`)**: Il pattern 1-read riduce costi e latenza aggregando i cataloghi in un singolo documento `_summary`, ma espone al limite rigido di 1 MB per documento Firestore se il dataset cresce oltre la soglia (richiederebbe sharding o paginazione).
+- **Retrocompatibilità `move1..move4` nei team (`src/types/teams.ts`)**: `TeamMemberSchema` mantiene i campi opzionali legacy `move1..move4` accanto all'array `moves` per supportare documenti storici in produzione senza migrazione forzata, introducendo un doppio contratto da normalizzare in lettura.
+- **Duplicazione intenzionale `standardPokemonList.ts` vs Firestore `pokedex`**: La lista statica client-side garantisce calcoli istantanei e zero dipendenze di rete per tool come Breeding/Catch Calculator, accettando il costo di dover mantenere allineate due fonti quando cambiano i dati di gioco.
+- **Trade-off `offlineMockHarness` vs Firebase Emulator**: L'harness offline in-memory consente test di integrazione rapidi senza avviare Java/Firebase CLI, ma simula la semantica Firestore; la verifica reale di `firestore.rules`, indici e query rimane delegata a `pnpm test:emulator`.

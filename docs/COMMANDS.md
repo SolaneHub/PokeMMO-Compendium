@@ -32,12 +32,15 @@ Commands for unit, integration, emulator, E2E, and security/data verification.
 | :---------------------- | :---------------------------------------------------------------------------------------------------------------- |
 | **`pnpm validate`**     | Pipeline unificata pre-commit e CI (`type-check`, `check` Biome, `test:fast`, `validate:data`, `validate:rules`). |
 | `pnpm type-check`       | Verifica statica del type-checker TypeScript senza emissione (`tsc -b --noEmit`).                                 |
+| `pnpm type-check:watch` | Verifica statica TypeScript in modalità watch (`tsc --noEmit --watch`).                                           |
+| `pnpm test`             | Avvia Vitest in modalità watch interattiva.                                                                       |
 | `pnpm test:fast`        | Esecuzione ultra-rapida dei test algoritmici di dominio su runtime Node puro (`vitest.config.domain.ts`).         |
 | `pnpm test:integration` | Esecuzione dei test di integrazione (`src/test/integration`).                                                     |
 | `pnpm test:emulator`    | Esecuzione dei test contro Firebase Emulator (`firestore`, `auth`) con `vitest.config.emulator.ts`.               |
 | `pnpm test:e2e`         | Esecuzione dei test end-to-end con Playwright.                                                                    |
 | `pnpm pre-release`      | Pipeline completa pre-rilascio: `validate`, `test:integration`, `test:emulator`, `build` e `test:e2e`.            |
 | `pnpm test:run`         | Esecuzione headless dell'intera suite di test con Vitest.                                                         |
+| `pnpm test:all`         | Alias di `test:run` (`vitest run`).                                                                               |
 | `pnpm test:domain`      | Alias di `test:fast` per i test algoritmici di dominio.                                                           |
 | `pnpm test:coverage`    | Generazione report di copertura del codice.                                                                       |
 | `pnpm test:ui`          | Interfaccia grafica interattiva di Vitest.                                                                        |

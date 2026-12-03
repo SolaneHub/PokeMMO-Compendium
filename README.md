@@ -27,6 +27,7 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 - **🔐 User Data (Firebase)**: Features like "My Teams" allow authenticated users to create, save, and manage their own custom teams and strategies using Firebase Firestore. Data like Boss Fights and Pokédex are also managed via Firestore for easier updates.
 - **🌐 Dynamic Base URL Handling**: Supports different base URLs for local development and Firebase Hosting deployment.
 - **🔄 Workflow & Versioning**: Structured use of GitHub Labels and Semantic Versioning (see [WORKFLOW.md](./docs/WORKFLOW.md)).
+- **🏛️ Architecture**: System layers, caching, security model, and architectural trade-offs (see [ARCHITECTURE.md](./ARCHITECTURE.md)).
 
 ---
 
@@ -38,75 +39,6 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 ![React Router](https://img.shields.io/badge/React_Router-7.14.0-CA4245?logo=react-router&logoColor=white&style=flat)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black&style=flat)
 ![License](https://img.shields.io/badge/License-Unlicense-blue)
-
----
-
-## 📸 Screenshots
-
-### 🌐 Application Overview
-
-#### 🏠 Landing Page
-
-![Homepage Screenshot](./screenshots/homepage.png)
-
-### ⚔️ Battle Strategies & Walkthroughs
-
-#### 🏆 Elite Four Strategies
-
-![Elite Four Section Screenshot](./screenshots/elite-four-section.png)
-_Interactive decision trees for every turn of the battle._
-![Elite Four Strategy Tree](./screenshots/elite-four-strategy-tree-section.png)
-
-#### 💀 Boss Fights
-
-![Boss Fights Section Screenshot](./screenshots/boss-fights-section.png)
-_Detailed guides for major boss encounters._
-
-#### ⚔️ Super Trainers
-
-![Super Trainers Section Screenshot](./screenshots/super-trainers-section.png)
-_Strategies to defeat the toughest NPC trainers._
-
-#### 🤝 Raids
-
-![Raids Section Screenshot](./screenshots/raids-section.png)
-_Comprehensive raid guides with star-level filtering and role-based strategies._
-
-### 🧰 Tools & Calculators
-
-#### 🧬 Breeding Planner
-
-![Breeding Section Screenshot](./screenshots/breeding-section.png)
-_Advanced calculator for breeding competitive Pokémon._
-
-#### 🧮 Catch Calculator
-
-![Catch Calculator Section Screenshot](./screenshots/catch-calculator-section.png)
-_Real-time probability calculator for catching Pokémon._
-
-#### 🔄 Trainer Reruns
-
-![Trainer Reruns Section Screenshot](./screenshots/trainer-reruns-section.png)
-_Optimized routes for Gym Runs and Trainer Reruns._
-
-#### 📦 Pickup Guide
-
-![Pickup Guide Section Screenshot](./screenshots/pickup-guide-section.png)
-_Searchable data on pickup items by region and location._
-
-#### 📚 Pokédex
-
-![Pokedex Section Screenshot](./screenshots/pokedex-section.png)
-_Fast, filterable database of Pokémon with sprites and basic info._
-
-### ✨ User-Specific Features & CMS
-
-#### 🔐 My Teams (User-Specific Team Builder)
-
-![My Teams Page Screenshot](./screenshots/my-teams-page.png)
-_Create, save, and manage your own custom teams and strategies._
-![User Team Editor Page Screenshot](./screenshots/user-team-editor-page.png)
-_Advanced editor for building and refining user teams._
 
 ---
 
