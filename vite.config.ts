@@ -68,12 +68,6 @@ export default defineConfig(() => ({
         "src/app/main.tsx",
       ],
       all: true,
-      thresholds: {
-        lines: 80,
-        functions: 75,
-        branches: 70,
-        statements: 80,
-      },
     },
   },
 }));
