@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-03
+
 ### Changed
 
 - Reorganized system tests and harnesses under root `tests/` (`harness`, `integration`, `emulator`, `e2e`, `fuzz`, `ci`) with `@tests/*` alias.
