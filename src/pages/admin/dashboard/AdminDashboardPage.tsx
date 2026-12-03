@@ -185,24 +185,6 @@ const AdminDashboardPage = () => {
                     Open
                   </Button>
                 </div>
-
-                <div className="flex items-center justify-between rounded-lg bg-slate-700/50 p-4">
-                  <div>
-                    <h4 className="font-bold text-white">
-                      Database Migrations
-                    </h4>
-                    <p className="text-sm text-slate-400">
-                      Run CLI import via{" "}
-                      <code className="text-xs text-blue-300">
-                        scripts/migrations/importDump.ts
-                      </code>{" "}
-                      or{" "}
-                      <code className="text-xs text-blue-300">
-                        scripts/migrations/migrate.ts
-                      </code>
-                    </p>
-                  </div>
-                </div>
               </div>
             </div>
 
