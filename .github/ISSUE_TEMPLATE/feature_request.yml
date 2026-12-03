@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new guide, calculator improvement, or UX enhancement.
+title: "[Feature]: "
+labels: ["Type: Feature", "Status: Triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What player workflow or pain point does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior and scope.
+    validations:
+      required: true

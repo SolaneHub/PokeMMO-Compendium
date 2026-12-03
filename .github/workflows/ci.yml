@@ -4,18 +4,12 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - ".vscode/**"
-  pull_request:
-    branches:
-      - main
       - production
     paths-ignore:
       - "**.md"
       - "docs/**"
       - ".vscode/**"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -23,36 +17,34 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
-  validate:
-    name: Lint & Type-check
+  # Job 1 (Fast Gate): Runs in <60s and aborts immediately on lint/type/domain/invariant failures.
+  fast-gate:
+    name: Fast Verification Gate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Setup Node ⚙️
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
 
-      - name: Install Dependencies 📦
+      - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate 🔍
+      - name: Run Fast Quality Gate
         run: pnpm run validate
 
-      - name: Build 🏗️
+      - name: Verify Production Build
         run: pnpm run build
         env:
           VITE_BASE_PATH: /
@@ -63,33 +55,33 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: "000000000000"
           VITE_FIREBASE_APP_ID: "1:000000000000:web:000000000000"
 
+  # Job 2 (Unit & Integration Tests): Runs only after fast-gate passes.
   test:
     name: Unit & Integration Tests
+    needs: fast-gate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Setup Node ⚙️
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
 
-      - name: Install Dependencies 📦
+      - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Test 🧪
+      - name: Run Full Test Suite & Coverage
         run: pnpm run test:coverage
 
-      - name: Upload Test Results & Coverage 📦
+      - name: Upload Test Results & Coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -100,62 +92,62 @@ jobs:
             coverage/
           retention-days: 7
 
+  # Job 3 (Firebase Emulator Tests): Verifies firestore.rules, indexes, and live queries.
   emulator:
     name: Firestore & Auth Emulator Tests
+    needs: fast-gate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Setup Node ⚙️
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
 
-      - name: Setup Java ☕
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "21"
 
-      - name: Install Dependencies 📦
+      - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Emulator Tests 🔥
+      - name: Run Emulator Tests
         run: pnpm run test:emulator
 
+  # Job 4 (Playwright E2E): Smoke on main, full suite on production or manual dispatch.
   e2e:
     name: End-to-End Tests
+    needs: fast-gate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Setup Node ⚙️
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
 
-      - name: Install Dependencies 📦
+      - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build 🏗️
+      - name: Build Production Bundle
         run: pnpm run build
         env:
           VITE_BASE_PATH: /
@@ -166,18 +158,18 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: "000000000000"
           VITE_FIREBASE_APP_ID: "1:000000000000:web:000000000000"
 
-      - name: Install Playwright Chromium 🎭
+      - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run E2E Tests 🧪
+      - name: Run E2E Tests
         run: |
-          if [ "${{ github.base_ref }}" = "production" ] || [ "${{ github.ref }}" = "refs/heads/production" ]; then
+          if [ "${{ github.ref }}" = "refs/heads/production" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             pnpm run test:e2e
           else
-            pnpm exec playwright test e2e/smoke.spec.ts
+            pnpm exec playwright test tests/e2e/smoke.spec.ts
           fi
 
-      - name: Upload Playwright Report 📦
+      - name: Upload Playwright Report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
