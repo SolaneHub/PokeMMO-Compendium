@@ -162,13 +162,26 @@ describe("Architectural Invariants", () => {
 
   it("forbids *.test.ts files in src/firebase/services/ except pure/allowed unit tests", () => {
     const servicesDir = path.join(srcDir, "firebase", "services");
-    const allowed = new Set([
-      "src/firebase/services/common.test.ts",
-      "src/firebase/services/trainerRerunService.test.ts",
-    ]);
+    const allowed = new Set(["src/firebase/services/common.test.ts"]);
     const violations = collectSourceFiles(servicesDir, { includeTests: true })
       .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"))
       .filter((rel) => rel.endsWith(".test.ts") && !allowed.has(rel));
+
+    expect(violations).toEqual([]);
+  });
+
+  it("forbids vi.mock on @/firebase/services/ in src/ and tests/integration/", () => {
+    const integrationDir = path.join(rootDir, "tests", "integration");
+    const testFiles = [
+      ...collectSourceFiles(srcDir, { includeTests: true }),
+      ...collectSourceFiles(integrationDir, { includeTests: true }),
+    ].filter((file) => /\.test\.(ts|tsx)$/.test(file));
+
+    const serviceMockPattern =
+      /vi\.mock\s*\(\s*["'](?:@|\.\.)\/firebase\/services\//;
+    const violations = testFiles
+      .filter((file) => serviceMockPattern.test(fs.readFileSync(file, "utf8")))
+      .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"));
 
     expect(violations).toEqual([]);
   });
