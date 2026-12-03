@@ -52,6 +52,17 @@ jobs:
       - name: Validate 🔍
         run: pnpm run validate
 
+      - name: Build 🏗️
+        run: pnpm run build
+        env:
+          VITE_BASE_PATH: /
+          VITE_FIREBASE_API_KEY: dummy-api-key
+          VITE_FIREBASE_AUTH_DOMAIN: dummy.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: dummy-project
+          VITE_FIREBASE_STORAGE_BUCKET: dummy.appspot.com
+          VITE_FIREBASE_MESSAGING_SENDER_ID: "000000000000"
+          VITE_FIREBASE_APP_ID: "1:000000000000:web:000000000000"
+
   test:
     name: Unit & Integration Tests
     runs-on: ubuntu-latest

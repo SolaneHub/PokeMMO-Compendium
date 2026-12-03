@@ -30,8 +30,8 @@ jobs:
       - name: Install Dependencies 🔧
         run: pnpm install --frozen-lockfile
 
-      - name: Test 🧪
-        run: pnpm run test:run
+      - name: Validate 🔍
+        run: pnpm run validate
 
       - name: Build 🏗️
         run: pnpm run build

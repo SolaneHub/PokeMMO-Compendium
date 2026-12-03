@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
+import { clearQueryCache } from "@/hooks/useDataQuery";
+
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;
 }
@@ -36,6 +38,7 @@ if (typeof window !== "undefined") {
 // Automatically cleanup after each test
 afterEach(() => {
   cleanup();
+  clearQueryCache();
 });
 
 // Set environment for React act()
@@ -106,8 +109,11 @@ const firestoreMock = {
   getDocs: vi.fn(async () => ({
     empty: mockDocs.length === 0,
     docs: mockDocs.map(mapMockDoc),
-    forEach: (callback: (doc: { id: string; data: () => unknown }) => void) =>
-      mockDocs.forEach((doc: unknown) => callback(mapMockDoc(doc))),
+    forEach: (callback: (doc: { id: string; data: () => unknown }) => void) => {
+      mockDocs.forEach((doc: unknown) => {
+        callback(mapMockDoc(doc));
+      });
+    },
   })),
   query: vi.fn(),
   where: vi.fn(),
