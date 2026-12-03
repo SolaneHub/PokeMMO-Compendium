@@ -7,7 +7,9 @@ import {
   limit as firestoreLimit,
   startAfter as firestoreStartAfter,
   getDoc,
+  getDocs,
   orderBy,
+  type Query,
   query,
   updateDoc,
   where,
@@ -78,6 +80,53 @@ interface PaginationOptions {
   startAfter?: { userId: string; teamId: string };
 }
 
+interface PageToken {
+  userId: string;
+  teamId: string;
+}
+
+async function fetchPaginatedCollectionGroupTeams(
+  baseQuery: Query,
+  limit?: number
+): Promise<{ teams: Team[]; nextPageToken: PageToken | null }> {
+  const paginatedQuery = limit
+    ? query(baseQuery, firestoreLimit(limit + 1))
+    : baseQuery;
+  const querySnapshot = await getDocs(paginatedQuery);
+  const rawDocs = querySnapshot.docs;
+  const hasMore = Boolean(limit && rawDocs.length > limit);
+  const pageDocs = hasMore && limit ? rawDocs.slice(0, limit) : rawDocs;
+
+  let nextPageToken: PageToken | null = null;
+  if (hasMore) {
+    const lastDoc = pageDocs.at(-1);
+    nextPageToken = {
+      userId: lastDoc?.ref.parent.parent?.id ?? "unknown",
+      teamId: lastDoc?.id ?? "unknown",
+    };
+  }
+
+  const teams: Team[] = [];
+  for (const docSnap of pageDocs) {
+    const rawData = {
+      id: docSnap.id,
+      userId: docSnap.ref.parent.parent?.id ?? "unknown",
+      ...docSnap.data(),
+    };
+    const parsed = TeamSchema.safeParse(rawData);
+    if (parsed.success) {
+      teams.push(parsed.data);
+    } else {
+      console.warn(
+        `[Zod Validation] Invalid document ID: ${docSnap.id}`,
+        parsed.error
+      );
+    }
+  }
+
+  return { teams, nextPageToken };
+}
+
 export async function getTeamsByStatus(
   status: TeamStatus,
   options: PaginationOptions = {}
@@ -102,22 +151,7 @@ export async function getTeamsByStatus(
       firestoreStartAfter(status, startDocRef.path)
     );
   }
-  teamsQuery = query(teamsQuery, firestoreLimit(limit + 1));
-  const teams = await fetchQueryDocuments(teamsQuery, TeamSchema, (doc) => ({
-    id: doc.id,
-    userId: doc.ref.parent.parent?.id ?? "unknown",
-    ...doc.data(),
-  }));
-  let nextPageToken = null;
-  if (teams.length > limit) {
-    teams.pop();
-    const lastTeam = teams.at(-1);
-    nextPageToken = {
-      userId: lastTeam?.userId ?? "unknown",
-      teamId: lastTeam?.id ?? "unknown",
-    };
-  }
-  return { teams, nextPageToken };
+  return fetchPaginatedCollectionGroupTeams(teamsQuery, limit);
 }
 
 export async function getAllUserTeams(options: PaginationOptions = {}) {
@@ -136,22 +170,7 @@ export async function getAllUserTeams(options: PaginationOptions = {}) {
     );
     teamsQuery = query(teamsQuery, firestoreStartAfter(startDocRef.path));
   }
-  teamsQuery = query(teamsQuery, firestoreLimit(limit + 1));
-  const teams = await fetchQueryDocuments(teamsQuery, TeamSchema, (doc) => ({
-    id: doc.id,
-    userId: doc.ref.parent.parent?.id ?? "unknown",
-    ...doc.data(),
-  }));
-  let nextPageToken = null;
-  if (teams.length > limit) {
-    teams.pop();
-    const lastTeam = teams.at(-1);
-    nextPageToken = {
-      userId: lastTeam?.userId ?? "unknown",
-      teamId: lastTeam?.id ?? "unknown",
-    };
-  }
-  return { teams, nextPageToken };
+  return fetchPaginatedCollectionGroupTeams(teamsQuery, limit);
 }
 
 export async function getAllPendingTeams() {
@@ -190,24 +209,7 @@ export async function getPublicApprovedTeams(options: PaginationOptions = {}) {
       firestoreStartAfter("approved", true, startDocRef.path)
     );
   }
-  if (limit) {
-    teamsQuery = query(teamsQuery, firestoreLimit(limit + 1));
-  }
-  const teams = await fetchQueryDocuments(teamsQuery, TeamSchema, (doc) => ({
-    id: doc.id,
-    userId: doc.ref.parent.parent?.id ?? "unknown",
-    ...doc.data(),
-  }));
-  let nextPageToken = null;
-  if (limit && teams.length > limit) {
-    teams.pop();
-    const lastTeam = teams.at(-1);
-    nextPageToken = {
-      userId: lastTeam?.userId ?? "unknown",
-      teamId: lastTeam?.id ?? "unknown",
-    };
-  }
-  return { teams, nextPageToken };
+  return fetchPaginatedCollectionGroupTeams(teamsQuery, limit);
 }
 
 export async function getAllApprovedTeams(): Promise<Team[]> {

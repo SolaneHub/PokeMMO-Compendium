@@ -95,11 +95,9 @@ export function clearQueryCache(queryKey?: string) {
   if (queryKey) {
     cache.delete(queryKey);
     inflight.delete(queryKey);
-    listeners.delete(queryKey);
   } else {
     cache.clear();
     inflight.clear();
-    listeners.clear();
   }
 }
 

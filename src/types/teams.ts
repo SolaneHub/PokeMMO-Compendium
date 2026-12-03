@@ -47,6 +47,7 @@ export type FirestoreTimestamp = z.infer<typeof FirestoreTimestampSchema>;
 export const TeamSchema = z.object({
   id: z.string().optional(),
   userId: z.string().optional(),
+  ownerId: z.string().optional(),
   name: z.string(),
   region: z.string().nullable(),
   members: z.array(TeamMemberSchema.nullable()),
@@ -56,6 +57,8 @@ export const TeamSchema = z.object({
   enemyPools: z.record(z.string(), z.array(z.string())).optional(),
   status: TeamStatusSchema.optional(),
   isPublic: z.boolean().optional(),
+  adminNotes: z.string().optional(),
+  approvedBy: z.string().optional(),
   createdAt: FirestoreTimestampSchema.optional(),
   updatedAt: FirestoreTimestampSchema.optional(),
 });

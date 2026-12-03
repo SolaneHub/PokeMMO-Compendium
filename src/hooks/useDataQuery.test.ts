@@ -219,6 +219,26 @@ describe("useDataQuery", () => {
     clearQueryCache();
   });
 
+  it("keeps active subscribers notified after clearQueryCache(key) and subsequent fetchDataQuery()", async () => {
+    const initialQueryFn = vi.fn().mockResolvedValue("initial-value");
+
+    const { result } = renderHook(() =>
+      useDataQuery("persist-listener-key", initialQueryFn)
+    );
+
+    await waitFor(() => {
+      expect(result.current.data).toBe("initial-value");
+    });
+
+    clearQueryCache("persist-listener-key");
+
+    await act(async () => {
+      await fetchDataQuery("persist-listener-key", async () => "updated-value");
+    });
+
+    expect(result.current.data).toBe("updated-value");
+  });
+
   it("updates multiple hook instances with the same queryKey when one refetches", async () => {
     const queryFn = vi
       .fn()

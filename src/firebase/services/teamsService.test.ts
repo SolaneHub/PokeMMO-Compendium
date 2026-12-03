@@ -163,6 +163,23 @@ describe("teamsService", () => {
       expect(result.teams.length).toBe(2);
       expect(result.nextPageToken).toEqual({ userId, teamId: "team1" });
     });
+
+    it("preserves nextPageToken when an invalid document is discarded by Zod", async () => {
+      vi.mocked(firestore.getDocs).mockResolvedValueOnce(
+        createMockQuerySnapshot([
+          { id: "team0", data: { ...mockTeam, id: "team0" }, userId },
+          { id: "team1", data: { id: "team1", name: 123 }, userId },
+          { id: "team2", data: { ...mockTeam, id: "team2" }, userId },
+        ])
+      );
+
+      const result = await getTeamsByStatus("draft", { limit: 2 });
+
+      expect(result.teams).toHaveLength(1);
+      expect(result.teams[0]?.id).toBe("team0");
+      expect(result.nextPageToken).toEqual({ userId, teamId: "team1" });
+      expect(console.warn).toHaveBeenCalled();
+    });
   });
 
   describe("getAllUserTeams", () => {
