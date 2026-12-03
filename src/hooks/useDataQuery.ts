@@ -109,6 +109,58 @@ export function clearQueryCache(queryKey?: string) {
   }
 }
 
+interface QueryState<T> {
+  queryKey: string;
+  enabled: boolean;
+  data: T | undefined;
+  isLoading: boolean;
+  error: Error | null;
+}
+
+function readCachedEntry<T>(
+  queryKey: string,
+  ttl: number
+): CacheEntry<T> | undefined {
+  const cached = cache.get(queryKey) as CacheEntry<T> | undefined;
+  if (cached && Date.now() - cached.timestamp < ttl) {
+    return cached;
+  }
+  return undefined;
+}
+
+function getDerivedQueryState<T>(
+  queryKey: string,
+  enabled: boolean,
+  ttl: number
+): QueryState<T> {
+  if (!enabled) {
+    return {
+      queryKey,
+      enabled,
+      data: undefined,
+      isLoading: false,
+      error: null,
+    };
+  }
+  const cached = readCachedEntry<T>(queryKey, ttl);
+  if (cached) {
+    return {
+      queryKey,
+      enabled,
+      data: cached.data,
+      isLoading: false,
+      error: null,
+    };
+  }
+  return {
+    queryKey,
+    enabled,
+    data: undefined,
+    isLoading: true,
+    error: null,
+  };
+}
+
 /**
  * Lightweight in-memory cached query hook replacing TanStack Query.
  */
@@ -124,32 +176,23 @@ export function useDataQuery<T>(
     queryFnRef.current = queryFn;
   });
 
-  const getInitialState = (): { data: T | undefined; isLoading: boolean } => {
-    if (!enabled) {
-      return { data: undefined, isLoading: false };
-    }
-    const cached = cache.get(queryKey) as CacheEntry<T> | undefined;
-    if (cached && Date.now() - cached.timestamp < ttl) {
-      return { data: cached.data, isLoading: false };
-    }
-    return { data: undefined, isLoading: true };
-  };
+  const isMountedRef = useRef(true);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
-  const [state, setState] = useState<{
-    data: T | undefined;
-    isLoading: boolean;
-    error: Error | null;
-  }>(() => {
-    const initial = getInitialState();
-    return { ...initial, error: null };
-  });
+  const [state, setState] = useState<QueryState<T>>(() =>
+    getDerivedQueryState<T>(queryKey, enabled, ttl)
+  );
 
-  const [tracked, setTracked] = useState({ queryKey, enabled });
-  if (tracked.queryKey !== queryKey || tracked.enabled !== enabled) {
-    setTracked({ queryKey, enabled });
-    const initial = getInitialState();
-    setState({ ...initial, error: null });
-  }
+  // Synchronously derive state when queryKey or enabled changes without setState during render
+  const currentState =
+    state.queryKey === queryKey && state.enabled === enabled
+      ? state
+      : getDerivedQueryState<T>(queryKey, enabled, ttl);
 
   const executeFetch = useCallback(
     async (forceFresh = false): Promise<T> => {
@@ -157,22 +200,46 @@ export function useDataQuery<T>(
         cache.delete(queryKey);
         inflight.delete(queryKey);
       }
-      setState((prev) => ({ ...prev, isLoading: true, error: null }));
+      if (isMountedRef.current) {
+        setState((prev) => ({
+          ...prev,
+          queryKey,
+          enabled,
+          isLoading: true,
+          error: null,
+        }));
+      }
       try {
         const result = await fetchDataQuery(
           queryKey,
           () => queryFnRef.current(),
           { ttl }
         );
-        setState({ data: result, isLoading: false, error: null });
+        if (isMountedRef.current) {
+          setState({
+            queryKey,
+            enabled,
+            data: result,
+            isLoading: false,
+            error: null,
+          });
+        }
         return result;
       } catch (err) {
         const error = err instanceof Error ? err : new Error(String(err));
-        setState((prev) => ({ ...prev, isLoading: false, error }));
+        if (isMountedRef.current) {
+          setState((prev) => ({
+            ...prev,
+            queryKey,
+            enabled,
+            isLoading: false,
+            error,
+          }));
+        }
         throw error;
       }
     },
-    [queryKey, ttl]
+    [queryKey, enabled, ttl]
   );
 
   useEffect(() => {
@@ -187,12 +254,15 @@ export function useDataQuery<T>(
     }
 
     const onDataUpdated = (newData: unknown) => {
-      setState((prev) => ({
-        ...prev,
-        data: newData as T,
-        isLoading: false,
-        error: null,
-      }));
+      if (isMountedRef.current) {
+        setState({
+          queryKey,
+          enabled,
+          data: newData as T,
+          isLoading: false,
+          error: null,
+        });
+      }
     };
 
     keyListeners.add(onDataUpdated);
@@ -210,41 +280,49 @@ export function useDataQuery<T>(
       return;
     }
 
-    const cached = cache.get(queryKey) as CacheEntry<T> | undefined;
-    if (cached && Date.now() - cached.timestamp < ttl) {
-      if (state.data !== cached.data || state.isLoading) {
-        setState({ data: cached.data, isLoading: false, error: null });
-      }
+    const cached = readCachedEntry<T>(queryKey, ttl);
+    if (cached) {
       return;
     }
 
-    let isMounted = true;
+    let isActive = true;
 
     fetchDataQuery(queryKey, () => queryFnRef.current(), { ttl })
       .then((result) => {
-        if (isMounted) {
-          setState({ data: result, isLoading: false, error: null });
+        if (isActive && isMountedRef.current) {
+          setState({
+            queryKey,
+            enabled,
+            data: result,
+            isLoading: false,
+            error: null,
+          });
         }
       })
       .catch((err) => {
-        if (isMounted) {
+        if (isActive && isMountedRef.current) {
           const error = err instanceof Error ? err : new Error(String(err));
-          setState((prev) => ({ ...prev, isLoading: false, error }));
+          setState((prev) => ({
+            ...prev,
+            queryKey,
+            enabled,
+            isLoading: false,
+            error,
+          }));
         }
       });
 
     return () => {
-      isMounted = false;
+      isActive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queryKey, ttl, enabled]);
 
   const refetch = useCallback(() => executeFetch(true), [executeFetch]);
 
   return {
-    data: state.data,
-    isLoading: state.isLoading,
-    error: state.error,
+    data: currentState.data,
+    isLoading: currentState.isLoading,
+    error: currentState.error,
     refetch,
   };
 }

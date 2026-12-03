@@ -2,19 +2,35 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { createMockPokemon } from "@/test/factories";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 import PokemonGrid from "./PokemonGrid";
 
 // Mocking PokemonCard
 vi.mock("@/components/PokemonCard", () => ({
   default: ({
+    pokemon,
     pokemonName,
     onClick,
+    onSelect,
+    deferRender,
   }: {
+    pokemon?: Pokemon;
     pokemonName: string;
-    onClick: () => void;
-  }) => <button onClick={onClick}>{pokemonName}</button>,
+    onClick?: () => void;
+    onSelect?: (p: Pokemon) => void;
+    deferRender?: boolean;
+  }) => (
+    <button
+      data-defer-render={deferRender ? "true" : "false"}
+      onClick={() => {
+        if (onSelect && pokemon) onSelect(pokemon);
+        onClick?.();
+      }}
+    >
+      {pokemonName}
+    </button>
+  ),
 }));
 
 describe("PokemonGrid", () => {
@@ -79,5 +95,24 @@ describe("PokemonGrid", () => {
     rerender(<PokemonGrid {...defaultProps} pokemonList={fewPokemon} />);
     expect(screen.getAllByRole("button")).toHaveLength(10);
     expect(scrollToMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("defers rendering only for below-the-fold cards", () => {
+    const manyPokemon: Pokemon[] = Array.from({ length: 24 }, (_, i) =>
+      createMockPokemon({
+        id: i + 1,
+        dexId: i + 1,
+        name: `Pokemon ${i + 1}`,
+        types: ["Normal"],
+      })
+    );
+
+    render(<PokemonGrid {...defaultProps} pokemonList={manyPokemon} />);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons).toHaveLength(24);
+    expect(buttons[0]).toHaveAttribute("data-defer-render", "false");
+    expect(buttons[15]).toHaveAttribute("data-defer-render", "false");
+    expect(buttons[16]).toHaveAttribute("data-defer-render", "true");
+    expect(buttons[23]).toHaveAttribute("data-defer-render", "true");
   });
 });

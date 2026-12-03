@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 import PokemonCard from "@/components/PokemonCard";
-import { Pokemon } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
 const PAGE_SIZE = 40;
+const INITIAL_EAGER_COUNT = 16;
 
 interface PokemonGridProps {
   readonly pokemonList: Pokemon[];
@@ -20,14 +21,17 @@ const PokemonGrid = ({
   onSelectPokemon,
   isPending = false,
 }: PokemonGridProps) => {
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [prevPokemonList, setPrevPokemonList] = useState(pokemonList);
+  const [pagination, setPagination] = useState<{
+    list: Pokemon[];
+    visibleCount: number;
+  }>({
+    list: pokemonList,
+    visibleCount: PAGE_SIZE,
+  });
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
-  if (prevPokemonList !== pokemonList) {
-    setPrevPokemonList(pokemonList);
-    setVisibleCount(PAGE_SIZE);
-  }
+  const visibleCount =
+    pagination.list === pokemonList ? pagination.visibleCount : PAGE_SIZE;
 
   useEffect(() => {
     if (
@@ -45,9 +49,17 @@ const PokemonGrid = ({
       (entries) => {
         const entry = entries[0];
         if (entry?.isIntersecting) {
-          setVisibleCount((prev) =>
-            Math.min(prev + PAGE_SIZE, pokemonList.length)
-          );
+          setPagination((prev) => {
+            const currentCount =
+              prev.list === pokemonList ? prev.visibleCount : PAGE_SIZE;
+            return {
+              list: pokemonList,
+              visibleCount: Math.min(
+                currentCount + PAGE_SIZE,
+                pokemonList.length
+              ),
+            };
+          });
         }
       },
       { root: null, rootMargin: "400px", threshold: 0.1 }
@@ -82,12 +94,14 @@ const PokemonGrid = ({
 
           return (
             <PokemonCard
-              key={`${pokemon.name}-${index}`}
+              key={pokemon.id ?? pokemon.name}
+              pokemon={pokemon}
               pokemonName={pokemon.name}
               pokemonImageSrc={sprite}
               nameBackground={background}
-              onClick={() => onSelectPokemon(pokemon)}
+              onSelect={onSelectPokemon}
               isSelected={selectedPokemon?.name === pokemon.name}
+              deferRender={index >= INITIAL_EAGER_COUNT}
             />
           );
         })}

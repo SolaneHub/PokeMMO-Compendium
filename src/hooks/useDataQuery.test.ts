@@ -274,4 +274,104 @@ describe("useDataQuery", () => {
     expect(val200).toBe("val-200");
     expect(reFetchKey200).not.toHaveBeenCalled();
   });
+
+  it("handles dynamic queryKey changes cleanly for uncached and cached keys", async () => {
+    const queryFn = vi.fn().mockImplementation(async (key: string) => {
+      return `data-for-${key}`;
+    });
+
+    const { result, rerender } = renderHook(
+      ({ key }: { key: string }) => useDataQuery(key, () => queryFn(key)),
+      { initialProps: { key: "pokemon:1" } }
+    );
+
+    expect(result.current.isLoading).toBe(true);
+    await waitFor(() => {
+      expect(result.current.data).toBe("data-for-pokemon:1");
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Switch to a new uncached key
+    rerender({ key: "pokemon:2" });
+    expect(result.current.isLoading).toBe(true);
+    expect(result.current.data).toBeUndefined();
+
+    await waitFor(() => {
+      expect(result.current.data).toBe("data-for-pokemon:2");
+      expect(result.current.isLoading).toBe(false);
+    });
+    expect(queryFn).toHaveBeenCalledTimes(2);
+
+    // Switch back to the already-cached first key
+    rerender({ key: "pokemon:1" });
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.data).toBe("data-for-pokemon:1");
+    expect(queryFn).toHaveBeenCalledTimes(2);
+  });
+
+  it("handles toggling enabled from false to true and back to false", async () => {
+    const queryFn = vi.fn().mockResolvedValue("toggled-data");
+
+    const { result, rerender } = renderHook(
+      ({ enabled }: { enabled: boolean }) =>
+        useDataQuery("toggle-key", queryFn, { enabled }),
+      { initialProps: { enabled: false } }
+    );
+
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.data).toBeUndefined();
+    expect(queryFn).not.toHaveBeenCalled();
+
+    // Enable the query
+    rerender({ enabled: true });
+    expect(result.current.isLoading).toBe(true);
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.data).toBe("toggled-data");
+    });
+    expect(queryFn).toHaveBeenCalledTimes(1);
+
+    // Disable the query again
+    rerender({ enabled: false });
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.data).toBeUndefined();
+  });
+
+  it("does not update state when unmounted during refetch()", async () => {
+    let resolveRefetch!: (val: string) => void;
+    const queryFn = vi
+      .fn<() => Promise<string>>()
+      .mockResolvedValueOnce("initial")
+      .mockImplementationOnce(
+        () =>
+          new Promise<string>((resolve) => {
+            resolveRefetch = resolve;
+          })
+      );
+
+    const consoleErrorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+
+    const { result, unmount } = renderHook(() =>
+      useDataQuery("unmount-refetch-key", queryFn)
+    );
+
+    await waitFor(() => {
+      expect(result.current.data).toBe("initial");
+    });
+
+    let refetchPromise!: Promise<string>;
+    act(() => {
+      refetchPromise = result.current.refetch();
+    });
+
+    // Unmount before refetch resolves
+    unmount();
+
+    resolveRefetch("resolved-after-unmount");
+    await expect(refetchPromise).resolves.toBe("resolved-after-unmount");
+    expect(consoleErrorSpy).not.toHaveBeenCalled();
+  });
 });
