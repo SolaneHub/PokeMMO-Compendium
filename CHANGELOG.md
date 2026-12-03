@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-03
+
+### Fixed
+
+- Validated Firestore `_summary` byte budget before mutating individual documents in `pokedexService` and `movesService`, and removed redundant double-chunking in `replaceAllPokedex`.
+- Eliminated dual state and duplicate delete toasts in `MyTeamsPage` by migrating user team loading from `myTeamsLoader` to `useDataQuery`.
+
+### Changed
+
+- Removed static `moveTypeMap` from `pokemonMoveColors.tsx` and wired `MoveColoredText` directly to `MovesContext`.
+- Removed dead CLI script `scripts/migrations/importDump.ts` and obsolete migration UI reference in `AdminDashboardPage`.
+- Pruned mock-coupled hook unit tests, migrated context tests to `offlineMockHarness`, enforced a CI invariant forbidding `vi.mock` on `@/firebase/services/`, and aligned `ARCHITECTURE.md` and `AGENTS.md`.
+
 ## [0.2.7] - 2026-12-03
 
 ### Fixed
