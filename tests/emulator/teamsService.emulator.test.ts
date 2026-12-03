@@ -287,4 +287,80 @@ describe("teamsService with Firestore Lite & Auth Emulator", () => {
       ])
     );
   });
+
+  it("normalizes legacy move1..move4 on read and migrates them idempotently", async () => {
+    const legacyMembers = [
+      {
+        name: "Starmie",
+        item: "Life Orb",
+        ability: "Natural Cure",
+        nature: "Timid",
+        evs: "252 SpA / 252 Spe",
+        ivs: "31/x/31/31/31/31",
+        move1: "Surf",
+        move2: "Psychic",
+        move3: "Ice Beam",
+        move4: "",
+      },
+      null,
+    ];
+
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await db
+        .collection("users")
+        .doc("legacy-user")
+        .collection("elite_four_teams")
+        .doc("legacy-team-01")
+        .set({
+          name: "Legacy Moves Team",
+          region: "Kanto",
+          members: legacyMembers,
+          status: "approved",
+          isPublic: true,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        });
+    });
+
+    const { teams } = await getPublicApprovedTeams();
+    expect(teams).toHaveLength(1);
+    const firstMember = teams[0]?.members[0];
+    expect(firstMember).not.toBeNull();
+    expect(firstMember?.moves).toEqual(["Surf", "Psychic", "Ice Beam"]);
+    expect(firstMember).not.toHaveProperty("move1");
+    expect(firstMember).not.toHaveProperty("move2");
+    expect(firstMember).not.toHaveProperty("move3");
+    expect(firstMember).not.toHaveProperty("move4");
+
+    const migrationModulePath: string =
+      "../../scripts/migrations/migrateLegacyMoves";
+    const { migrateLegacyTeamMembers } = (await import(
+      /* @vite-ignore */ migrationModulePath
+    )) as {
+      migrateLegacyTeamMembers: (rawMembers: unknown) => {
+        changed: boolean;
+        members: unknown[];
+      };
+    };
+
+    const firstPass = migrateLegacyTeamMembers(legacyMembers);
+    expect(firstPass.changed).toBe(true);
+    expect(firstPass.members).toEqual([
+      {
+        name: "Starmie",
+        item: "Life Orb",
+        ability: "Natural Cure",
+        nature: "Timid",
+        evs: "252 SpA / 252 Spe",
+        ivs: "31/x/31/31/31/31",
+        moves: ["Surf", "Psychic", "Ice Beam"],
+      },
+      null,
+    ]);
+
+    const secondPass = migrateLegacyTeamMembers(firstPass.members);
+    expect(secondPass.changed).toBe(false);
+    expect(secondPass.members).toEqual(firstPass.members);
+  });
 });

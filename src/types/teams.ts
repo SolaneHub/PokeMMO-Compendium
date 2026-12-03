@@ -10,7 +10,41 @@ export const TeamStatusSchema = z.enum([
 ]);
 export type TeamStatus = z.infer<typeof TeamStatusSchema>;
 
-export const TeamMemberSchema = z.object({
+const LEGACY_MOVE_KEYS = ["move1", "move2", "move3", "move4"] as const;
+
+function normalizeLegacyTeamMember(raw: unknown): unknown {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return raw;
+  }
+
+  const record = raw as Record<string, unknown>;
+  const hasLegacyKeys = LEGACY_MOVE_KEYS.some((key) => key in record);
+  const existingMoves = Array.isArray(record["moves"])
+    ? record["moves"]
+    : undefined;
+
+  const {
+    move1: _move1,
+    move2: _move2,
+    move3: _move3,
+    move4: _move4,
+    ...rest
+  } = record;
+
+  if ((!existingMoves || existingMoves.length === 0) && hasLegacyKeys) {
+    const legacyMoves = LEGACY_MOVE_KEYS.map((key) => record[key]).filter(
+      (mv): mv is string => typeof mv === "string" && mv.trim() !== ""
+    );
+    return {
+      ...rest,
+      moves: legacyMoves,
+    };
+  }
+
+  return rest;
+}
+
+const TeamMemberObjectSchema = z.object({
   name: z.string(),
   item: z.string(),
   ability: z.string(),
@@ -18,12 +52,13 @@ export const TeamMemberSchema = z.object({
   evs: z.string(),
   ivs: z.string(),
   moves: z.array(z.string()),
-  move1: z.string().optional(),
-  move2: z.string().optional(),
-  move3: z.string().optional(),
-  move4: z.string().optional(),
   dexId: z.union([z.number(), z.string()]).nullable().optional(),
 });
+
+export const TeamMemberSchema = z.preprocess(
+  normalizeLegacyTeamMember,
+  TeamMemberObjectSchema
+);
 
 export type TeamMember = z.infer<typeof TeamMemberSchema>;
 

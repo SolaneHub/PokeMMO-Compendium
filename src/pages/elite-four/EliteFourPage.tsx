@@ -61,15 +61,6 @@ function EliteFourPage() {
       .map((m) => {
         if (!m) return null;
 
-        let moves: string[] = [];
-        if (Array.isArray(m.moves) && m.moves.length > 0) {
-          moves = m.moves;
-        } else {
-          moves = [m.move1, m.move2, m.move3, m.move4].filter(
-            (mv): mv is string => typeof mv === "string" && mv !== ""
-          );
-        }
-
         return {
           name: m.name,
           item: m.item,
@@ -77,7 +68,7 @@ function EliteFourPage() {
           nature: m.nature,
           evs: m.evs,
           ivs: m.ivs,
-          moves: moves,
+          moves: m.moves,
         };
       })
       .filter((m): m is TeamMember => m !== null);
