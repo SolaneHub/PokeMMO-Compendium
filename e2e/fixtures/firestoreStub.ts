@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, type Page } from "@playwright/test";
 
 export interface MockPokemon {
@@ -273,9 +275,30 @@ export type FirestoreValue =
   | { booleanValue: boolean }
   | { integerValue: string }
   | { doubleValue: number }
+  | { timestampValue: string }
   | { stringValue: string }
   | { arrayValue: { values?: FirestoreValue[] } }
   | { mapValue: { fields?: Record<string, FirestoreValue> } };
+
+export function fromFirestoreValue(value: FirestoreValue): unknown {
+  if ("nullValue" in value) return null;
+  if ("booleanValue" in value) return value.booleanValue;
+  if ("integerValue" in value) return Number(value.integerValue);
+  if ("doubleValue" in value) return value.doubleValue;
+  if ("timestampValue" in value) return value.timestampValue;
+  if ("stringValue" in value) return value.stringValue;
+  if ("arrayValue" in value) {
+    return (value.arrayValue.values ?? []).map(fromFirestoreValue);
+  }
+  if ("mapValue" in value) {
+    const result: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value.mapValue.fields ?? {})) {
+      result[k] = fromFirestoreValue(v);
+    }
+    return result;
+  }
+  return null;
+}
 
 export function toFirestoreValue(value: unknown): FirestoreValue {
   if (value === null || value === undefined) {
@@ -328,9 +351,57 @@ export function toFirestoreDoc(
   };
 }
 
+export interface AuthenticatedUserOptions {
+  uid: string;
+  email?: string;
+  displayName?: string;
+  teams?: Record<string, Record<string, unknown>>;
+}
+
 export interface NetworkStubOptions {
   /** Collection names for which Firestore requests should return HTTP 500. */
   failCollections?: string[];
+  /** Optional authenticated user session and per-user team documents. */
+  authenticatedUser?: AuthenticatedUserOptions;
+}
+
+function resolveFirebaseApiKey(): string {
+  const envKey = process.env["VITE_FIREBASE_API_KEY"];
+  if (envKey) return envKey;
+  try {
+    const envPath = path.resolve(process.cwd(), ".env");
+    const content = fs.readFileSync(envPath, "utf8");
+    const match = /^VITE_FIREBASE_API_KEY=(.+)$/m.exec(content);
+    if (match?.[1]) {
+      return match[1].trim().replace(/^["']|["']$/g, "");
+    }
+  } catch {
+    // Fallback when .env is absent
+  }
+  return "stub-api-key";
+}
+
+function createStubJwt(uid: string, email: string): string {
+  const encode = (obj: Record<string, unknown>) =>
+    Buffer.from(JSON.stringify(obj)).toString("base64url");
+  const nowSec = Math.floor(Date.now() / 1000);
+  const header = encode({ alg: "none", typ: "JWT" });
+  const payload = encode({
+    iss: "https://securetoken.google.com/pokemmo-compendium",
+    aud: "pokemmo-compendium",
+    auth_time: nowSec,
+    user_id: uid,
+    sub: uid,
+    iat: nowSec,
+    exp: nowSec + 3600,
+    email,
+    email_verified: true,
+    firebase: {
+      identities: { email: [email] },
+      sign_in_provider: "google.com",
+    },
+  });
+  return `${header}.${payload}.stub-signature`;
 }
 
 const pageErrorsMap = new WeakMap<Page, string[]>();
@@ -375,6 +446,63 @@ export async function setupNetworkStubs(
   options: NetworkStubOptions = {}
 ): Promise<void> {
   const failCollections = options.failCollections ?? [];
+  const authenticatedUser = options.authenticatedUser;
+  const userTeamsStore = new Map<string, Record<string, unknown>>();
+
+  if (authenticatedUser) {
+    const initialTeams = authenticatedUser.teams ?? {
+      "team-kanto-1": {
+        ...MOCK_ELITE_FOUR_TEAM,
+        status: "draft",
+        isPublic: false,
+      },
+    };
+    for (const [teamId, teamData] of Object.entries(initialTeams)) {
+      userTeamsStore.set(teamId, structuredClone(teamData));
+    }
+
+    const apiKey = resolveFirebaseApiKey();
+    const email =
+      authenticatedUser.email ?? `${authenticatedUser.uid}@example.com`;
+    const displayName = authenticatedUser.displayName ?? "Test Trainer";
+    const stubJwt = createStubJwt(authenticatedUser.uid, email);
+    const expirationTime = Date.now() + 3_600_000;
+    const storageKey = `firebase:authUser:${apiKey}:[DEFAULT]`;
+    const authUserPayload = {
+      uid: authenticatedUser.uid,
+      email,
+      emailVerified: true,
+      displayName,
+      isAnonymous: false,
+      providerData: [
+        {
+          providerId: "google.com",
+          uid: email,
+          displayName,
+          email,
+          phoneNumber: null,
+          photoURL: null,
+        },
+      ],
+      stsTokenManager: {
+        refreshToken: "stub-refresh-token",
+        accessToken: stubJwt,
+        expirationTime,
+      },
+      createdAt: "1700000000000",
+      lastLoginAt: "1700000000000",
+      apiKey,
+      appName: "[DEFAULT]",
+    };
+
+    await page.addInitScript(
+      ({ key, value }) => {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      },
+      { key: storageKey, value: authUserPayload }
+    );
+  }
+
   const pageErrors: string[] = [];
   const consoleErrors: string[] = [];
   pageErrorsMap.set(page, pageErrors);
@@ -415,16 +543,26 @@ export async function setupNetworkStubs(
     const resolveDocData = (
       docPath: string
     ): Record<string, unknown> | null => {
-      if (docPath.endsWith("/documents/pokedex/_summary")) {
+      const cleanPath = docPath.split("?")[0] ?? docPath;
+      if (cleanPath.endsWith("/documents/pokedex/_summary")) {
         return { pokemonList: MOCK_POKEMON };
       }
-      if (docPath.endsWith("/documents/moves/_summary")) {
+      if (cleanPath.endsWith("/documents/moves/_summary")) {
         return { moves: [] };
       }
-      if (docPath.endsWith("/documents/trainer_rerun/main")) {
+      if (cleanPath.endsWith("/documents/trainer_rerun/main")) {
         return { ...MOCK_TRAINER_RERUN };
       }
-      const pokemonMatch = /\/documents\/pokedex\/([^/?]+)$/.exec(docPath);
+      if (authenticatedUser) {
+        const userTeamMatch = new RegExp(
+          `/documents/users/${authenticatedUser.uid}/elite_four_teams/([^/]+)$`
+        ).exec(cleanPath);
+        if (userTeamMatch?.[1]) {
+          const teamData = userTeamsStore.get(userTeamMatch[1]);
+          return teamData ? structuredClone(teamData) : null;
+        }
+      }
+      const pokemonMatch = /\/documents\/pokedex\/([^/?]+)$/.exec(cleanPath);
       if (pokemonMatch?.[1]) {
         const numericId = Number.parseInt(pokemonMatch[1], 10);
         const found =
@@ -488,15 +626,30 @@ export async function setupNetworkStubs(
       let queryResults: Record<string, unknown>[] = [];
 
       if (collectionId === "elite_four_teams") {
-        queryResults = [
-          {
-            document: toFirestoreDoc(
-              `${docPrefix}/users/stub-user-1/elite_four_teams/team-kanto-1`,
-              MOCK_ELITE_FOUR_TEAM
-            ),
-            readTime,
-          },
-        ];
+        if (
+          authenticatedUser &&
+          url.includes(`/documents/users/${authenticatedUser.uid}:runQuery`)
+        ) {
+          queryResults = Array.from(userTeamsStore.entries()).map(
+            ([teamId, teamData]) => ({
+              document: toFirestoreDoc(
+                `${docPrefix}/users/${authenticatedUser.uid}/elite_four_teams/${teamId}`,
+                teamData
+              ),
+              readTime,
+            })
+          );
+        } else {
+          queryResults = [
+            {
+              document: toFirestoreDoc(
+                `${docPrefix}/users/stub-user-1/elite_four_teams/team-kanto-1`,
+                MOCK_ELITE_FOUR_TEAM
+              ),
+              readTime,
+            },
+          ];
+        }
       } else if (collectionId === "boss_fights") {
         queryResults = [
           {
@@ -553,6 +706,37 @@ export async function setupNetworkStubs(
       return;
     }
 
+    if (authenticatedUser && request.method() === "PATCH") {
+      const cleanUrl = url.split("?")[0] ?? url;
+      const userTeamMatch = new RegExp(
+        `/documents/users/${authenticatedUser.uid}/elite_four_teams/([^/]+)$`
+      ).exec(cleanUrl);
+      if (userTeamMatch?.[1]) {
+        const teamId = userTeamMatch[1];
+        const body = request.postDataJSON() as {
+          fields?: Record<string, FirestoreValue>;
+        } | null;
+        const existing = userTeamsStore.get(teamId) ?? {};
+        const updates: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(body?.fields ?? {})) {
+          updates[k] = fromFirestoreValue(v);
+        }
+        const merged = { ...existing, ...updates };
+        userTeamsStore.set(teamId, merged);
+
+        const projectPathMatch = /\/v1\/(projects\/[^?]+)/.exec(url);
+        const fullDocName =
+          projectPathMatch?.[1] ??
+          `${FIRESTORE_DOC_PREFIX}/users/${authenticatedUser.uid}/elite_four_teams/${teamId}`;
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(toFirestoreDoc(fullDocName, merged)),
+        });
+        return;
+      }
+    }
+
     const docData = resolveDocData(url);
     if (docData) {
       const projectPathMatch = /\/v1\/(projects\/[^?]+)/.exec(url);
@@ -574,6 +758,43 @@ export async function setupNetworkStubs(
   });
 
   await page.route("**/identitytoolkit.googleapis.com/**", async (route) => {
+    const url = route.request().url();
+    if (url.includes("accounts:lookup")) {
+      const users = authenticatedUser
+        ? [
+            {
+              localId: authenticatedUser.uid,
+              email:
+                authenticatedUser.email ??
+                `${authenticatedUser.uid}@example.com`,
+              displayName: authenticatedUser.displayName ?? "Test Trainer",
+              emailVerified: true,
+              providerUserInfo: [
+                {
+                  providerId: "google.com",
+                  federatedId:
+                    authenticatedUser.email ??
+                    `${authenticatedUser.uid}@example.com`,
+                  email:
+                    authenticatedUser.email ??
+                    `${authenticatedUser.uid}@example.com`,
+                  displayName: authenticatedUser.displayName ?? "Test Trainer",
+                },
+              ],
+            },
+          ]
+        : [];
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          kind: "identitytoolkit#GetAccountInfoResponse",
+          users,
+        }),
+      });
+      return;
+    }
+
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -582,6 +803,26 @@ export async function setupNetworkStubs(
   });
 
   await page.route("**/securetoken.googleapis.com/**", async (route) => {
+    if (authenticatedUser) {
+      const email =
+        authenticatedUser.email ?? `${authenticatedUser.uid}@example.com`;
+      const stubJwt = createStubJwt(authenticatedUser.uid, email);
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          access_token: stubJwt,
+          expires_in: "3600",
+          token_type: "Bearer",
+          refresh_token: "stub-refresh-token",
+          id_token: stubJwt,
+          user_id: authenticatedUser.uid,
+          project_id: "pokemmo-compendium",
+        }),
+      });
+      return;
+    }
+
     await route.fulfill({
       status: 200,
       contentType: "application/json",
