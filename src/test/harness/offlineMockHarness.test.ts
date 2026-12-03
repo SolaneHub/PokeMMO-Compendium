@@ -1,16 +1,29 @@
+import { collection, getDocs, limit, orderBy, query, startAfter } from "firebase/firestore/lite";
 import { describe, expect, it } from "vitest";
 
+import { db } from "@/firebase/config";
+import { BossFightSchema } from "@/types/bossFights";
+import { PickupRegionSchema } from "@/types/pickup";
 import { MoveMasterSchema, PokemonSchema } from "@/types/pokemon";
+import { RaidSchema } from "@/types/raids";
+import { SuperTrainerSchema } from "@/types/superTrainers";
 import { TeamSchema } from "@/types/teams";
+import { TrainerRerunDataSchema } from "@/types/trainerRerun";
 
 import {
   createFirestoreQuerySnapshotFromMock,
   getMockDatabaseState,
   mockApprovedTeams,
+  mockBossFightsList,
   mockMovesList,
+  mockPickupRegionsList,
   mockPokemonList,
+  mockRaidsList,
+  mockSuperTrainersList,
+  mockTrainerRerunData,
   resetMockDatabase,
   setupMockDatabase,
+  wireMockDatabaseToFirestore,
 } from "./offlineMockHarness";
 
 describe("offlineMockHarness", () => {
@@ -75,5 +88,86 @@ describe("offlineMockHarness", () => {
     expect(clearedState.pokemon.size).toBe(0);
     expect(clearedState.teams.size).toBe(0);
     expect(clearedState.moves.size).toBe(0);
+    expect(clearedState.rawCollections.size).toBe(0);
+  });
+
+  it("validates guide fixtures against Zod schemas and populates rawCollections", () => {
+    expect(mockBossFightsList.length).toBeGreaterThan(0);
+    for (const bf of mockBossFightsList) {
+      expect(BossFightSchema.safeParse(bf).success).toBe(true);
+    }
+
+    expect(mockSuperTrainersList.length).toBeGreaterThan(0);
+    for (const st of mockSuperTrainersList) {
+      expect(SuperTrainerSchema.safeParse(st).success).toBe(true);
+    }
+
+    expect(mockRaidsList.length).toBeGreaterThan(0);
+    for (const raid of mockRaidsList) {
+      expect(RaidSchema.safeParse(raid).success).toBe(true);
+    }
+
+    expect(mockPickupRegionsList.length).toBeGreaterThan(0);
+    for (const region of mockPickupRegionsList) {
+      expect(PickupRegionSchema.safeParse(region).success).toBe(true);
+    }
+
+    expect(TrainerRerunDataSchema.safeParse(mockTrainerRerunData).success).toBe(
+      true
+    );
+
+    const state = setupMockDatabase();
+    expect(state.rawCollections.get("boss_fights")?.size).toBe(
+      mockBossFightsList.length
+    );
+    expect(state.rawCollections.get("super_trainers")?.size).toBe(
+      mockSuperTrainersList.length
+    );
+    expect(state.rawCollections.get("raids")?.size).toBe(mockRaidsList.length);
+    expect(state.rawCollections.get("pickup")?.size).toBe(
+      mockPickupRegionsList.length
+    );
+    expect(state.rawCollections.get("trainer_rerun")?.get("main")).toBeDefined();
+  });
+
+  it("supports orderBy and startAfter in wired Firestore queries", async () => {
+    setupMockDatabase();
+    wireMockDatabaseToFirestore();
+
+    const movesAscSnap = await getDocs(
+      query(collection(db, "moves"), orderBy("name", "asc"), limit(2))
+    );
+    expect(movesAscSnap.docs).toHaveLength(2);
+    const firstName = (movesAscSnap.docs[0]?.data() as { name: string }).name;
+    const secondName = (movesAscSnap.docs[1]?.data() as { name: string }).name;
+    expect(firstName.localeCompare(secondName)).toBeLessThan(0);
+
+    const nextPageSnap = await getDocs(
+      query(
+        collection(db, "moves"),
+        orderBy("name", "asc"),
+        startAfter(secondName),
+        limit(2)
+      )
+    );
+    expect(nextPageSnap.docs.length).toBeGreaterThan(0);
+    const thirdName = (nextPageSnap.docs[0]?.data() as { name: string }).name;
+    expect(secondName.localeCompare(thirdName)).toBeLessThan(0);
+
+    const descSnap = createFirestoreQuerySnapshotFromMock("raids", {
+      constraints: [{ type: "orderBy", field: "stars", direction: "desc" }],
+    });
+    const stars = descSnap.docs.map((d) => (d.data() as { stars: number }).stars);
+    expect(stars[0]).toBeGreaterThanOrEqual(stars[1] ?? 0);
+
+    const afterDocSnap = createFirestoreQuerySnapshotFromMock("moves", {
+      constraints: [
+        { type: "orderBy", field: "name", direction: "asc" },
+        { type: "startAfter", values: [movesAscSnap.docs[0]] },
+      ],
+    });
+    expect(
+      (afterDocSnap.docs[0]?.data() as { name: string }).name
+    ).toBe(secondName);
   });
 });

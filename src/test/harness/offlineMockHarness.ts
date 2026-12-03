@@ -13,12 +13,22 @@ import { vi } from "vitest";
 import { AppProviders } from "@/app/Providers";
 import { auth } from "@/firebase/config";
 import type { AppUser } from "@/types/auth";
+import type { BossFight } from "@/types/bossFights";
+import { BossFightSchema } from "@/types/bossFights";
+import type { PickupRegion } from "@/types/pickup";
+import { PickupRegionSchema } from "@/types/pickup";
 import type { MoveMaster, Pokemon } from "@/types/pokemon";
 import { MoveMasterSchema, PokemonSchema } from "@/types/pokemon";
+import type { Raid } from "@/types/raids";
+import { RaidSchema } from "@/types/raids";
 import type { StrategyStep } from "@/types/strategy";
 import { StrategyStepSchema } from "@/types/strategy";
+import type { SuperTrainer } from "@/types/superTrainers";
+import { SuperTrainerSchema } from "@/types/superTrainers";
 import type { Team } from "@/types/teams";
 import { TeamSchema } from "@/types/teams";
+import type { TrainerRerunData } from "@/types/trainerRerun";
+import { TrainerRerunDataSchema } from "@/types/trainerRerun";
 
 /**
  * 5 Realistic Pokemon entries conforming to PokemonSchema
@@ -560,6 +570,276 @@ export const mockApprovedTeams: Team[] = [
 ];
 
 /**
+ * Boss Fights list conforming to BossFightSchema
+ */
+export const mockBossFightsList: BossFight[] = [
+  BossFightSchema.parse({
+    name: "Cynthia",
+    region: "Sinnoh",
+    type: "Dragon",
+    image: "cynthia.png",
+    teams: {
+      "Standard Team": {
+        pokemonNames: ["Lapras", "Charizard"],
+        pokemonStrategies: {
+          Lapras: [
+            StrategyStepSchema.parse({
+              id: "boss-cynthia-lapras-1",
+              type: "main",
+              player: "Lead with Starmie and use Thunderbolt.",
+              description: "Use Thunderbolt to pressure Lapras immediately.",
+              warning: "Watch out for Freeze-Dry.",
+            }),
+          ],
+          Charizard: ["Set Stealth Rock early and KO with Surf."],
+        },
+      },
+    },
+  }),
+  BossFightSchema.parse({
+    name: "Red",
+    region: "Kanto",
+    type: "Fire",
+    image: "red.png",
+    teams: {
+      "Mt. Silver Team": {
+        pokemonNames: ["Cloyster", "Starmie"],
+        pokemonStrategies: {
+          Cloyster: [
+            StrategyStepSchema.parse({
+              id: "boss-red-cloyster-1",
+              type: "main",
+              player: "Use Thunderbolt with Starmie.",
+              description: "Target Cloyster's low Special Defense.",
+            }),
+          ],
+          Starmie: ["Hit with Thunderbolt or Crunch."],
+        },
+      },
+    },
+  }),
+];
+
+/**
+ * Super Trainers list conforming to SuperTrainerSchema
+ */
+export const mockSuperTrainersList: SuperTrainer[] = [
+  SuperTrainerSchema.parse({
+    name: "Morimoto",
+    region: "Unova",
+    type: "Normal",
+    image: "morimoto.png",
+    teams: {
+      "Daily Team": {
+        pokemonNames: ["Dewgong", "Charizard"],
+        pokemonStrategies: {
+          Dewgong: [
+            StrategyStepSchema.parse({
+              id: "st-morimoto-dewgong-1",
+              type: "main",
+              player: "Use Close Combat or Thunderbolt.",
+              description: "Break through Dewgong's bulk with super-effective STAB.",
+              warning: "Watch out for Thick Fat.",
+            }),
+          ],
+          Charizard: [
+            StrategyStepSchema.parse({
+              id: "st-morimoto-charizard-1",
+              type: "main",
+              player: "Use Surf or Rock Blast.",
+              description: "Punish Charizard's 4x Rock weakness or Water weakness.",
+            }),
+          ],
+        },
+      },
+    },
+  }),
+  SuperTrainerSchema.parse({
+    name: "Steven",
+    region: "Hoenn",
+    type: "Steel",
+    image: "steven.png",
+    teams: {
+      "Rematch Team": {
+        pokemonNames: ["Cloyster"],
+        pokemonStrategies: {
+          Cloyster: [
+            StrategyStepSchema.parse({
+              id: "st-steven-cloyster-1",
+              type: "main",
+              player: "Use Special Electric moves.",
+              description: "KO Cloyster before Shell Smash.",
+            }),
+          ],
+        },
+      },
+    },
+  }),
+];
+
+/**
+ * Raids list conforming to RaidSchema
+ */
+export const mockRaidsList: Raid[] = [
+  RaidSchema.parse({
+    name: "Charizard",
+    stars: 5,
+    moves: ["Flamethrower", "Air Slash", "Dragon Pulse", "Solar Beam"],
+    teamStrategies: [
+      {
+        id: "charizard-rain",
+        label: "Rain Sweep",
+        roles: {
+          "Player 1": ["Lead Starmie with Surf"],
+          "Player 2": ["Support with Lapras"],
+        },
+        recommended: [
+          {
+            name: "Starmie",
+            player: "Player 1",
+            item: "Life Orb",
+            ability: "Natural Cure",
+            nature: "Timid",
+            evs: "252 SpA / 4 SpD / 252 Spe",
+            ivs: "31/0/31/31/31/31",
+            moves: ["Surf", "Hydro Pump", "Thunderbolt", "Ice Beam"],
+            order: 1,
+          },
+        ],
+      },
+    ],
+    locations: {
+      Kanto: {
+        area: "Mt. Ember",
+        requirements: ["Surf", "Rock Smash"],
+      },
+    },
+    mechanics: {
+      ability: "Solar Power",
+      heldItem: "Charcoal",
+      notes: "Sets harsh sunlight at 50% HP.",
+      thresholds: {
+        "50%": "Triggers Sunny Day",
+      },
+    },
+  }),
+  RaidSchema.parse({
+    name: "Lapras",
+    stars: 4,
+    moves: ["Hydro Pump", "Ice Beam", "Thunderbolt", "Sing"],
+    teamStrategies: [
+      {
+        id: "lapras-electric",
+        label: "Electric Offense",
+        roles: {
+          "Player 1": ["Spam Thunderbolt"],
+        },
+        recommended: [
+          {
+            name: "Cloyster",
+            player: "Player 1",
+            item: "Focus Sash",
+            ability: "Skill Link",
+            nature: "Adamant",
+            moves: ["Shell Smash", "Rock Blast"],
+            order: 1,
+          },
+        ],
+      },
+    ],
+    locations: {
+      Kanto: "Icefall Cave",
+    },
+    mechanics: {
+      ability: "Water Absorb",
+      notes: "Avoid Water-type attacks.",
+    },
+  }),
+];
+
+/**
+ * Pickup regions list conforming to PickupRegionSchema
+ */
+export const mockPickupRegionsList: PickupRegion[] = [
+  PickupRegionSchema.parse({
+    id: "kanto",
+    name: "Kanto",
+    note: "Best spots for early Pickup farming.",
+    locations: [
+      {
+        name: "Berry Forest",
+        items: {
+          Common: ["Oran Berry", "Super Potion"],
+          Rare: ["Leftovers", "PP Up"],
+        },
+      },
+    ],
+  }),
+  PickupRegionSchema.parse({
+    id: "hoenn",
+    name: "Hoenn",
+    locations: [
+      {
+        name: "Route 119",
+        items: {
+          Common: ["Hyper Potion"],
+          Rare: ["Rare Candy"],
+        },
+      },
+    ],
+  }),
+];
+
+/**
+ * Trainer Rerun guide data conforming to TrainerRerunDataSchema
+ */
+export const mockTrainerRerunData: TrainerRerunData = TrainerRerunDataSchema.parse({
+  intro: {
+    title: "Trainer Rerun Guide",
+    description: [
+      "Earn PokéYen efficiently by rebattling high-payout trainers.",
+      "Use Amulet Coin or Riches Charm for maximum profit.",
+    ],
+  },
+  requirements: {
+    title: "Requirements",
+    items: ["Amulet Coin", "2x Level 100 Sweepers"],
+  },
+  tips_tricks: {
+    title: "Tips & Tricks",
+    items: ["Use Teleport to return to Pokémon Centers quickly."],
+  },
+  regions: [
+    {
+      name: "Unova",
+      routes: [
+        {
+          name: "Route 13",
+          pp_cost: 4,
+          type: "Double",
+          notes: ["High payout socialite"],
+          trainers: [
+            { name: "Socialite Marian", money: 14400 },
+            { name: "Gentleman Yan", money: 12000 },
+          ],
+        },
+      ],
+    },
+    {
+      name: "Sinnoh",
+      routes: [
+        {
+          name: "Route 212",
+          pp_cost: 2,
+          type: "Single",
+          trainers: [{ name: "Rich Boy Jason", money: 10800 }],
+        },
+      ],
+    },
+  ],
+});
+
+/**
  * In-memory storage collections
  */
 export interface MockDatabaseState {
@@ -636,6 +916,34 @@ export function setupMockDatabase(): MockDatabaseState {
   }
   databaseState.rawCollections.set("elite_four_teams", teamsColl);
 
+  const bossFightsColl = new Map<string, unknown>();
+  for (const bf of mockBossFightsList) {
+    bossFightsColl.set(bf.name.toLowerCase(), structuredClone(bf));
+  }
+  databaseState.rawCollections.set("boss_fights", bossFightsColl);
+
+  const superTrainersColl = new Map<string, unknown>();
+  for (const st of mockSuperTrainersList) {
+    superTrainersColl.set(st.name.toLowerCase(), structuredClone(st));
+  }
+  databaseState.rawCollections.set("super_trainers", superTrainersColl);
+
+  const raidsColl = new Map<string, unknown>();
+  for (const raid of mockRaidsList) {
+    raidsColl.set(raid.name.toLowerCase(), structuredClone(raid));
+  }
+  databaseState.rawCollections.set("raids", raidsColl);
+
+  const pickupColl = new Map<string, unknown>();
+  for (const region of mockPickupRegionsList) {
+    pickupColl.set(region.id, structuredClone(region));
+  }
+  databaseState.rawCollections.set("pickup", pickupColl);
+
+  const trainerRerunColl = new Map<string, unknown>();
+  trainerRerunColl.set("main", structuredClone(mockTrainerRerunData));
+  databaseState.rawCollections.set("trainer_rerun", trainerRerunColl);
+
   return databaseState;
 }
 
@@ -666,8 +974,10 @@ export function seedMockTeam(team: Team): Team {
 interface MockConstraint {
   type: "where" | "orderBy" | "limit" | "startAfter";
   field?: string;
+  direction?: "asc" | "desc";
   op?: string;
   value?: unknown;
+  values?: unknown[];
 }
 
 interface MockQueryLike {
@@ -717,6 +1027,34 @@ function buildMockDocSnapshot(
   };
 }
 
+function getEntrySortValue(
+  collectionName: string,
+  id: string,
+  data: unknown,
+  field: string
+): unknown {
+  if (field === "__name__") {
+    const userId =
+      data && typeof data === "object" && "userId" in data
+        ? (data as { userId?: string }).userId
+        : undefined;
+    return userId ? `users/${userId}/${collectionName}/${id}` : id;
+  }
+  const record = data as Record<string, unknown> | null;
+  return record?.[field];
+}
+
+function compareValues(a: unknown, b: unknown): number {
+  if (a === b) return 0;
+  if (a === undefined || a === null) return 1;
+  if (b === undefined || b === null) return -1;
+  if (typeof a === "number" && typeof b === "number") return a - b;
+  if (typeof a === "boolean" && typeof b === "boolean") {
+    return Number(a) - Number(b);
+  }
+  return String(a).localeCompare(String(b));
+}
+
 /**
  * Helper to build mock query snapshot compatible with Firestore lite getDocs()
  */
@@ -746,6 +1084,94 @@ export function createFirestoreQuerySnapshotFromMock(
           const record = data as Record<string, unknown> | null;
           return record?.[field] === value;
         });
+      }
+    }
+  }
+
+  const orderByConstraints = (options?.constraints ?? []).filter(
+    (c): c is MockConstraint & { field: string } =>
+      c.type === "orderBy" && Boolean(c.field)
+  );
+
+  if (orderByConstraints.length > 0) {
+    entries.sort(([idA, dataA], [idB, dataB]) => {
+      for (const orderConstraint of orderByConstraints) {
+        const valA = getEntrySortValue(
+          collectionName,
+          idA,
+          dataA,
+          orderConstraint.field
+        );
+        const valB = getEntrySortValue(
+          collectionName,
+          idB,
+          dataB,
+          orderConstraint.field
+        );
+        const cmp = compareValues(valA, valB);
+        if (cmp !== 0) {
+          return orderConstraint.direction === "desc" ? -cmp : cmp;
+        }
+      }
+      return 0;
+    });
+  }
+
+  const startAfterConstraints = (options?.constraints ?? []).filter(
+    (c) => c.type === "startAfter"
+  );
+  for (const startAfterConstraint of startAfterConstraints) {
+    const cursorValues =
+      startAfterConstraint.values ??
+      (startAfterConstraint.value !== undefined
+        ? [startAfterConstraint.value]
+        : []);
+    if (cursorValues.length === 0) continue;
+
+    const firstCursor = cursorValues[0];
+    if (
+      cursorValues.length === 1 &&
+      typeof firstCursor === "object" &&
+      firstCursor !== null &&
+      "id" in firstCursor
+    ) {
+      const cursorId = (firstCursor as { id: string }).id;
+      const idx = entries.findIndex(([id]) => id === cursorId);
+      if (idx >= 0) {
+        entries = entries.slice(idx + 1);
+      }
+      continue;
+    }
+
+    if (orderByConstraints.length > 0) {
+      entries = entries.filter(([id, data]) => {
+        for (let i = 0; i < cursorValues.length; i++) {
+          const orderConstraint = orderByConstraints[i];
+          if (!orderConstraint) break;
+          const entryVal = getEntrySortValue(
+            collectionName,
+            id,
+            data,
+            orderConstraint.field
+          );
+          const cmp = compareValues(entryVal, cursorValues[i]);
+          const directedCmp =
+            orderConstraint.direction === "desc" ? -cmp : cmp;
+          if (directedCmp !== 0) {
+            return directedCmp > 0;
+          }
+        }
+        return false;
+      });
+    } else if (cursorValues.length === 1) {
+      const cursorKey = String(firstCursor);
+      const idx = entries.findIndex(
+        ([id, data]) =>
+          id === cursorKey ||
+          getEntrySortValue(collectionName, id, data, "__name__") === cursorKey
+      );
+      if (idx >= 0) {
+        entries = entries.slice(idx + 1);
       }
     }
   }
@@ -853,9 +1279,10 @@ export function wireMockDatabaseToFirestore(
 
   if (firestoreMock.orderBy) {
     firestoreMock.orderBy.mockImplementation(
-      (field: string): MockConstraint => ({
+      (field: string, direction: "asc" | "desc" = "asc"): MockConstraint => ({
         type: "orderBy",
         field,
+        direction,
       })
     );
   }
@@ -871,8 +1298,9 @@ export function wireMockDatabaseToFirestore(
 
   if (firestoreMock.startAfter) {
     firestoreMock.startAfter.mockImplementation(
-      (): MockConstraint => ({
+      (...values: unknown[]): MockConstraint => ({
         type: "startAfter",
+        values,
       })
     );
   }
@@ -1070,6 +1498,8 @@ export interface RenderWithAppProvidersOptions {
   isAdmin?: boolean;
   /** Optional RouteObject[] when testing data-router features such as loaders and useRevalidator */
   routes?: RouteObject[];
+  /** Skip re-wiring Firestore mocks (useful when a test sets custom mockRejectedValue behavior) */
+  skipFirestoreWire?: boolean;
 }
 
 /**
@@ -1081,10 +1511,18 @@ export function renderWithAppProviders(
   ui: ReactElement | null,
   options: RenderWithAppProvidersOptions = {}
 ): RenderResult {
-  const { route = "/", user = null, isAdmin = false, routes } = options;
+  const {
+    route = "/",
+    user = null,
+    isAdmin = false,
+    routes,
+    skipFirestoreWire = false,
+  } = options;
 
   setMockAuthUser(user, isAdmin);
-  wireMockDatabaseToFirestore();
+  if (!skipFirestoreWire) {
+    wireMockDatabaseToFirestore();
+  }
 
   const routerNode = routes
     ? createElement(RouterProvider, {
