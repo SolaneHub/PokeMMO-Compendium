@@ -78,11 +78,12 @@ const mapMockDoc = (doc: unknown) => {
   };
   const docId = d.id || "1";
   const userId = d.userId || "mock-user-id";
+  const stringDocId = String(docId);
   return {
-    id: docId,
+    id: stringDocId,
     data: () => doc,
     ref: {
-      id: docId,
+      id: stringDocId,
       parent: {
         id: "teams",
         parent: {
@@ -119,6 +120,8 @@ const firestoreMock = {
   deleteDoc: vi.fn(),
   writeBatch: vi.fn(() => ({
     set: vi.fn(),
+    update: vi.fn(),
+    delete: vi.fn(),
     commit: vi.fn(() => Promise.resolve()),
   })),
   collectionGroup: vi.fn(),

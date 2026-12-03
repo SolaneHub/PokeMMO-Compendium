@@ -39,12 +39,30 @@ export function createMockBossFight(overrides?: Partial<BossFight>): BossFight {
 
 export function createMockPokemon(overrides?: Partial<Pokemon>): Pokemon {
   return {
-    id: 1,
+    id: 25,
+    dexId: 25,
     name: "Pikachu",
-    category: "Mouse",
     types: ["Electric"],
+    obtainable: true,
+    expType: "Medium Fast",
+    catchRate: 190,
+    genderRatio: 127,
+    height: 4,
+    weight: 60,
+    eggGroups: ["Field", "Fairy"],
     baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 },
-    abilities: { main: ["Static"], hidden: null },
+    yields: {
+      exp: 112,
+      evHp: 0,
+      evAtk: 0,
+      evDef: 0,
+      evSpa: 0,
+      evSpd: 0,
+      evSpe: 2,
+    },
+    tiers: ["Untiered"],
+    heldItems: [],
+    abilities: { main: ["Static"], hidden: "Lightningrod" },
     moves: [],
     evolutions: [],
     locations: [],
@@ -232,13 +250,16 @@ export function createMockMoveMaster(
   overrides?: Partial<MoveMaster>
 ): MoveMaster {
   return {
-    id: "tackle",
+    id: 33,
     name: "Tackle",
     type: "Normal",
     category: "Physical",
     power: 40,
     accuracy: 100,
     pp: 35,
+    priority: 0,
+    targetType: 0,
+    trueDamage: false,
     ...overrides,
   };
 }
@@ -246,8 +267,16 @@ export function createMockMoveMaster(
 export function createMockMovesContext(
   overrides?: Partial<MovesContextType>
 ): MovesContextType {
+  const moves = overrides?.moves ?? [createMockMoveMaster()];
+  const movesById =
+    overrides?.movesById ?? new Map(moves.map((m) => [m.id, m]));
+  const movesByName =
+    overrides?.movesByName ??
+    new Map(moves.map((m) => [m.name.toLowerCase(), m]));
   return {
-    moves: [createMockMoveMaster()],
+    moves,
+    movesById,
+    movesByName,
     isLoading: false,
     refetch: vi.fn(async () => undefined),
     ...overrides,
