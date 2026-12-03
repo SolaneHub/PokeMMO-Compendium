@@ -13,6 +13,7 @@ import {
   getTeamsByStatus,
   updateTeamStatus,
 } from "@/firebase/services/teamsService";
+import { clearQueryCache } from "@/hooks/useDataQuery";
 import type { Team, TeamStatus } from "@/types/teams";
 
 interface AdminTeamListProps {
@@ -113,6 +114,7 @@ const AdminTeamList = ({ status }: AdminTeamListProps) => {
     setProcessingId(team.id);
     try {
       await updateTeamStatus(team.userId, team.id, newStatus);
+      clearQueryCache("teams:approved");
       await fetchInitialTeams();
       showToast(
         `Team "${team.name}" ${action.toLowerCase()}ed successfully.`,
@@ -141,6 +143,7 @@ const AdminTeamList = ({ status }: AdminTeamListProps) => {
     setProcessingId(team.id);
     try {
       await deleteUserTeam(team.userId, team.id);
+      clearQueryCache("teams:approved");
       await fetchInitialTeams();
       showToast(`Team "${team.name}" deleted successfully.`, "success");
     } catch (err) {

@@ -75,6 +75,45 @@ describe("Admin Editors Integration Flows", () => {
       expect(stored?.catchRate).toBe(90);
     });
 
+    it("invalidates cached pokemon details after saving so re-selecting shows fresh data", async () => {
+      renderWithAppProviders(null, {
+        route: "/admin/pokedex",
+        user: adminUser,
+        isAdmin: true,
+        routes: buildAdminRoutes(),
+      });
+
+      expect(await screen.findByText("Pokedex Editor")).toBeInTheDocument();
+
+      fireEvent.click(await screen.findByText("Dewgong"));
+
+      const nameInput = await screen.findByLabelText(/^name$/i);
+      await waitFor(() => {
+        expect(nameInput).toHaveValue("Dewgong");
+      });
+
+      const catchRateInput = screen.getByLabelText(/catch rate/i);
+      fireEvent.change(catchRateInput, { target: { value: "111" } });
+
+      fireEvent.click(screen.getByRole("button", { name: /^save$/i }));
+
+      expect(
+        await screen.findByText(/dewgong saved successfully!/i)
+      ).toBeInTheDocument();
+
+      // Switch to another Pokemon and back to Dewgong to force reading details again
+      fireEvent.click(await screen.findByText("Charizard"));
+      await waitFor(() => {
+        expect(screen.getByLabelText(/^name$/i)).toHaveValue("Charizard");
+      });
+
+      fireEvent.click(await screen.findByText("Dewgong"));
+      await waitFor(() => {
+        expect(screen.getByLabelText(/^name$/i)).toHaveValue("Dewgong");
+      });
+      expect(screen.getByLabelText(/catch rate/i)).toHaveValue(111);
+    });
+
     it("deletes a selected Pokemon from the mock DB after confirmation", async () => {
       renderWithAppProviders(null, {
         route: "/admin/pokedex",

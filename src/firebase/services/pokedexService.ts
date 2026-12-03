@@ -1,13 +1,11 @@
 import {
   collection,
-  type DocumentData,
   deleteDoc,
   doc,
   getDoc,
   getDocs,
   query,
   setDoc,
-  updateDoc,
 } from "firebase/firestore/lite";
 
 import { db } from "@/firebase/config";
@@ -225,9 +223,12 @@ export async function replaceAllPokedex(
 }
 
 /**
- * Saves a single Pokedex entry.
+ * Saves a single Pokedex entry and updates '_summary' if provided.
  */
-export async function savePokedexEntry(pokemon: Pokemon) {
+export async function savePokedexEntry(
+  pokemon: Pokemon,
+  currentPokedex?: Pokemon[]
+) {
   if (!pokemon.name) throw new Error("Pokemon name is required");
   if (!pokemon.id || pokemon.id <= 0) {
     throw new Error("Valid numeric Pokemon ID is required");
@@ -237,26 +238,30 @@ export async function savePokedexEntry(pokemon: Pokemon) {
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
   const { _isFullData: _, ...cleanPokemon } = structuredClone(validated);
   await setDoc(docRef, cleanPokemon);
+
+  if (currentPokedex) {
+    const updated = currentPokedex.some((p) => p.id === validated.id)
+      ? currentPokedex.map((p) => (p.id === validated.id ? cleanPokemon : p))
+      : [...currentPokedex, cleanPokemon];
+    await updatePokedexSummary(updated);
+  }
 }
 
 /**
- * Updates a single Pokedex entry.
+ * Deletes a Pokedex entry and updates '_summary' if provided.
  */
-export async function updatePokedexEntry(
+export async function deletePokedexEntry(
   id: string | number,
-  updates: Partial<Pokemon>
+  currentPokedex?: Pokemon[]
 ) {
-  const validatedUpdates = PokemonSchema.partial().parse(updates);
-  const docId = getPokemonDocId(id);
-  const docRef = doc(db, POKEDEX_COLLECTION, docId);
-  await updateDoc(docRef, validatedUpdates as DocumentData);
-}
-
-/**
- * Deletes a Pokedex entry.
- */
-export async function deletePokedexEntry(id: string | number) {
   const docId = getPokemonDocId(id);
   const docRef = doc(db, POKEDEX_COLLECTION, docId);
   await deleteDoc(docRef);
+
+  if (currentPokedex) {
+    const numericId = typeof id === "number" ? id : Number.parseInt(id, 10);
+    await updatePokedexSummary(
+      currentPokedex.filter((p) => p.id !== numericId)
+    );
+  }
 }

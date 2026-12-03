@@ -9,6 +9,8 @@ import {
 import type { RouteObject } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import { getAllApprovedTeams } from "@/firebase/services/teamsService";
+import { clearQueryCache, fetchDataQuery } from "@/hooks/useDataQuery";
 import AdminDashboardPage from "@/pages/admin/dashboard/AdminDashboardPage";
 import AuthPage from "@/pages/auth/AuthPage";
 import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
@@ -54,6 +56,7 @@ const buildAppRoutes = (): RouteObject[] => [
 
 describe("Auth, ProtectedRoute, MyTeams, and AdminDashboard Integration Flows", () => {
   beforeEach(() => {
+    clearQueryCache();
     resetMockDatabase();
     setupMockDatabase();
   });
@@ -240,5 +243,70 @@ describe("Auth, ProtectedRoute, MyTeams, and AdminDashboard Integration Flows", 
         getMockDatabaseState().teams.get("team-pending-reject")?.status
       ).toBe("rejected");
     });
+  });
+
+  it("invalidates teams:approved cache when admin approves a pending team", async () => {
+    seedMockTeam(
+      TeamSchema.parse({
+        id: "team-cache-invalidation",
+        userId: "trainer-3",
+        name: "Cache Invalidation Squad",
+        region: "Sinnoh",
+        status: "pending",
+        isPublic: false,
+        members: [],
+      })
+    );
+
+    const initialApproved = await fetchDataQuery(
+      "teams:approved",
+      getAllApprovedTeams,
+      { ttl: 1000 * 60 * 10 }
+    );
+    expect(
+      initialApproved.some((team) => team.id === "team-cache-invalidation")
+    ).toBe(false);
+
+    renderWithAppProviders(null, {
+      route: "/admin/dashboard",
+      user: { uid: "admin-1", email: "admin@example.com" },
+      isAdmin: true,
+      routes: buildAppRoutes(),
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: /admin dashboard/i })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /^pending$/i }));
+    expect(
+      await screen.findByText("Cache Invalidation Squad")
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /^approve$/i }));
+
+    const allApproveButtons = await screen.findAllByRole("button", {
+      name: /^approve$/i,
+    });
+    const modalConfirmApprove = allApproveButtons.at(-1);
+    expect(modalConfirmApprove).toBeDefined();
+    if (modalConfirmApprove) {
+      fireEvent.click(modalConfirmApprove);
+    }
+
+    await waitFor(() => {
+      expect(
+        getMockDatabaseState().teams.get("team-cache-invalidation")?.status
+      ).toBe("approved");
+    });
+
+    const refreshedApproved = await fetchDataQuery(
+      "teams:approved",
+      getAllApprovedTeams,
+      { ttl: 1000 * 60 * 10 }
+    );
+    expect(
+      refreshedApproved.some((team) => team.id === "team-cache-invalidation")
+    ).toBe(true);
   });
 });

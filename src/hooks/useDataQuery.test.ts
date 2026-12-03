@@ -1,7 +1,12 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { clearQueryCache, fetchDataQuery, useDataQuery } from "./useDataQuery";
+import {
+  clearQueryCache,
+  clearQueryCacheByPrefix,
+  fetchDataQuery,
+  useDataQuery,
+} from "./useDataQuery";
 
 describe("useDataQuery", () => {
   beforeEach(() => {
@@ -416,5 +421,86 @@ describe("useDataQuery", () => {
     resolveRefetch("resolved-after-unmount");
     await expect(refetchPromise).resolves.toBe("resolved-after-unmount");
     expect(consoleErrorSpy).not.toHaveBeenCalled();
+  });
+
+  it("ignores stale in-flight refetch() response after queryKey changes", async () => {
+    let resolveStaleRefetch!: (val: string) => void;
+    let firstKeyCalls = 0;
+
+    const queryFn = vi
+      .fn<(key: string) => Promise<string>>()
+      .mockImplementation((key: string) => {
+        if (key === "pokemon:1") {
+          firstKeyCalls += 1;
+          if (firstKeyCalls === 1) {
+            return Promise.resolve("initial-pokemon-1");
+          }
+          return new Promise<string>((resolve) => {
+            resolveStaleRefetch = resolve;
+          });
+        }
+        return Promise.resolve("data-pokemon-2");
+      });
+
+    const { result, rerender } = renderHook(
+      ({ key }: { key: string }) => useDataQuery(key, () => queryFn(key)),
+      { initialProps: { key: "pokemon:1" } }
+    );
+
+    await waitFor(() => {
+      expect(result.current.data).toBe("initial-pokemon-1");
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Start an in-flight refetch on pokemon:1
+    let refetchPromise!: Promise<string>;
+    act(() => {
+      refetchPromise = result.current.refetch();
+    });
+
+    // Switch queryKey before refetch resolves
+    rerender({ key: "pokemon:2" });
+
+    await waitFor(() => {
+      expect(result.current.data).toBe("data-pokemon-2");
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Resolve the stale refetch from pokemon:1
+    await act(async () => {
+      resolveStaleRefetch("stale-refetch-pokemon-1");
+      await expect(refetchPromise).resolves.toBe("stale-refetch-pokemon-1");
+    });
+
+    // State must remain the data for pokemon:2
+    expect(result.current.data).toBe("data-pokemon-2");
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.error).toBeNull();
+  });
+
+  it("invalidates only matching keys on clearQueryCacheByPrefix()", async () => {
+    await fetchDataQuery("pokemon:1", async () => "bulbasaur");
+    await fetchDataQuery("pokemon:2", async () => "ivysaur");
+    await fetchDataQuery("moves:1", async () => "tackle");
+
+    clearQueryCacheByPrefix("pokemon:");
+
+    const refetchPokemon1 = vi.fn().mockResolvedValue("bulbasaur-fresh");
+    const refetchPokemon2 = vi.fn().mockResolvedValue("ivysaur-fresh");
+    const refetchMoves1 = vi.fn().mockResolvedValue("tackle-fresh");
+
+    await expect(fetchDataQuery("pokemon:1", refetchPokemon1)).resolves.toBe(
+      "bulbasaur-fresh"
+    );
+    await expect(fetchDataQuery("pokemon:2", refetchPokemon2)).resolves.toBe(
+      "ivysaur-fresh"
+    );
+    await expect(fetchDataQuery("moves:1", refetchMoves1)).resolves.toBe(
+      "tackle"
+    );
+
+    expect(refetchPokemon1).toHaveBeenCalledTimes(1);
+    expect(refetchPokemon2).toHaveBeenCalledTimes(1);
+    expect(refetchMoves1).not.toHaveBeenCalled();
   });
 });

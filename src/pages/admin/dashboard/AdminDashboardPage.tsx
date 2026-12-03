@@ -12,6 +12,7 @@ import { usePokedexContext } from "@/context/PokedexContext";
 import { useToast } from "@/context/ToastContext";
 import { replaceAllMoves } from "@/firebase/services/movesService";
 import { replaceAllPokedex } from "@/firebase/services/pokedexService";
+import { clearQueryCacheByPrefix } from "@/hooks/useDataQuery";
 import AdminTeamList from "@/pages/admin/components/AdminTeamList";
 import type { TeamStatus } from "@/types/teams";
 import {
@@ -92,6 +93,7 @@ const AdminDashboardPage = () => {
         const count = await replaceAllPokedex(pokemon, (done, total) => {
           setImportProgress(`Uploading Pokédex: ${done}/${total}`);
         });
+        clearQueryCacheByPrefix("pokemon:");
         await refetchPokedex();
         results.push(`${count} Pokémon`);
       }

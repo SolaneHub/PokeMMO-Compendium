@@ -101,6 +101,22 @@ export function clearQueryCache(queryKey?: string) {
   }
 }
 
+/**
+ * Invalidates all cached and inflight queries whose keys start with the given prefix.
+ */
+export function clearQueryCacheByPrefix(prefix: string) {
+  for (const key of cache.keys()) {
+    if (key.startsWith(prefix)) {
+      cache.delete(key);
+    }
+  }
+  for (const key of inflight.keys()) {
+    if (key.startsWith(prefix)) {
+      inflight.delete(key);
+    }
+  }
+}
+
 interface QueryState<T> {
   queryKey: string;
   enabled: boolean;
@@ -168,13 +184,7 @@ export function useDataQuery<T>(
     queryFnRef.current = queryFn;
   });
 
-  const isMountedRef = useRef(true);
-  useEffect(() => {
-    isMountedRef.current = true;
-    return () => {
-      isMountedRef.current = false;
-    };
-  }, []);
+  const requestIdRef = useRef(0);
 
   const [state, setState] = useState<QueryState<T>>(() =>
     getDerivedQueryState<T>(queryKey, enabled, ttl)
@@ -188,11 +198,11 @@ export function useDataQuery<T>(
 
   const executeFetch = useCallback(
     async (forceFresh = false): Promise<T> => {
+      const requestId = ++requestIdRef.current;
+
       if (forceFresh) {
         cache.delete(queryKey);
         inflight.delete(queryKey);
-      }
-      if (isMountedRef.current) {
         setState((prev) => ({
           ...prev,
           queryKey,
@@ -201,13 +211,14 @@ export function useDataQuery<T>(
           error: null,
         }));
       }
+
       try {
         const result = await fetchDataQuery(
           queryKey,
           () => queryFnRef.current(),
           { ttl }
         );
-        if (isMountedRef.current) {
+        if (requestId === requestIdRef.current) {
           setState({
             queryKey,
             enabled,
@@ -219,7 +230,7 @@ export function useDataQuery<T>(
         return result;
       } catch (err) {
         const error = err instanceof Error ? err : new Error(String(err));
-        if (isMountedRef.current) {
+        if (requestId === requestIdRef.current) {
           setState((prev) => ({
             ...prev,
             queryKey,
@@ -246,15 +257,13 @@ export function useDataQuery<T>(
     }
 
     const onDataUpdated = (newData: unknown) => {
-      if (isMountedRef.current) {
-        setState({
-          queryKey,
-          enabled,
-          data: newData as T,
-          isLoading: false,
-          error: null,
-        });
-      }
+      setState({
+        queryKey,
+        enabled,
+        data: newData as T,
+        isLoading: false,
+        error: null,
+      });
     };
 
     keyListeners.add(onDataUpdated);
@@ -268,46 +277,16 @@ export function useDataQuery<T>(
   }, [queryKey, enabled]);
 
   useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    const cached = readCachedEntry<T>(queryKey, ttl);
-    if (cached) {
-      return;
-    }
-
-    let isActive = true;
-
-    fetchDataQuery(queryKey, () => queryFnRef.current(), { ttl })
-      .then((result) => {
-        if (isActive && isMountedRef.current) {
-          setState({
-            queryKey,
-            enabled,
-            data: result,
-            isLoading: false,
-            error: null,
-          });
-        }
-      })
-      .catch((err) => {
-        if (isActive && isMountedRef.current) {
-          const error = err instanceof Error ? err : new Error(String(err));
-          setState((prev) => ({
-            ...prev,
-            queryKey,
-            enabled,
-            isLoading: false,
-            error,
-          }));
-        }
+    if (enabled && !readCachedEntry<T>(queryKey, ttl)) {
+      executeFetch(false).catch(() => {
+        // Error state is already handled inside executeFetch
       });
+    }
 
     return () => {
-      isActive = false;
+      requestIdRef.current += 1;
     };
-  }, [queryKey, ttl, enabled]);
+  }, [queryKey, ttl, enabled, executeFetch]);
 
   const refetch = useCallback(() => executeFetch(true), [executeFetch]);
 

@@ -10,8 +10,8 @@ import { useToast } from "@/context/ToastContext";
 import {
   deletePokedexEntry,
   savePokedexEntry,
-  updatePokedexSummary,
 } from "@/firebase/services/pokedexService";
+import { clearQueryCache } from "@/hooks/useDataQuery";
 import type { BaseStats, Pokemon, PokemonYields } from "@/types/pokemon";
 
 import PokemonBasicInfoSection from "./components/PokemonBasicInfoSection";
@@ -92,11 +92,8 @@ const PokedexEditorPage = () => {
 
     setIsSaving(true);
     try {
-      await savePokedexEntry(formData);
-      const updatedList = pokedex.some((p) => p.id === formData.id)
-        ? pokedex.map((p) => (p.id === formData.id ? formData : p))
-        : [...pokedex, formData];
-      await updatePokedexSummary(updatedList);
+      await savePokedexEntry(formData, pokedex);
+      clearQueryCache(`pokemon:${formData.id}`);
       await refetch();
       showToast(`${formData.name} saved successfully!`, "success");
     } catch (error) {
@@ -119,9 +116,8 @@ const PokedexEditorPage = () => {
 
     setIsSaving(true);
     try {
-      await deletePokedexEntry(formData.id);
-      const updatedList = pokedex.filter((p) => p.id !== formData.id);
-      await updatePokedexSummary(updatedList);
+      await deletePokedexEntry(formData.id, pokedex);
+      clearQueryCache(`pokemon:${formData.id}`);
       await refetch();
       setSelectedPokemonId(null);
       setFormData(INITIAL_POKEMON_STATE);
