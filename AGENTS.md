@@ -85,5 +85,7 @@
 - **Styling:** Use Tailwind CSS utility classes.
 - **Data Handling:**
   - **Game & User Data:** Stored in Firebase Firestore. Accessed via domain-specific services in `src/firebase/services/`.
+  - **Cache Invalidation & Testing:** Admin mutations must invalidate affected `useDataQuery` keys via `clearQueryCache` / `clearQueryCacheByPrefix` (e.g., `pokemon:*`, `teams:approved`).
+  - **Firestore Service Tests:** Mocking `src/firebase/services/` is forbidden; test Firestore services exclusively against real rules and queries in `tests/emulator/`.
 - **Routing:** All routes are defined in `src/app/router.tsx`. Protected routes are wrapped in `<ProtectedRoute>`.
 - **Component Structure:** Feature-based folder structure is preferred (`src/pages/<feature>/components`).

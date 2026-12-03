@@ -126,7 +126,8 @@ flowchart LR
 
 ### 🔑 Contratti e Invarianti Chiave
 
-- **Cache O(1) e TTL (`src/hooks/useDataQuery.ts`)**: Cache in-memory basata su `Map` con limite `MAX_CACHE_SIZE = 200` (eviction O(1) della chiave più vecchia in ordine di inserimento) e `DEFAULT_QUERY_TTL` di 5 minuti, con deduplicazione delle promise in-flight.
+- **Cache O(1), TTL e Invalidazione (`src/hooks/useDataQuery.ts`)**: Cache in-memory basata su `Map` con limite `MAX_CACHE_SIZE = 200` (eviction O(1) della chiave più vecchia in ordine di inserimento) e `DEFAULT_QUERY_TTL` di 5 minuti, con deduplicazione delle promise in-flight. Le mutazioni Admin devono invalidare esplicitamente le chiavi coinvolte tramite `clearQueryCache` / `clearQueryCacheByPrefix` (es. `pokemon:*` e `teams:approved`).
+- **Invariante Test Servizi Firestore (`tests/ci/architectureInvariants.test.ts`)**: È vietato mockare i servizi Firestore di `src/firebase/services/` nei test; la loro verifica avviene esclusivamente contro dati e regole reali in `tests/emulator/` (`pnpm test:emulator`).
 - **Transizioni Pure (`src/utils/strategyStateMachine.ts`)**: State machine pura e immutabile per la navigazione delle strategie (`createInitialStrategyState`, `initializeStrategyState`, `navigateToVariationState`, `navigateBackState`, `resetStrategyState`).
 - **Flusso Auth & Admin**: Gating client-side tramite `ProtectedRoute` accoppiato alla verifica server-side del custom claim JWT `admin` (`request.auth.token.admin == true` in `firestore.rules`).
 - **Pipeline di Import (`dumpTransformer`)**: Trasformazione e normalizzazione deterministica dei dump di gioco prima della validazione Zod e persistenza su Firestore.
@@ -136,6 +137,7 @@ flowchart LR
 ## 6. Compromessi Architetturali e Tensioni Attuali
 
 - **Budget byte su `_summary` (`pokedex` e `moves`)**: Il pattern 1-read riduce costi e latenza aggregando i cataloghi in un singolo documento `_summary`. Un guard automatico (`assertFirestoreDocSizeBudget`, soglia 850 KB rispetto al limite rigido di 1 MiB Firestore) previene scritture oltre budget; una crescita ulteriore richiederebbe comunque sharding o paginazione.
-- **Normalizzazione `move1..move4` nei team (`src/types/teams.ts`)**: `TeamMemberSchema` normalizza al boundary Zod i campi legacy `move1..move4` verso l'array `moves`, mentre `scripts/migrations/migrateLegacyMoves.ts` consente di migrare i documenti storici in produzione per chiudere definitivamente il contratto legacy.
+- **Tensione `myTeamsLoader` vs `useDataQuery`**: `myTeamsLoader` carica i team utente tramite React Router loader anziché `useDataQuery`, bypassando la cache TTL e la deduplicazione in-flight condivisa dal resto dell'app.
+- **Tensione `moveTypeMap` statico vs `MovesContext`**: `pokemonMoveColors.tsx` mantiene un `moveTypeMap` statico di 42 mosse per il rendering sincrono dei badge, introducendo una duplicazione parziale rispetto al catalogo dinamico di `MovesContext`.
 - **Duplicazione intenzionale `standardPokemonList.ts` vs Firestore `pokedex`**: La lista statica client-side garantisce calcoli istantanei e zero dipendenze di rete per tool come Breeding/Catch Calculator, accettando il costo di dover mantenere allineate due fonti quando cambiano i dati di gioco.
 - **Trade-off `offlineMockHarness` vs Firebase Emulator**: L'harness offline in-memory consente test di integrazione rapidi senza avviare Java/Firebase CLI, ma simula la semantica Firestore; la verifica reale di `firestore.rules`, indici e query rimane delegata a `pnpm test:emulator`.
