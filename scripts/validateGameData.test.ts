@@ -317,4 +317,19 @@ describe("validateGameDataRecords", () => {
       )
     ).toBe(true);
   });
+
+  it("rileva errore se manca il file sprite locale per un item referenziato in team o guide", () => {
+    const errors = validateGameDataRecords({
+      checkSpriteFileExists: (relPath) =>
+        relPath !== "public/sprites/items/Choice_Specs.png",
+    });
+
+    expect(
+      errors.some((err) =>
+        err.message.includes(
+          "Missing item sprite file 'public/sprites/items/Choice_Specs.png' for 'Choice Specs'"
+        )
+      )
+    ).toBe(true);
+  });
 });

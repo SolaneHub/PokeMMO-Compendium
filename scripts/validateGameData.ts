@@ -20,6 +20,7 @@ import { TrainerRerunDataSchema } from "../src/types/trainerRerun";
 import { eliteFourMembers } from "../src/utils/eliteFourMembers";
 import { FEATURE_CONFIG, type Feature } from "../src/utils/featureConfig";
 import {
+  getItemSpriteUrl,
   getSpriteUrlByName,
   variantIds,
 } from "../src/utils/pokemonImageHelper";
@@ -57,6 +58,7 @@ function formatZodIssues(error: z.ZodError): string {
 }
 
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
+const OPTIONAL_ITEM_SPRITE_SLUGS = new Set(["Plain_Bitter_Seed"]);
 
 export function validateGameDataRecords(
   options?: ValidateGameDataOptions
@@ -83,6 +85,31 @@ export function validateGameDataRecords(
       : fs.existsSync(path.join(rootDir, spriteRelPath));
     if (!exists) {
       addError(source, `Missing sprite file '${spriteRelPath}' for ${label}`);
+    }
+  };
+
+  const checkItemSpriteExists = (itemName: string, source: string) => {
+    const parts = itemName.split(/\s+or\s+/i);
+    for (const part of parts) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      const spriteUrl = getItemSpriteUrl(trimmed);
+      if (!spriteUrl) continue;
+      const fileName = spriteUrl.split("/").pop();
+      if (!fileName) continue;
+      const slug = fileName.replace(/\.png$/, "");
+      if (OPTIONAL_ITEM_SPRITE_SLUGS.has(slug)) continue;
+
+      const spriteRelPath = `public/sprites/items/${fileName}`;
+      const exists = options?.checkSpriteFileExists
+        ? options.checkSpriteFileExists(spriteRelPath)
+        : fs.existsSync(path.join(rootDir, spriteRelPath));
+      if (!exists) {
+        addError(
+          source,
+          `Missing item sprite file '${spriteRelPath}' for '${trimmed}'`
+        );
+      }
     }
   };
 
@@ -164,6 +191,10 @@ export function validateGameDataRecords(
       }
     }
 
+    if (build.item) {
+      checkItemSpriteExists(build.item, src);
+    }
+
     if (build.moves) {
       if (!Array.isArray(build.moves)) {
         addError(src, `Field 'moves' must be an array`);
@@ -212,7 +243,9 @@ export function validateGameDataRecords(
   const targetBallTypes = options?.ballTypes ?? BALL_TYPES;
   for (const ball of targetBallTypes) {
     const src = `BALL_TYPES[${ball.name || "unknown"}]`;
-    validateStringField(ball.name, "name", src);
+    if (validateStringField(ball.name, "name", src)) {
+      checkItemSpriteExists(ball.name, src);
+    }
     if (
       typeof ball.multiplier !== "number" ||
       Number.isNaN(ball.multiplier) ||
@@ -429,6 +462,9 @@ export function validateGameDataRecords(
     for (const team of eliteFourTeams) {
       const teamSrc = `public/data/eliteFourTeams.json[${team.name}]`;
       for (const member of team.members) {
+        if (member?.item?.trim()) {
+          checkItemSpriteExists(member.item, teamSrc);
+        }
         if (!member?.name.trim()) continue;
         if (!isValidPokemonName(member.name)) {
           addError(
@@ -505,7 +541,25 @@ export function validateGameDataRecords(
     }
   }
 
-  validateJsonWithSchema("src/data/pickup.json", z.array(PickupRegionSchema));
+  const pickupRegions = validateJsonWithSchema(
+    "src/data/pickup.json",
+    z.array(PickupRegionSchema)
+  );
+  if (pickupRegions) {
+    for (const region of pickupRegions) {
+      for (const location of region.locations) {
+        const locSrc = `src/data/pickup.json[${region.name} - ${location.name}]`;
+        for (const categoryItems of Object.values(location.items)) {
+          if (!Array.isArray(categoryItems)) continue;
+          for (const item of categoryItems) {
+            if (typeof item === "string" && item.trim()) {
+              checkItemSpriteExists(item, locSrc);
+            }
+          }
+        }
+      }
+    }
+  }
 
   const raids = validateJsonWithSchema(
     "src/data/raids.json",
@@ -513,11 +567,15 @@ export function validateGameDataRecords(
   );
   if (raids && pokedexSummary) {
     for (const raid of raids) {
+      const raidSrc = `src/data/raids.json[${raid.name}]`;
       if (!isValidPokemonName(raid.name)) {
         addError(
-          `src/data/raids.json[${raid.name}]`,
+          raidSrc,
           `Raid Pokemon '${raid.name}' is missing from pokedex-summary.json and pokemonImageHelper`
         );
+      }
+      if (raid.mechanics?.heldItem) {
+        checkItemSpriteExists(raid.mechanics.heldItem, raidSrc);
       }
     }
   }

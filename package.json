@@ -27,6 +27,7 @@
     "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run build && pnpm run check:bundle && pnpm run test:e2e:matrix",
     "build": "pnpm run type-check && vite build",
     "check:bundle": "tsx --tsconfig ./tsconfig.app.json scripts/checkBundleBudget.ts",
+    "sync:items": "tsx --tsconfig ./tsconfig.app.json scripts/syncItemSprites.ts",
     "sync:sprites": "tsx --tsconfig ./tsconfig.app.json scripts/syncPokemonSprites.ts",
     "validate:data": "tsx --tsconfig ./tsconfig.app.json scripts/validateGameData.ts"
   },

@@ -109,3 +109,17 @@ export const formatItemNameForUrl = (itemName: string): string => {
     .replaceAll(".", "")
     .replaceAll(/([a-z])([A-Z])/g, "$1_$2");
 };
+
+const getItemSpriteBaseUrl = (): string => {
+  const base = import.meta.env?.BASE_URL || "/";
+  return `${base.endsWith("/") ? base : `${base}/`}sprites/items`;
+};
+
+export const getItemSpriteUrl = (itemName: string): string | null => {
+  if (!itemName?.trim()) return null;
+  const formatted = formatItemNameForUrl(itemName);
+  if (!formatted || !/[a-zA-Z0-9]/.test(formatted)) {
+    return null;
+  }
+  return `${getItemSpriteBaseUrl()}/${formatted}.png`;
+};

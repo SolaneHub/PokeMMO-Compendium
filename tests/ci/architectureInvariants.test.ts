@@ -178,4 +178,17 @@ describe("Architectural Invariants", () => {
 
     expect(violations).toEqual([]);
   });
+
+  it("forbids archives.bulbagarden.net references in src/", () => {
+    const violations: string[] = [];
+
+    for (const file of collectSourceFiles(srcDir)) {
+      const content = fs.readFileSync(file, "utf8");
+      if (content.includes("archives.bulbagarden.net")) {
+        violations.push(path.relative(rootDir, file));
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
 });

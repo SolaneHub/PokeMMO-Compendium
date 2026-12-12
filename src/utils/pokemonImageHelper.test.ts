@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   formatItemNameForUrl,
+  getItemSpriteUrl,
   getSpriteUrlById,
   getSpriteUrlByName,
 } from "./pokemonImageHelper";
@@ -74,6 +75,40 @@ describe("pokemonImageHelper", () => {
 
     it("should return empty string for empty input", () => {
       expect(formatItemNameForUrl("")).toBe("");
+    });
+  });
+
+  describe("getItemSpriteUrl", () => {
+    it("should return local PNG path with default BASE_URL", () => {
+      expect(getItemSpriteUrl("Choice Specs")).toBe(
+        "/sprites/items/Choice_Specs.png"
+      );
+      expect(getItemSpriteUrl("Leftovers (5%)")).toBe(
+        "/sprites/items/Leftovers.png"
+      );
+      expect(getItemSpriteUrl("Poké Ball")).toBe(
+        "/sprites/items/Poké_Ball.png"
+      );
+    });
+
+    it("should respect custom import.meta.env.BASE_URL", () => {
+      vi.stubEnv("BASE_URL", "/PokeMMO-Compendium/");
+      expect(getItemSpriteUrl("Quick Claw")).toBe(
+        "/PokeMMO-Compendium/sprites/items/Quick_Claw.png"
+      );
+    });
+
+    it("should normalize BASE_URL without trailing slash", () => {
+      vi.stubEnv("BASE_URL", "/PokeMMO-Compendium");
+      expect(getItemSpriteUrl("Leftovers")).toBe(
+        "/PokeMMO-Compendium/sprites/items/Leftovers.png"
+      );
+    });
+
+    it("should return null for empty or placeholder item names", () => {
+      expect(getItemSpriteUrl("")).toBeNull();
+      expect(getItemSpriteUrl("   ")).toBeNull();
+      expect(getItemSpriteUrl("?")).toBeNull();
     });
   });
 });
