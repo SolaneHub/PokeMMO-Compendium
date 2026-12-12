@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-12
+
+### Added
+
+- Self-hosted Pokémon SVG sprites under `public/sprites/pokemon/` synced via `scripts/syncPokemonSprites.ts` (`pnpm sync:sprites`), with sprite existence and positional parity checks in `scripts/validateGameData.ts` and a CI invariant forbidding `raw.githubusercontent.com/PokeAPI` URLs in `src/`.
+- Full 3-engine Playwright E2E matrix (`pnpm test:e2e:matrix` with `E2E_FULL_MATRIX=true` for Chromium, Firefox, and WebKit) in `playwright.config.ts` and `pre-release`.
+
+### Changed
+
+- Removed runtime Zod parsing from `pokedexService`, `movesService`, and `teamsService` reads (retaining DEV-only dynamic `TeamSchema` validation on writes), tightened the JS bundle budget to 1100 KB, and blocked Zod runtime artifacts in `scripts/checkBundleBudget.ts`.
+- Replaced the dynamic regex in `src/utils/pokemonMoveColors.tsx` with a case-insensitive Trie lookup and expanded unit test coverage.
+- Simplified `useDataQuery` cache management, unified `SortableStepItem` with improved accessibility in `my-teams` editor components, reused the `dist-e2e` build artifact in `.github/workflows/deploy.yml`, enabled CI on doc changes, and updated project documentation (`AGENTS.md`, `ARCHITECTURE.md`, `README.md`, `docs/COMMANDS.md`, `docs/WORKFLOW.md`).
+
+### Removed
+
+- Unused `my-teams` editor components (`EnemyPool.tsx`, `MyRoster.tsx`, `SortableNestedStepItem.tsx`) and obsolete `src/hooks/usePokemonUI.test.ts`.
+
 ## [0.3.2] - 2026-12-12
 
 ### Added
