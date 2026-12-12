@@ -1,17 +1,19 @@
-import { getTrainerRerun } from "@/firebase/services/trainerRerunService";
-import { useDataQuery } from "@/hooks/useDataQuery";
-import type { TrainerRerunData } from "@/types/trainerRerun";
+import rawTrainerRerun from "@/data/trainerRerun.json";
+import {
+  type TrainerRerunData,
+  TrainerRerunDataSchema,
+} from "@/types/trainerRerun";
+
+const parsedTrainerRerun = TrainerRerunDataSchema.safeParse(rawTrainerRerun);
+const trainerRerunData: TrainerRerunData | null = parsedTrainerRerun.success
+  ? parsedTrainerRerun.data
+  : null;
 
 export const useTrainerRerunData = () => {
-  const { data, isLoading, error } = useDataQuery<TrainerRerunData | null>(
-    "trainer_rerun",
-    getTrainerRerun
-  );
-
   return {
-    trainerRerunData: data || null,
-    isLoading,
-    error,
+    trainerRerunData,
+    isLoading: false,
+    error: parsedTrainerRerun.success ? null : parsedTrainerRerun.error,
   };
 };
 

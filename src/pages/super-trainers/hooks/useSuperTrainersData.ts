@@ -1,20 +1,17 @@
-import { SUPER_TRAINERS_COLLECTION } from "@/firebase/services/common";
-import { useCollectionData } from "@/hooks/useCollectionData";
-import { SuperTrainerSchema } from "@/types/superTrainers";
+import rawSuperTrainers from "@/data/superTrainers.json";
+import { type SuperTrainer, SuperTrainerSchema } from "@/types/superTrainers";
+
+const superTrainersData: SuperTrainer[] = (rawSuperTrainers as unknown[])
+  .map((item) => SuperTrainerSchema.safeParse(item))
+  .filter((r) => r.success)
+  .map((r) => r.data)
+  .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
 export const useSuperTrainersData = () => {
-  const { data, isLoading, error } = useCollectionData(
-    SUPER_TRAINERS_COLLECTION,
-    SuperTrainerSchema,
-    {
-      sortFn: (a, b) => (a.name || "").localeCompare(b.name || ""),
-    }
-  );
-
   return {
-    superTrainersData: data || [],
-    isLoading,
-    error,
+    superTrainersData,
+    isLoading: false,
+    error: null as Error | null,
   };
 };
 

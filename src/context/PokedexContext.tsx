@@ -7,10 +7,9 @@ import {
   useMemo,
   useState,
 } from "react";
-
-import { getPokemonById } from "@/firebase/services/pokedexService";
 import { fetchDataQuery } from "@/hooks/useDataQuery";
 import { usePokedexSummaryQuery } from "@/hooks/usePokedexData";
+import { getPokemonById } from "@/services/pokedexService";
 import type { Pokemon } from "@/types/pokemon";
 
 export interface PokedexContextType {

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { AuthProvider } from "@/context/AuthContext";
 import { ConfirmationProvider } from "@/context/ConfirmationContext";
 import { MovesProvider } from "@/context/MovesContext";
 import { PokedexProvider } from "@/context/PokedexContext";
@@ -15,9 +14,7 @@ export const AppProviders = ({ children }: AppProvidersProps) => {
     <PokedexProvider>
       <MovesProvider>
         <ConfirmationProvider>
-          <AuthProvider>
-            <ToastProvider>{children}</ToastProvider>
-          </AuthProvider>
+          <ToastProvider>{children}</ToastProvider>
         </ConfirmationProvider>
       </MovesProvider>
     </PokedexProvider>

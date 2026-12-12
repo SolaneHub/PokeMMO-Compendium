@@ -7,20 +7,9 @@ import {
 } from "react-router-dom";
 
 import App from "@/app/App";
-import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Shell from "@/components/Shell";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 
-const AdminDashboardPage = lazy(
-  () => import("@/pages/admin/dashboard/AdminDashboardPage")
-);
-const MoveEditorPage = lazy(
-  () => import("@/pages/admin/move-editor/MoveEditorPage")
-);
-const PokedexEditorPage = lazy(
-  () => import("@/pages/admin/pokedex-editor/PokedexEditorPage")
-);
-const AuthPage = lazy(() => import("@/pages/auth/AuthPage"));
 const BossFightsPage = lazy(() => import("@/pages/boss-fights/BossFightsPage"));
 const BreedingPage = lazy(() => import("@/pages/breeding/BreedingPage"));
 const CatchCalculatorPage = lazy(
@@ -127,59 +116,12 @@ export const routes: RouteObject[] = [
                 element: <BreedingPage />,
               },
               {
-                path: "/login",
-                element: <AuthPage />,
-              },
-              {
-                path: "/signup",
-                element: <AuthPage isSignup />,
-              },
-              {
                 path: "/my-teams",
-                element: (
-                  <ProtectedRoute>
-                    <MyTeamsPage />
-                  </ProtectedRoute>
-                ),
+                element: <MyTeamsPage />,
               },
               {
                 path: "/my-teams/:id",
-                element: (
-                  <ProtectedRoute>
-                    <Outlet />
-                  </ProtectedRoute>
-                ),
-                children: [
-                  {
-                    index: true,
-                    element: <UserTeamEditorPage />,
-                  },
-                ],
-              },
-              {
-                element: (
-                  <ProtectedRoute adminOnly={true}>
-                    <Outlet />
-                  </ProtectedRoute>
-                ),
-                children: [
-                  {
-                    path: "/admin/dashboard",
-                    element: <AdminDashboardPage />,
-                  },
-                  {
-                    path: "/admin/pokedex-editor",
-                    element: <PokedexEditorPage />,
-                  },
-                  {
-                    path: "/admin/move-editor",
-                    element: <MoveEditorPage />,
-                  },
-                  {
-                    path: "/admin/edit-team/:userId/:id",
-                    element: <UserTeamEditorPage />,
-                  },
-                ],
+                element: <UserTeamEditorPage />,
               },
               {
                 path: "*",

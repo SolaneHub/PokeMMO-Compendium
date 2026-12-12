@@ -1,21 +1,17 @@
-import { PICKUP_COLLECTION } from "@/firebase/services/common";
-import { useCollectionData } from "@/hooks/useCollectionData";
-import { PickupRegionSchema } from "@/types/pickup";
+import rawPickup from "@/data/pickup.json";
+import { type PickupRegion, PickupRegionSchema } from "@/types/pickup";
+
+const regions: PickupRegion[] = (rawPickup as unknown[])
+  .map((item) => PickupRegionSchema.safeParse(item))
+  .filter((r) => r.success)
+  .map((r) => r.data)
+  .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
 export const usePickupData = () => {
-  const { data, isLoading, error } = useCollectionData(
-    PICKUP_COLLECTION,
-    PickupRegionSchema,
-    {
-      includeId: true,
-      sortFn: (a, b) => (a.name || "").localeCompare(b.name || ""),
-    }
-  );
-
   return {
-    regions: data || [],
-    isLoading,
-    error,
+    regions,
+    isLoading: false,
+    error: null as Error | null,
   };
 };
 

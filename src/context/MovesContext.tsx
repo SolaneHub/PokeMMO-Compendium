@@ -7,9 +7,8 @@ import {
   useMemo,
   useState,
 } from "react";
-
-import { getMoves } from "@/firebase/services/movesService";
 import { useDataQuery } from "@/hooks/useDataQuery";
+import { getMoves } from "@/services/movesService";
 import type { Move } from "@/types/pokemon";
 
 export interface MovesContextType {

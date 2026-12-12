@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { getUserTeam, updateUserTeam } from "@/firebase/services/teamsService";
+import { clearQueryCache } from "@/hooks/useDataQuery";
+import { getUserTeam, updateUserTeam } from "@/services/teamsService";
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 import type { Team } from "@/types/teams";
 
@@ -61,30 +61,26 @@ const sanitizeTeam = (teamData: Team | null): Team | null => {
 };
 
 export function useTeamEditor() {
-  const { id: teamId, userId: paramUserId } = useParams<{
+  const { id: teamId } = useParams<{
     id: string;
-    userId?: string;
   }>();
-  const { currentUser } = useAuth();
   const navigate = useNavigate();
   const showToast = useToast();
   const [team, setTeam] = useState<Team | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const targetUserId = paramUserId || currentUser?.uid;
-
   useEffect(() => {
     async function load() {
-      if (!targetUserId || !teamId) return;
+      if (!teamId) return;
       try {
-        const found = await getUserTeam(targetUserId, teamId);
+        const found = await getUserTeam(teamId);
         if (found) {
           const sanitized = sanitizeTeam(found);
           setTeam(sanitized);
         } else {
           showToast("Team not found", "error");
-          navigate(paramUserId ? "/admin/dashboard" : "/my-teams");
+          navigate("/my-teams");
         }
       } catch {
         // Error is handled by showing a toast notification to the user
@@ -94,23 +90,25 @@ export function useTeamEditor() {
       }
     }
     load();
-  }, [targetUserId, teamId, navigate, showToast, paramUserId]);
+  }, [teamId, navigate, showToast]);
 
   const saveTeam = async (updatedTeam?: Team) => {
     const teamToSave = updatedTeam || team;
-    if (!teamToSave || !targetUserId || !teamId) return;
+    if (!teamToSave || !teamId) return;
     setSaving(true);
     const sanitizedToSave = sanitizeTeam(teamToSave);
     if (!sanitizedToSave) return;
 
     try {
-      await updateUserTeam(targetUserId, teamId, {
+      await updateUserTeam(teamId, {
         name: sanitizedToSave.name,
         region: sanitizedToSave.region,
         members: sanitizedToSave.members,
         strategies: sanitizedToSave.strategies,
         enemyPools: sanitizedToSave.enemyPools,
       });
+      clearQueryCache("user-teams:local");
+      clearQueryCache("teams:approved");
       showToast("Team saved successfully!", "success");
       setTeam(sanitizedToSave);
     } catch {

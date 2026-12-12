@@ -1,5 +1,5 @@
-import { getPokedexSummary } from "@/firebase/services/pokedexService";
 import { useDataQuery } from "@/hooks/useDataQuery";
+import { getPokedexSummary } from "@/services/pokedexService";
 import type { Pokemon } from "@/types/pokemon";
 import { extractPokedexData } from "@/utils/pokedexDataExtraction";
 import { initializePokemonColorMap } from "@/utils/pokemonMoveColors";

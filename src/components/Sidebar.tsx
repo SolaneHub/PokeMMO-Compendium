@@ -1,13 +1,10 @@
 import {
   BookOpen,
   Calculator,
-  CheckCircle,
   ChevronLeft,
   ChevronRight,
   Crown,
   Home,
-  LogIn,
-  LogOut,
   type LucideIcon,
   Package,
   RefreshCw,
@@ -18,10 +15,9 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 import Button from "@/components/ui/Button";
-import { useAuth } from "@/context/AuthContext";
 
 interface SidebarProps {
   readonly isOpen: boolean;
@@ -36,11 +32,9 @@ interface NavItem {
 
 function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
   const location = useLocation();
-  const navigate = useNavigate();
-  const { currentUser, logout, isAdmin: isUserAdmin } = useAuth();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  const baseNavigation: NavItem[] = [
+  const navigation: NavItem[] = [
     { name: "Home", path: "/", icon: Home },
     { name: "Pokédex", path: "/pokedex", icon: BookOpen },
     { name: "Breeding", path: "/breeding", icon: Calculator },
@@ -51,26 +45,8 @@ function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     { name: "Raids", path: "/raids", icon: Users },
     { name: "Super Trainers", path: "/super-trainers", icon: Swords },
     { name: "Boss Fights", path: "/boss-fights", icon: Skull },
+    { name: "My Teams", path: "/my-teams", icon: User },
   ];
-
-  const navigation = [...baseNavigation];
-  if (currentUser) {
-    navigation.push({ name: "My Teams", path: "/my-teams", icon: User });
-    if (isUserAdmin) {
-      navigation.push({
-        name: "Admin Dashboard",
-        path: "/admin/dashboard",
-        icon: CheckCircle,
-      });
-    }
-  } else {
-    navigation.push({ name: "Login", path: "/login", icon: LogIn });
-  }
-
-  const handleLogout = async () => {
-    await logout();
-    navigate("/login");
-  };
 
   return (
     <>
@@ -169,48 +145,23 @@ function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
           })}
         </div>
 
-        {/* Footer / User / Status (Optional) */}
+        {/* Footer */}
         <div className="border-t border-white/5 p-4">
           <div
             className={`flex items-center gap-3 ${isCollapsed ? "justify-center" : ""}`}
           >
-            {currentUser ? (
-              <>
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-xs font-bold">
-                  {currentUser.email
-                    ? currentUser.email[0]?.toUpperCase()
-                    : "U"}
-                </div>
-                {!isCollapsed && (
-                  <div className="flex flex-1 flex-col overflow-hidden">
-                    <span className="truncate text-xs font-medium">
-                      {currentUser.email}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      onClick={handleLogout}
-                      className="h-auto w-fit p-0 text-red-400 hover:bg-transparent hover:text-red-300 hover:underline"
-                    >
-                      <LogOut size={10} /> Logout
-                    </Button>
-                  </div>
-                )}
-              </>
-            ) : (
-              <>
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-xs font-bold">
-                  ?
-                </div>
-                {!isCollapsed && (
-                  <div className="flex flex-col">
-                    <span className="text-xs font-medium"> Guest </span>
-                    <span className="text-[10px] text-slate-500">
-                      Log in to save teams
-                    </span>
-                  </div>
-                )}
-              </>
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600/20 text-xs font-bold text-blue-400">
+              PM
+            </div>
+            {!isCollapsed && (
+              <div className="flex flex-col">
+                <span className="text-xs font-medium text-slate-300">
+                  Local Mode
+                </span>
+                <span className="text-[10px] text-slate-500">
+                  {import.meta.env.DEV ? "Saves to disk" : "Static build"}
+                </span>
+              </div>
             )}
           </div>
         </div>

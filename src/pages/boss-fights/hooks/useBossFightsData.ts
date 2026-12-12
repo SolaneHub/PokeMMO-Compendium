@@ -1,20 +1,17 @@
-import { BOSS_FIGHTS_COLLECTION } from "@/firebase/services/common";
-import { useCollectionData } from "@/hooks/useCollectionData";
-import { BossFightSchema } from "@/types/bossFights";
+import rawBossFights from "@/data/bossFights.json";
+import { type BossFight, BossFightSchema } from "@/types/bossFights";
+
+const bossFightsData: BossFight[] = (rawBossFights as unknown[])
+  .map((item) => BossFightSchema.safeParse(item))
+  .filter((r) => r.success)
+  .map((r) => r.data)
+  .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
 export const useBossFightsData = () => {
-  const { data, isLoading, error } = useCollectionData(
-    BOSS_FIGHTS_COLLECTION,
-    BossFightSchema,
-    {
-      sortFn: (a, b) => (a.name || "").localeCompare(b.name || ""),
-    }
-  );
-
   return {
-    bossFightsData: data || [],
-    isLoading,
-    error,
+    bossFightsData,
+    isLoading: false,
+    error: null as Error | null,
   };
 };
 
