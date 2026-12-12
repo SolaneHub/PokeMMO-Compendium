@@ -3,12 +3,12 @@ import { expect, test } from "@playwright/test";
 import {
   assertNoHorizontalOverflow,
   assertNoRuntimeErrors,
-  setupNetworkStubs,
+  attachErrorListeners,
 } from "./fixtures/testHelpers";
 
 test.describe("Smoke Suite", () => {
-  test.beforeEach(async ({ page }) => {
-    await setupNetworkStubs(page);
+  test.beforeEach(({ page }) => {
+    attachErrorListeners(page);
   });
 
   test.afterEach(async ({ page }) => {
@@ -86,7 +86,7 @@ test.describe("Smoke Suite", () => {
     ).toBeVisible();
   });
 
-  test("/pokedex loads mocked _summary, filters by search, and opens summary modal", async ({
+  test("/pokedex loads real summary, filters by search, and opens summary modal", async ({
     page,
   }) => {
     await page.goto("/pokedex");

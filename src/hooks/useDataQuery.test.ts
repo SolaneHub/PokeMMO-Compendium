@@ -1,12 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  clearQueryCache,
-  clearQueryCacheByPrefix,
-  fetchDataQuery,
-  useDataQuery,
-} from "./useDataQuery";
+import { clearQueryCache, fetchDataQuery, useDataQuery } from "./useDataQuery";
 
 describe("useDataQuery", () => {
   beforeEach(() => {
@@ -476,31 +471,5 @@ describe("useDataQuery", () => {
     expect(result.current.data).toBe("data-pokemon-2");
     expect(result.current.isLoading).toBe(false);
     expect(result.current.error).toBeNull();
-  });
-
-  it("invalidates only matching keys on clearQueryCacheByPrefix()", async () => {
-    await fetchDataQuery("pokemon:1", async () => "bulbasaur");
-    await fetchDataQuery("pokemon:2", async () => "ivysaur");
-    await fetchDataQuery("moves:1", async () => "tackle");
-
-    clearQueryCacheByPrefix("pokemon:");
-
-    const refetchPokemon1 = vi.fn().mockResolvedValue("bulbasaur-fresh");
-    const refetchPokemon2 = vi.fn().mockResolvedValue("ivysaur-fresh");
-    const refetchMoves1 = vi.fn().mockResolvedValue("tackle-fresh");
-
-    await expect(fetchDataQuery("pokemon:1", refetchPokemon1)).resolves.toBe(
-      "bulbasaur-fresh"
-    );
-    await expect(fetchDataQuery("pokemon:2", refetchPokemon2)).resolves.toBe(
-      "ivysaur-fresh"
-    );
-    await expect(fetchDataQuery("moves:1", refetchMoves1)).resolves.toBe(
-      "tackle"
-    );
-
-    expect(refetchPokemon1).toHaveBeenCalledTimes(1);
-    expect(refetchPokemon2).toHaveBeenCalledTimes(1);
-    expect(refetchMoves1).not.toHaveBeenCalled();
   });
 });

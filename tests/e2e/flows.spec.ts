@@ -3,13 +3,14 @@ import { expect, test } from "@playwright/test";
 import {
   assertNoHorizontalOverflow,
   assertNoRuntimeErrors,
+  attachErrorListeners,
   getPageErrors,
-  setupNetworkStubs,
+  stubNetworkError,
 } from "./fixtures/testHelpers";
 
 test.describe("Core User Flows", () => {
-  test.beforeEach(async ({ page }) => {
-    await setupNetworkStubs(page);
+  test.beforeEach(({ page }) => {
+    attachErrorListeners(page);
   });
 
   test.afterEach(async ({ page }) => {
@@ -25,7 +26,7 @@ test.describe("Core User Flows", () => {
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    await page.getByRole("button", { name: "Kanto Budget Team" }).click();
+    await page.getByRole("button", { name: "Reckless" }).click();
     await expect(
       page.getByRole("button", { name: "Kanto", exact: true })
     ).toBeVisible();
@@ -34,22 +35,20 @@ test.describe("Core User Flows", () => {
     await expect(page.getByRole("button", { name: /Lorelei/i })).toBeVisible();
 
     await page.getByRole("button", { name: /Lorelei/i }).click();
-    await expect(page.getByRole("button", { name: /Pikachu/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Nidoking/i })).toBeVisible();
 
-    await page.getByRole("button", { name: /Pikachu/i }).click();
+    await page.getByRole("button", { name: /Nidoking/i }).click();
 
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();
     await expect(
-      dialog.getByRole("heading", { name: "Pikachu" })
+      dialog.getByRole("heading", { name: "Nidoking" })
     ).toBeVisible();
-    await expect(
-      dialog.getByText("Lead with Pikachu and use Thunderbolt.")
-    ).toBeVisible();
+    await expect(dialog.getByText(/switch to Blissey/i).first()).toBeVisible();
     await assertNoHorizontalOverflow(page);
   });
 
-  test("navigates and renders /boss-fights, /raids, /pickup, and /trainer-rerun", async ({
+  test("navigates and renders /boss-fights, /raids, /pickup, /trainer-rerun, and /super-trainers", async ({
     page,
   }) => {
     await page.goto("/boss-fights");
@@ -75,6 +74,21 @@ test.describe("Core User Flows", () => {
       page.getByRole("heading", { name: "Trainer Rerun Guide" })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
+
+    await page.goto("/super-trainers");
+    await expect(
+      page.getByRole("heading", { name: "Super Trainers Strategies" })
+    ).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+  });
+
+  test("redirects /my-teams to / in production build", async ({ page }) => {
+    await page.goto("/my-teams");
+    await expect(page).toHaveURL(/\/$/);
+    await expect(
+      page.getByRole("heading", { name: "Tools & Guides" })
+    ).toBeVisible();
+    await assertNoHorizontalOverflow(page);
   });
 });
 
@@ -82,7 +96,8 @@ test.describe("Network Error Resilience", () => {
   test("handles HTTP 500 on pokedex fetch without unhandled crash and keeps UI interactive", async ({
     page,
   }) => {
-    await setupNetworkStubs(page, { failPokedex: true });
+    attachErrorListeners(page);
+    await stubNetworkError(page, "**/data/pokedex-summary.json", 500);
 
     await page.goto("/pokedex");
     await expect(page.getByRole("heading", { name: "Pokédex" })).toBeVisible();

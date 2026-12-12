@@ -24,6 +24,6 @@ export default defineConfig({
       "tests/fuzz/**/*.test.ts",
       "tests/ci/**/*.test.ts",
     ],
-    exclude: [...configDefaults.exclude, "tests/emulator/**", "tests/e2e/**"],
+    exclude: [...configDefaults.exclude, "tests/e2e/**"],
   },
 });

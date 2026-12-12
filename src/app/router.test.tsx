@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -66,5 +66,23 @@ describe("Router Integration Smoke Test", () => {
     await waitFor(() => {
       expect(screen.getAllByText(/Sign In|Welcome/i)[0]).toBeInTheDocument();
     });
+  });
+
+  it("navigates to BASE_URL when clicking errorElement recovery button", () => {
+    vi.stubEnv("BASE_URL", "/PokeMMO-Compendium/");
+    const assignMock = vi.fn();
+    vi.stubGlobal("location", {
+      ...window.location,
+      assign: assignMock,
+    });
+
+    try {
+      render(routes[0]?.errorElement);
+      fireEvent.click(screen.getByRole("button", { name: "Torna alla Home" }));
+      expect(assignMock).toHaveBeenCalledWith("/PokeMMO-Compendium/");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
   });
 });

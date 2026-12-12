@@ -31,8 +31,6 @@ const mockTeam: Team = {
   ],
   strategies: {},
   enemyPools: {},
-  status: "approved",
-  isPublic: true,
 };
 
 const renderTeamEditorFlow = (teamId: string) => {

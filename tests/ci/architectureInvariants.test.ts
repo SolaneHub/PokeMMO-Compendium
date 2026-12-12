@@ -142,4 +142,27 @@ describe("Architectural Invariants", () => {
 
     expect(violations).toEqual([]);
   });
+
+  it("forbids obsolete Firebase/Firestore/Emulator references in documentation", () => {
+    const docFiles = [
+      "AGENTS.md",
+      "ARCHITECTURE.md",
+      "README.md",
+      "docs/COMMANDS.md",
+      "docs/WORKFLOW.md",
+    ];
+    const forbiddenPattern =
+      /\b(firebase|firestore|test:emulator|validate:rules)\b/i;
+    const violations: string[] = [];
+
+    for (const relPath of docFiles) {
+      const content = fs.readFileSync(path.join(rootDir, relPath), "utf8");
+      const match = content.match(forbiddenPattern);
+      if (match) {
+        violations.push(`${relPath}: ${match[0]}`);
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
 });

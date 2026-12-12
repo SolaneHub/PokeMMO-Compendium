@@ -81,8 +81,6 @@ export const mockTeamsList: Team[] = [
     id: "team-kanto-elite4-lorelei",
     name: "Kanto E4 Speed Clear (Lorelei Counter)",
     region: "Kanto",
-    status: "approved",
-    isPublic: true,
     members: [
       {
         name: "Charizard",
