@@ -165,4 +165,17 @@ describe("Architectural Invariants", () => {
 
     expect(violations).toEqual([]);
   });
+
+  it("forbids raw.githubusercontent.com/PokeAPI references in src/", () => {
+    const violations: string[] = [];
+
+    for (const file of collectSourceFiles(srcDir)) {
+      const content = fs.readFileSync(file, "utf8");
+      if (content.includes("raw.githubusercontent.com/PokeAPI")) {
+        violations.push(path.relative(rootDir, file));
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
 });

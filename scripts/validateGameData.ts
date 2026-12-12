@@ -19,7 +19,10 @@ import { TeamSchema } from "../src/types/teams";
 import { TrainerRerunDataSchema } from "../src/types/trainerRerun";
 import { eliteFourMembers } from "../src/utils/eliteFourMembers";
 import { FEATURE_CONFIG, type Feature } from "../src/utils/featureConfig";
-import { getSpriteUrlByName } from "../src/utils/pokemonImageHelper";
+import {
+  getSpriteUrlByName,
+  variantIds,
+} from "../src/utils/pokemonImageHelper";
 import { pokemonRegions } from "../src/utils/regionData";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -34,6 +37,7 @@ export interface ValidationError {
 export interface ValidateGameDataOptions {
   checkFileExists?: (relPath: string) => boolean;
   checkPokemonFileExists?: (id: number) => boolean;
+  checkSpriteFileExists?: (relPath: string) => boolean;
   readJsonFile?: (relPath: string) => unknown;
   listPokemonFiles?: () => string[];
   featureConfig?: Record<string, Feature>;
@@ -62,6 +66,25 @@ export function validateGameDataRecords(
   function addError(source: string, message: string) {
     errors.push({ source, message });
   }
+
+  const checkSpriteExists = (
+    spriteUrl: string,
+    source: string,
+    label: string
+  ) => {
+    const fileName = spriteUrl.split("/").pop();
+    if (!fileName) {
+      addError(source, `Invalid sprite URL '${spriteUrl}' for ${label}`);
+      return;
+    }
+    const spriteRelPath = `public/sprites/pokemon/${fileName}`;
+    const exists = options?.checkSpriteFileExists
+      ? options.checkSpriteFileExists(spriteRelPath)
+      : fs.existsSync(path.join(rootDir, spriteRelPath));
+    if (!exists) {
+      addError(source, `Missing sprite file '${spriteRelPath}' for ${label}`);
+    }
+  };
 
   function validateStringField(
     val: unknown,
@@ -136,6 +159,8 @@ export function validateGameDataRecords(
           src,
           `Pokemon name '${build.name}' does not map to a valid sprite URL in pokemonImageHelper.`
         );
+      } else {
+        checkSpriteExists(sprite, src, `'${build.name}'`);
       }
     }
 
@@ -290,9 +315,11 @@ export function validateGameDataRecords(
   );
 
   const summaryNames = new Set<string>();
+  const summaryIdByName = new Map<string, number>();
   if (pokedexSummary) {
     for (const pokemon of pokedexSummary) {
       summaryNames.add(pokemon.name);
+      summaryIdByName.set(pokemon.name, pokemon.id);
       const pokemonRelPath = `public/data/pokemon/${pokemon.id}.json`;
       const pokemonFileExists = options?.checkPokemonFileExists
         ? options.checkPokemonFileExists(pokemon.id)
@@ -303,14 +330,36 @@ export function validateGameDataRecords(
           `Missing Pokemon detail file: ${pokemonRelPath}`
         );
       }
+
+      const sprite = getSpriteUrlByName(pokemon.name);
+      if (!sprite) {
+        addError(
+          "public/data/pokedex-summary.json",
+          `Pokemon '${pokemon.name}' does not map to a valid sprite URL in pokemonImageHelper.`
+        );
+      } else {
+        checkSpriteExists(
+          sprite,
+          "public/data/pokedex-summary.json",
+          `'${pokemon.name}'`
+        );
+      }
     }
 
     if (Array.isArray(targetPokemonList)) {
-      for (const name of targetPokemonList) {
-        if (!summaryNames.has(name)) {
+      for (let i = 0; i < targetPokemonList.length; i++) {
+        const name = targetPokemonList[i];
+        if (typeof name !== "string") continue;
+        const foundId = summaryIdByName.get(name);
+        if (foundId === undefined) {
           addError(
             listSrc,
             `Pokemon '${name}' in standardPokemonList is missing from public/data/pokedex-summary.json`
+          );
+        } else if (foundId !== i + 1) {
+          addError(
+            listSrc,
+            `Positional parity mismatch at index ${i} ('${name}'): expected id ${i + 1}, found ${foundId}`
           );
         }
       }
@@ -502,6 +551,20 @@ export function validateGameDataRecords(
   }
 
   validateJsonWithSchema("src/data/trainerRerun.json", TrainerRerunDataSchema);
+
+  // 9. Validazione sprite per tutte le varianti in variantIds
+  for (const [variantName, variantId] of Object.entries(variantIds)) {
+    const spriteRelPath = `public/sprites/pokemon/${variantId}.svg`;
+    const exists = options?.checkSpriteFileExists
+      ? options.checkSpriteFileExists(spriteRelPath)
+      : fs.existsSync(path.join(rootDir, spriteRelPath));
+    if (!exists) {
+      addError(
+        `variantIds[${variantName}]`,
+        `Missing sprite file '${spriteRelPath}' for variant '${variantName}'`
+      );
+    }
+  }
 
   return errors;
 }

@@ -2,7 +2,10 @@ import { Edit, Map as MapIcon, Trash2 } from "lucide-react";
 
 import Button from "@/components/ui/Button";
 import type { Team } from "@/types/teams";
-import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
+import {
+  getSpriteUrlById,
+  getSpriteUrlByName,
+} from "@/utils/pokemonImageHelper";
 
 interface TeamCardProps {
   team: Team;
@@ -67,22 +70,24 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
               {member?.name ? (
                 <img
                   src={
-                    getSpriteUrlByName(member.name) ||
-                    (member.dexId
-                      ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${member.dexId}.png`
-                      : "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png")
+                    getSpriteUrlByName(member.name) ??
+                    (member.dexId && Number(member.dexId) > 0
+                      ? getSpriteUrlById(Number(member.dexId))
+                      : undefined)
                   }
                   alt={member.name}
                   className="h-full w-full object-contain p-0.5"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    if (
-                      member.dexId &&
-                      !target.src.includes(`/pokemon/${member.dexId}.png`)
-                    ) {
-                      target.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${member.dexId}.png`;
-                    } else if (!target.src.includes("/pokemon/0.png")) {
-                      target.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png`;
+                    const numericDexId = member.dexId
+                      ? Number(member.dexId)
+                      : 0;
+                    const fallbackUrl =
+                      numericDexId > 0 ? getSpriteUrlById(numericDexId) : null;
+                    if (fallbackUrl && !target.src.endsWith(fallbackUrl)) {
+                      target.src = fallbackUrl;
+                    } else {
+                      target.style.display = "none";
                     }
                   }}
                 />

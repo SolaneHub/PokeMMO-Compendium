@@ -1,27 +1,56 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { formatItemNameForUrl, getSpriteUrlByName } from "./pokemonImageHelper";
+import {
+  formatItemNameForUrl,
+  getSpriteUrlById,
+  getSpriteUrlByName,
+} from "./pokemonImageHelper";
 
 describe("pokemonImageHelper", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   describe("getSpriteUrlByName", () => {
-    it("should return correct URL for standard pokemon", () => {
+    it("should return local SVG path for standard pokemon with default BASE_URL", () => {
       const url = getSpriteUrlByName("Bulbasaur");
-      expect(url).toContain("1.svg");
+      expect(url).toBe("/sprites/pokemon/1.svg");
+    });
+
+    it("should respect custom import.meta.env.BASE_URL (e.g. GitHub Pages subpath)", () => {
+      vi.stubEnv("BASE_URL", "/PokeMMO-Compendium/");
+      expect(getSpriteUrlByName("Bulbasaur")).toBe(
+        "/PokeMMO-Compendium/sprites/pokemon/1.svg"
+      );
+      expect(getSpriteUrlByName("Deoxys (Attack)")).toBe(
+        "/PokeMMO-Compendium/sprites/pokemon/10001.svg"
+      );
+      expect(getSpriteUrlById(25)).toBe(
+        "/PokeMMO-Compendium/sprites/pokemon/25.svg"
+      );
+    });
+
+    it("should normalize BASE_URL without trailing slash", () => {
+      vi.stubEnv("BASE_URL", "/PokeMMO-Compendium");
+      expect(getSpriteUrlByName("Pikachu")).toBe(
+        "/PokeMMO-Compendium/sprites/pokemon/25.svg"
+      );
     });
 
     it("should handle variants with IDs", () => {
-      // Assuming Deoxys-Attack is a variant in variantIds
       const url = getSpriteUrlByName("Deoxys (Attack)");
-      expect(url).not.toBeNull();
+      expect(url).toBe("/sprites/pokemon/10001.svg");
     });
 
     it("should handle Nidoran special cases", () => {
-      expect(getSpriteUrlByName("Nidoran♀")).toContain("29.svg");
-      expect(getSpriteUrlByName("Nidoran♂")).toContain("32.svg");
+      expect(getSpriteUrlByName("Nidoran♀")).toBe("/sprites/pokemon/29.svg");
+      expect(getSpriteUrlByName("Nidoran♂")).toBe("/sprites/pokemon/32.svg");
     });
 
     it("should handle Basculin (Red-Striped)", () => {
-      expect(getSpriteUrlByName("Basculin (Red-Striped)")).toContain("550.svg");
+      expect(getSpriteUrlByName("Basculin (Red-Striped)")).toBe(
+        "/sprites/pokemon/550.svg"
+      );
     });
 
     it("should return null for unknown pokemon", () => {

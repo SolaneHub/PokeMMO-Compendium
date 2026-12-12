@@ -155,6 +155,28 @@ describe("validateGameDataRecords", () => {
     ).toBe(true);
   });
 
+  it("rileva errore di parità posizionale se standardPokemonList[i] non corrisponde a id === i + 1 in pokedex-summary.json", () => {
+    const swappedList: string[] = [...standardPokemonList];
+    const first = swappedList[0] ?? "";
+    const second = swappedList[1] ?? "";
+    swappedList[0] = second;
+    swappedList[1] = first;
+
+    const errors = validateGameDataRecords({
+      pokemonList: swappedList,
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "standardPokemonList" &&
+          err.message.includes(
+            `Positional parity mismatch at index 0 ('${second}'): expected id 1, found 2`
+          )
+      )
+    ).toBe(true);
+  });
+
   it("rileva errore se eliteFourTeams.json contiene un Pokémon inesistente", () => {
     const errors = validateGameDataRecords({
       readJsonFile: (relPath) => {
@@ -263,6 +285,34 @@ describe("validateGameDataRecords", () => {
           err.source === "src/data/raids.json[FakeRaidMonXYZ]" &&
           err.message.includes(
             "Raid Pokemon 'FakeRaidMonXYZ' is missing from pokedex-summary.json and pokemonImageHelper"
+          )
+      )
+    ).toBe(true);
+  });
+
+  it("rileva errore se manca il file sprite locale per pokedex-summary.json, pickupPokemonBuilds o variantIds", () => {
+    const errors = validateGameDataRecords({
+      checkSpriteFileExists: (relPath) =>
+        relPath !== "public/sprites/pokemon/1.svg" &&
+        relPath !== "public/sprites/pokemon/10001.svg",
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "public/data/pokedex-summary.json" &&
+          err.message.includes(
+            "Missing sprite file 'public/sprites/pokemon/1.svg' for 'Bulbasaur'"
+          )
+      )
+    ).toBe(true);
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "variantIds[Deoxys (Attack)]" &&
+          err.message.includes(
+            "Missing sprite file 'public/sprites/pokemon/10001.svg' for variant 'Deoxys (Attack)'"
           )
       )
     ).toBe(true);

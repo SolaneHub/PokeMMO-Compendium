@@ -2,6 +2,10 @@ import { Plus, Search, X } from "lucide-react";
 import { useEffect, useRef, useState, useTransition } from "react";
 
 import { usePokedexContext } from "@/context/PokedexContext";
+import {
+  getSpriteUrlById,
+  getSpriteUrlByName,
+} from "@/utils/pokemonImageHelper";
 
 interface AddEnemyPokemonModalProps {
   isOpen: boolean;
@@ -63,7 +67,10 @@ const AddEnemyPokemonModal = ({
             >
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/5 p-1 transition-transform group-hover:scale-110">
                 <img
-                  src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.dexId}.png`}
+                  src={
+                    getSpriteUrlByName(pokemon.name) ??
+                    getSpriteUrlById(pokemon.dexId)
+                  }
                   alt={pokemon.name}
                   className="h-full w-full object-contain"
                 />

@@ -1,6 +1,6 @@
 import { standardPokemonList } from "@/constants/standardPokemonList";
 
-const variantIds: Record<string, number> = {
+export const variantIds: Record<string, number> = {
   "Castform (Sunny)": 10013,
   "Castform (Rainy)": 10014,
   "Castform (Snowy)": 10015,
@@ -18,7 +18,7 @@ const variantIds: Record<string, number> = {
   "Giratina (Origin)": 10007,
   "Shaymin (Sky)": 10006,
   "Basculin (Blue-Striped)": 10016,
-  "Darmanitan (Zen)": 10017,
+  "Darmanitan (Zen)": 555,
   "Tornadus (Therian)": 10019,
   "Thundurus (Therian)": 10020,
   "Landorus (Therian)": 10021,
@@ -32,11 +32,18 @@ const STANDARD_POKEMON_MAP = new Map<string, number>(
   standardPokemonList.map((name, index) => [name, index + 1])
 );
 
+const getSpriteBaseUrl = (): string => {
+  const base = import.meta.env?.BASE_URL || "/";
+  return `${base.endsWith("/") ? base : `${base}/`}sprites/pokemon`;
+};
+
+export const getSpriteUrlById = (id: number): string => {
+  return `${getSpriteBaseUrl()}/${id}.svg`;
+};
+
 export const getSpriteUrlByName = (name: string): string | null => {
-  const baseUrl =
-    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world";
   if (variantIds[name]) {
-    return `${baseUrl}/${variantIds[name]}.svg`;
+    return getSpriteUrlById(variantIds[name]);
   }
   let cleanName = name.split(" (")[0] || "";
   if (name === "Nidoran♀") cleanName = "Nidoran♀";
@@ -46,7 +53,7 @@ export const getSpriteUrlByName = (name: string): string | null => {
   if (cleanName) {
     const dexNum = STANDARD_POKEMON_MAP.get(cleanName);
     if (dexNum !== undefined) {
-      return `${baseUrl}/${dexNum}.svg`;
+      return getSpriteUrlById(dexNum);
     }
   }
   return null;
