@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-12
+
+### Added
+
+- Zod schema validation for static JSON datasets and Pokédex detail file parity in `scripts/validateGameData.ts` (with unit tests in `scripts/validateGameData.test.ts`).
+- Integration test suite for `pokedexService`, `movesService`, and `teamsService` in `tests/integration/services.test.ts`.
+- Architecture invariant check forbidding obsolete Firebase/Firestore/Emulator references in documentation (`tests/ci/architectureInvariants.test.ts`).
+- End-to-End test gate (`e2e` job) before GitHub Pages deployment in `.github/workflows/deploy.yml`.
+
+### Changed
+
+- Gated `/my-teams` routes, sidebar link, and feature card behind `import.meta.env.DEV`, and validated `/__local-api/teams` payloads with `TeamSchema` in `vite.config.ts`.
+- Simplified static guide data hooks (`useBossFightsData`, `usePickupData`, `useRaidsData`, `useSuperTrainersData`, `useTrainerRerunData`) and `TeamSchema` by removing obsolete async/Firestore fields.
+- Updated Playwright E2E suites (`smoke.spec.ts`, `flows.spec.ts`) to run against real static datasets instead of network stubs, and aligned `AGENTS.md`, `ARCHITECTURE.md`, `README.md`, `docs/COMMANDS.md`, and `docs/WORKFLOW.md`.
+
+### Fixed
+
+- Fixed router `errorElement` recovery button to navigate to `import.meta.env.BASE_URL` instead of hardcoded `/`.
+
+### Removed
+
+- Legacy `.env.example`, dead `src/types/auth.ts`, unused `clearQueryCacheByPrefix` in `useDataQuery`, and obsolete `dumpTransformer` utility and tests.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
