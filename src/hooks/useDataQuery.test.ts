@@ -1,7 +1,12 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { clearQueryCache, fetchDataQuery, useDataQuery } from "./useDataQuery";
+import {
+  clearQueryCache,
+  fetchDataQuery,
+  MAX_CACHE_ENTRIES,
+  useDataQuery,
+} from "./useDataQuery";
 
 describe("useDataQuery", () => {
   beforeEach(() => {
@@ -114,5 +119,60 @@ describe("useDataQuery", () => {
     });
     expect(result.current.data).toBe("data-k2");
     expect(result.current.isLoading).toBe(false);
+  });
+
+  it("evicts the least recently used entry when exceeding MAX_CACHE_ENTRIES", async () => {
+    const queryFn = vi.fn((key: string) => Promise.resolve(`value:${key}`));
+
+    for (let i = 0; i < MAX_CACHE_ENTRIES; i++) {
+      await fetchDataQuery(`key:${i}`, () => queryFn(`key:${i}`));
+    }
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES);
+
+    // Inserting one more entry should evict key:0 (oldest)
+    await fetchDataQuery("key:overflow", () => queryFn("key:overflow"));
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES + 1);
+
+    // key:1 should still be cached
+    expect(await fetchDataQuery("key:1", () => queryFn("key:1"))).toBe(
+      "value:key:1"
+    );
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES + 1);
+
+    // key:0 was evicted and must be fetched again
+    expect(await fetchDataQuery("key:0", () => queryFn("key:0"))).toBe(
+      "value:key:0"
+    );
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES + 2);
+  });
+
+  it("refreshes LRU order on valid cache hit", async () => {
+    const queryFn = vi.fn((key: string) => Promise.resolve(`value:${key}`));
+
+    for (let i = 0; i < MAX_CACHE_ENTRIES; i++) {
+      await fetchDataQuery(`lru:${i}`, () => queryFn(`lru:${i}`));
+    }
+
+    // Touch lru:0 so it becomes the most recently used entry
+    expect(await fetchDataQuery("lru:0", () => queryFn("lru:0"))).toBe(
+      "value:lru:0"
+    );
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES);
+
+    // Overflowing should now evict lru:1 instead of lru:0
+    await fetchDataQuery("lru:overflow", () => queryFn("lru:overflow"));
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES + 1);
+
+    // lru:0 should still be a cache hit
+    expect(await fetchDataQuery("lru:0", () => queryFn("lru:0"))).toBe(
+      "value:lru:0"
+    );
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES + 1);
+
+    // lru:1 was evicted and must be refetched
+    expect(await fetchDataQuery("lru:1", () => queryFn("lru:1"))).toBe(
+      "value:lru:1"
+    );
+    expect(queryFn).toHaveBeenCalledTimes(MAX_CACHE_ENTRIES + 2);
   });
 });

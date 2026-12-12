@@ -25,8 +25,22 @@ interface QueryState<T> {
   error: Error | null;
 }
 
+export const MAX_CACHE_ENTRIES = 150;
+
 const cache = new Map<string, CacheEntry<unknown>>();
 const inflight = new Map<string, Promise<unknown>>();
+
+function setCached(queryKey: string, entry: CacheEntry<unknown>) {
+  if (cache.has(queryKey)) {
+    cache.delete(queryKey);
+  }
+  cache.set(queryKey, entry);
+  while (cache.size > MAX_CACHE_ENTRIES) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey === undefined) break;
+    cache.delete(oldestKey);
+  }
+}
 
 function getCached<T>(
   queryKey: string,
@@ -34,8 +48,12 @@ function getCached<T>(
 ): CacheEntry<T> | undefined {
   const entry = cache.get(queryKey) as CacheEntry<T> | undefined;
   if (!entry) return undefined;
-  if (ttl !== undefined && Date.now() - entry.timestamp >= ttl)
+  if (ttl !== undefined && Date.now() - entry.timestamp >= ttl) {
+    cache.delete(queryKey);
     return undefined;
+  }
+  cache.delete(queryKey);
+  cache.set(queryKey, entry);
   return entry;
 }
 
@@ -52,7 +70,7 @@ export async function fetchDataQuery<T>(
 
   const promise = queryFn()
     .then((result) => {
-      cache.set(queryKey, { data: result, timestamp: Date.now() });
+      setCached(queryKey, { data: result, timestamp: Date.now() });
       return result;
     })
     .finally(() => {
