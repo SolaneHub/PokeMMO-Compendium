@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import { render } from "@tests/harness/testUtils";
+import { renderWithAppProviders } from "@tests/harness/offlineMockHarness";
 import { beforeEach, describe, expect, it } from "vitest";
 import { clearQueryCache } from "@/hooks/useDataQuery";
 import BossFightsPage from "@/pages/boss-fights/BossFightsPage";
@@ -14,35 +14,35 @@ describe("Guides Integration Flows", () => {
   });
 
   it("renders BossFightsPage from static JSON", async () => {
-    render(<BossFightsPage />);
+    renderWithAppProviders(<BossFightsPage />);
     expect(
       await screen.findByRole("heading", { name: /boss fights strategies/i })
     ).toBeInTheDocument();
   });
 
   it("renders SuperTrainersPage from static JSON", async () => {
-    render(<SuperTrainersPage />);
+    renderWithAppProviders(<SuperTrainersPage />);
     expect(
       await screen.findByRole("heading", { name: /super trainers/i })
     ).toBeInTheDocument();
   });
 
   it("renders RaidsPage from static JSON", async () => {
-    render(<RaidsPage />);
+    renderWithAppProviders(<RaidsPage />);
     expect(
       await screen.findByRole("heading", { name: /raid strategies/i })
     ).toBeInTheDocument();
   });
 
   it("renders PickupPage from static JSON", async () => {
-    render(<PickupPage />);
+    renderWithAppProviders(<PickupPage />);
     expect(
       await screen.findByRole("heading", { name: /pickup/i })
     ).toBeInTheDocument();
   });
 
   it("renders TrainerRerunPage from static JSON", async () => {
-    render(<TrainerRerunPage />);
+    renderWithAppProviders(<TrainerRerunPage />);
     expect(
       await screen.findByRole("heading", { name: /trainer rerun/i })
     ).toBeInTheDocument();

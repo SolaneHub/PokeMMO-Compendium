@@ -218,4 +218,104 @@ describe("localTeamsMiddleware integration", () => {
     expect(response.body).toBe("");
     expect(fs.existsSync(targetPath)).toBe(false);
   });
+
+  it("persists a full round-trip payload with roster and nested strategies and passes z.array(TeamSchema)", async () => {
+    const initialTeams = [
+      {
+        id: "team-initial",
+        name: "Initial Team",
+        region: "Kanto",
+        members: [null, null, null, null, null, null],
+      },
+    ];
+    fs.writeFileSync(
+      targetPath,
+      `${JSON.stringify(initialTeams, null, 2)}\n`,
+      "utf8"
+    );
+
+    const modifiedTeams = [
+      {
+        id: "team-roundtrip",
+        name: "Kanto Full Strategy Clear",
+        region: "Kanto",
+        members: [
+          {
+            name: "Starmie",
+            item: "Life Orb",
+            ability: "Natural Cure",
+            nature: "Timid",
+            evs: "252 SpA / 4 SpD / 252 Spe",
+            ivs: "31/0/31/31/31/31",
+            moves: ["Surf", "Ice Beam", "Thunderbolt", "Psychic"],
+            dexId: 121,
+          },
+          {
+            name: "Charizard",
+            item: "Choice Specs",
+            ability: "Solar Power",
+            nature: "Timid",
+            evs: "252 SpA / 4 SpD / 252 Spe",
+            ivs: "31/0/31/31/31/31",
+            moves: ["Flamethrower", "Air Slash", "Dragon Pulse", "Focus Blast"],
+            dexId: 6,
+          },
+          null,
+          null,
+          null,
+          null,
+        ],
+        enemyPools: {
+          Lorelei: ["Dewgong", "Lapras"],
+        },
+        strategies: {
+          Lorelei: {
+            Dewgong: [
+              {
+                id: "step-1",
+                type: "main",
+                player: "Lead with Starmie and use Thunderbolt.",
+                warning: "Watch out for Signal Beam",
+                variations: [
+                  {
+                    type: "step",
+                    name: "If Dewgong uses Protect",
+                    steps: [
+                      {
+                        id: "nested-step-1",
+                        type: "main",
+                        player: "Use Thunderbolt again to KO.",
+                        variations: [],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        },
+      },
+    ];
+
+    const { response, nextCalled } = await invokeMiddleware(middleware, {
+      method: "POST",
+      body: JSON.stringify({ teams: modifiedTeams }),
+    });
+
+    expect(nextCalled).toBe(false);
+    expect(response.statusCode).toBe(200);
+    expect(JSON.parse(response.body)).toEqual({ ok: true });
+
+    const rawFromDisk = fs.readFileSync(targetPath, "utf8");
+    const parsedFromDisk: unknown = JSON.parse(rawFromDisk);
+    const validation = z.array(TeamSchema).safeParse(parsedFromDisk);
+
+    expect(validation.success).toBe(true);
+    if (validation.success) {
+      expect(validation.data).toEqual(modifiedTeams);
+    }
+
+    const filesInDir = fs.readdirSync(tempDir);
+    expect(filesInDir).toEqual(["eliteFourTeams.json"]);
+  });
 });
