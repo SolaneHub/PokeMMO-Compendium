@@ -17,12 +17,12 @@
 
 ## Project Structure
 
-- **`public/data/`**: Static JSON datasets fetched at runtime (`pokedex.json`, `moves.json`, `eliteFourTeams.json`, `raids.json`, etc.).
+- **`public/data/`**: Static JSON datasets fetched at runtime (`pokedex-summary.json`, `pokemon/*.json`, `moves.json`, `eliteFourTeams.json`).
 - **`src/app/`**: Application entry point, global styles, central routing and providers.
 - **`src/pages/`**: Feature-specific page components (lazy-loaded). `/my-teams` is mounted only when `import.meta.env.DEV` is true.
 - **`src/components/`**: Atomic components (atoms, molecules, organisms, templates).
 - **`src/context/`**: React contexts and providers (`PokedexContext`, `MovesContext`, `ToastContext`, `ConfirmationContext`).
-- **`src/data/`**: Bundled static datasets (e.g., `src/data/pokedex/`).
+- **`src/data/`**: Bundled static datasets (`bossFights.json`, `pickup.json`, `raids.json`, `superTrainers.json`, `trainerRerun.json`, `staticGuides.ts`).
 - **`src/hooks/`**: Custom hooks (`useDataQuery` with in-memory TTL cache and in-flight deduplication).
 - **`src/services/`**: Client-side data access services (fetching `public/data/*.json` with Zod validation, plus DEV-only `/__local-api/teams` persistence).
 - **`src/types/`**: Domain schemas (Zod) and TypeScript types.
