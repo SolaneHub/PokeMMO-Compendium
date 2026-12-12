@@ -24,7 +24,7 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 ### ⚡ Technical Features
 
 - **📱 Mobile-First Design**: Clean, responsive interface that works perfectly on any device.
-- **📦 Static Data & DEV-Only Team Editor**: Game datasets are served as static JSON from `public/data/` (validated at runtime with Zod) or bundled in `src/data/`. In development (`pnpm dev`), `/my-teams` provides a local team editor backed by Vite's `/__local-api/teams` middleware.
+- **📦 Static Data & DEV-Only Team Editor**: Game datasets are served as static JSON from `public/data/` (validated at build/CI with Zod via `pnpm validate:data`) or bundled in `src/data/`, with self-hosted Pokémon sprites in `public/sprites/pokemon/`. In development (`pnpm dev`), `/my-teams` provides a local team editor backed by Vite's `/__local-api/teams` middleware.
 - **🌐 GitHub Pages Deployment**: Built with `VITE_BASE_PATH=/PokeMMO-Compendium/` and `dist/404.html` SPA fallback via GitHub Actions.
 - **🔄 Workflow & Versioning**: Structured use of GitHub Labels and Semantic Versioning (see [WORKFLOW.md](./docs/WORKFLOW.md)).
 - **🏛️ Architecture**: System layers, caching, security model, and architectural trade-offs (see [ARCHITECTURE.md](./ARCHITECTURE.md)).
@@ -48,8 +48,9 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 /
 ├── dist/               # Production build output
 ├── public/
-│   ├── data/           # Static JSON game datasets (pokedex, moves, teams, raids, etc.)
-│   └── ...             # Static assets (images, icons)
+│   ├── data/           # Static JSON game datasets (pokedex, moves, teams)
+│   ├── sprites/        # Self-hosted Pokémon sprites (public/sprites/pokemon/)
+│   └── ...             # Static assets (trainer portraits, icons)
 ├── src/
 │   ├── app/            # Core app logic
 │   │   ├── App.tsx     # Root provider shell & Outlet container
@@ -58,7 +59,7 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 │   │   ├── index.css   # Global styles & Tailwind directives
 │   │   └── main.tsx    # Application DOM entry point
 │   ├── data/           # Bundled static datasets
-│   ├── services/       # Static JSON data services (Zod-validated) & DEV team API
+│   ├── services/       # Typed static JSON fetch services & DEV-only team API
 │   ├── pages/          # Feature-specific pages
 │   │   ├── boss-fights/      # Strategies for Bosses
 │   │   ├── breeding/         # Breeding Calculator

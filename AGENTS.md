@@ -12,19 +12,20 @@
 - **Build Tool:** Vite 7
 - **Styling:** Tailwind CSS 4
 - **Routing:** React Router 7
-- **Data & Validation:** Static JSON (`public/data/`), bundled TypeScript datasets (`src/data/`), and Zod 4 runtime schemas (`src/types/`).
+- **Data & Validation:** Static JSON (`public/data/`), self-hosted sprites (`public/sprites/pokemon/`), bundled TypeScript datasets (`src/data/`), and Zod 4 schemas (`src/types/`) used at build/CI (`validate:data`) and in DEV middleware (excluded from production client bundle).
 - **Deployment:** GitHub Pages (`https://solanehub.github.io/PokeMMO-Compendium/`)
 
 ## Project Structure
 
 - **`public/data/`**: Static JSON datasets fetched at runtime (`pokedex-summary.json`, `pokemon/*.json`, `moves.json`, `eliteFourTeams.json`).
+- **`public/sprites/pokemon/`**: Self-hosted Pokémon sprites (synced via `pnpm sync:sprites`).
 - **`src/app/`**: Application entry point, global styles, central routing and providers.
 - **`src/pages/`**: Feature-specific page components (lazy-loaded). `/my-teams` is mounted only when `import.meta.env.DEV` is true.
 - **`src/components/`**: Atomic components (atoms, molecules, organisms, templates).
 - **`src/context/`**: React contexts and providers (`PokedexContext`, `MovesContext`, `ToastContext`, `ConfirmationContext`).
 - **`src/data/`**: Bundled static datasets (`bossFights.json`, `pickup.json`, `raids.json`, `superTrainers.json`, `trainerRerun.json`, `staticGuides.ts`).
 - **`src/hooks/`**: Custom hooks (`useDataQuery` with in-memory TTL cache and in-flight deduplication).
-- **`src/services/`**: Client-side data access services (fetching `public/data/*.json` with Zod validation, plus DEV-only `/__local-api/teams` persistence).
+- **`src/services/`**: Client-side data access services (fetching `public/data/*.json`, plus DEV-only `/__local-api/teams` persistence).
 - **`src/types/`**: Domain schemas (Zod) and TypeScript types.
 - **`src/utils/`**: Helper functions and pure domain utilities.
 - **`src/constants/`**: Application constants.
@@ -64,7 +65,8 @@
 
   - `pnpm check`: Runs Biome lint, format, and import-sorting checks (`--error-on-warnings`).
   - `pnpm validate`: Unified pre-commit/CI gate (`type-check`, `check`, `test:fast`, `validate:data`).
-  - `pnpm check:bundle`: Verifies `dist/` JS chunks against the bundle budget.
+  - `pnpm check:bundle`: Verifies `dist/` JS chunks against the bundle budget and ensures no Zod runtime artifacts are bundled.
+  - `pnpm sync:sprites`: Syncs self-hosted Pokémon sprites into `public/sprites/pokemon/`.
 - **Testing & Pre-Release:**
 
   ```bash
@@ -72,21 +74,23 @@
   pnpm test:ci
   pnpm test:integration
   pnpm test:e2e
+  pnpm test:e2e:matrix
   pnpm pre-release
   ```
 
   - `pnpm test:fast`: Fast algorithmic domain & CI invariant tests on pure Node (`vitest.config.domain.ts`).
   - `pnpm test:ci`: Architectural invariant tests (`tests/ci`).
   - `pnpm test:integration`: Integration tests (`tests/integration`).
-  - `pnpm test:e2e`: End-to-end tests with Playwright.
-  - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `build`, `check:bundle`, `test:e2e`).
+  - `pnpm test:e2e`: End-to-end tests with Playwright (Chromium desktop + mobile).
+  - `pnpm test:e2e:matrix`: Full 3-engine E2E matrix (`E2E_FULL_MATRIX=true` — Chromium, Firefox, WebKit).
+  - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `build`, `check:bundle`, `test:e2e:matrix`).
 
 ## Development Conventions
 
 - **Path Aliases:** Use `@/` for `src/` and `@tests/` for `tests/` (configured in `vite.config.ts` and `tsconfig.*.json`).
 - **Styling:** Use Tailwind CSS utility classes.
 - **Data Handling:**
-  - **Static Game Data:** Served from `public/data/*.json` (fetched via `src/services/` and cached by `useDataQuery`) or bundled in `src/data/`. All runtime payloads are validated with Zod schemas in `src/types/`.
+  - **Static Game Data:** Served from `public/data/*.json` (fetched via `src/services/` and cached by `useDataQuery`) or bundled in `src/data/`. Schemas in `src/types/` are validated at build/CI (`pnpm validate:data`), not in the production client bundle.
   - **DEV-Only Team Editor:** `/my-teams` is available only in `import.meta.env.DEV` and writes to `public/data/eliteFourTeams.json` via Vite's `/__local-api/teams` middleware.
 - **Routing:** All routes are defined in `src/app/router.tsx`.
 - **Component Structure:** Feature-based folder structure is preferred (`src/pages/<feature>/components`).

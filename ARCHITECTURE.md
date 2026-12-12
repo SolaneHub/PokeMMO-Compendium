@@ -8,15 +8,16 @@ Questo documento descrive il modello mentale, i flussi dati, i contratti e i com
 
 L'applicazione è organizzata in layer indipendenti, senza librerie terze di state management o query caching:
 
-- **Presentation Layer (`src/pages/<feature>/`, `src/components/ui/`)**: Pagine feature-scoped caricate in modo asincrono (`lazy` in `src/app/router.tsx`) e primitivi UI atomici con fallback locali per asset/sprite mancanti.
+- **Presentation Layer (`src/pages/<feature>/`, `src/components/ui/`)**: Pagine feature-scoped caricate in modo asincrono (`lazy` in `src/app/router.tsx`), primitivi UI atomici e scanner lineare per la colorazione di mosse e Pokémon nei testi.
 - **Context Layer (`src/context/`, montato in `src/app/Providers.tsx`)**:
   - `PokedexContext` e `MovesContext`: cataloghi indicizzati caricati **on-demand** alla prima richiesta invece che al boot.
   - `ToastContext` e `ConfirmationContext`: notifiche e dialoghi di conferma.
-- **Query & Caching Engine (`src/hooks/useDataQuery.ts`)**: Cache in-memory basata su `Map` (`MAX_CACHE_SIZE = 200`, eviction FIFO O(1), TTL default 5 minuti) con deduplicazione delle promise in-flight.
-- **Data Access Layer (`src/services/`, `public/data/`, `src/data/`)**:
-  - Fetch dei JSON statici in `public/data/` validati a runtime con **Zod** (`src/types/`).
+- **Query & Caching Engine (`src/hooks/useDataQuery.ts`)**: Cache in-memory minimale basata su `Map` con TTL e deduplicazione delle promise in-flight.
+- **Data Access & Assets (`src/services/`, `public/data/`, `public/sprites/pokemon/`, `src/data/`)**:
+  - Fetch dei JSON statici in `public/data/` senza validazione Zod nel bundle client di produzione; la validazione degli schemi (`src/types/`) avviene a build/CI (`pnpm validate:data`).
+  - Sprite Pokémon self-hosted in `public/sprites/pokemon/` (sincronizzati tramite `pnpm sync:sprites`).
   - Dataset statici bundlati in `src/data/` e costanti di calcolo in `src/constants/`.
-  - **Editor `/my-teams` solo-DEV**: montato esclusivamente quando `import.meta.env.DEV` è attivo; salva le modifiche su `public/data/eliteFourTeams.json` tramite il middleware Vite `/__local-api/teams`.
+  - **Editor `/my-teams` solo-DEV**: montato esclusivamente quando `import.meta.env.DEV` è attivo; salva le modifiche su `public/data/eliteFourTeams.json` tramite il middleware Vite `/__local-api/teams` (validato con Zod).
 
 ---
 
@@ -24,9 +25,9 @@ L'applicazione è organizzata in layer indipendenti, senza librerie terze di sta
 
 ```mermaid
 flowchart LR
-    UI["UI (Pages / Components)"] --> Context["Context / useDataQuery (TTL Cache + In-Flight Dedup)"]
-    Context --> Service["src/services/ (Zod safeParse)"]
-    Service --> StaticJSON["public/data/*.json (GitHub Pages / Vite)"]
+    UI["UI (Pages / Components)"] --> Context["Context / useDataQuery (Minimal Cache + In-Flight Dedup)"]
+    Context --> Service["src/services/ (Typed Fetch)"]
+    Service --> StaticJSON["public/data/*.json & public/sprites/pokemon/"]
     UI -. "DEV-only (/my-teams)" .-> LocalAPI["/__local-api/teams (Vite Middleware)"]
     LocalAPI -. "writeFileSync (Zod validated)" .-> TeamsJSON["public/data/eliteFourTeams.json"]
 ```
@@ -39,21 +40,20 @@ flowchart LR
 | :------------------- | :---------------------- | :------------------------------------ | :--------------------------------------------------------------------------- |
 | **1. Fast / Domain** | `pnpm test:fast`        | Node puro (`vitest.config.domain.ts`) | Test algoritmici, property-based (`fast-check`) e invarianti CI (`tests/ci`) |
 | **2. Integration**   | `pnpm test:integration` | Vitest + JSDOM (`tests/integration`)  | Flussi multi-componente, context e servizi con fixture locali                |
-| **3. E2E**           | `pnpm test:e2e`         | Playwright su build `dist/`           | Verifica end-to-end su viewport desktop e mobile                             |
+| **3. E2E**           | `pnpm test:e2e`         | Playwright su build `dist/`           | Verifica end-to-end (matrice completa a 3 engine con `pnpm test:e2e:matrix`) |
 
 Gate aggiuntivi:
 
-- `pnpm validate`: `type-check` + `check` (Biome) + `test:fast` + `validate:data` (integrità referenziale dei JSON in `public/data/`).
-- `pnpm check:bundle`: verifica che i chunk JS in `dist/` rispettino il bundle budget.
-- `pnpm pre-release`: `validate` + `test:integration` + `build` + `check:bundle` + `test:e2e`.
+- `pnpm validate`: `type-check` + `check` (Biome) + `test:fast` + `validate:data` (schemi Zod, integrità referenziale in `public/data/` ed esistenza sprite in `public/sprites/pokemon/`).
+- `pnpm check:bundle`: verifica che i chunk JS in `dist/` rispettino il bundle budget e non contengano artefatti runtime di Zod.
+- `pnpm pre-release`: `validate` + `test:integration` + `build` + `check:bundle` + `test:e2e:matrix`.
 
 ---
 
 ## 4. Contratti, Invarianti e Compromessi Attuali
 
-- **Zero backend / zero dipendenze pesanti**: Nessun SDK cloud o framework di stato esterno (`redux`, `mobx`, `zustand`, `@tanstack/react-query` vietati da invariante CI).
+- **Zero backend / zero dipendenze pesanti**: Nessun SDK cloud o framework di stato esterno (`redux`, `mobx`, `zustand`, `@tanstack/react-query` vietati da invariante CI); `zod` è escluso dal bundle client di produzione.
 - **Routing SPA su GitHub Pages**: `deploy.yml` compila con `VITE_BASE_PATH=/PokeMMO-Compendium/` e copia `dist/index.html` in `dist/404.html` per gestire il fallback client-side.
-- **Compromesso dati statici (`public/data/` vs `src/data/`)**: I JSON in `public/data/` mantengono leggero il bundle iniziale ma richiedono fetch HTTP on-demand; i dataset in `src/data/` e `src/constants/` garantiscono calcoli istantanei (es. Breeding, Catch Calculator) al costo di dover mantenere coerenti le fonti (verificato da `pnpm validate:data`).
+- **Compromesso dati statici (`public/data/` vs `src/data/`)**: I JSON in `public/data/` mantengono leggero il bundle iniziale ma richiedono fetch HTTP on-demand; i dataset in `src/data/` e `src/constants/` garantiscono calcoli istantanei al costo di dover mantenere coerenti le fonti (verificato da `pnpm validate:data`).
 - **Editing locale senza auth**: `/my-teams` è escluso dal bundle di produzione (`import.meta.env.DEV`); l'aggiornamento dei dati pubblici avviene tramite commit su Git dopo editing locale.
-- **Lista posizionale per sprite sincroni (`src/constants/standardPokemonList.ts`)**: Mantiene un indice posizionale statico per risolvere gli sprite in modo sincrono senza attendere il fetch di `pokedex-summary.json`, introducendo una duplicazione controllata di nomi e ID rispetto ai dati runtime.
-- **Dipendenza esterna da PokeAPI (`master`)**: Gli URL degli sprite puntano al repository `PokeAPI/sprites` sul branch `master`; eventuali cambi di struttura o indisponibilità upstream sono mitigati solo dai fallback locali UI.
+- **Sprite self-hosted e indice posizionale (`src/constants/standardPokemonList.ts`)**: Gli sprite sono serviti localmente da `public/sprites/pokemon/` (nessuna dipendenza runtime esterna); l'indice posizionale statico consente la risoluzione sincrona senza attendere `pokedex-summary.json`, introducendo una duplicazione controllata di nomi e ID verificata in CI.
