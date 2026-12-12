@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-12
+
+### Added
+
+- Extracted hardened local teams API middleware (`scripts/localTeamsMiddleware.ts`) with atomic JSON writes, 2 MB body size limit (`413`), and Node integration tests (`tests/integration/localTeamsApi.test.ts`).
+- Cross-reference validation in `scripts/validateGameData.ts` (and `scripts/validateGameData.test.ts`) verifying Pokémon and move names in `eliteFourTeams.json` and `raids.json` against `pokedex-summary.json`, `pokemonImageHelper`, and `moves.json`.
+- Configurable `E2E_BASE_PATH`/`VITE_BASE_PATH` support in `playwright.config.ts` and subpath asset + `404.html` fallback verification in `tests/e2e/flows.spec.ts`.
+
+### Changed
+
+- Replaced wrapper hooks (`useBossFightsData`, `usePickupData`, `useRaidsData`, `useSuperTrainersData`, `useTrainerRerunData`) with direct exports from `src/data/staticGuides.ts`.
+- Unified `teamsService` reads under `getTeams` / `TEAMS_QUERY_KEY`, removed the redundant `fullList` alias from `PokedexContext`, and translated router `errorElement` copy to English.
+- Updated `.github/workflows/ci.yml` and `.github/workflows/deploy.yml` to run E2E against `/PokeMMO-Compendium/` with `404.html`, added integration/build/bundle checks to `.github/workflows/release.yml`, and aligned `AGENTS.md` and `ARCHITECTURE.md`.
+
 ## [0.3.1] - 2026-12-12
 
 ### Added
