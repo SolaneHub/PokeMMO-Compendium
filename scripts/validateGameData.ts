@@ -2,12 +2,21 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { z } from "zod";
+
 import {
   BALL_TYPES,
   STATUS_CONDITIONS,
 } from "../src/constants/calculatorConstants";
 import { pickupPokemonBuilds } from "../src/constants/pickupBuilds";
 import { standardPokemonList } from "../src/constants/standardPokemonList";
+import { BossFightSchema } from "../src/types/bossFights";
+import { PickupRegionSchema } from "../src/types/pickup";
+import { MoveSchema, PokemonSchema } from "../src/types/pokemon";
+import { RaidSchema } from "../src/types/raids";
+import { SuperTrainerSchema } from "../src/types/superTrainers";
+import { TeamSchema } from "../src/types/teams";
+import { TrainerRerunDataSchema } from "../src/types/trainerRerun";
 import { eliteFourMembers } from "../src/utils/eliteFourMembers";
 import { FEATURE_CONFIG, type Feature } from "../src/utils/featureConfig";
 import { getSpriteUrlByName } from "../src/utils/pokemonImageHelper";
@@ -24,10 +33,23 @@ export interface ValidationError {
 
 export interface ValidateGameDataOptions {
   checkFileExists?: (relPath: string) => boolean;
+  checkPokemonFileExists?: (id: number) => boolean;
+  readJsonFile?: (relPath: string) => unknown;
+  listPokemonFiles?: () => string[];
   featureConfig?: Record<string, Feature>;
   ballTypes?: { name: string; multiplier: number }[];
   statusConditions?: { name: string; multiplier: number; gradient: string }[];
   pokemonList?: string[];
+}
+
+function formatZodIssues(error: z.ZodError): string {
+  return error.issues
+    .slice(0, 5)
+    .map((issue) => {
+      const issuePath = issue.path.length > 0 ? issue.path.join(".") : "<root>";
+      return `${issuePath}: ${issue.message}`;
+    })
+    .join("; ");
 }
 
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
@@ -221,6 +243,106 @@ export function validateGameDataRecords(
     }
   }
 
+  // 8. Validazione dataset JSON statici con schemi Zod
+  const readJson = (
+    relPath: string
+  ): { ok: true; data: unknown } | { ok: false } => {
+    try {
+      const data = options?.readJsonFile
+        ? options.readJsonFile(relPath)
+        : (JSON.parse(
+            fs.readFileSync(path.join(rootDir, relPath), "utf8")
+          ) as unknown);
+      return { ok: true, data };
+    } catch (error) {
+      addError(
+        relPath,
+        `Failed to read or parse JSON: ${
+          error instanceof Error ? error.message : String(error)
+        }`
+      );
+      return { ok: false };
+    }
+  };
+
+  const validateJsonWithSchema = <T>(
+    relPath: string,
+    schema: z.ZodType<T>
+  ): T | null => {
+    const readResult = readJson(relPath);
+    if (!readResult.ok) {
+      return null;
+    }
+    const parsed = schema.safeParse(readResult.data);
+    if (!parsed.success) {
+      addError(
+        relPath,
+        `Schema validation failed: ${formatZodIssues(parsed.error)}`
+      );
+      return null;
+    }
+    return parsed.data;
+  };
+
+  const pokedexSummary = validateJsonWithSchema(
+    "public/data/pokedex-summary.json",
+    z.array(PokemonSchema)
+  );
+
+  if (pokedexSummary) {
+    const summaryNames = new Set<string>();
+    for (const pokemon of pokedexSummary) {
+      summaryNames.add(pokemon.name);
+      const pokemonRelPath = `public/data/pokemon/${pokemon.id}.json`;
+      const pokemonFileExists = options?.checkPokemonFileExists
+        ? options.checkPokemonFileExists(pokemon.id)
+        : fs.existsSync(path.join(rootDir, pokemonRelPath));
+      if (!pokemonFileExists) {
+        addError(
+          "public/data/pokedex-summary.json",
+          `Missing Pokemon detail file: ${pokemonRelPath}`
+        );
+      }
+    }
+
+    if (Array.isArray(targetPokemonList)) {
+      for (const name of targetPokemonList) {
+        if (!summaryNames.has(name)) {
+          addError(
+            listSrc,
+            `Pokemon '${name}' in standardPokemonList is missing from public/data/pokedex-summary.json`
+          );
+        }
+      }
+    }
+  }
+
+  const pokemonDir = path.join(rootDir, "public", "data", "pokemon");
+  const pokemonFiles = options?.listPokemonFiles
+    ? options.listPokemonFiles()
+    : fs
+        .readdirSync(pokemonDir)
+        .filter((file) => file.endsWith(".json"))
+        .sort();
+
+  for (const file of pokemonFiles) {
+    validateJsonWithSchema(`public/data/pokemon/${file}`, PokemonSchema);
+  }
+
+  validateJsonWithSchema("public/data/moves.json", z.array(MoveSchema));
+  validateJsonWithSchema(
+    "public/data/eliteFourTeams.json",
+    z.array(TeamSchema)
+  );
+  validateJsonWithSchema("src/data/bossFights.json", z.array(BossFightSchema));
+  validateJsonWithSchema("src/data/pickup.json", z.array(PickupRegionSchema));
+  validateJsonWithSchema("src/data/raids.json", z.array(RaidSchema));
+  validateJsonWithSchema(
+    "src/data/superTrainers.json",
+    z.array(SuperTrainerSchema)
+  );
+  validateJsonWithSchema("src/data/trainerRerun.json", TrainerRerunDataSchema);
+
   return errors;
 }
 
@@ -232,6 +354,7 @@ if (process.argv[1]?.replace(/\\/g, "/").endsWith("validateGameData.ts")) {
   console.log("➡️ Validazione FEATURE_CONFIG...");
   console.log("➡️ Validazione BALL_TYPES & STATUS_CONDITIONS...");
   console.log("➡️ Validazione standardPokemonList...");
+  console.log("➡️ Validazione dataset JSON statici (Zod & parità Pokédex)...");
 
   const errors = validateGameDataRecords();
 

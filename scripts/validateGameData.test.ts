@@ -1,7 +1,13 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
+import { standardPokemonList } from "../src/constants/standardPokemonList";
 import { FEATURE_CONFIG } from "../src/utils/featureConfig";
 import { validateGameDataRecords } from "./validateGameData";
+
+const rootDir = path.resolve(import.meta.dirname, "..");
 
 describe("validateGameDataRecords", () => {
   it("restituisce 0 errori con i dati attuali del repository", () => {
@@ -92,6 +98,59 @@ describe("validateGameDataRecords", () => {
         (err) =>
           err.source === "BALL_TYPES[NaN Ball]" &&
           err.message.includes("Field 'multiplier' must be a number >= 1")
+      )
+    ).toBe(true);
+  });
+
+  it("rileva errore se un dataset JSON statico contiene un record non valido secondo Zod", () => {
+    const errors = validateGameDataRecords({
+      readJsonFile: (relPath) => {
+        if (relPath === "src/data/bossFights.json") {
+          return [{ name: "Broken Boss" }];
+        }
+        return JSON.parse(
+          fs.readFileSync(path.join(rootDir, relPath), "utf8")
+        ) as unknown;
+      },
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "src/data/bossFights.json" &&
+          err.message.includes("Schema validation failed")
+      )
+    ).toBe(true);
+  });
+
+  it("rileva errore se manca il file di dettaglio public/data/pokemon/<id>.json", () => {
+    const errors = validateGameDataRecords({
+      checkPokemonFileExists: (id) => id !== 1,
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "public/data/pokedex-summary.json" &&
+          err.message.includes(
+            "Missing Pokemon detail file: public/data/pokemon/1.json"
+          )
+      )
+    ).toBe(true);
+  });
+
+  it("rileva errore se standardPokemonList contiene un nome assente in pokedex-summary.json", () => {
+    const errors = validateGameDataRecords({
+      pokemonList: [...standardPokemonList, "MissingnoTest"],
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "standardPokemonList" &&
+          err.message.includes(
+            "Pokemon 'MissingnoTest' in standardPokemonList is missing from public/data/pokedex-summary.json"
+          )
       )
     ).toBe(true);
   });
