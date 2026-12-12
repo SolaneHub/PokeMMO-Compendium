@@ -27,13 +27,13 @@ function collectSourceFiles(
 }
 
 describe("Architectural Invariants", () => {
-  it("enforces exclusive use of firebase/firestore/lite in src/", () => {
+  it("forbids Firebase imports in src/", () => {
     const violations: string[] = [];
-    const fullFirestoreImport = /from\s+["']firebase\/firestore["']/;
+    const firebaseImport = /from\s+["']firebase(?:\/|["'])/;
 
     for (const file of collectSourceFiles(srcDir)) {
       const content = fs.readFileSync(file, "utf8");
-      if (fullFirestoreImport.test(content)) {
+      if (firebaseImport.test(content)) {
         violations.push(path.relative(rootDir, file));
       }
     }
@@ -61,7 +61,6 @@ describe("Architectural Invariants", () => {
     expect(fs.existsSync(path.join(rootDir, "tests", "integration"))).toBe(
       true
     );
-    expect(fs.existsSync(path.join(rootDir, "tests", "emulator"))).toBe(true);
     expect(fs.existsSync(path.join(rootDir, "tests", "e2e"))).toBe(true);
     expect(fs.existsSync(path.join(rootDir, "tests", "fuzz"))).toBe(true);
   });
@@ -140,48 +139,6 @@ describe("Architectural Invariants", () => {
       .filter((rel) =>
         /^src\/pages\/[^/]+\/components\/.*\.test\.tsx$/.test(rel)
       );
-
-    expect(violations).toEqual([]);
-  });
-
-  it("enforces assertFirestoreDocSizeBudget in src/firebase/services/ files writing to _summary", () => {
-    const servicesDir = path.join(srcDir, "firebase", "services");
-    const violations: string[] = [];
-
-    for (const file of collectSourceFiles(servicesDir)) {
-      const content = fs.readFileSync(file, "utf8");
-      const writesSummary =
-        content.includes('"_summary"') && /\bsetDoc\s*\(/.test(content);
-      if (writesSummary && !content.includes("assertFirestoreDocSizeBudget")) {
-        violations.push(path.relative(rootDir, file).replaceAll("\\", "/"));
-      }
-    }
-
-    expect(violations).toEqual([]);
-  });
-
-  it("forbids *.test.ts files in src/firebase/services/ except pure/allowed unit tests", () => {
-    const servicesDir = path.join(srcDir, "firebase", "services");
-    const allowed = new Set(["src/firebase/services/common.test.ts"]);
-    const violations = collectSourceFiles(servicesDir, { includeTests: true })
-      .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"))
-      .filter((rel) => rel.endsWith(".test.ts") && !allowed.has(rel));
-
-    expect(violations).toEqual([]);
-  });
-
-  it("forbids vi.mock on @/firebase/services/ in src/ and tests/integration/", () => {
-    const integrationDir = path.join(rootDir, "tests", "integration");
-    const testFiles = [
-      ...collectSourceFiles(srcDir, { includeTests: true }),
-      ...collectSourceFiles(integrationDir, { includeTests: true }),
-    ].filter((file) => /\.test\.(ts|tsx)$/.test(file));
-
-    const serviceMockPattern =
-      /vi\.mock\s*\(\s*["'](?:@|\.\.)\/firebase\/services\//;
-    const violations = testFiles
-      .filter((file) => serviceMockPattern.test(fs.readFileSync(file, "utf8")))
-      .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"));
 
     expect(violations).toEqual([]);
   });

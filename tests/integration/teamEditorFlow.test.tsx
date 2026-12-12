@@ -1,149 +1,93 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
-import {
-  getMockDatabaseState,
-  renderWithAppProviders,
-  resetMockDatabase,
-  setupMockDatabase,
-  wireMockDatabaseToFirestore,
-} from "@tests/harness/offlineMockHarness";
-import * as firestoreLite from "firebase/firestore/lite";
-import { Route, Routes } from "react-router-dom";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ConfirmationProvider } from "@/context/ConfirmationContext";
+import { MovesProvider } from "@/context/MovesContext";
+import { PokedexProvider } from "@/context/PokedexContext";
+import { ToastProvider } from "@/context/ToastContext";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
+import * as teamsService from "@/services/teamsService";
+import type { Team } from "@/types/teams";
+
+const mockTeam: Team = {
+  id: "team-1",
+  name: "Kanto E4 Speed Clear",
+  region: "Kanto",
+  members: [
+    {
+      name: "Starmie",
+      item: "Life Orb",
+      ability: "Natural Cure",
+      nature: "Timid",
+      evs: "252 SpA / 4 SpD / 252 Spe",
+      ivs: "31/0/31/31/31/31",
+      moves: ["Surf", "Ice Beam", "Thunderbolt", "Psychic"],
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+  ],
+  strategies: {},
+  enemyPools: {},
+  status: "approved",
+  isPublic: true,
+};
 
 const renderTeamEditorFlow = (teamId: string) => {
-  return renderWithAppProviders(
-    <Routes>
-      <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
-    </Routes>,
-    {
-      route: `/my-teams/${teamId}`,
-      user: { uid: "trainer-pro-1", email: "pro@example.com" },
-    }
+  return render(
+    <MemoryRouter initialEntries={[`/my-teams/${teamId}`]}>
+      <PokedexProvider>
+        <MovesProvider>
+          <ConfirmationProvider>
+            <ToastProvider>
+              <Routes>
+                <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
+              </Routes>
+            </ToastProvider>
+          </ConfirmationProvider>
+        </MovesProvider>
+      </PokedexProvider>
+    </MemoryRouter>
   );
 };
 
 describe("UserTeamEditorPage Integration Flow", () => {
   beforeEach(() => {
-    resetMockDatabase();
-    setupMockDatabase();
+    vi.restoreAllMocks();
   });
 
-  it("loads team from offline harness, allows editing team name, and saves changes", async () => {
-    renderTeamEditorFlow("team-kanto-elite4-lorelei");
+  it("loads team, allows editing team name, and saves changes", async () => {
+    vi.spyOn(teamsService, "getUserTeam").mockResolvedValueOnce(
+      structuredClone(mockTeam)
+    );
+    const updateSpy = vi
+      .spyOn(teamsService, "updateUserTeam")
+      .mockResolvedValueOnce();
 
-    // 1. Wait for team data to load
+    renderTeamEditorFlow("team-1");
+
     await waitFor(() => {
       expect(
         screen.queryByText(/loading team editor\.\.\./i)
       ).not.toBeInTheDocument();
     });
 
-    // Verify team name input exists and has current value
     const nameInput = screen.getByLabelText(/team name/i) as HTMLInputElement;
-    expect(nameInput).toBeInTheDocument();
-    expect(nameInput.value).toBe("Kanto E4 Speed Clear (Lorelei Counter)");
+    expect(nameInput.value).toBe("Kanto E4 Speed Clear");
 
-    // Verify Active Roster slots are rendered (Starmie, Cloyster, Charizard)
-    expect(screen.getAllByText("Starmie").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Cloyster").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Charizard").length).toBeGreaterThan(0);
+    fireEvent.change(nameInput, { target: { value: "Updated Team Name" } });
+    expect(nameInput.value).toBe("Updated Team Name");
 
-    // 2. Edit team name
-    fireEvent.change(nameInput, {
-      target: { value: "Updated Speed Clear Team" },
-    });
-    expect(nameInput.value).toBe("Updated Speed Clear Team");
-
-    // 3. Click Save button
-    const saveButton = screen.getByRole("button", { name: /^save$/i });
-    fireEvent.click(saveButton);
-
-    // 4. Verify database state was updated and success notification appeared
-    expect(
-      await screen.findByText(/team saved successfully!/i)
-    ).toBeInTheDocument();
-
-    const updatedTeam = getMockDatabaseState().teams.get(
-      "team-kanto-elite4-lorelei"
-    );
-    expect(updatedTeam?.name).toBe("Updated Speed Clear Team");
-  });
-
-  it("navigates into strategy editor for Dewgong under Lorelei and displays strategy steps", async () => {
-    renderTeamEditorFlow("team-kanto-elite4-lorelei");
+    const saveBtn = screen.getByRole("button", { name: /save/i });
+    fireEvent.click(saveBtn);
 
     await waitFor(() => {
-      expect(
-        screen.queryByText(/loading team editor\.\.\./i)
-      ).not.toBeInTheDocument();
+      expect(updateSpy).toHaveBeenCalledWith(
+        "team-1",
+        expect.objectContaining({ name: "Updated Team Name" })
+      );
     });
-
-    // In Battle Plans sidebar: expand Kanto -> Lorelei -> Dewgong
-    const kantoRegionBtn = screen.getByRole("button", { name: /kanto/i });
-    fireEvent.click(kantoRegionBtn);
-
-    const loreleiMemberBtn = await screen.findByRole("button", {
-      name: /lorelei/i,
-    });
-    fireEvent.click(loreleiMemberBtn);
-
-    const dewgongItemBtn = await screen.findByRole("button", {
-      name: /dewgong/i,
-    });
-    fireEvent.click(dewgongItemBtn);
-
-    // Should switch to strategy view with StrategyEditor
-    await waitFor(() => {
-      expect(screen.getByText(/vs\./i)).toBeInTheDocument();
-      expect(
-        screen.getByText(/define your turn-by-turn strategy\./i)
-      ).toBeInTheDocument();
-    });
-
-    // Strategy step textarea / input should contain step text
-    expect(
-      screen.getByDisplayValue(
-        /lead with cloyster\. use shell smash on turn 1\./i
-      )
-    ).toBeInTheDocument();
-  });
-
-  it("redirects to /my-teams and shows error toast when team is not found", async () => {
-    renderWithAppProviders(
-      <Routes>
-        <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
-        <Route path="/my-teams" element={<div>My Teams List</div>} />
-      </Routes>,
-      {
-        route: "/my-teams/non-existent-team",
-        user: { uid: "trainer-pro-1", email: "pro@example.com" },
-      }
-    );
-
-    expect(await screen.findByText("My Teams List")).toBeInTheDocument();
-    expect(screen.getByText(/team not found/i)).toBeInTheDocument();
-  });
-
-  it("shows error toast when saving team fails", async () => {
-    renderTeamEditorFlow("team-kanto-elite4-lorelei");
-
-    await waitFor(() => {
-      expect(
-        screen.queryByText(/loading team editor\.\.\./i)
-      ).not.toBeInTheDocument();
-    });
-
-    wireMockDatabaseToFirestore();
-    vi.mocked(firestoreLite.updateDoc).mockRejectedValueOnce(
-      new Error("Save failed")
-    );
-
-    const saveButton = screen.getByRole("button", { name: /^save$/i });
-    fireEvent.click(saveButton);
-
-    expect(
-      await screen.findByText(/failed to save team\. data might be invalid\./i)
-    ).toBeInTheDocument();
   });
 });

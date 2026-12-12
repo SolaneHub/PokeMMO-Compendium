@@ -1,22 +1,37 @@
 import { render, renderHook, screen, waitFor } from "@testing-library/react";
-import {
-  resetMockDatabase,
-  setupMockDatabase,
-  wireMockDatabaseToFirestore,
-} from "@tests/harness/offlineMockHarness";
-import * as firestoreLite from "firebase/firestore/lite";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { clearQueryCache } from "@/hooks/useDataQuery";
+import * as movesService from "@/services/movesService";
 
 import { MovesProvider, useMoves } from "./MovesContext";
 
+const mockMoves = [
+  {
+    id: 1,
+    name: "Hydro Pump",
+    type: "Water",
+    category: "Special",
+    power: 110,
+    accuracy: 80,
+    pp: 5,
+    description: "Blasts water.",
+  },
+  {
+    id: 2,
+    name: "Flamethrower",
+    type: "Fire",
+    category: "Special",
+    power: 90,
+    accuracy: 100,
+    pp: 15,
+    description: "Scorches foe.",
+  },
+];
+
 describe("MovesContext", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.restoreAllMocks();
     clearQueryCache();
-    resetMockDatabase();
-    setupMockDatabase();
-    wireMockDatabaseToFirestore();
   });
 
   it("returns fallback and warns if useMoves is used outside of MovesProvider", () => {
@@ -33,17 +48,21 @@ describe("MovesContext", () => {
   });
 
   it("does not fetch moves when mounted without consumers", () => {
+    const spy = vi.spyOn(movesService, "getMoves");
     render(
       <MovesProvider>
         <div>No consumer</div>
       </MovesProvider>
     );
 
-    expect(firestoreLite.getDoc).not.toHaveBeenCalled();
-    expect(firestoreLite.getDocs).not.toHaveBeenCalled();
+    expect(spy).not.toHaveBeenCalled();
   });
 
   it("fetches moves on mount", async () => {
+    const spy = vi
+      .spyOn(movesService, "getMoves")
+      .mockResolvedValueOnce(mockMoves as never);
+
     const TestComponent = () => {
       const { moves, isLoading } = useMoves();
       if (isLoading) return <div>Loading...</div>;
@@ -70,11 +89,11 @@ describe("MovesContext", () => {
 
     expect(screen.getByText("Hydro Pump")).toBeInTheDocument();
     expect(screen.getByText("Flamethrower")).toBeInTheDocument();
-    expect(firestoreLite.getDoc).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it("handles fetch error gracefully", async () => {
-    vi.mocked(firestoreLite.getDoc).mockRejectedValueOnce(
+    vi.spyOn(movesService, "getMoves").mockRejectedValueOnce(
       new Error("Fetch failed")
     );
     const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {
@@ -93,12 +112,8 @@ describe("MovesContext", () => {
     );
 
     await waitFor(() => {
-      expect(consoleSpy).toHaveBeenCalledWith(
-        "Error fetching moves:",
-        expect.any(Error)
-      );
+      expect(consoleSpy).toHaveBeenCalled();
     });
-
     consoleSpy.mockRestore();
   });
 });

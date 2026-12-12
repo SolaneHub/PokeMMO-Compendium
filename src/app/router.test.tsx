@@ -3,9 +3,9 @@ import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppProviders } from "@/app/Providers";
-import * as movesService from "@/firebase/services/movesService";
-import * as pokedexService from "@/firebase/services/pokedexService";
 import { clearQueryCache } from "@/hooks/useDataQuery";
+import * as movesService from "@/services/movesService";
+import * as pokedexService from "@/services/pokedexService";
 
 import { routes } from "./router";
 

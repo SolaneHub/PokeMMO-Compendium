@@ -4,7 +4,7 @@ import {
   assertNoHorizontalOverflow,
   assertNoRuntimeErrors,
   setupNetworkStubs,
-} from "./fixtures/firestoreStub";
+} from "./fixtures/testHelpers";
 
 test.describe("Smoke Suite", () => {
   test.beforeEach(async ({ page }) => {
