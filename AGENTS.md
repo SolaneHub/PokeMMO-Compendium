@@ -3,8 +3,8 @@
 ## Project Overview
 
 **Name:** PokéMMO Compendium
-**Description:** A comprehensive, interactive guide and toolset for the game PokéMMO. It features battle strategies, calculators (breeding, catch rate), database viewers (Pokédex, drops), and user-specific features like team building.
-**Type:** Single Page Application (SPA) with Firebase integration.
+**Description:** A comprehensive, interactive guide and toolset for the game PokéMMO. It features battle strategies, calculators (breeding, catch rate), database viewers (Pokédex, drops), and a DEV-only team builder (`/my-teams`).
+**Type:** Static Single Page Application (SPA) with zero backend dependencies.
 
 ## Technology Stack
 
@@ -12,30 +12,31 @@
 - **Build Tool:** Vite 7
 - **Styling:** Tailwind CSS 4
 - **Routing:** React Router 7
-- **Backend (Cloud):** Firebase (Firestore, Authentication) for user and public game data.
-- **Deployment:** Firebase Hosting (https://pokemmo-compendium.web.app/)
+- **Data & Validation:** Static JSON (`public/data/`), bundled TypeScript datasets (`src/data/`), and Zod 4 runtime schemas (`src/types/`).
+- **Deployment:** GitHub Pages (`https://solanehub.github.io/PokeMMO-Compendium/`)
 
 ## Project Structure
 
+- **`public/data/`**: Static JSON datasets fetched at runtime (`pokedex.json`, `moves.json`, `eliteFourTeams.json`, `raids.json`, etc.).
 - **`src/app/`**: Application entry point, global styles, central routing and providers.
-- **`src/pages/`**: Feature-specific page components.
+- **`src/pages/`**: Feature-specific page components (lazy-loaded). `/my-teams` is mounted only when `import.meta.env.DEV` is true.
 - **`src/components/`**: Atomic components (atoms, molecules, organisms, templates).
-- **`src/context/`**: React contexts and providers (Auth, Pokedex, Moves, Toast, Confirmation).
-- **`src/hooks/`**: Custom hooks.
-- **`src/types/`**: Domain schemas and TypeScript types (Pokemon, Strategy, TrainerRerun, BossFights, etc.).
-- **`src/utils/`**: Helper functions and utilities.
+- **`src/context/`**: React contexts and providers (`PokedexContext`, `MovesContext`, `ToastContext`, `ConfirmationContext`).
+- **`src/data/`**: Bundled static datasets (e.g., `src/data/pokedex/`).
+- **`src/hooks/`**: Custom hooks (`useDataQuery` with in-memory TTL cache and in-flight deduplication).
+- **`src/services/`**: Client-side data access services (fetching `public/data/*.json` with Zod validation, plus DEV-only `/__local-api/teams` persistence).
+- **`src/types/`**: Domain schemas (Zod) and TypeScript types.
+- **`src/utils/`**: Helper functions and pure domain utilities.
 - **`src/constants/`**: Application constants.
-- **`src/firebase/`**: Firebase configuration and domain-specific services.
-- **`src/firebase/services/`**: Split services for Firestore operations (Teams, Pokedex, Moves, etc.).
-- **`tests/`**: System test suites and harnesses separated from `src/` (`tests/harness/`, `tests/integration/`, `tests/emulator/`, `tests/e2e/`, `tests/fuzz/`, `tests/ci/`).
+- **`tests/`**: System test suites and harnesses separated from `src/` (`tests/harness/`, `tests/integration/`, `tests/e2e/`, `tests/fuzz/`, `tests/ci/`).
 
 ## Key Files
 
 - **`src/app/App.tsx`**: Root providers shell and Outlet container.
-- **`src/app/router.tsx`**: Central router configuration, code-splitting (lazy loading) and route tree.
-- **`src/firebase/services/`**: Collection of domain-specific Firestore services.
+- **`src/app/router.tsx`**: Central router configuration, code-splitting (lazy loading), and DEV-only `/my-teams` routes.
+- **`src/services/`**: Domain data services reading `public/data/*.json` and persisting teams in DEV via `/__local-api/teams`.
 - **`package.json`**: Dependencies and scripts.
-- **`vite.config.ts`**: Vite configuration (includes path aliases and base URL handling).
+- **`vite.config.ts`**: Vite configuration (path aliases, `VITE_BASE_PATH` handling, and `localTeamsPersistencePlugin` for `/__local-api/teams`).
 
 ## Build and Run
 
@@ -45,29 +46,31 @@
   pnpm dev
   ```
 
-  - Starts the Vite frontend (localhost:5173).
+  - Starts the Vite frontend (`http://localhost:5173`) with DEV-only `/my-teams` and `/__local-api/teams` middleware.
 - **Production Build:**
 
   ```bash
   pnpm build
   ```
 
-  - Runs `pnpm run type-check` and builds the app to the `dist/` folder.
+  - Runs `pnpm run type-check` and builds the static app to `dist/`.
 - **Quality & Validation:**
 
   ```bash
   pnpm check
   pnpm validate
+  pnpm check:bundle
   ```
 
-  - `pnpm check`: Runs Biome lint, format, and import-sorting checks.
-  - `pnpm validate`: Unified pre-commit/CI gate (`type-check`, `check`, `test:fast`, `validate:data`, `validate:rules`).
+  - `pnpm check`: Runs Biome lint, format, and import-sorting checks (`--error-on-warnings`).
+  - `pnpm validate`: Unified pre-commit/CI gate (`type-check`, `check`, `test:fast`, `validate:data`).
+  - `pnpm check:bundle`: Verifies `dist/` JS chunks against the bundle budget.
 - **Testing & Pre-Release:**
 
   ```bash
   pnpm test:fast
+  pnpm test:ci
   pnpm test:integration
-  pnpm test:emulator
   pnpm test:e2e
   pnpm pre-release
   ```
@@ -75,17 +78,15 @@
   - `pnpm test:fast`: Fast algorithmic domain & CI invariant tests on pure Node (`vitest.config.domain.ts`).
   - `pnpm test:ci`: Architectural invariant tests (`tests/ci`).
   - `pnpm test:integration`: Integration tests (`tests/integration`).
-  - `pnpm test:emulator`: Firestore & Auth rules/queries tests against Firebase Emulator.
   - `pnpm test:e2e`: End-to-end tests with Playwright.
-  - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `test:emulator`, `build`, `test:e2e`).
+  - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `build`, `check:bundle`, `test:e2e`).
 
 ## Development Conventions
 
 - **Path Aliases:** Use `@/` for `src/` and `@tests/` for `tests/` (configured in `vite.config.ts` and `tsconfig.*.json`).
 - **Styling:** Use Tailwind CSS utility classes.
 - **Data Handling:**
-  - **Game & User Data:** Stored in Firebase Firestore. Accessed via domain-specific services in `src/firebase/services/`.
-  - **Cache Invalidation & Testing:** Admin mutations must invalidate affected `useDataQuery` keys via `clearQueryCache` / `clearQueryCacheByPrefix` (e.g., `pokemon:*`, `teams:approved`).
-  - **Firestore Service Tests:** Mocking `src/firebase/services/` is forbidden; test Firestore services exclusively against real rules and queries in `tests/emulator/`.
-- **Routing:** All routes are defined in `src/app/router.tsx`. Protected routes are wrapped in `<ProtectedRoute>`.
+  - **Static Game Data:** Served from `public/data/*.json` (fetched via `src/services/` and cached by `useDataQuery`) or bundled in `src/data/`. All runtime payloads are validated with Zod schemas in `src/types/`.
+  - **DEV-Only Team Editor:** `/my-teams` is available only in `import.meta.env.DEV` and writes to `public/data/eliteFourTeams.json` via Vite's `/__local-api/teams` middleware.
+- **Routing:** All routes are defined in `src/app/router.tsx`.
 - **Component Structure:** Feature-based folder structure is preferred (`src/pages/<feature>/components`).

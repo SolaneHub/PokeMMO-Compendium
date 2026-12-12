@@ -24,8 +24,8 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 ### ⚡ Technical Features
 
 - **📱 Mobile-First Design**: Clean, responsive interface that works perfectly on any device.
-- **🔐 User Data (Firebase)**: Features like "My Teams" allow authenticated users to create, save, and manage their own custom teams and strategies using Firebase Firestore. Data like Boss Fights and Pokédex are also managed via Firestore for easier updates.
-- **🌐 Dynamic Base URL Handling**: Supports different base URLs for local development and Firebase Hosting deployment.
+- **📦 Static Data & DEV-Only Team Editor**: Game datasets are served as static JSON from `public/data/` (validated at runtime with Zod) or bundled in `src/data/`. In development (`pnpm dev`), `/my-teams` provides a local team editor backed by Vite's `/__local-api/teams` middleware.
+- **🌐 GitHub Pages Deployment**: Built with `VITE_BASE_PATH=/PokeMMO-Compendium/` and `dist/404.html` SPA fallback via GitHub Actions.
 - **🔄 Workflow & Versioning**: Structured use of GitHub Labels and Semantic Versioning (see [WORKFLOW.md](./docs/WORKFLOW.md)).
 - **🏛️ Architecture**: System layers, caching, security model, and architectural trade-offs (see [ARCHITECTURE.md](./ARCHITECTURE.md)).
 
@@ -37,7 +37,7 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 ![Vite](https://img.shields.io/badge/Vite-7.3.1-646CFF?logo=vite&logoColor=white&style=flat)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2.2-06B6D4?logo=tailwindcss&logoColor=white&style=flat)
 ![React Router](https://img.shields.io/badge/React_Router-7.14.0-CA4245?logo=react-router&logoColor=white&style=flat)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black&style=flat)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&logoColor=white&style=flat)
 ![License](https://img.shields.io/badge/License-Unlicense-blue)
 
 ---
@@ -47,7 +47,9 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 ```bash
 /
 ├── dist/               # Production build output
-├── public/             # Static assets (images, icons)
+├── public/
+│   ├── data/           # Static JSON game datasets (pokedex, moves, teams, raids, etc.)
+│   └── ...             # Static assets (images, icons)
 ├── src/
 │   ├── app/            # Core app logic
 │   │   ├── App.tsx     # Root provider shell & Outlet container
@@ -55,16 +57,14 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 │   │   ├── router.tsx  # Central routing logic & lazy loading
 │   │   ├── index.css   # Global styles & Tailwind directives
 │   │   └── main.tsx    # Application DOM entry point
-│   ├── firebase/       # Firebase configuration and service layer
-│   │   ├── config.ts   # App initialization
-│   │   └── services/   # Domain-specific services (teams, pokedex, moves, etc.)
+│   ├── data/           # Bundled static datasets
+│   ├── services/       # Static JSON data services (Zod-validated) & DEV team API
 │   ├── pages/          # Feature-specific pages
-│   │   ├── auth/       # Authentication (Login/Signup)
 │   │   ├── boss-fights/      # Strategies for Bosses
 │   │   ├── breeding/         # Breeding Calculator
 │   │   ├── catch-calculator/ # Catch Rate Calculator
 │   │   ├── elite-four/       # Elite Four Strategies
-│   │   ├── my-teams/         # User-specific Team Builder
+│   │   ├── my-teams/         # DEV-only Team Builder (/my-teams)
 │   │   ├── pickup/           # Pickup Item Guide
 │   │   ├── pokedex/          # Pokémon Database Viewer
 │   │   ├── raids/            # Raid Battle Strategies
@@ -76,7 +76,7 @@ Welcome to the **PokéMMO Compendium** — your comprehensive, step-by-step comp
 │   ├── types/          # Domain models & Zod schemas
 │   ├── constants/      # App constants
 │   └── utils/          # Helper functions
-├── eslint.config.js    # ESLint configuration
+├── biome.json          # Biome lint & format configuration
 ├── package.json        # Dependencies and scripts
 └── vite.config.ts      # Vite configuration
 ```
@@ -123,9 +123,9 @@ This compiles the application into the `dist/` directory, ready for deployment.
 ### Linting & Formatting
 
 ```bash
-pnpm lint         # Check for code quality issues
-pnpm lint:fix     # Auto-fix issues
-pnpm format       # Format code with Prettier
+pnpm check        # Run Biome lint, format, and import sorting
+pnpm lint:fix     # Auto-fix lint issues
+pnpm format       # Format code with Biome
 pnpm validate     # Run full validation check
 ```
 
