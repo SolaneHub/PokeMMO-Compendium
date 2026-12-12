@@ -12,7 +12,6 @@ const trainerRerunData: TrainerRerunData | null = parsedTrainerRerun.success
 export const useTrainerRerunData = () => {
   return {
     trainerRerunData,
-    isLoading: false,
     error: parsedTrainerRerun.success ? null : parsedTrainerRerun.error,
   };
 };

@@ -10,8 +10,6 @@ const regions: PickupRegion[] = (rawPickup as unknown[])
 export const usePickupData = () => {
   return {
     regions,
-    isLoading: false,
-    error: null as Error | null,
   };
 };
 

@@ -101,22 +101,6 @@ export function clearQueryCache(queryKey?: string) {
   }
 }
 
-/**
- * Invalidates all cached and inflight queries whose keys start with the given prefix.
- */
-export function clearQueryCacheByPrefix(prefix: string) {
-  for (const key of cache.keys()) {
-    if (key.startsWith(prefix)) {
-      cache.delete(key);
-    }
-  }
-  for (const key of inflight.keys()) {
-    if (key.startsWith(prefix)) {
-      inflight.delete(key);
-    }
-  }
-}
-
 interface QueryState<T> {
   queryKey: string;
   enabled: boolean;

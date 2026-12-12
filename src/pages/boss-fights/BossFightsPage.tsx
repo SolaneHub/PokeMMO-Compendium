@@ -16,11 +16,7 @@ function BossFightsPage() {
   const [isPokemonDetailsVisible, setIsPokemonDetailsVisible] = useState(false);
 
   const { pokemonMap, isLoading: isPokedexLoading } = usePokedexContext();
-  const {
-    bossFightsData,
-    isLoading: isBossFightsLoading,
-    error: bossFightsError,
-  } = useBossFightsData();
+  const { bossFightsData } = useBossFightsData();
 
   const {
     currentStrategyView,
@@ -67,26 +63,11 @@ function BossFightsPage() {
     initializeStrategy(formattedStrategy);
   };
 
-  if (isPokedexLoading || isBossFightsLoading) {
+  if (isPokedexLoading) {
     return (
       <div className="flex h-screen items-center justify-center text-slate-400">
         <p>Loading Boss Fights data...</p>
       </div>
-    );
-  }
-
-  if (bossFightsError) {
-    return (
-      <PageLayout title="Boss Fights">
-        <div className="flex h-64 flex-col items-center justify-center text-center text-red-400">
-          <p className="text-lg font-semibold">
-            Failed to load Boss Fights data.
-          </p>
-          <p className="mt-1 text-sm text-slate-400">
-            {bossFightsError.message}
-          </p>
-        </div>
-      </PageLayout>
     );
   }
 

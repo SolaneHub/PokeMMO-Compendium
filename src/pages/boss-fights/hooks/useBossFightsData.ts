@@ -10,8 +10,6 @@ const bossFightsData: BossFight[] = (rawBossFights as unknown[])
 export const useBossFightsData = () => {
   return {
     bossFightsData,
-    isLoading: false,
-    error: null as Error | null,
   };
 };
 

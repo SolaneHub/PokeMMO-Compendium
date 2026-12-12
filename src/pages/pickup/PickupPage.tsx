@@ -16,9 +16,9 @@ function PickupPage() {
     useState(false);
 
   const { pokemonMap, isLoading: isLoadingPokedex } = usePokedexContext();
-  const { regions, isLoading: isLoadingPickup } = usePickupData();
+  const { regions } = usePickupData();
 
-  if (isLoadingPokedex || isLoadingPickup) {
+  if (isLoadingPokedex) {
     return (
       <div className="flex h-screen items-center justify-center text-slate-400">
         <p>Loading data...</p>

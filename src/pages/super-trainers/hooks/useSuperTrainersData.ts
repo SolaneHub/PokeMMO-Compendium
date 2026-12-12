@@ -10,8 +10,6 @@ const superTrainersData: SuperTrainer[] = (rawSuperTrainers as unknown[])
 export const useSuperTrainersData = () => {
   return {
     superTrainersData,
-    isLoading: false,
-    error: null as Error | null,
   };
 };
 

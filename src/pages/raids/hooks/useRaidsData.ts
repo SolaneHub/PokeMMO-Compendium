@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import rawRaids from "@/data/raids.json";
 import { type Raid, RaidSchema } from "@/types/raids";
 
@@ -14,22 +12,17 @@ const raidsData: Raid[] = (rawRaids as unknown[])
     return a.name.localeCompare(b.name);
   });
 
-export const useRaidsData = () => {
-  const raidsMap = useMemo(
-    () => new Map(raidsData.map((r) => [r.name, r])),
-    []
-  );
-  const starLevels = useMemo(
-    () => [...new Set(raidsData.map((r) => r.stars))].sort((a, b) => a - b),
-    []
-  );
+const raidsMap = new Map(raidsData.map((r) => [r.name, r]));
 
+const starLevels = [...new Set(raidsData.map((r) => r.stars))].sort(
+  (a, b) => a - b
+);
+
+export const useRaidsData = () => {
   return {
     raidsData,
     raidsMap,
     starLevels,
-    isLoading: false,
-    error: null as Error | null,
   };
 };
 

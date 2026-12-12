@@ -16,11 +16,7 @@ function SuperTrainersPage() {
   const [isPokemonDetailsVisible, setIsPokemonDetailsVisible] = useState(false);
 
   const { pokemonMap, isLoading: pokedexLoading } = usePokedexContext();
-  const {
-    superTrainersData,
-    isLoading: trainersLoading,
-    error: trainersError,
-  } = useSuperTrainersData();
+  const { superTrainersData } = useSuperTrainersData();
 
   const {
     currentStrategyView,
@@ -29,8 +25,6 @@ function SuperTrainersPage() {
     navigateToStep,
     navigateBack,
   } = useStrategyNavigation();
-
-  const isLoading = pokedexLoading || trainersLoading;
 
   const currentPokemonObject = selectedPokemon
     ? pokemonMap.get(selectedPokemon)
@@ -61,24 +55,11 @@ function SuperTrainersPage() {
     }
   };
 
-  if (isLoading) {
+  if (pokedexLoading) {
     return (
       <div className="flex h-screen items-center justify-center text-slate-400">
         <p>Loading Super Trainers data...</p>
       </div>
-    );
-  }
-
-  if (trainersError) {
-    return (
-      <PageLayout title="Super Trainers">
-        <div className="flex h-64 flex-col items-center justify-center text-center text-red-400">
-          <p className="text-lg font-semibold">
-            Failed to load Super Trainers data.
-          </p>
-          <p className="mt-1 text-sm text-slate-400">{trainersError.message}</p>
-        </div>
-      </PageLayout>
     );
   }
 

@@ -17,14 +17,7 @@ function RaidsPage() {
   const [isPokemonDetailsVisible, setIsPokemonDetailsVisible] = useState(false);
 
   const { pokemonMap, isLoading: isPokedexLoading } = usePokedexContext();
-  const {
-    raidsData,
-    raidsMap,
-    starLevels,
-    isLoading: isRaidsLoading,
-  } = useRaidsData();
-
-  const isLoading = isPokedexLoading || isRaidsLoading;
+  const { raidsData, raidsMap, starLevels } = useRaidsData();
 
   const filteredRaids = selectedStar
     ? raidsData.filter((r) => r.stars === selectedStar)
@@ -45,7 +38,7 @@ function RaidsPage() {
     setIsPokemonDetailsVisible(true);
   };
 
-  if (isLoading) {
+  if (isPokedexLoading) {
     return (
       <div className="flex h-screen items-center justify-center text-slate-400">
         <p>Loading Raids data...</p>
