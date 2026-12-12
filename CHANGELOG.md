@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
+### Added
+
+- Static JSON game datasets under `public/data/` (`pokedex-summary.json`, `moves.json`, `eliteFourTeams.json`, `pokemon/*.json`) and `src/data/` (`bossFights.json`, `pickup.json`, `raids.json`, `superTrainers.json`, `trainerRerun.json`).
+- Local static data services under `src/services/` (`pokedexService`, `movesService`, `teamsService`) and Vite dev middleware (`/__local-api/teams`) for local team persistence.
+- GitHub Pages deployment pipeline in `.github/workflows/deploy.yml` with `VITE_BASE_PATH` support and SPA `404.html` fallback.
+
+### Changed
+
+- Migrated `PokedexContext`, `MovesContext`, guide data hooks, `EliteFourPage`, and `MyTeams` hooks from Firestore to static JSON and local services.
+- Aligned unit, integration, Playwright E2E, and `tests/ci/architectureInvariants.test.ts` suites with the Firebase-free static architecture.
+
+### Removed
+
+- Firebase SDK, Firestore rules/indexes, Firebase Hosting config (`.firebaserc`, `firebase.json`, `firestore/`), Firebase Emulator suite (`tests/emulator/`, `vitest.config.emulator.ts`), and `validateFirestoreRules` scripts.
+- Authentication (`AuthContext`, `ProtectedRoute`, `AuthPage`) and Admin dashboard/editor pages and routes.
+
 ## [0.2.8] - 2026-12-03
 
 ### Fixed
