@@ -43,6 +43,17 @@ jobs:
       - name: Run Quality Gate
         run: pnpm run validate
 
+      - name: Run Integration Tests
+        run: pnpm run test:integration
+
+      - name: Build Production Bundle
+        run: pnpm run build
+        env:
+          VITE_BASE_PATH: /PokeMMO-Compendium/
+
+      - name: Check Bundle Budget
+        run: pnpm run check:bundle
+
       - name: Resolve Tag & Extract Changelog Notes
         id: release_meta
         env:
