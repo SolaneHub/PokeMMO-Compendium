@@ -289,8 +289,8 @@ export function validateGameDataRecords(
     z.array(PokemonSchema)
   );
 
+  const summaryNames = new Set<string>();
   if (pokedexSummary) {
-    const summaryNames = new Set<string>();
     for (const pokemon of pokedexSummary) {
       summaryNames.add(pokemon.name);
       const pokemonRelPath = `public/data/pokemon/${pokemon.id}.json`;
@@ -329,18 +329,178 @@ export function validateGameDataRecords(
     validateJsonWithSchema(`public/data/pokemon/${file}`, PokemonSchema);
   }
 
-  validateJsonWithSchema("public/data/moves.json", z.array(MoveSchema));
-  validateJsonWithSchema(
+  const movesData = validateJsonWithSchema(
+    "public/data/moves.json",
+    z.array(MoveSchema)
+  );
+  const moveNames = new Set<string>();
+  if (movesData) {
+    for (const move of movesData) {
+      moveNames.add(move.name);
+    }
+  }
+
+  const isValidPokemonName = (name: string): boolean => {
+    return summaryNames.has(name) || getSpriteUrlByName(name) !== null;
+  };
+
+  const isValidMoveName = (move: string): boolean => {
+    if (moveNames.has(move)) return true;
+    if (move.startsWith("Hidden Power ") && moveNames.has("Hidden Power")) {
+      return true;
+    }
+    return false;
+  };
+
+  if (movesData) {
+    for (const build of pickupPokemonBuilds) {
+      if (Array.isArray(build.moves)) {
+        const src = `pickupPokemonBuilds[${build.name}]`;
+        for (const move of build.moves) {
+          if (
+            typeof move === "string" &&
+            move.trim() &&
+            !isValidMoveName(move)
+          ) {
+            addError(
+              src,
+              `Move '${move}' in pickupPokemonBuilds is missing from public/data/moves.json`
+            );
+          }
+        }
+      }
+    }
+  }
+
+  const eliteFourTeams = validateJsonWithSchema(
     "public/data/eliteFourTeams.json",
     z.array(TeamSchema)
   );
-  validateJsonWithSchema("src/data/bossFights.json", z.array(BossFightSchema));
+  if (eliteFourTeams && pokedexSummary) {
+    for (const team of eliteFourTeams) {
+      const teamSrc = `public/data/eliteFourTeams.json[${team.name}]`;
+      for (const member of team.members) {
+        if (!member?.name.trim()) continue;
+        if (!isValidPokemonName(member.name)) {
+          addError(
+            teamSrc,
+            `Pokemon '${member.name}' in members is missing from pokedex-summary.json and pokemonImageHelper`
+          );
+        }
+        if (movesData) {
+          for (const move of member.moves) {
+            if (!move.trim()) continue;
+            if (!isValidMoveName(move)) {
+              addError(
+                teamSrc,
+                `Move '${move}' for member '${member.name}' is missing from public/data/moves.json`
+              );
+            }
+          }
+        }
+      }
+
+      if (team.strategies) {
+        for (const [memberName, enemies] of Object.entries(team.strategies)) {
+          for (const enemyName of Object.keys(enemies)) {
+            if (!isValidPokemonName(enemyName)) {
+              addError(
+                teamSrc,
+                `Enemy Pokemon '${enemyName}' in strategies[${memberName}] is missing from pokedex-summary.json and pokemonImageHelper`
+              );
+            }
+          }
+        }
+      }
+
+      if (team.enemyPools) {
+        for (const [poolKey, poolNames] of Object.entries(team.enemyPools)) {
+          for (const enemyName of poolNames) {
+            if (!isValidPokemonName(enemyName)) {
+              addError(
+                teamSrc,
+                `Enemy Pokemon '${enemyName}' in enemyPools[${poolKey}] is missing from pokedex-summary.json and pokemonImageHelper`
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const bossFights = validateJsonWithSchema(
+    "src/data/bossFights.json",
+    z.array(BossFightSchema)
+  );
+  if (bossFights && pokedexSummary) {
+    for (const boss of bossFights) {
+      const bossSrc = `src/data/bossFights.json[${boss.name}]`;
+      for (const [teamKey, team] of Object.entries(boss.teams)) {
+        for (const pokemonName of team.pokemonNames) {
+          if (!isValidPokemonName(pokemonName)) {
+            addError(
+              bossSrc,
+              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonNames is missing from pokedex-summary.json and pokemonImageHelper`
+            );
+          }
+        }
+        for (const pokemonName of Object.keys(team.pokemonStrategies)) {
+          if (!isValidPokemonName(pokemonName)) {
+            addError(
+              bossSrc,
+              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonStrategies is missing from pokedex-summary.json and pokemonImageHelper`
+            );
+          }
+        }
+      }
+    }
+  }
+
   validateJsonWithSchema("src/data/pickup.json", z.array(PickupRegionSchema));
-  validateJsonWithSchema("src/data/raids.json", z.array(RaidSchema));
-  validateJsonWithSchema(
+
+  const raids = validateJsonWithSchema(
+    "src/data/raids.json",
+    z.array(RaidSchema)
+  );
+  if (raids && pokedexSummary) {
+    for (const raid of raids) {
+      if (!isValidPokemonName(raid.name)) {
+        addError(
+          `src/data/raids.json[${raid.name}]`,
+          `Raid Pokemon '${raid.name}' is missing from pokedex-summary.json and pokemonImageHelper`
+        );
+      }
+    }
+  }
+
+  const superTrainers = validateJsonWithSchema(
     "src/data/superTrainers.json",
     z.array(SuperTrainerSchema)
   );
+  if (superTrainers && pokedexSummary) {
+    for (const trainer of superTrainers) {
+      const trainerSrc = `src/data/superTrainers.json[${trainer.name}]`;
+      for (const [teamKey, team] of Object.entries(trainer.teams)) {
+        for (const pokemonName of team.pokemonNames) {
+          if (!isValidPokemonName(pokemonName)) {
+            addError(
+              trainerSrc,
+              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonNames is missing from pokedex-summary.json and pokemonImageHelper`
+            );
+          }
+        }
+        for (const pokemonName of Object.keys(team.pokemonStrategies)) {
+          if (!isValidPokemonName(pokemonName)) {
+            addError(
+              trainerSrc,
+              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonStrategies is missing from pokedex-summary.json and pokemonImageHelper`
+            );
+          }
+        }
+      }
+    }
+  }
+
   validateJsonWithSchema("src/data/trainerRerun.json", TrainerRerunDataSchema);
 
   return errors;

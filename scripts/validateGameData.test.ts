@@ -154,4 +154,117 @@ describe("validateGameDataRecords", () => {
       )
     ).toBe(true);
   });
+
+  it("rileva errore se eliteFourTeams.json contiene un Pokémon inesistente", () => {
+    const errors = validateGameDataRecords({
+      readJsonFile: (relPath) => {
+        const data = JSON.parse(
+          fs.readFileSync(path.join(rootDir, relPath), "utf8")
+        ) as unknown;
+        if (
+          relPath === "public/data/eliteFourTeams.json" &&
+          Array.isArray(data)
+        ) {
+          return [
+            {
+              ...data[0],
+              members: [
+                {
+                  name: "FakeMonXYZ",
+                  item: "Leftovers",
+                  ability: "Pressure",
+                  nature: "Bold",
+                  evs: "252 HP",
+                  ivs: "6x31",
+                  moves: ["Protect"],
+                },
+              ],
+            },
+          ];
+        }
+        return data;
+      },
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source.startsWith("public/data/eliteFourTeams.json[") &&
+          err.message.includes(
+            "Pokemon 'FakeMonXYZ' in members is missing from pokedex-summary.json and pokemonImageHelper"
+          )
+      )
+    ).toBe(true);
+  });
+
+  it("rileva errore se eliteFourTeams.json contiene una mossa inesistente", () => {
+    const errors = validateGameDataRecords({
+      readJsonFile: (relPath) => {
+        const data = JSON.parse(
+          fs.readFileSync(path.join(rootDir, relPath), "utf8")
+        ) as unknown;
+        if (
+          relPath === "public/data/eliteFourTeams.json" &&
+          Array.isArray(data)
+        ) {
+          return [
+            {
+              ...data[0],
+              members: [
+                {
+                  name: "Pikachu",
+                  item: "Light Ball",
+                  ability: "Static",
+                  nature: "Timid",
+                  evs: "252 Spe",
+                  ivs: "6x31",
+                  moves: ["FakeMoveXYZ"],
+                },
+              ],
+            },
+          ];
+        }
+        return data;
+      },
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source.startsWith("public/data/eliteFourTeams.json[") &&
+          err.message.includes(
+            "Move 'FakeMoveXYZ' for member 'Pikachu' is missing from public/data/moves.json"
+          )
+      )
+    ).toBe(true);
+  });
+
+  it("rileva errore se raids.json contiene un Pokémon inesistente", () => {
+    const errors = validateGameDataRecords({
+      readJsonFile: (relPath) => {
+        const data = JSON.parse(
+          fs.readFileSync(path.join(rootDir, relPath), "utf8")
+        ) as unknown;
+        if (relPath === "src/data/raids.json" && Array.isArray(data)) {
+          return [
+            {
+              ...data[0],
+              name: "FakeRaidMonXYZ",
+            },
+          ];
+        }
+        return data;
+      },
+    });
+
+    expect(
+      errors.some(
+        (err) =>
+          err.source === "src/data/raids.json[FakeRaidMonXYZ]" &&
+          err.message.includes(
+            "Raid Pokemon 'FakeRaidMonXYZ' is missing from pokedex-summary.json and pokemonImageHelper"
+          )
+      )
+    ).toBe(true);
+  });
 });
