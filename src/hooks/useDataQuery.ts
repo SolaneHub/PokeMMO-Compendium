@@ -5,41 +5,6 @@ interface CacheEntry<T> {
   timestamp: number;
 }
 
-const MAX_CACHE_SIZE = 200;
-const cache = new Map<string, CacheEntry<unknown>>();
-const inflight = new Map<string, Promise<unknown>>();
-const listeners = new Map<string, Set<(data: unknown) => void>>();
-
-function notifyListeners(queryKey: string, data: unknown) {
-  const keyListeners = listeners.get(queryKey);
-  if (keyListeners) {
-    keyListeners.forEach((listener) => {
-      try {
-        listener(data);
-      } catch (err) {
-        console.error(
-          `Error in useDataQuery listener for key "${queryKey}":`,
-          err
-        );
-      }
-    });
-  }
-}
-
-function setCacheEntry<T>(queryKey: string, data: T): void {
-  if (cache.has(queryKey)) {
-    cache.delete(queryKey);
-  } else if (cache.size >= MAX_CACHE_SIZE) {
-    const oldestKey = cache.keys().next().value;
-    if (oldestKey !== undefined) {
-      cache.delete(oldestKey);
-    }
-  }
-
-  cache.set(queryKey, { data, timestamp: Date.now() });
-  notifyListeners(queryKey, data);
-}
-
 export interface DataQueryOptions {
   ttl?: number | undefined;
   enabled?: boolean | undefined;
@@ -52,32 +17,42 @@ export interface UseDataQueryResult<T> {
   refetch: () => Promise<T>;
 }
 
-export const DEFAULT_QUERY_TTL = 1000 * 60 * 5; // 5 minutes
+interface QueryState<T> {
+  queryKey: string;
+  enabled: boolean;
+  data: T | undefined;
+  isLoading: boolean;
+  error: Error | null;
+}
 
-/**
- * Direct fetch helper using the query cache and inflight promise deduplication.
- */
+const cache = new Map<string, CacheEntry<unknown>>();
+const inflight = new Map<string, Promise<unknown>>();
+
+function getCached<T>(
+  queryKey: string,
+  ttl?: number
+): CacheEntry<T> | undefined {
+  const entry = cache.get(queryKey) as CacheEntry<T> | undefined;
+  if (!entry) return undefined;
+  if (ttl !== undefined && Date.now() - entry.timestamp >= ttl)
+    return undefined;
+  return entry;
+}
+
 export async function fetchDataQuery<T>(
   queryKey: string,
   queryFn: () => Promise<T>,
   options: { ttl?: number } = {}
 ): Promise<T> {
-  const ttl = options.ttl ?? DEFAULT_QUERY_TTL;
-  const now = Date.now();
-  const cached = cache.get(queryKey) as CacheEntry<T> | undefined;
+  const cached = getCached<T>(queryKey, options.ttl);
+  if (cached) return cached.data;
 
-  if (cached && now - cached.timestamp < ttl) {
-    return cached.data;
-  }
-
-  const existingPromise = inflight.get(queryKey) as Promise<T> | undefined;
-  if (existingPromise) {
-    return existingPromise;
-  }
+  const existing = inflight.get(queryKey) as Promise<T> | undefined;
+  if (existing) return existing;
 
   const promise = queryFn()
     .then((result) => {
-      setCacheEntry(queryKey, result);
+      cache.set(queryKey, { data: result, timestamp: Date.now() });
       return result;
     })
     .finally(() => {
@@ -88,9 +63,6 @@ export async function fetchDataQuery<T>(
   return promise;
 }
 
-/**
- * Resets or invalidates query cache (useful in tests or forced refetches).
- */
 export function clearQueryCache(queryKey?: string) {
   if (queryKey) {
     cache.delete(queryKey);
@@ -101,29 +73,10 @@ export function clearQueryCache(queryKey?: string) {
   }
 }
 
-interface QueryState<T> {
-  queryKey: string;
-  enabled: boolean;
-  data: T | undefined;
-  isLoading: boolean;
-  error: Error | null;
-}
-
-function readCachedEntry<T>(
-  queryKey: string,
-  ttl: number
-): CacheEntry<T> | undefined {
-  const cached = cache.get(queryKey) as CacheEntry<T> | undefined;
-  if (cached && Date.now() - cached.timestamp < ttl) {
-    return cached;
-  }
-  return undefined;
-}
-
-function getDerivedQueryState<T>(
+function getDerivedState<T>(
   queryKey: string,
   enabled: boolean,
-  ttl: number
+  ttl?: number
 ): QueryState<T> {
   if (!enabled) {
     return {
@@ -134,7 +87,7 @@ function getDerivedQueryState<T>(
       error: null,
     };
   }
-  const cached = readCachedEntry<T>(queryKey, ttl);
+  const cached = getCached<T>(queryKey, ttl);
   if (cached) {
     return {
       queryKey,
@@ -144,49 +97,36 @@ function getDerivedQueryState<T>(
       error: null,
     };
   }
-  return {
-    queryKey,
-    enabled,
-    data: undefined,
-    isLoading: true,
-    error: null,
-  };
+  return { queryKey, enabled, data: undefined, isLoading: true, error: null };
 }
 
-/**
- * Lightweight in-memory cached query hook replacing TanStack Query.
- */
 export function useDataQuery<T>(
   queryKey: string,
   queryFn: () => Promise<T>,
   options: DataQueryOptions = {}
 ): UseDataQueryResult<T> {
-  const { ttl = DEFAULT_QUERY_TTL, enabled = true } = options;
-
+  const { ttl, enabled = true } = options;
   const queryFnRef = useRef(queryFn);
   useEffect(() => {
     queryFnRef.current = queryFn;
   });
 
   const requestIdRef = useRef(0);
-
   const [state, setState] = useState<QueryState<T>>(() =>
-    getDerivedQueryState<T>(queryKey, enabled, ttl)
+    getDerivedState<T>(queryKey, enabled, ttl)
   );
 
-  // Synchronously derive state when queryKey or enabled changes without setState during render
   const currentState =
     state.queryKey === queryKey && state.enabled === enabled
       ? state
-      : getDerivedQueryState<T>(queryKey, enabled, ttl);
+      : getDerivedState<T>(queryKey, enabled, ttl);
 
   const executeFetch = useCallback(
     async (forceFresh = false): Promise<T> => {
       const requestId = ++requestIdRef.current;
 
       if (forceFresh) {
-        cache.delete(queryKey);
-        inflight.delete(queryKey);
+        clearQueryCache(queryKey);
         setState((prev) => ({
           ...prev,
           queryKey,
@@ -200,7 +140,7 @@ export function useDataQuery<T>(
         const result = await fetchDataQuery(
           queryKey,
           () => queryFnRef.current(),
-          { ttl }
+          ttl !== undefined ? { ttl } : {}
         );
         if (requestId === requestIdRef.current) {
           setState({
@@ -230,43 +170,11 @@ export function useDataQuery<T>(
   );
 
   useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    let keyListeners = listeners.get(queryKey);
-    if (!keyListeners) {
-      keyListeners = new Set();
-      listeners.set(queryKey, keyListeners);
-    }
-
-    const onDataUpdated = (newData: unknown) => {
-      setState({
-        queryKey,
-        enabled,
-        data: newData as T,
-        isLoading: false,
-        error: null,
-      });
-    };
-
-    keyListeners.add(onDataUpdated);
-
-    return () => {
-      keyListeners?.delete(onDataUpdated);
-      if (keyListeners && keyListeners.size === 0) {
-        listeners.delete(queryKey);
-      }
-    };
-  }, [queryKey, enabled]);
-
-  useEffect(() => {
-    if (enabled && !readCachedEntry<T>(queryKey, ttl)) {
+    if (enabled && !getCached<T>(queryKey, ttl)) {
       executeFetch(false).catch(() => {
-        // Error state is already handled inside executeFetch
+        // Error state is handled in executeFetch
       });
     }
-
     return () => {
       requestIdRef.current += 1;
     };
@@ -279,35 +187,5 @@ export function useDataQuery<T>(
     isLoading: currentState.isLoading,
     error: currentState.error,
     refetch,
-  };
-}
-
-interface PokemmoCacheDevtools {
-  getCache: () => Map<string, CacheEntry<unknown>>;
-  getInflight: () => Map<string, Promise<unknown>>;
-  clear: () => void;
-  getStats: () => {
-    cachedQueries: number;
-    keys: string[];
-    inflightCount: number;
-  };
-}
-
-declare global {
-  interface Window {
-    __POKEMMO_CACHE__?: PokemmoCacheDevtools;
-  }
-}
-
-if (import.meta.env.DEV && typeof window !== "undefined") {
-  window.__POKEMMO_CACHE__ = {
-    getCache: () => cache,
-    getInflight: () => inflight,
-    clear: clearQueryCache,
-    getStats: () => ({
-      cachedQueries: cache.size,
-      keys: Array.from(cache.keys()),
-      inflightCount: inflight.size,
-    }),
   };
 }
