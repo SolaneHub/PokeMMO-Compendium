@@ -4,8 +4,12 @@ import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import PokemonCard from "@/components/PokemonCard";
 import { usePokedexContext } from "@/context/PokedexContext";
+import {
+  raidsData,
+  raidsMap,
+  raidStarLevels as starLevels,
+} from "@/data/staticGuides";
 import RaidModal from "@/pages/raids/components/RaidModal";
-import { useRaidsData } from "@/pages/raids/hooks/useRaidsData";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
@@ -17,7 +21,6 @@ function RaidsPage() {
   const [isPokemonDetailsVisible, setIsPokemonDetailsVisible] = useState(false);
 
   const { pokemonMap, isLoading: isPokedexLoading } = usePokedexContext();
-  const { raidsData, raidsMap, starLevels } = useRaidsData();
 
   const filteredRaids = selectedStar
     ? raidsData.filter((r) => r.stars === selectedStar)

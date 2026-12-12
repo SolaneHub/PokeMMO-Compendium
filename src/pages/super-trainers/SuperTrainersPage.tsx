@@ -5,8 +5,8 @@ import PageLayout from "@/components/PageLayout";
 import StrategyModal from "@/components/StrategyModal";
 import TrainerStrategySection from "@/components/TrainerStrategySection";
 import { usePokedexContext } from "@/context/PokedexContext";
+import { superTrainersData } from "@/data/staticGuides";
 import { useStrategyNavigation } from "@/hooks/useStrategyNavigation";
-import { useSuperTrainersData } from "@/pages/super-trainers/hooks/useSuperTrainersData";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
 
@@ -16,7 +16,6 @@ function SuperTrainersPage() {
   const [isPokemonDetailsVisible, setIsPokemonDetailsVisible] = useState(false);
 
   const { pokemonMap, isLoading: pokedexLoading } = usePokedexContext();
-  const { superTrainersData } = useSuperTrainersData();
 
   const {
     currentStrategyView,

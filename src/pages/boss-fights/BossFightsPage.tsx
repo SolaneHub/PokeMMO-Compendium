@@ -5,8 +5,8 @@ import PageLayout from "@/components/PageLayout";
 import StrategyModal from "@/components/StrategyModal";
 import TrainerStrategySection from "@/components/TrainerStrategySection";
 import { usePokedexContext } from "@/context/PokedexContext";
+import { bossFightsData } from "@/data/staticGuides";
 import { useStrategyNavigation } from "@/hooks/useStrategyNavigation";
-import { useBossFightsData } from "@/pages/boss-fights/hooks/useBossFightsData";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
 
@@ -16,7 +16,6 @@ function BossFightsPage() {
   const [isPokemonDetailsVisible, setIsPokemonDetailsVisible] = useState(false);
 
   const { pokemonMap, isLoading: isPokedexLoading } = usePokedexContext();
-  const { bossFightsData } = useBossFightsData();
 
   const {
     currentStrategyView,

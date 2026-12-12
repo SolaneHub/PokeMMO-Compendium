@@ -5,9 +5,9 @@ import TeamBuildModal from "@/components/TeamBuildModal";
 import PageTitle from "@/components/ui/PageTitle";
 import { pickupPokemonBuilds } from "@/constants/pickupBuilds";
 import { usePokedexContext } from "@/context/PokedexContext";
+import { pickupRegions } from "@/data/staticGuides";
 import PickupInfoSection from "@/pages/pickup/components/PickupInfoSection";
 import PickupRegionSection from "@/pages/pickup/components/PickupRegionSection";
-import { usePickupData } from "@/pages/pickup/hooks/usePickupData";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 
 function PickupPage() {
@@ -16,7 +16,6 @@ function PickupPage() {
     useState(false);
 
   const { pokemonMap, isLoading: isLoadingPokedex } = usePokedexContext();
-  const { regions } = usePickupData();
 
   if (isLoadingPokedex) {
     return (
@@ -47,7 +46,7 @@ function PickupPage() {
         />
 
         <div className="space-y-8">
-          {regions?.map((region) => (
+          {pickupRegions.map((region) => (
             <PickupRegionSection
               key={region.id}
               region={{

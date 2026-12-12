@@ -1,24 +1,12 @@
 import { RefreshCw } from "lucide-react";
 
 import PageLayout from "@/components/PageLayout";
+import { trainerRerunData } from "@/data/staticGuides";
 import RegionRoutes from "@/pages/trainer-rerun/components/RegionRoutes";
-import { useTrainerRerunData } from "@/pages/trainer-rerun/hooks/useTrainerRerunData";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 
 const TrainerRerunPage = () => {
   const accentColor = FEATURE_CONFIG["trainer-rerun"].color;
-  const { trainerRerunData, error } = useTrainerRerunData();
-
-  if (error || !trainerRerunData) {
-    return (
-      <div className="flex h-screen items-center justify-center p-4 text-center text-red-400">
-        <p>
-          Failed to load Trainer Rerun data: {error?.message || "Unknown error"}
-        </p>
-      </div>
-    );
-  }
-
   const { intro, requirements, tips_tricks } = trainerRerunData;
 
   return (

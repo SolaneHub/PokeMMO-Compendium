@@ -1,4 +1,4 @@
-import type { Raid } from "@/pages/raids/hooks/useRaidsData";
+import type { Raid } from "@/types/raids";
 
 interface RaidMechanicsTabProps {
   currentRaid: Raid;

@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import Tabs from "@/components/ui/Tabs";
-import type { Raid } from "@/pages/raids/hooks/useRaidsData";
 import type { Pokemon } from "@/types/pokemon";
-import type { RaidBuild } from "@/types/raids";
+import type { Raid, RaidBuild } from "@/types/raids";
 import {
   getPokemonBackgroundStyle,
   typeBackgrounds,
