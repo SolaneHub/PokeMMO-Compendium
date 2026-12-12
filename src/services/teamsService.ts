@@ -36,22 +36,20 @@ async function persistTeams(teams: Team[]): Promise<void> {
   }
 }
 
-export async function getAllApprovedTeams(): Promise<Team[]> {
-  return fetchStaticTeams();
-}
+export const TEAMS_QUERY_KEY = "teams:all";
 
-export async function getUserTeams(): Promise<Team[]> {
+export async function getTeams(): Promise<Team[]> {
   return fetchStaticTeams();
 }
 
 export async function getUserTeam(teamId: string): Promise<Team | null> {
-  const teams = await getUserTeams();
+  const teams = await getTeams();
   return teams.find((t) => t.id === teamId) ?? null;
 }
 
 export async function createUserTeam(teamData: Partial<Team>): Promise<string> {
   const validatedData = TeamSchema.parse(teamData);
-  const teams = await getUserTeams();
+  const teams = await getTeams();
   const id = validatedData.id || crypto.randomUUID();
   const now = new Date().toISOString();
   const newTeam: Team = {
@@ -69,7 +67,7 @@ export async function updateUserTeam(
   updates: Partial<Team>
 ): Promise<void> {
   const validatedUpdates = TeamSchema.partial().parse(updates);
-  const teams = await getUserTeams();
+  const teams = await getTeams();
   const updatedTeams: Team[] = teams.map((t) => {
     if (t.id !== teamId) return t;
     return {
@@ -82,7 +80,7 @@ export async function updateUserTeam(
 }
 
 export async function deleteUserTeam(teamId: string): Promise<void> {
-  const teams = await getUserTeams();
+  const teams = await getTeams();
   const filtered = teams.filter((t) => t.id !== teamId);
   await persistTeams(filtered);
 }

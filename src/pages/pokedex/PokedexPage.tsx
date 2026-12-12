@@ -11,7 +11,7 @@ import { FEATURE_CONFIG } from "@/utils/featureConfig";
 import { getPokedexMainList } from "@/utils/pokemonHelpers";
 
 function PokedexPage() {
-  const { fullList, isLoading } = usePokedexContext();
+  const { allPokemonData, isLoading } = usePokedexContext();
   const accentColor = FEATURE_CONFIG["pokedex"].color;
   const [searchTerm, setSearchTerm] = useState("");
   const [deferredSearchTerm, setDeferredSearchTerm] = useState("");
@@ -26,8 +26,8 @@ function PokedexPage() {
   };
 
   const mainPokemonList = useMemo(() => {
-    return getPokedexMainList(fullList || []);
-  }, [fullList]);
+    return getPokedexMainList(allPokemonData || []);
+  }, [allPokemonData]);
 
   const filteredPokemon = useMemo(() => {
     if (!deferredSearchTerm) return mainPokemonList;
@@ -79,7 +79,7 @@ function PokedexPage() {
         <PokemonSummary
           key={selectedPokemon.id}
           pokemon={selectedPokemon}
-          allPokemon={fullList || []}
+          allPokemon={allPokemonData || []}
           onClose={() => setSelectedPokemon(null)}
           onSelectPokemon={setSelectedPokemon}
         />

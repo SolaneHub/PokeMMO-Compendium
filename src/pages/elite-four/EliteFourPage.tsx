@@ -12,7 +12,7 @@ import PokemonSelection from "@/pages/elite-four/components/PokemonSelection";
 import RegionSelection from "@/pages/elite-four/components/RegionSelection";
 import TeamSelection from "@/pages/elite-four/components/TeamSelection";
 import ViewTeamBuildButton from "@/pages/elite-four/components/ViewTeamBuildButton";
-import { getAllApprovedTeams } from "@/services/teamsService";
+import { getTeams, TEAMS_QUERY_KEY } from "@/services/teamsService";
 import type { StrategyStep } from "@/types/strategy";
 import type { Team, TeamMember } from "@/types/teams";
 import { getMembersByRegion } from "@/utils/eliteFourMembers";
@@ -25,7 +25,7 @@ function EliteFourPage() {
     data: approvedTeams = [],
     isLoading: loadingTeams,
     error: teamsError,
-  } = useDataQuery<Team[]>("teams:approved", getAllApprovedTeams, {
+  } = useDataQuery<Team[]>(TEAMS_QUERY_KEY, getTeams, {
     ttl: 1000 * 60 * 10, // 10 minuti di cache per le strategie approvate
   });
   const error = teamsError

@@ -24,7 +24,6 @@ export const usePokedexSummaryQuery = (options?: { enabled?: boolean }) => {
       return {
         ...processed,
         allPokemonData: rawData,
-        fullList: rawData,
         pokemonMap,
         pokemonColorMap: initializedPokemonColorMap,
       };

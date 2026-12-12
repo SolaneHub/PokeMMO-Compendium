@@ -5,9 +5,8 @@ import { getPokedexSummary, getPokemonById } from "@/services/pokedexService";
 import {
   createUserTeam,
   deleteUserTeam,
-  getAllApprovedTeams,
+  getTeams,
   getUserTeam,
-  getUserTeams,
   updateUserTeam,
 } from "@/services/teamsService";
 
@@ -205,9 +204,9 @@ describe("Services integration tests", () => {
         .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
         .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]));
 
-      const approved = await getAllApprovedTeams();
-      expect(approved).toHaveLength(1);
-      expect(approved[0]?.id).toBe("kanto-clear");
+      const teams = await getTeams();
+      expect(teams).toHaveLength(1);
+      expect(teams[0]?.id).toBe("kanto-clear");
       expect(warnSpy).toHaveBeenCalledTimes(1);
 
       const found = await getUserTeam("kanto-clear");
@@ -222,7 +221,7 @@ describe("Services integration tests", () => {
         new Response("Internal Server Error", { status: 500 })
       );
 
-      await expect(getUserTeams()).rejects.toThrow("Failed to load teams: 500");
+      await expect(getTeams()).rejects.toThrow("Failed to load teams: 500");
     });
 
     it("persists teams in DEV mode via POST /__local-api/teams", async () => {

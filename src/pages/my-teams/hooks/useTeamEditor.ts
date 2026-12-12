@@ -3,7 +3,11 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { useToast } from "@/context/ToastContext";
 import { clearQueryCache } from "@/hooks/useDataQuery";
-import { getUserTeam, updateUserTeam } from "@/services/teamsService";
+import {
+  getUserTeam,
+  TEAMS_QUERY_KEY,
+  updateUserTeam,
+} from "@/services/teamsService";
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 import type { Team } from "@/types/teams";
 
@@ -107,8 +111,7 @@ export function useTeamEditor() {
         strategies: sanitizedToSave.strategies,
         enemyPools: sanitizedToSave.enemyPools,
       });
-      clearQueryCache("user-teams:local");
-      clearQueryCache("teams:approved");
+      clearQueryCache(TEAMS_QUERY_KEY);
       showToast("Team saved successfully!", "success");
       setTeam(sanitizedToSave);
     } catch {

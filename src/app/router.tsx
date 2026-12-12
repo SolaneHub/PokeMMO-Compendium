@@ -57,16 +57,16 @@ export const routes: RouteObject[] = [
     errorElement: (
       <div className="flex min-h-screen items-center justify-center bg-slate-900 p-4 text-center">
         <div className="max-w-md rounded-xl border border-red-500/50 bg-red-900/20 p-6 text-white">
-          <h2 className="mb-2 text-xl font-bold">Si è verificato un errore</h2>
+          <h2 className="mb-2 text-xl font-bold">Something went wrong</h2>
           <p className="mb-4 text-sm text-slate-300">
-            Non è stato possibile caricare la pagina richiesta.
+            Unable to load the requested page.
           </p>
           <button
             type="button"
             onClick={() => window.location.assign(import.meta.env.BASE_URL)}
             className="rounded bg-red-600 px-4 py-2 font-bold hover:bg-red-700"
           >
-            Torna alla Home
+            Back to Home
           </button>
         </div>
       </div>

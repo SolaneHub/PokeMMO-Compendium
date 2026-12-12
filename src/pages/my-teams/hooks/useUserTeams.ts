@@ -5,17 +5,17 @@ import { clearQueryCache, useDataQuery } from "@/hooks/useDataQuery";
 import {
   createUserTeam,
   deleteUserTeam,
-  getUserTeams,
+  getTeams,
+  TEAMS_QUERY_KEY,
 } from "@/services/teamsService";
 import type { Team } from "@/types/teams";
 
 export function useUserTeams() {
   const showToast = useToast();
-  const cacheKey = "user-teams:local";
 
   const { data, isLoading, error, refetch } = useDataQuery<Team[]>(
-    cacheKey,
-    () => getUserTeams(),
+    TEAMS_QUERY_KEY,
+    () => getTeams(),
     { enabled: true }
   );
 
@@ -32,8 +32,7 @@ export function useUserTeams() {
           enemyPools: {},
         };
         const teamId = await createUserTeam(newTeam);
-        clearQueryCache(cacheKey);
-        clearQueryCache("teams:approved");
+        clearQueryCache(TEAMS_QUERY_KEY);
         refetch().catch(() => {
           // Ignore background refetch errors
         });
@@ -44,15 +43,14 @@ export function useUserTeams() {
         return null;
       }
     },
-    [cacheKey, refetch, showToast]
+    [refetch, showToast]
   );
 
   const deleteTeam = useCallback(
     async (teamId: string) => {
       try {
         await deleteUserTeam(teamId);
-        clearQueryCache(cacheKey);
-        clearQueryCache("teams:approved");
+        clearQueryCache(TEAMS_QUERY_KEY);
         refetch().catch(() => {
           // Ignore background refetch errors
         });
@@ -61,7 +59,7 @@ export function useUserTeams() {
         showToast("Failed to delete team. Please try again.", "error");
       }
     },
-    [cacheKey, refetch, showToast]
+    [refetch, showToast]
   );
 
   return {

@@ -20,7 +20,6 @@ export interface PokedexContextType {
   pokemonMap: Map<string, Pokemon>;
   pokemonColorMap: Record<string, string>;
   isLoading: boolean;
-  fullList: Pokemon[];
   refetch: () => Promise<void>;
   getPokemonDetails: (id: string | number) => Promise<Pokemon | null>;
 }
@@ -42,7 +41,6 @@ const emptyData = {
   allPokemonData: [],
   pokemonMap: new Map<string, Pokemon>(),
   pokemonColorMap: {},
-  fullList: [],
 };
 
 export const PokedexProvider = ({ children }: PokedexProviderProps) => {

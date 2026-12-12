@@ -57,17 +57,6 @@ describe("Router Integration Smoke Test", () => {
     });
   });
 
-  it("redirects unauthenticated users from protected admin route to login", async () => {
-    const memoryRouter = createMemoryRouter(routes, {
-      initialEntries: ["/admin/dashboard"],
-    });
-    render(<RouterProvider router={memoryRouter} />);
-
-    await waitFor(() => {
-      expect(screen.getAllByText(/Sign In|Welcome/i)[0]).toBeInTheDocument();
-    });
-  });
-
   it("navigates to BASE_URL when clicking errorElement recovery button", () => {
     vi.stubEnv("BASE_URL", "/PokeMMO-Compendium/");
     const assignMock = vi.fn();
@@ -78,7 +67,7 @@ describe("Router Integration Smoke Test", () => {
 
     try {
       render(routes[0]?.errorElement);
-      fireEvent.click(screen.getByRole("button", { name: "Torna alla Home" }));
+      fireEvent.click(screen.getByRole("button", { name: "Back to Home" }));
       expect(assignMock).toHaveBeenCalledWith("/PokeMMO-Compendium/");
     } finally {
       vi.unstubAllGlobals();

@@ -146,10 +146,7 @@ export function setupMockDatabase(): void {
     );
   });
   vi.spyOn(movesService, "getMoves").mockResolvedValue(mockMovesList);
-  vi.spyOn(teamsService, "getAllApprovedTeams").mockResolvedValue(
-    mockTeamsList
-  );
-  vi.spyOn(teamsService, "getUserTeams").mockResolvedValue(mockTeamsList);
+  vi.spyOn(teamsService, "getTeams").mockResolvedValue(mockTeamsList);
 }
 
 export function renderWithAppProviders(
