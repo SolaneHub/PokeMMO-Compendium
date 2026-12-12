@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-12
+
+### Added
+
+- Self-hosted item PNG sprites under `public/sprites/items/` synced via `scripts/syncItemSprites.ts` (`pnpm sync:items`), with `getItemSpriteUrl` helper, local sprite existence checks in `scripts/validateGameData.ts`, and a CI invariant forbidding `archives.bulbagarden.net` references in `src/`.
+- Explicit `error` state in `PokedexContext` and `MovesContext`, plus an accessible `role="alert"` error banner with `Retry` recovery in `PokedexPage` (verified in integration and E2E tests).
+- Full round-trip persistence and `TeamSchema` validation tests in `tests/integration/localTeamsApi.test.ts` and `tests/integration/teamEditorFlow.test.tsx`.
+
+### Changed
+
+- Added bounded LRU eviction (`MAX_CACHE_ENTRIES = 150`) and expired-entry cleanup to `src/hooks/useDataQuery.ts`.
+- Replaced `useCatchProbability` in `CatchCalculatorPage` with `useMemo` over `calculateCatchRate` and migrated its ball/edge-case tests to `catchRateCalculation.test.ts`.
+- Scoped `.github/workflows/ci.yml` to pull requests, added the SPA `404.html` fallback and 3-engine Playwright E2E matrix (`test:e2e:matrix`) to `.github/workflows/release.yml`, and updated `ARCHITECTURE.md`, `docs/COMMANDS.md`, and `docs/WORKFLOW.md`.
+
+### Removed
+
+- Redundant `src/pages/catch-calculator/hooks/useCatchProbability.ts` (and its test file) and duplicate `tests/harness/testUtils.tsx` helper.
+
 ## [0.3.3] - 2026-12-12
 
 ### Added
