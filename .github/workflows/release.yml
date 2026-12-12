@@ -54,6 +54,18 @@ jobs:
       - name: Check Bundle Budget
         run: pnpm run check:bundle
 
+      - name: Add SPA 404 fallback
+        run: cp dist/index.html dist/404.html
+
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+
+      - name: Run 3-Engine E2E Matrix
+        run: pnpm run test:e2e:matrix
+        env:
+          VITE_BASE_PATH: /PokeMMO-Compendium/
+          E2E_BASE_PATH: /PokeMMO-Compendium/
+
       - name: Resolve Tag & Extract Changelog Notes
         id: release_meta
         env:
