@@ -35,6 +35,8 @@ export interface Feature {
   lockedColor?: string;
 }
 
+const IS_DEV = import.meta.env?.DEV;
+
 export const FEATURE_CONFIG: Record<FeatureKey, Feature> = {
   pokedex: {
     title: "Pokédex",
@@ -108,14 +110,18 @@ export const FEATURE_CONFIG: Record<FeatureKey, Feature> = {
     link: "/boss-fights",
     color: "#991b1b", // Boss Danger Red
   },
-  "my-teams": {
-    title: "My Teams",
-    description:
-      "Build, save and manage your own competitive teams for every encounter.",
-    icon: Shield,
-    link: "/my-teams",
-    color: "#06b6d4", // Personal Cyan
-    lockedIcon: Lock,
-    lockedColor: "#475569",
-  },
-};
+  ...(IS_DEV
+    ? {
+        "my-teams": {
+          title: "My Teams",
+          description:
+            "Build, save and manage your own competitive teams for every encounter.",
+          icon: Shield,
+          link: "/my-teams",
+          color: "#06b6d4", // Personal Cyan
+          lockedIcon: Lock,
+          lockedColor: "#475569",
+        },
+      }
+    : {}),
+} as Record<FeatureKey, Feature>;

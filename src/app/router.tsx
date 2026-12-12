@@ -17,10 +17,6 @@ const CatchCalculatorPage = lazy(
 );
 const EliteFourPage = lazy(() => import("@/pages/elite-four/EliteFourPage"));
 const HomePage = lazy(() => import("@/pages/home/Home"));
-const MyTeamsPage = lazy(() => import("@/pages/my-teams/MyTeamsPage"));
-const UserTeamEditorPage = lazy(
-  () => import("@/pages/my-teams/UserTeamEditorPage")
-);
 const PickupPage = lazy(() => import("@/pages/pickup/PickupPage"));
 const PokedexPage = lazy(() => import("@/pages/pokedex/PokedexPage"));
 const RaidsPage = lazy(() => import("@/pages/raids/RaidsPage"));
@@ -30,6 +26,25 @@ const SuperTrainersPage = lazy(
 const TrainerRerunPage = lazy(
   () => import("@/pages/trainer-rerun/TrainerRerunPage")
 );
+
+const devRoutes: RouteObject[] = import.meta.env.DEV
+  ? (() => {
+      const MyTeamsPage = lazy(() => import("@/pages/my-teams/MyTeamsPage"));
+      const UserTeamEditorPage = lazy(
+        () => import("@/pages/my-teams/UserTeamEditorPage")
+      );
+      return [
+        {
+          path: "/my-teams",
+          element: <MyTeamsPage />,
+        },
+        {
+          path: "/my-teams/:id",
+          element: <UserTeamEditorPage />,
+        },
+      ];
+    })()
+  : [];
 
 export const routes: RouteObject[] = [
   {
@@ -48,7 +63,7 @@ export const routes: RouteObject[] = [
           </p>
           <button
             type="button"
-            onClick={() => window.location.assign("/")}
+            onClick={() => window.location.assign(import.meta.env.BASE_URL)}
             className="rounded bg-red-600 px-4 py-2 font-bold hover:bg-red-700"
           >
             Torna alla Home
@@ -115,14 +130,7 @@ export const routes: RouteObject[] = [
                 path: "/breeding",
                 element: <BreedingPage />,
               },
-              {
-                path: "/my-teams",
-                element: <MyTeamsPage />,
-              },
-              {
-                path: "/my-teams/:id",
-                element: <UserTeamEditorPage />,
-              },
+              ...devRoutes,
               {
                 path: "*",
                 element: <Navigate to="/" replace />,

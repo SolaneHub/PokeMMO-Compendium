@@ -1,7 +1,6 @@
-import { Edit, Map as MapIcon, Send, Trash2, XCircle } from "lucide-react";
+import { Edit, Map as MapIcon, Trash2 } from "lucide-react";
 
 import Button from "@/components/ui/Button";
-import StatusBadge from "@/components/ui/StatusBadge";
 import type { Team } from "@/types/teams";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
@@ -9,30 +8,13 @@ interface TeamCardProps {
   team: Team;
   onClick?: () => void;
   onDelete: (teamId: string) => void;
-  onSubmit?: (teamId: string) => void;
-  onCancelSubmission?: (teamId: string) => void;
 }
 
-const TeamCard = ({
-  team,
-  onClick,
-  onDelete,
-  onSubmit,
-  onCancelSubmission,
-}: TeamCardProps) => {
-  const status = team.status || "draft";
-  const isPending = status === "pending";
-
+const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
   return (
-    <div
-      className={`animate-fade-in group relative overflow-hidden rounded-2xl border border-white/5 bg-[#1a1b20] p-5 text-left text-white transition-all duration-300 ${
-        isPending
-          ? "opacity-50"
-          : "hover:-translate-y-1 hover:border-white/10 hover:shadow-xl"
-      }`}
-    >
+    <div className="animate-fade-in group relative overflow-hidden rounded-2xl border border-white/5 bg-[#1a1b20] p-5 text-left text-white transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:shadow-xl">
       {/* Main Clickable Area (Overlay) */}
-      {!isPending && onClick && (
+      {onClick && (
         <button
           type="button"
           onClick={onClick}
@@ -42,25 +24,18 @@ const TeamCard = ({
       )}
 
       {/* Hover Gradient Background */}
-      <div
-        className={`pointer-events-none absolute inset-0 bg-linear-to-br from-blue-500/10 to-cyan-500/10 transition-opacity duration-300 ${
-          isPending ? "opacity-0" : "group-hover:opacity-100"
-        }`}
-      />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-blue-500/10 to-cyan-500/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col">
         <div className="mb-4 flex items-start justify-between">
           <div className="flex-1 overflow-hidden">
-            <h3
-              className={`truncate text-xl font-bold ${isPending ? "" : "transition-colors group-hover:text-blue-400"}`}
-            >
+            <h3 className="truncate text-xl font-bold transition-colors group-hover:text-blue-400">
               {team.name}
             </h3>
             <div className="mt-1 flex items-center gap-2 text-sm text-slate-400">
               <div className="flex items-center gap-1">
                 <MapIcon size={14} /> <span>Elite Four Team</span>
               </div>
-              <span>•</span> <StatusBadge status={status} />
             </div>
           </div>
           <div className="pointer-events-auto">
@@ -130,41 +105,9 @@ const TeamCard = ({
         </div>
 
         <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-4">
-          {!isPending && (
-            <span className="flex items-center gap-1 text-sm font-medium text-blue-400 transition-colors group-hover:text-blue-300">
-              <Edit size={14} /> Edit Strategies
-            </span>
-          )}
-          <div className="pointer-events-auto flex gap-2">
-            {onSubmit && status === "draft" && (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (team.id) onSubmit(team.id);
-                }}
-                className="h-auto px-3 py-1.5 text-xs font-bold"
-                icon={Send}
-              >
-                Submit
-              </Button>
-            )}
-            {onCancelSubmission && status === "pending" && (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (team.id) onCancelSubmission(team.id);
-                }}
-                className="h-auto border-red-500/20 bg-red-500/10 px-3 py-1.5 text-xs font-bold text-red-400 hover:border-red-500/20 hover:bg-red-500/20 hover:text-red-300"
-                icon={XCircle}
-              >
-                Cancel Submission
-              </Button>
-            )}
-          </div>
+          <span className="flex items-center gap-1 text-sm font-medium text-blue-400 transition-colors group-hover:text-blue-300">
+            <Edit size={14} /> Edit Strategies
+          </span>
         </div>
       </div>
     </div>

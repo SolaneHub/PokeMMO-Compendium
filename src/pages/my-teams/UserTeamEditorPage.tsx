@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { useToast } from "@/context/ToastContext";
 import AddEnemyPokemonModal from "@/pages/my-teams/components/AddEnemyPokemonModal";
@@ -26,7 +26,6 @@ import {
 
 const UserTeamEditorPage = () => {
   const navigate = useNavigate();
-  const { userId: paramUserId } = useParams<{ userId?: string; id?: string }>();
   const showToast = useToast();
   const { team, setTeam, loading, saving, saveTeam } = useTeamEditor();
   const [activeView, setActiveView] = useState("settings");
@@ -189,12 +188,10 @@ const UserTeamEditorPage = () => {
 
       <div className="relative flex flex-1 flex-col overflow-hidden bg-[#1a1b20]">
         <TeamEditorTopBar
-          isAdminMode={Boolean(paramUserId)}
+          isAdminMode={false}
           saving={saving}
           onOpenSidebar={() => setIsSidebarOpen(true)}
-          onBack={() =>
-            navigate(paramUserId ? "/admin/dashboard" : "/my-teams")
-          }
+          onBack={() => navigate("/my-teams")}
           onSave={() => saveTeam(team)}
         />
         <div className="relative flex-1 overflow-hidden">{mainContent}</div>

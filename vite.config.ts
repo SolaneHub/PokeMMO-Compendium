@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { configDefaults } from "vitest/config";
+import { z } from "zod";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const enableTestReports =
@@ -25,12 +26,22 @@ function localTeamsPersistencePlugin(): Plugin {
         req.on("data", (chunk) => {
           body += String(chunk);
         });
-        req.on("end", () => {
+        req.on("end", async () => {
           try {
             const parsed = JSON.parse(body) as { teams?: unknown };
-            if (!Array.isArray(parsed.teams)) {
+            const { TeamSchema } = (await server.ssrLoadModule(
+              "/src/types/teams.ts"
+            )) as typeof import("./src/types/teams");
+            const validation = z.array(TeamSchema).safeParse(parsed.teams);
+            if (!validation.success) {
               res.statusCode = 400;
-              res.end(JSON.stringify({ error: "Expected teams array" }));
+              res.setHeader("Content-Type", "application/json");
+              res.end(
+                JSON.stringify({
+                  error: "Invalid teams payload",
+                  details: validation.error.issues,
+                })
+              );
               return;
             }
             const targetPath = resolve(
@@ -39,7 +50,7 @@ function localTeamsPersistencePlugin(): Plugin {
             );
             fs.writeFileSync(
               targetPath,
-              `${JSON.stringify(parsed.teams, null, 2)}\n`,
+              `${JSON.stringify(validation.data, null, 2)}\n`,
               "utf8"
             );
             res.statusCode = 200;
@@ -97,7 +108,7 @@ export default defineConfig(() => ({
       "tests/ci/**/*.test.ts",
       "scripts/**/*.test.ts",
     ],
-    exclude: [...configDefaults.exclude, "tests/emulator/**", "tests/e2e/**"],
+    exclude: [...configDefaults.exclude, "tests/e2e/**"],
     reporters: enableTestReports ? ["default", "html", "json"] : ["default"],
     ...(enableTestReports
       ? {

@@ -30,8 +30,6 @@ export function useUserTeams() {
           members: new Array(6).fill(null),
           strategies: {},
           enemyPools: {},
-          status: "approved",
-          isPublic: true,
         };
         const teamId = await createUserTeam(newTeam);
         clearQueryCache(cacheKey);
@@ -66,13 +64,6 @@ export function useUserTeams() {
     [cacheKey, refetch, showToast]
   );
 
-  const updateStatus = useCallback(
-    async (_teamId: string, _status: "pending" | "draft") => {
-      // No-op in local static mode
-    },
-    []
-  );
-
   return {
     teams,
     loading: isLoading,
@@ -80,9 +71,6 @@ export function useUserTeams() {
     refetch,
     createTeam,
     deleteTeam,
-    updateStatus,
-    authLoading: false,
-    currentUser: null,
   };
 }
 

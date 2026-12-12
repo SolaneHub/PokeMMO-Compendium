@@ -1,7 +1,6 @@
 import { type Team, TeamSchema } from "@/types/teams";
 
 const BASE = import.meta.env.BASE_URL || "/";
-const LOCAL_STORAGE_KEY = "pokemmo_compendium_teams";
 
 async function fetchStaticTeams(): Promise<Team[]> {
   const response = await fetch(`${BASE}data/eliteFourTeams.json`, {
@@ -24,18 +23,17 @@ async function fetchStaticTeams(): Promise<Team[]> {
 }
 
 async function persistTeams(teams: Team[]): Promise<void> {
-  if (import.meta.env.DEV) {
-    const response = await fetch("/__local-api/teams", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ teams }),
-    });
-    if (!response.ok) {
-      throw new Error(`Failed to save teams to disk: ${response.status}`);
-    }
-    return;
+  if (!import.meta.env.DEV) {
+    throw new Error("Team persistence is only available in development mode.");
   }
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(teams));
+  const response = await fetch("/__local-api/teams", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ teams }),
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to save teams to disk: ${response.status}`);
+  }
 }
 
 export async function getAllApprovedTeams(): Promise<Team[]> {
@@ -43,20 +41,6 @@ export async function getAllApprovedTeams(): Promise<Team[]> {
 }
 
 export async function getUserTeams(): Promise<Team[]> {
-  if (!import.meta.env.DEV) {
-    const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved) as unknown[];
-        return parsed
-          .map((t) => TeamSchema.safeParse(t))
-          .filter((r) => r.success)
-          .map((r) => r.data);
-      } catch {
-        // Fallback to static teams
-      }
-    }
-  }
   return fetchStaticTeams();
 }
 
@@ -73,8 +57,6 @@ export async function createUserTeam(teamData: Partial<Team>): Promise<string> {
   const newTeam: Team = {
     ...validatedData,
     id,
-    status: "approved",
-    isPublic: true,
     createdAt: now,
     updatedAt: now,
   };

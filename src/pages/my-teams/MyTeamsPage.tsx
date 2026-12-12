@@ -19,15 +19,8 @@ const MyTeamsPage = () => {
   const accentColor = FEATURE_CONFIG?.["my-teams"]?.color;
   const navigate = useNavigate();
 
-  const {
-    teams,
-    loading,
-    error,
-    refetch,
-    createTeam,
-    deleteTeam,
-    updateStatus,
-  } = useUserTeams();
+  const { teams, loading, error, refetch, createTeam, deleteTeam } =
+    useUserTeams();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const confirm = useConfirm();
 
@@ -50,29 +43,6 @@ const MyTeamsPage = () => {
     } catch {
       // Error handled by returning an error message to the component
       return { error: "An unexpected error occurred." };
-    }
-  };
-
-  const handleSubmitTeam = async (teamId: string) => {
-    const confirmed = await confirm({
-      message:
-        "Submit this team for admin approval? You won't be able to edit it while pending.",
-      title: "Submit Team",
-      confirmText: "Submit",
-    });
-    if (confirmed) {
-      await updateStatus(teamId, "pending");
-    }
-  };
-
-  const handleCancelSubmission = async (teamId: string) => {
-    const confirmed = await confirm({
-      message: "Cancel this team's submission? It will return to draft status.",
-      title: "Cancel Submission",
-      confirmText: "Yes, Cancel",
-    });
-    if (confirmed) {
-      await updateStatus(teamId, "draft");
     }
   };
 
@@ -150,8 +120,6 @@ const MyTeamsPage = () => {
           teams={teams}
           onTeamClick={(id) => navigate(`/my-teams/${id}`)}
           onDeleteTeam={handleDeleteTeam}
-          onSubmitTeam={handleSubmitTeam}
-          onCancelSubmission={handleCancelSubmission}
         />
       )}
 

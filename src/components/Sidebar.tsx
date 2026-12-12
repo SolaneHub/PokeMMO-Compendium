@@ -45,7 +45,9 @@ function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     { name: "Raids", path: "/raids", icon: Users },
     { name: "Super Trainers", path: "/super-trainers", icon: Swords },
     { name: "Boss Fights", path: "/boss-fights", icon: Skull },
-    { name: "My Teams", path: "/my-teams", icon: User },
+    ...(import.meta.env.DEV
+      ? [{ name: "My Teams", path: "/my-teams", icon: User }]
+      : []),
   ];
 
   return (
