@@ -1,0 +1,93 @@
+[
+  {
+    "id": "cynthia",
+    "name": "Cynthia",
+    "region": "Unova",
+    "type": "Various",
+    "image": "CynthiaDP.png",
+    "teams": {}
+  },
+  {
+    "id": "morimoto",
+    "name": "Morimoto",
+    "region": "Unova",
+    "type": "Various",
+    "image": "Morimoto.png",
+    "teams": {}
+  },
+  {
+    "id": "red",
+    "name": "Red",
+    "region": "Johto",
+    "type": "Various",
+    "image": "RedLGPE.png",
+    "teams": {
+      "Skunkrow": {
+        "pokemonNames": [
+          "Blastoise",
+          "Charizard",
+          "Espeon",
+          "Pikachu",
+          "Snorlax",
+          "Venusaur"
+        ],
+        "pokemonStrategies": {
+          "Blastoise": [
+            {
+              "type": "main",
+              "player": "Use Sucker Punch. If Skuntank and Blastoise don’t crit, use Sucker Punch and faint out; 🔄️ switch to Honchkrow and use Sucker Punch",
+              "variations": [
+                {
+                  "type": "step",
+                  "name": "🔄️ 2nd Pokémon",
+                  "steps": [
+                    {
+                      "type": "",
+                      "player": "",
+                      "variations": [
+                        {
+                          "type": "step",
+                          "name": "🔄️ Charizard",
+                          "steps": [
+                            {
+                              "type": "main",
+                              "player": "Use Protect, use Sucker Punch"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "step",
+                          "name": "🔄️ Espeon",
+                          "steps": []
+                        },
+                        {
+                          "type": "step",
+                          "name": "🔄️ Venusaur",
+                          "steps": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "step",
+                  "name": "🔄️ 3rd Pokémon +",
+                  "steps": []
+                }
+              ]
+            }
+          ],
+          "Charizard": [
+            {
+              "type": "main",
+              "player": "Use Sucker Punch and faint out, 🔄️ switch to Honchkrow and use Sucker Punch",
+              "warning": ""
+            }
+          ]
+        }
+      },
+      "Metaoyster": {},
+      "Blilligon": {}
+    }
+  }
+]

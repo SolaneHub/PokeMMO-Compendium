@@ -1,19 +1,67 @@
 /// <reference types="vitest" />
+import fs from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { configDefaults } from "vitest/config";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const enableTestReports =
   process.env["CI"] === "true" || process.env["VITEST_REPORT"] === "true";
 
+function localTeamsPersistencePlugin(): Plugin {
+  return {
+    name: "local-teams-persistence",
+    configureServer(server) {
+      server.middlewares.use("/__local-api/teams", (req, res, next) => {
+        if (req.method !== "POST") {
+          next();
+          return;
+        }
+        let body = "";
+        req.on("data", (chunk) => {
+          body += String(chunk);
+        });
+        req.on("end", () => {
+          try {
+            const parsed = JSON.parse(body) as { teams?: unknown };
+            if (!Array.isArray(parsed.teams)) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ error: "Expected teams array" }));
+              return;
+            }
+            const targetPath = resolve(
+              __dirname,
+              "./public/data/eliteFourTeams.json"
+            );
+            fs.writeFileSync(
+              targetPath,
+              `${JSON.stringify(parsed.teams, null, 2)}\n`,
+              "utf8"
+            );
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ ok: true }));
+          } catch (error) {
+            res.statusCode = 500;
+            res.end(
+              JSON.stringify({
+                error: error instanceof Error ? error.message : "Unknown error",
+              })
+            );
+          }
+        });
+      });
+    },
+  };
+}
+
 export default defineConfig(() => ({
-  plugins: [tailwindcss(), react()],
-  base: "/",
+  plugins: [tailwindcss(), react(), localTeamsPersistencePlugin()],
+  base: process.env["VITE_BASE_PATH"] || "/",
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
@@ -31,12 +79,6 @@ export default defineConfig(() => ({
             id.includes("node_modules/react-router-dom/")
           ) {
             return "vendor-react";
-          }
-          if (
-            id.includes("node_modules/@firebase/") ||
-            id.includes("node_modules/firebase/")
-          ) {
-            return "vendor-firebase";
           }
           return undefined;
         },
