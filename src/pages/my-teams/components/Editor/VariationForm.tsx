@@ -1,11 +1,10 @@
 import type React from "react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
-import { usePokedexContext } from "@/context/PokedexContext";
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 import { generateId } from "@/utils/idUtils";
 
-import { SortableNestedStepItem } from "./SortableNestedStepItem";
+import { SortableStepItem } from "./SortableStepItem";
 
 const createNewNestedStepTemplate = (): StrategyStep => ({
   type: "main",
@@ -26,7 +25,8 @@ const VariationForm = ({
   onChange,
   onRemove,
 }: VariationFormProps) => {
-  usePokedexContext();
+  const logicTypeId = useId();
+  const triggerNameId = useId();
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
   const handleFieldChange = (
@@ -42,14 +42,19 @@ const VariationForm = ({
 
   const currentNestedSteps = variation.steps || [];
 
-  const moveItem = (index: number, direction: "up" | "down") => {
-    const targetIndex = direction === "up" ? index - 1 : index + 1;
-    if (targetIndex < 0 || targetIndex >= currentNestedSteps.length) return;
+  const reorderSteps = (fromIndex: number, toIndex: number) => {
+    if (
+      toIndex < 0 ||
+      toIndex >= currentNestedSteps.length ||
+      fromIndex === toIndex
+    ) {
+      return;
+    }
 
     const newSteps = [...currentNestedSteps];
-    const [movedStep] = newSteps.splice(index, 1);
+    const [movedStep] = newSteps.splice(fromIndex, 1);
     if (movedStep) {
-      newSteps.splice(targetIndex, 0, movedStep);
+      newSteps.splice(toIndex, 0, movedStep);
       updateNestedSteps(newSteps);
     }
   };
@@ -67,13 +72,8 @@ const VariationForm = ({
 
   const handleDrop = (targetIndex: number, e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
-    if (draggedIndex === null || draggedIndex === targetIndex) return;
-
-    const newSteps = [...currentNestedSteps];
-    const [movedStep] = newSteps.splice(draggedIndex, 1);
-    if (movedStep) {
-      newSteps.splice(targetIndex, 0, movedStep);
-      updateNestedSteps(newSteps);
+    if (draggedIndex !== null) {
+      reorderSteps(draggedIndex, targetIndex);
     }
     setDraggedIndex(null);
   };
@@ -83,10 +83,9 @@ const VariationForm = ({
   };
 
   const removeStep = (idToRemove: string) => {
-    const newSteps = currentNestedSteps.filter(
-      (step: StrategyStep) => step.id !== idToRemove
+    updateNestedSteps(
+      currentNestedSteps.filter((step: StrategyStep) => step.id !== idToRemove)
     );
-    updateNestedSteps(newSteps);
   };
 
   return (
@@ -105,31 +104,39 @@ const VariationForm = ({
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <label className="block space-y-1.5">
-          <span className="ml-1 text-[10px] font-black tracking-widest text-slate-500 uppercase">
+        <div className="space-y-1.5">
+          <label
+            htmlFor={logicTypeId}
+            className="ml-1 block text-[10px] font-black tracking-widest text-slate-500 uppercase"
+          >
             Logic Type
-          </span>
+          </label>
           <select
+            id={logicTypeId}
             value={variation.type || ""}
             onChange={(e) => handleFieldChange("type", e.target.value || "")}
-            className="w-full rounded-xl border border-white/10 bg-[#0f1014] px-4 py-2 text-sm font-bold text-white transition-all outline-none focus:border-purple-500"
+            className="w-full rounded-xl border border-white/10 bg-[#0f1014] px-4 py-2 text-sm font-bold text-white transition-all focus:border-purple-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60"
           >
             <option value="">Default (Undefined)</option>
             <option value="step">Step-based Variation</option>
           </select>
-        </label>
-        <label className="block space-y-1.5">
-          <span className="ml-1 text-[10px] font-black tracking-widest text-slate-500 uppercase">
+        </div>
+        <div className="space-y-1.5">
+          <label
+            htmlFor={triggerNameId}
+            className="ml-1 block text-[10px] font-black tracking-widest text-slate-500 uppercase"
+          >
             Trigger Name
-          </span>
+          </label>
           <input
+            id={triggerNameId}
             type="text"
             value={variation.name || ""}
             placeholder="e.g. If Leftovers active..."
             onChange={(e) => handleFieldChange("name", e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-[#0f1014] px-4 py-2 text-sm font-bold text-white transition-all outline-none focus:border-purple-500"
+            className="w-full rounded-xl border border-white/10 bg-[#0f1014] px-4 py-2 text-sm font-bold text-white transition-all focus:border-purple-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60"
           />
-        </label>
+        </div>
       </div>
 
       <div className="mt-6 space-y-4">
@@ -147,17 +154,18 @@ const VariationForm = ({
         </div>
 
         {currentNestedSteps.length > 0 ? (
-          <div className="space-y-3">
+          <ol className="space-y-3">
             {currentNestedSteps.map((step: StrategyStep, i: number) => (
-              <SortableNestedStepItem
+              <SortableStepItem
                 key={step.id}
                 id={step.id}
                 index={i}
+                variant="nested"
                 step={step}
                 isFirst={i === 0}
                 isLast={i === currentNestedSteps.length - 1}
-                onMoveUp={() => moveItem(i, "up")}
-                onMoveDown={() => moveItem(i, "down")}
+                onMoveUp={() => reorderSteps(i, i - 1)}
+                onMoveDown={() => reorderSteps(i, i + 1)}
                 draggable
                 onDragStart={(e) => handleDragStart(i, e)}
                 onDragOver={handleDragOver}
@@ -170,7 +178,7 @@ const VariationForm = ({
                 onRemove={() => removeStep(step.id)}
               />
             ))}
-          </div>
+          </ol>
         ) : (
           <div className="rounded-xl border-2 border-dashed border-white/10 bg-black/10 py-8 text-center">
             <p className="text-xs font-medium text-slate-500 italic">

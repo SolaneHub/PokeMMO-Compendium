@@ -1,7 +1,6 @@
 import { AlertTriangle, GitBranch, X } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
-import { usePokedexContext } from "@/context/PokedexContext";
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 
 import VariationForm from "./VariationForm";
@@ -14,7 +13,8 @@ interface StepFormProps {
 }
 
 const StepForm = ({ step, onChange }: StepFormProps) => {
-  usePokedexContext();
+  const instructionsId = useId();
+  const warningId = useId();
   const [showWarning, setShowWarning] = useState(!!step.warning);
   const [showAdvanced, setShowAdvanced] = useState(
     !!(step.variations && step.variations.length > 0)
@@ -36,11 +36,15 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
     <div className="mt-2 space-y-4 text-white">
       {/* Main Instructions Area */}
       <div className="relative">
+        <label htmlFor={instructionsId} className="sr-only">
+          Step instructions
+        </label>
         <textarea
+          id={instructionsId}
           rows={3}
           value={step.player || ""}
           onChange={(e) => update("player", e.target.value)}
-          className="w-full resize-y rounded-xl border border-white/10 bg-[#0f1014] px-4 py-3 text-sm font-medium text-white transition-all outline-none focus:border-blue-500 focus:bg-[#0f1014]/50"
+          className="w-full resize-y rounded-xl border border-white/10 bg-[#0f1014] px-4 py-3 text-sm font-medium text-white transition-all focus:border-blue-500 focus:bg-[#0f1014]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
           placeholder="Describe your move... (e.g., Use Ice Beam, then switch to Chansey)"
         />
         {/* Quick Actions Bar */}
@@ -66,11 +70,12 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
                 onClick={() => setShowWarning(true)}
                 className="flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-[10px] font-bold text-slate-500 uppercase hover:bg-white/5 hover:text-red-400"
               >
-                <AlertTriangle size={12} /> Add Warning
+                <AlertTriangle size={12} aria-hidden="true" /> Add Warning
               </button>
             )}
             <button
               type="button"
+              aria-expanded={showAdvanced}
               onClick={() => setShowAdvanced(!showAdvanced)}
               className={`flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-[10px] font-bold uppercase transition-colors ${
                 showAdvanced
@@ -78,7 +83,7 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
                   : "text-slate-500 hover:bg-white/5 hover:text-purple-400"
               }`}
             >
-              <GitBranch size={12} />
+              <GitBranch size={12} aria-hidden="true" />
               {showAdvanced ? "Hide Advanced" : "Branching"}
             </button>
           </div>
@@ -88,23 +93,32 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
       {/* Optional Warning Field */}
       {showWarning && (
         <div className="animate-fade-in flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/5 p-2">
-          <AlertTriangle size={16} className="text-red-400" />
+          <AlertTriangle
+            size={16}
+            className="text-red-400"
+            aria-hidden="true"
+          />
+          <label htmlFor={warningId} className="sr-only">
+            Warning note
+          </label>
           <input
+            id={warningId}
             type="text"
             placeholder="Warning note (e.g. Critical Hit risk)"
             value={step.warning || ""}
             onChange={(e) => update("warning", e.target.value || undefined)}
-            className="w-full bg-transparent text-sm font-medium text-red-200 placeholder:text-red-400/50 focus:outline-none"
+            className="w-full bg-transparent text-sm font-medium text-red-200 placeholder:text-red-400/50 focus:outline-none focus-visible:ring-1 focus-visible:ring-red-400"
           />
           <button
             type="button"
+            aria-label="Remove warning"
             onClick={() => {
               update("warning", undefined);
               setShowWarning(false);
             }}
             className="text-red-400 hover:text-red-300"
           >
-            <X size={14} />
+            <X size={14} aria-hidden="true" />
           </button>
         </div>
       )}

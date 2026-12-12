@@ -2,12 +2,12 @@ import { Settings, Users } from "lucide-react";
 
 import BattlePlansSection from "@/pages/my-teams/components/Editor/BattlePlansSection";
 import {
-  PokemonIcon,
   SidebarItem,
   SidebarSection,
 } from "@/pages/my-teams/components/Editor/SidebarPrimitives";
 import type { Team, TeamMember } from "@/types/teams";
 import type { EliteFourMember } from "@/utils/eliteFourMembers";
+import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
 type NavigationId = string | number | null;
 
@@ -52,7 +52,10 @@ const EditorSidebar = ({
       </p>
     </div>
 
-    <nav className="custom-scrollbar flex-1 overflow-y-auto p-3">
+    <nav
+      aria-label="Team editor navigation"
+      className="custom-scrollbar flex-1 overflow-y-auto p-3"
+    >
       {/* Navigation: Team Settings */}
       <SidebarItem
         active={activeView === "settings"}
@@ -66,28 +69,46 @@ const EditorSidebar = ({
 
       {/* Section: Roster */}
       <SidebarSection title="My Team" icon={Users}>
-        {team.members.map((member: TeamMember | null, idx: number) => (
-          <SidebarItem
-            key={member?.name || idx}
-            active={activeView === "roster" && activeId === idx}
-            onClick={() => onNavigate("roster", idx)}
-          >
-            <div className="flex items-center gap-3 overflow-hidden">
-              {member?.name ? (
-                <PokemonIcon size={16} pokemonName={member.name} />
-              ) : (
-                <div className="flex h-4 w-4 items-center justify-center">
-                  <Users size={14} className="text-slate-600" />
-                </div>
-              )}
-              <span
-                className={`truncate ${member?.name ? "" : "text-slate-500 italic"}`}
-              >
-                {member?.name || "Empty Slot"}
-              </span>
-            </div>
-          </SidebarItem>
-        ))}
+        {team.members.map((member: TeamMember | null, idx: number) => {
+          const spriteSrc = member?.name
+            ? getSpriteUrlByName(member.name)
+            : null;
+          return (
+            <SidebarItem
+              key={member?.name || idx}
+              active={activeView === "roster" && activeId === idx}
+              onClick={() => onNavigate("roster", idx)}
+            >
+              <div className="flex items-center gap-3 overflow-hidden">
+                {member?.name && spriteSrc ? (
+                  <img
+                    src={spriteSrc}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 shrink-0"
+                    onError={(e) => {
+                      e.currentTarget.src = `${import.meta.env.BASE_URL}assets/placeholder-pokemon.png`;
+                    }}
+                  />
+                ) : (
+                  <div className="flex h-4 w-4 items-center justify-center">
+                    <Users
+                      size={14}
+                      aria-hidden="true"
+                      className="text-slate-600"
+                    />
+                  </div>
+                )}
+                <span
+                  className={`truncate ${member?.name ? "" : "text-slate-500 italic"}`}
+                >
+                  {member?.name || "Empty Slot"}
+                </span>
+              </div>
+            </SidebarItem>
+          );
+        })}
       </SidebarSection>
 
       <div className="h-4" />

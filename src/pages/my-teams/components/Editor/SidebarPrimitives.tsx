@@ -2,35 +2,6 @@ import { ChevronDown, ChevronRight, type LucideIcon } from "lucide-react";
 import type React from "react";
 import { type ReactNode, useState } from "react";
 
-import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
-
-export const PokemonIcon = ({
-  size = 16,
-  pokemonName,
-  className,
-}: {
-  size?: number;
-  pokemonName: string;
-  className?: string;
-}) => {
-  const src = getSpriteUrlByName(pokemonName);
-  if (!src) return null;
-  return (
-    <img
-      src={src}
-      alt={pokemonName}
-      width={size}
-      height={size}
-      className={className}
-      style={{ width: size, height: size }}
-      onError={(e) => {
-        const target = e.target as HTMLImageElement;
-        target.src = `${import.meta.env.BASE_URL}assets/placeholder-pokemon.png`;
-      }}
-    />
-  );
-};
-
 interface SidebarSectionProps {
   title: string;
   icon?: LucideIcon;
@@ -51,12 +22,16 @@ export const SidebarSection = ({
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase hover:bg-white/5"
+        className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-500"
       >
         <div className="flex items-center gap-2">
-          {Icon && <Icon size={14} />} <span>{title}</span>
+          {Icon && <Icon size={14} aria-hidden="true" />} <span>{title}</span>
         </div>
-        {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+        {isOpen ? (
+          <ChevronDown size={14} aria-hidden="true" />
+        ) : (
+          <ChevronRight size={14} aria-hidden="true" />
+        )}
       </button>
       {isOpen && <div className="mt-1 space-y-0.5 pl-2">{children}</div>}
     </div>
@@ -87,19 +62,21 @@ export const SidebarItem = ({
   >
     <button
       type="button"
-      className="flex flex-1 cursor-pointer items-center gap-3 overflow-hidden bg-transparent px-3 py-2 text-left text-sm outline-none"
+      aria-current={active ? "page" : undefined}
+      className="flex flex-1 cursor-pointer items-center gap-3 overflow-hidden rounded-md bg-transparent px-3 py-2 text-left text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       onClick={onClick}
     >
       {Icon && (
         <Icon
           size={16}
+          aria-hidden="true"
           className={active ? "text-blue-500" : "text-slate-500"}
         />
       )}
       <span className="truncate">{children}</span>
     </button>
     {actions && (
-      <div className="opacity-0 transition-opacity group-hover:opacity-100">
+      <div className="opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
         {actions}
       </div>
     )}
