@@ -44,8 +44,9 @@ Commands for unit, integration, E2E, and static data verification.
 | `pnpm test:coverage`    | Generazione report di copertura del codice.                                                                                                |
 | `pnpm test:ui`          | Interfaccia grafica interattiva di Vitest.                                                                                                 |
 | `pnpm check:bundle`     | Verifica che i chunk JS di `dist/` rispettino il bundle budget e non contengano artefatti runtime di Zod (`scripts/checkBundleBudget.ts`). |
+| `pnpm sync:items`       | Sincronizza gli sprite degli oggetti self-hosted in `public/sprites/items/` (`scripts/syncItemSprites.ts`).                                |
 | `pnpm sync:sprites`     | Sincronizza gli sprite Pokémon self-hosted in `public/sprites/pokemon/` (`scripts/syncPokemonSprites.ts`).                                 |
-| `pnpm validate:data`    | Verifica schemi Zod, integrità referenziale in `public/data/` ed esistenza degli sprite in `public/sprites/pokemon/`.                      |
+| `pnpm validate:data`    | Verifica schemi Zod, integrità referenziale in `public/data/` ed esistenza degli sprite in `public/sprites/`.                              |
 
 ## 🌐 Site Deployment (GitHub Pages)
 
@@ -60,3 +61,4 @@ Deployment is automated via GitHub Actions on the `main` branch (`.github/workfl
 ### 📝 Important Notes
 
 - **Routing SPA su GitHub Pages:** Il workflow di deploy copia `dist/index.html` in `dist/404.html` per gestire il fallback client-side delle rotte SPA.
+- **Pipeline GitHub Actions:** `ci.yml` verifica le `pull_request` verso `main`; `deploy.yml` è il gate unico su `push` a `main` (`validate`, `test:integration`, `build`, `check:bundle`, `e2e`, `deploy`); `release.yml` esegue il gate a 3 engine (`test:e2e:matrix`) sui tag `v*` prima di pubblicare la GitHub Release.

@@ -10,12 +10,12 @@ L'applicazione è organizzata in layer indipendenti, senza librerie terze di sta
 
 - **Presentation Layer (`src/pages/<feature>/`, `src/components/ui/`)**: Pagine feature-scoped caricate in modo asincrono (`lazy` in `src/app/router.tsx`), primitivi UI atomici e scanner lineare per la colorazione di mosse e Pokémon nei testi.
 - **Context Layer (`src/context/`, montato in `src/app/Providers.tsx`)**:
-  - `PokedexContext` e `MovesContext`: cataloghi indicizzati caricati **on-demand** alla prima richiesta invece che al boot.
+  - `PokedexContext` e `MovesContext`: cataloghi indicizzati caricati **on-demand** alla prima richiesta invece che al boot, con gestione esplicita di stato `error` e `retry`.
   - `ToastContext` e `ConfirmationContext`: notifiche e dialoghi di conferma.
-- **Query & Caching Engine (`src/hooks/useDataQuery.ts`)**: Cache in-memory minimale basata su `Map` con TTL e deduplicazione delle promise in-flight.
-- **Data Access & Assets (`src/services/`, `public/data/`, `public/sprites/pokemon/`, `src/data/`)**:
+- **Query & Caching Engine (`src/hooks/useDataQuery.ts`)**: Cache in-memory LRU bounded (basata su `Map` con TTL, limite massimo di entry e deduplicazione delle promise in-flight).
+- **Data Access & Assets (`src/services/`, `public/data/`, `public/sprites/`, `src/data/`)**:
   - Fetch dei JSON statici in `public/data/` senza validazione Zod nel bundle client di produzione; la validazione degli schemi (`src/types/`) avviene a build/CI (`pnpm validate:data`).
-  - Sprite Pokémon self-hosted in `public/sprites/pokemon/` (sincronizzati tramite `pnpm sync:sprites`).
+  - Sprite self-hosted in `public/sprites/pokemon/` (`pnpm sync:sprites`) e `public/sprites/items/` (`pnpm sync:items`).
   - Dataset statici bundlati in `src/data/` e costanti di calcolo in `src/constants/`.
   - **Editor `/my-teams` solo-DEV**: montato esclusivamente quando `import.meta.env.DEV` è attivo; salva le modifiche su `public/data/eliteFourTeams.json` tramite il middleware Vite `/__local-api/teams` (validato con Zod).
 
@@ -53,7 +53,7 @@ Gate aggiuntivi:
 ## 4. Contratti, Invarianti e Compromessi Attuali
 
 - **Zero backend / zero dipendenze pesanti**: Nessun SDK cloud o framework di stato esterno (`redux`, `mobx`, `zustand`, `@tanstack/react-query` vietati da invariante CI); `zod` è escluso dal bundle client di produzione.
-- **Routing SPA su GitHub Pages**: `deploy.yml` compila con `VITE_BASE_PATH=/PokeMMO-Compendium/` e copia `dist/index.html` in `dist/404.html` per gestire il fallback client-side.
+- **Routing SPA e Pipeline CI/CD**: `ci.yml` verifica le PR verso `main` (`fast-gate`, `test`, `e2e`); `deploy.yml` funge da gate unico su `push` a `main` (`validate`, `test:integration`, `build` con `VITE_BASE_PATH=/PokeMMO-Compendium/`, copia `dist/index.html` in `dist/404.html`, `check:bundle`, `e2e`, `deploy`); `release.yml` esegue il gate completo con matrice E2E a 3 engine (`test:e2e:matrix`) sui tag `v*` prima di pubblicare la GitHub Release.
 - **Compromesso dati statici (`public/data/` vs `src/data/`)**: I JSON in `public/data/` mantengono leggero il bundle iniziale ma richiedono fetch HTTP on-demand; i dataset in `src/data/` e `src/constants/` garantiscono calcoli istantanei al costo di dover mantenere coerenti le fonti (verificato da `pnpm validate:data`).
 - **Editing locale senza auth**: `/my-teams` è escluso dal bundle di produzione (`import.meta.env.DEV`); l'aggiornamento dei dati pubblici avviene tramite commit su Git dopo editing locale.
 - **Sprite self-hosted e indice posizionale (`src/constants/standardPokemonList.ts`)**: Gli sprite sono serviti localmente da `public/sprites/pokemon/` (nessuna dipendenza runtime esterna); l'indice posizionale statico consente la risoluzione sincrona senza attendere `pokedex-summary.json`, introducendo una duplicazione controllata di nomi e ID verificata in CI.
