@@ -148,5 +148,89 @@ describe("pokemonMoveColors", () => {
       expect(spans[2]?.textContent).toBe("Flamethrower");
       expect(spans[3]?.textContent).toBe("Ice Beam");
     });
+
+    it("prefers longest match on shared prefixes (Ice vs Ice Beam, Hidden Power vs Hidden Power Fire)", () => {
+      const moves = new Map([
+        ["ice", { name: "Ice", type: "Ice" }],
+        ["ice beam", { name: "Ice Beam", type: "Ice" }],
+        ["hidden power", { name: "Hidden Power", type: "Normal" }],
+        ["hidden power fire", { name: "Hidden Power Fire", type: "Fire" }],
+      ]);
+      const text =
+        "Use Ice Beam, Hidden Power Fire, or just Ice and Hidden Power.";
+      const { container } = render(renderColoredText(text, {}, moves));
+
+      const spans = container.querySelectorAll("span");
+      expect(Array.from(spans).map((s) => s.textContent)).toEqual([
+        "Ice Beam",
+        "Hidden Power Fire",
+        "Ice",
+        "Hidden Power",
+      ]);
+      expect(spans[1]?.style.backgroundImage).toContain("linear-gradient");
+    });
+
+    it("respects ♀ and ♂ as token characters so base Nidoran does not partially match Nidoran♀/Nidoran♂", () => {
+      const mockMap = {
+        Nidoran: "#111111",
+        "Nidoran♀": "#222222",
+        "Nidoran♂": "#333333",
+      };
+      const text = "Nidoran♀ vs Nidoran♂ vs Nidoran";
+      const { container } = render(renderColoredText(text, mockMap));
+
+      const spans = container.querySelectorAll("span");
+      expect(Array.from(spans).map((s) => s.textContent)).toEqual([
+        "Nidoran♀",
+        "Nidoran♂",
+        "Nidoran",
+      ]);
+      expect(spans[0]?.style.color).toBe("rgb(34, 34, 34)");
+      expect(spans[1]?.style.color).toBe("rgb(51, 51, 51)");
+      expect(spans[2]?.style.color).toBe("rgb(17, 17, 17)");
+    });
+
+    it("prioritizes move styling over Pokémon on name collision", () => {
+      const mockMap = {
+        Psychic: "#123456",
+      };
+      const moves = new Map([
+        ["psychic", { name: "Psychic", type: "Psychic" }],
+      ]);
+      const { container } = render(
+        renderColoredText("Use Psychic now", mockMap, moves)
+      );
+
+      const span = container.querySelector("span");
+      expect(span?.textContent).toBe("Psychic");
+      // Move type uses linear-gradient (backgroundImage + transparent text), not the solid Pokémon hex color
+      expect(span?.style.color).toBe("transparent");
+      expect(span?.style.backgroundImage).toBeTruthy();
+    });
+
+    it("matches tokens with adjacent punctuation and ignores partial alphanumeric substrings", () => {
+      const mockMap = { Charizard: "#ff0000" };
+      const text =
+        "(Charizard), [Flamethrower]! Charizardite and SuperFlamethrower2.";
+      const { container } = render(
+        renderColoredText(text, mockMap, mockMovesByName)
+      );
+
+      const spans = container.querySelectorAll("span");
+      expect(Array.from(spans).map((s) => s.textContent)).toEqual([
+        "Charizard",
+        "Flamethrower",
+      ]);
+      expect(container.textContent).toBe(text);
+    });
+
+    it("returns the original string unchanged without allocating a fragment when there are no matches", () => {
+      const mockMap = { Charizard: "#ff0000" };
+      const text = "No matching Pokémon or moves in Charizardite.";
+      const result = renderColoredText(text, mockMap, mockMovesByName);
+
+      expect(result).toBe(text);
+      expect(typeof result).toBe("string");
+    });
   });
 });

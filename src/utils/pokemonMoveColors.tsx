@@ -9,72 +9,83 @@ import {
 type MoveLookupEntry = { name: string; type: string };
 type MovesByNameMap = Map<string, MoveLookupEntry>;
 
-// Cache for compiled pattern and color lookup map based on (pokemonColorMap, movesByName)
-interface CachedColorData {
-  pattern: RegExp;
-  colorLookupMap: Map<string, string>;
+// Case-insensitive Trie node keyed by lowercased UTF-16 charCode
+interface TrieNode {
+  children: Map<number, TrieNode>;
+  gradient?: string;
 }
 
 const EMPTY_MOVES_MAP: MovesByNameMap = new Map();
 
-const colorDataCache = new WeakMap<
+// Cache for compiled Trie per (pokemonColorMap, movesByName)
+const trieCache = new WeakMap<
   Record<string, string>,
-  WeakMap<MovesByNameMap, CachedColorData | null>
+  WeakMap<MovesByNameMap, TrieNode | null>
 >();
 
-function getColorData(
+const FEMALE_SIGN_CODE = 0x2640; // ♀
+const MALE_SIGN_CODE = 0x2642; // ♂
+
+function isTokenChar(code: number): boolean {
+  return (
+    (code >= 65 && code <= 90) || // A-Z
+    (code >= 97 && code <= 122) || // a-z
+    (code >= 48 && code <= 57) || // 0-9
+    code === FEMALE_SIGN_CODE ||
+    code === MALE_SIGN_CODE
+  );
+}
+
+function toLowerCharCode(code: number): number {
+  if (code >= 65 && code <= 90) return code + 32;
+  if (code < 128) return code;
+  return String.fromCharCode(code).toLowerCase().charCodeAt(0);
+}
+
+function createTrieNode(): TrieNode {
+  return { children: new Map() };
+}
+
+function insertIntoTrie(root: TrieNode, name: string, gradient: string): void {
+  let node = root;
+  for (let i = 0; i < name.length; i++) {
+    const code = toLowerCharCode(name.charCodeAt(i));
+    let child = node.children.get(code);
+    if (!child) {
+      child = createTrieNode();
+      node.children.set(code, child);
+    }
+    node = child;
+  }
+  node.gradient = gradient;
+}
+
+function getColorTrie(
   pokemonColorMap: Record<string, string>,
   movesByName?: MovesByNameMap
-): CachedColorData | null {
-  const isObject = pokemonColorMap && typeof pokemonColorMap === "object";
+): TrieNode | null {
+  const isObject = Boolean(
+    pokemonColorMap && typeof pokemonColorMap === "object"
+  );
   const effectiveMovesMap = movesByName ?? EMPTY_MOVES_MAP;
 
   if (isObject) {
-    const innerCache = colorDataCache.get(pokemonColorMap);
+    const innerCache = trieCache.get(pokemonColorMap);
     if (innerCache?.has(effectiveMovesMap)) {
       return innerCache.get(effectiveMovesMap) ?? null;
     }
   }
 
-  const pokemonNames = Object.keys(pokemonColorMap || {});
-  const moveNames: string[] = [];
-  for (const move of effectiveMovesMap.values()) {
-    if (move?.name) {
-      moveNames.push(move.name);
-    }
-  }
+  const root = createTrieNode();
+  let hasEntries = false;
 
-  if (pokemonNames.length === 0 && moveNames.length === 0) {
-    if (isObject) {
-      let innerCache = colorDataCache.get(pokemonColorMap);
-      if (!innerCache) {
-        innerCache = new WeakMap();
-        colorDataCache.set(pokemonColorMap, innerCache);
-      }
-      innerCache.set(effectiveMovesMap, null);
-    }
-    return null;
-  }
-
-  const allNames = [...moveNames, ...pokemonNames];
-  // Sort all names by length descending to match longest tokens first
-  allNames.sort((a, b) => b.length - a.length);
-
-  const escapedNames = allNames
-    .map((name) => name.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`))
-    .join("|");
-
-  const pattern = new RegExp(
-    `(?<![a-zA-Z0-9♀♂])(${escapedNames})(?![a-zA-Z0-9♀♂])`,
-    "gi"
-  );
-
-  // Create unified O(1) lookup map (lowercase name -> gradient)
-  // Moves take priority, followed by Pokémon
-  const colorLookupMap = new Map<string, string>();
+  // Insert Pokémon first so moves take priority on name collisions
   for (const [name, gradient] of Object.entries(pokemonColorMap || {})) {
-    colorLookupMap.set(name.toLowerCase(), gradient);
+    if (!name || !gradient) continue;
+    insertIntoTrie(root, name, gradient);
+    hasEntries = true;
   }
+
   for (const move of effectiveMovesMap.values()) {
     if (!move?.name) continue;
     const moveType = move.type;
@@ -83,16 +94,17 @@ function getColorData(
         ? (typeBackgrounds as Record<string, string>)[moveType] ||
           typeBackgrounds[""]
         : typeBackgrounds[""];
-    colorLookupMap.set(move.name.toLowerCase(), gradient);
+    insertIntoTrie(root, move.name, gradient);
+    hasEntries = true;
   }
 
-  const result: CachedColorData = { pattern, colorLookupMap };
+  const result = hasEntries ? root : null;
 
   if (isObject) {
-    let innerCache = colorDataCache.get(pokemonColorMap);
+    let innerCache = trieCache.get(pokemonColorMap);
     if (!innerCache) {
       innerCache = new WeakMap();
-      colorDataCache.set(pokemonColorMap, innerCache);
+      trieCache.set(pokemonColorMap, innerCache);
     }
     innerCache.set(effectiveMovesMap, result);
   }
@@ -146,51 +158,85 @@ export const renderColoredText = (
 ): React.ReactNode => {
   if (!text) return text;
 
-  const colorData = getColorData(pokemonColorMap, movesByName);
-  if (!colorData) return text;
+  const root = getColorTrie(pokemonColorMap, movesByName);
+  if (!root) return text;
 
-  const { pattern, colorLookupMap } = colorData;
+  const len = text.length;
+  const tokens: Array<{ text: string; gradient?: string }> = [];
+  let i = 0;
+  let lastPlainStart = 0;
 
-  const parts = text.split(pattern);
-  if (parts.length <= 1) return text;
+  while (i < len) {
+    if (i === 0 || !isTokenChar(text.charCodeAt(i - 1))) {
+      let node: TrieNode = root;
+      let bestEnd = -1;
+      let bestGradient: string | undefined;
+
+      for (let j = i; j < len; j++) {
+        const child = node.children.get(toLowerCharCode(text.charCodeAt(j)));
+        if (!child) break;
+        node = child;
+
+        if (node.gradient !== undefined) {
+          const nextIdx = j + 1;
+          if (nextIdx === len || !isTokenChar(text.charCodeAt(nextIdx))) {
+            bestEnd = nextIdx;
+            bestGradient = node.gradient;
+          }
+        }
+      }
+
+      if (bestEnd !== -1 && bestGradient !== undefined) {
+        if (i > lastPlainStart) {
+          tokens.push({ text: text.slice(lastPlainStart, i) });
+        }
+        tokens.push({ text: text.slice(i, bestEnd), gradient: bestGradient });
+        i = bestEnd;
+        lastPlainStart = bestEnd;
+        continue;
+      }
+    }
+    i++;
+  }
+
+  if (tokens.length === 0) return text;
+
+  if (lastPlainStart < len) {
+    tokens.push({ text: text.slice(lastPlainStart) });
+  }
 
   const partCounts = new Map<string, number>();
 
   return (
     <>
-      {parts.map((part, i) => {
-        const occurrence = (partCounts.get(part) ?? 0) + 1;
-        partCounts.set(part, occurrence);
-        const key = `${part}-${occurrence}`;
+      {tokens.map((token) => {
+        const occurrence = (partCounts.get(token.text) ?? 0) + 1;
+        partCounts.set(token.text, occurrence);
+        const key = `${token.text}-${occurrence}`;
 
-        // If it's a match (even indices are non-matches, odd indices are matches because of the capturing group in split)
-        // Actually, split with capturing group returns [non-match, match, non-match, match, ...]
-        if (i % 2 === 1) {
-          const gradient = colorLookupMap.get(part.toLowerCase());
+        if (token.gradient) {
+          const isGradient = token.gradient.startsWith("linear-gradient");
+          const style: React.CSSProperties = isGradient
+            ? {
+                backgroundImage: token.gradient,
+                backgroundClip: "text",
+                WebkitBackgroundClip: "text",
+                color: "transparent",
+                fontWeight: "bold",
+              }
+            : {
+                color: token.gradient,
+                fontWeight: "bold",
+              };
 
-          if (gradient) {
-            const isGradient = gradient.startsWith("linear-gradient");
-            const style: React.CSSProperties = isGradient
-              ? {
-                  backgroundImage: gradient,
-                  backgroundClip: "text",
-                  WebkitBackgroundClip: "text",
-                  color: "transparent",
-                  fontWeight: "bold",
-                }
-              : {
-                  color: gradient,
-                  fontWeight: "bold",
-                };
-
-            return (
-              <span key={key} style={style}>
-                {part}
-              </span>
-            );
-          }
+          return (
+            <span key={key} style={style}>
+              {token.text}
+            </span>
+          );
         }
-        return <React.Fragment key={key}>{part}</React.Fragment>;
+
+        return <React.Fragment key={key}>{token.text}</React.Fragment>;
       })}
     </>
   );
