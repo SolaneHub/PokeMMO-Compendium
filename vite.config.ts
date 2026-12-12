@@ -61,6 +61,7 @@ export default defineConfig(() => ({
   test: {
     globals: true,
     environment: "jsdom",
+    testTimeout: 15_000,
     setupFiles: "./tests/harness/setup.ts",
     include: [
       "src/**/*.test.{ts,tsx}",

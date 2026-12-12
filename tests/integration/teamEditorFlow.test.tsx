@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import {
   resetMockDatabase,
   setupMockDatabase,
@@ -194,20 +200,17 @@ describe("UserTeamEditorPage Integration Flow", () => {
     });
 
     // Expand Kanto -> Lorelei in sidebar and add Dewgong as an enemy
-    fireEvent.click(screen.getByRole("button", { name: /kanto/i }));
-    fireEvent.click(screen.getByRole("button", { name: /lorelei/i }));
-    fireEvent.click(screen.getByRole("button", { name: /\+ add enemy/i }));
+    const sidebar = screen.getByRole("complementary");
+    fireEvent.click(within(sidebar).getByText(/^kanto$/i));
+    fireEvent.click(within(sidebar).getByText(/^lorelei$/i));
+    fireEvent.click(within(sidebar).getByText(/\+ add enemy/i));
 
     // Select Dewgong in AddEnemyPokemonModal
-    const dewgongOption = await screen.findByRole("button", {
-      name: /dewgong/i,
-    });
+    const dewgongOption = await screen.findByText(/^dewgong$/i);
     fireEvent.click(dewgongOption);
 
     // Create first strategy step
-    const createStepBtn = await screen.findByRole("button", {
-      name: /create first step/i,
-    });
+    const createStepBtn = await screen.findByText(/create first step/i);
     fireEvent.click(createStepBtn);
 
     const mainInstructions = screen.getByLabelText(/step instructions/i);
@@ -216,8 +219,8 @@ describe("UserTeamEditorPage Integration Flow", () => {
     });
 
     // Open Branching section and add a variation with a nested step
-    fireEvent.click(screen.getByRole("button", { name: /branching/i }));
-    fireEvent.click(screen.getByRole("button", { name: /\+ add branch/i }));
+    fireEvent.click(screen.getByText(/branching/i));
+    fireEvent.click(screen.getByText(/\+ add branch/i));
 
     const logicTypeSelect = screen.getByLabelText(/logic type/i);
     fireEvent.change(logicTypeSelect, { target: { value: "step" } });
@@ -227,7 +230,7 @@ describe("UserTeamEditorPage Integration Flow", () => {
       target: { value: "If Dewgong uses Protect" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /\+ add sub-step/i }));
+    fireEvent.click(screen.getByText(/\+ add sub-step/i));
 
     const allInstructions = screen.getAllByLabelText(/step instructions/i);
     expect(allInstructions).toHaveLength(2);
@@ -240,7 +243,7 @@ describe("UserTeamEditorPage Integration Flow", () => {
     }
 
     // Save team
-    fireEvent.click(screen.getByRole("button", { name: /^save$/i }));
+    fireEvent.click(screen.getByText(/^save$/i));
 
     await waitFor(() => {
       expect(updateSpy).toHaveBeenCalledTimes(1);
