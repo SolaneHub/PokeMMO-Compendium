@@ -156,5 +156,166 @@ describe("catchRateCalculation pure functions", () => {
       });
       expect(sleepStatusRate).toBeGreaterThan(noneStatusRate);
     });
+
+    it("returns 0 if catchRate is NaN", () => {
+      expect(
+        calculateCatchRate({
+          ...defaultProps,
+          selectedPokemon: { ...mockPokemon, catchRate: Number.NaN },
+        })
+      ).toBe(0);
+    });
+
+    it("calculates basic catch probability", () => {
+      const rate = calculateCatchRate(defaultProps);
+      expect(rate).toBeGreaterThan(0);
+      expect(rate).toBeLessThan(100);
+    });
+
+    describe("Custom Ball Logic", () => {
+      it("handles Dusk Ball inside and outside caves", () => {
+        const day = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Dusk Ball",
+          isNightOrCave: false,
+        });
+        const night = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Dusk Ball",
+          isNightOrCave: true,
+        });
+        expect(night).toBeGreaterThan(day);
+      });
+
+      it("handles Fast Ball based on speed", () => {
+        const slow = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Fast Ball",
+        });
+        const fast = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Fast Ball",
+          selectedPokemon: {
+            ...mockPokemon,
+            baseStats: { ...mockPokemon.baseStats, spe: 120 },
+          },
+        });
+        expect(fast).toBeGreaterThan(slow);
+      });
+
+      it("handles Dream Ball based on turns", () => {
+        const t0 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Dream Ball",
+          dreamBallTurns: 0,
+        });
+        const t1 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Dream Ball",
+          dreamBallTurns: 1,
+        });
+        const t2 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Dream Ball",
+          dreamBallTurns: 2,
+        });
+        const t3 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Dream Ball",
+          dreamBallTurns: 3,
+        });
+
+        expect(t1).toBeGreaterThan(t0);
+        expect(t2).toBeGreaterThan(t1);
+        expect(t3).toBeGreaterThan(t2);
+      });
+
+      it("handles Nest Ball based on level", () => {
+        const lowLevel = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Nest Ball",
+          targetLevel: 10,
+        });
+        const highLevel = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Nest Ball",
+          targetLevel: 30,
+        });
+        expect(lowLevel).toBeGreaterThan(highLevel);
+      });
+
+      it("handles Timer Ball based on turns passed", () => {
+        const turn1 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Timer Ball",
+          turnsPassed: 1,
+        });
+        const turn10 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Timer Ball",
+          turnsPassed: 10,
+        });
+        expect(turn10).toBeGreaterThan(turn1);
+      });
+
+      it("handles Repeat Ball based on captures", () => {
+        const none = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Repeat Ball",
+          repeatBallCaptures: 0,
+        });
+        const some = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Repeat Ball",
+          repeatBallCaptures: 10,
+        });
+        expect(some).toBeGreaterThan(none);
+      });
+
+      it("handles Quick Ball", () => {
+        const turn2 = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Quick Ball",
+          turnsPassed: 2,
+        });
+        const turn1Low = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Quick Ball",
+          turnsPassed: 1,
+        });
+        const turn1High = calculateCatchRate({
+          ...defaultProps,
+          ballType: "Quick Ball",
+          turnsPassed: 1,
+          selectedPokemon: { ...mockPokemon, catchRate: 200 },
+        });
+
+        expect(turn1Low).toBeGreaterThan(turn2);
+        expect(turn1High).toBe(100);
+      });
+    });
+
+    describe("Edge cases", () => {
+      it("returns 0 if mathematical rate is 0 or less", () => {
+        expect(
+          calculateCatchRate({
+            ...defaultProps,
+            selectedPokemon: { ...mockPokemon, catchRate: -1 },
+          })
+        ).toBe(0);
+      });
+
+      it("caps final catch rate at 100 if formula slightly exceeds it without triggering Masterball rule", () => {
+        expect(
+          calculateCatchRate({
+            ...defaultProps,
+            targetHpPercentage: 1,
+            statusCondition: "Asleep",
+            ballType: "Ultra Ball",
+            selectedPokemon: { ...mockPokemon, catchRate: 250 },
+          })
+        ).toBe(100);
+      });
+    });
   });
 });

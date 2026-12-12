@@ -1,5 +1,5 @@
 import { Trophy } from "lucide-react";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import PageLayout from "@/components/PageLayout";
 import { usePokedexContext } from "@/context/PokedexContext";
@@ -8,7 +8,7 @@ import { usePokemonUI } from "@/hooks/usePokemonUI";
 import CaptureSection from "@/pages/catch-calculator/components/CatchCalculator/CaptureSection";
 import ConditionsSection from "@/pages/catch-calculator/components/CatchCalculator/ConditionsSection";
 import TargetSection from "@/pages/catch-calculator/components/CatchCalculator/TargetSection";
-import { useCatchProbability } from "@/pages/catch-calculator/hooks/useCatchProbability";
+import { calculateCatchRate } from "@/pages/catch-calculator/utils/catchRateCalculation";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 
 const CatchCalculatorPage = () => {
@@ -97,17 +97,31 @@ const CatchCalculatorPage = () => {
 
   const baseCatchRate = selectedPokemon?.catchRate ?? 0;
 
-  const catchProbability = useCatchProbability({
-    selectedPokemon,
-    targetHpPercentage,
-    statusCondition,
-    ballType,
-    dreamBallTurns,
-    targetLevel,
-    turnsPassed,
-    repeatBallCaptures,
-    isNightOrCave,
-  });
+  const catchProbability = useMemo(
+    () =>
+      calculateCatchRate({
+        selectedPokemon,
+        targetHpPercentage,
+        statusCondition,
+        ballType,
+        dreamBallTurns,
+        targetLevel,
+        turnsPassed,
+        repeatBallCaptures,
+        isNightOrCave,
+      }),
+    [
+      selectedPokemon,
+      targetHpPercentage,
+      statusCondition,
+      ballType,
+      dreamBallTurns,
+      targetLevel,
+      turnsPassed,
+      repeatBallCaptures,
+      isNightOrCave,
+    ]
+  );
 
   const getProbabilityColor = (prob: number) => {
     if (prob >= 100) return "text-green-400";
