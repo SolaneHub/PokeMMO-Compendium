@@ -1,5 +1,4 @@
 /// <reference types="vitest" />
-import fs from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,6 +8,8 @@ import { defineConfig, type Plugin } from "vite";
 import { configDefaults } from "vitest/config";
 import { z } from "zod";
 
+import { createLocalTeamsMiddleware } from "./scripts/localTeamsMiddleware";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const enableTestReports =
   process.env["CI"] === "true" || process.env["VITEST_REPORT"] === "true";
@@ -17,55 +18,16 @@ function localTeamsPersistencePlugin(): Plugin {
   return {
     name: "local-teams-persistence",
     configureServer(server) {
-      server.middlewares.use("/__local-api/teams", (req, res, next) => {
-        if (req.method !== "POST") {
-          next();
-          return;
-        }
-        let body = "";
-        req.on("data", (chunk) => {
-          body += String(chunk);
-        });
-        req.on("end", async () => {
-          try {
-            const parsed = JSON.parse(body) as { teams?: unknown };
-            const { TeamSchema } = (await server.ssrLoadModule(
-              "/src/types/teams.ts"
-            )) as typeof import("./src/types/teams");
-            const validation = z.array(TeamSchema).safeParse(parsed.teams);
-            if (!validation.success) {
-              res.statusCode = 400;
-              res.setHeader("Content-Type", "application/json");
-              res.end(
-                JSON.stringify({
-                  error: "Invalid teams payload",
-                  details: validation.error.issues,
-                })
-              );
-              return;
-            }
-            const targetPath = resolve(
-              __dirname,
-              "./public/data/eliteFourTeams.json"
-            );
-            fs.writeFileSync(
-              targetPath,
-              `${JSON.stringify(validation.data, null, 2)}\n`,
-              "utf8"
-            );
-            res.statusCode = 200;
-            res.setHeader("Content-Type", "application/json");
-            res.end(JSON.stringify({ ok: true }));
-          } catch (error) {
-            res.statusCode = 500;
-            res.end(
-              JSON.stringify({
-                error: error instanceof Error ? error.message : "Unknown error",
-              })
-            );
-          }
-        });
+      const middleware = createLocalTeamsMiddleware({
+        targetPath: resolve(__dirname, "./public/data/eliteFourTeams.json"),
+        validateTeams: async (teams) => {
+          const { TeamSchema } = (await server.ssrLoadModule(
+            "/src/types/teams.ts"
+          )) as typeof import("./src/types/teams");
+          return z.array(TeamSchema).safeParse(teams);
+        },
       });
+      server.middlewares.use("/__local-api/teams", middleware);
     },
   };
 }
