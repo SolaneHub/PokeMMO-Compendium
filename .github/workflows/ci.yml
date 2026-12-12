@@ -94,7 +94,7 @@ jobs:
             test-report/
           retention-days: 7
 
-  # Job 3 (Playwright E2E): Smoke on main, full suite on production or manual dispatch.
+  # Job 3 (Playwright E2E): Runs full E2E suite on desktop and mobile viewports.
   e2e:
     name: End-to-End Tests
     needs: fast-gate
