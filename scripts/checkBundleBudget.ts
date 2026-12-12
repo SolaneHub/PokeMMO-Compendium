@@ -3,7 +3,8 @@ import path from "node:path";
 
 const ASSETS_DIR = path.resolve(process.cwd(), "dist/assets");
 const MAX_NON_VENDOR_CHUNK_BYTES = 250 * 1024;
-const MAX_TOTAL_JS_BYTES = 1200 * 1024;
+const MAX_TOTAL_JS_BYTES = 1100 * 1024;
+const FORBIDDEN_ZOD_MARKERS = ["ZodError", "$ZodError", "unrecognized_keys"];
 
 interface ChunkInfo {
   file: string;
@@ -62,6 +63,22 @@ function main(): void {
     if (!chunk.isVendor && chunk.bytes > MAX_NON_VENDOR_CHUNK_BYTES) {
       violations.push(
         `Non-vendor chunk "${chunk.file}" (${formatKb(chunk.bytes)}) exceeds ${formatKb(MAX_NON_VENDOR_CHUNK_BYTES)}`
+      );
+    }
+
+    if (chunk.file.toLowerCase().includes("zod")) {
+      violations.push(
+        `Production bundle contains forbidden Zod chunk "${chunk.file}"`
+      );
+    }
+
+    const content = fs.readFileSync(path.join(ASSETS_DIR, chunk.file), "utf8");
+    const matchedMarker = FORBIDDEN_ZOD_MARKERS.find((marker) =>
+      content.includes(marker)
+    );
+    if (matchedMarker) {
+      violations.push(
+        `Production chunk "${chunk.file}" contains Zod runtime artifact ("${matchedMarker}")`
       );
     }
   }

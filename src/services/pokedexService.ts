@@ -1,4 +1,4 @@
-import { type Pokemon, PokemonSchema } from "@/types/pokemon";
+import type { Pokemon } from "@/types/pokemon";
 
 const BASE = import.meta.env.BASE_URL || "/";
 
@@ -7,20 +7,12 @@ export async function getPokedexSummary(): Promise<Pokemon[]> {
   if (!response.ok) {
     throw new Error(`Failed to load pokedex summary: ${response.status}`);
   }
-  const rawList = (await response.json()) as unknown[];
-  const pokedex: Pokemon[] = [];
-  rawList.forEach((p, index) => {
-    const result = PokemonSchema.safeParse(p);
-    if (result.success) {
-      pokedex.push(result.data);
-    } else {
-      console.warn(
-        `[Zod Validation] Invalid Pokemon in summary at index: ${index}`,
-        result.error
-      );
-    }
-  });
-  return pokedex;
+  const rawList: unknown = await response.json();
+  if (!Array.isArray(rawList)) {
+    console.warn("[pokedexService] Expected array for pokedex summary payload");
+    return [];
+  }
+  return rawList as Pokemon[];
 }
 
 export async function getPokemonById(
@@ -31,14 +23,10 @@ export async function getPokemonById(
     if (response.status === 404) return null;
     throw new Error(`Failed to load pokemon ${id}: ${response.status}`);
   }
-  const raw = (await response.json()) as unknown;
-  const result = PokemonSchema.safeParse(raw);
-  if (result.success) {
-    return result.data;
+  const raw: unknown = await response.json();
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+    console.warn(`[pokedexService] Invalid Pokemon payload for ID: ${id}`);
+    return null;
   }
-  console.warn(
-    `[Zod Validation] Invalid Pokemon data for ID: ${id}`,
-    result.error
-  );
-  return null;
+  return raw as Pokemon;
 }

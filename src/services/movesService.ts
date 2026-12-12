@@ -1,4 +1,4 @@
-import { type Move, MoveSchema } from "@/types/pokemon";
+import type { Move } from "@/types/pokemon";
 
 const BASE = import.meta.env.BASE_URL || "/";
 
@@ -7,18 +7,10 @@ export async function getMoves(): Promise<Move[]> {
   if (!response.ok) {
     throw new Error(`Failed to load moves: ${response.status}`);
   }
-  const rawList = (await response.json()) as unknown[];
-  const moves: Move[] = [];
-  rawList.forEach((m, index) => {
-    const result = MoveSchema.safeParse(m);
-    if (result.success) {
-      moves.push(result.data);
-    } else {
-      console.warn(
-        `[Zod Validation] Invalid Move at index: ${index}`,
-        result.error
-      );
-    }
-  });
-  return moves.sort((a, b) => a.name.localeCompare(b.name));
+  const rawList: unknown = await response.json();
+  if (!Array.isArray(rawList)) {
+    console.warn("[movesService] Expected array for moves payload");
+    return [];
+  }
+  return [...(rawList as Move[])].sort((a, b) => a.name.localeCompare(b.name));
 }

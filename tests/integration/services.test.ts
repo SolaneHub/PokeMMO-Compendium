@@ -106,11 +106,8 @@ describe("Services integration tests", () => {
   });
 
   describe("pokedexService", () => {
-    it("loads valid pokedex summary and discards invalid Zod records", async () => {
-      const invalidRecord = { id: "not-a-number", name: 123 };
-      fetchSpy.mockResolvedValueOnce(
-        mockJsonResponse([validPokemonPayload, invalidRecord])
-      );
+    it("loads valid pokedex summary", async () => {
+      fetchSpy.mockResolvedValueOnce(mockJsonResponse([validPokemonPayload]));
 
       const result = await getPokedexSummary();
 
@@ -120,6 +117,15 @@ describe("Services integration tests", () => {
       );
       expect(result).toHaveLength(1);
       expect(result[0]?.name).toBe("Pikachu");
+      expect(warnSpy).not.toHaveBeenCalled();
+    });
+
+    it("returns empty array and warns when pokedex summary payload is not an array", async () => {
+      fetchSpy.mockResolvedValueOnce(mockJsonResponse({ invalid: true }));
+
+      const result = await getPokedexSummary();
+
+      expect(result).toEqual([]);
       expect(warnSpy).toHaveBeenCalledTimes(1);
     });
 
@@ -162,8 +168,8 @@ describe("Services integration tests", () => {
       );
     });
 
-    it("returns null and warns when getPokemonById receives invalid Zod payload", async () => {
-      fetchSpy.mockResolvedValueOnce(mockJsonResponse({ id: "bad" }));
+    it("returns null and warns when getPokemonById receives non-object payload", async () => {
+      fetchSpy.mockResolvedValueOnce(mockJsonResponse(["not-an-object"]));
 
       const result = await getPokemonById(25);
       expect(result).toBeNull();
@@ -172,16 +178,22 @@ describe("Services integration tests", () => {
   });
 
   describe("movesService", () => {
-    it("loads moves sorted alphabetically and discards invalid Zod records", async () => {
-      const invalidMove = { id: "bad", name: "Broken" };
-      fetchSpy.mockResolvedValueOnce(
-        mockJsonResponse([...validMovesPayload, invalidMove])
-      );
+    it("loads moves sorted alphabetically", async () => {
+      fetchSpy.mockResolvedValueOnce(mockJsonResponse(validMovesPayload));
 
       const moves = await getMoves();
 
       expect(fetchSpy.mock.calls[0]?.[0]).toMatch(/data\/moves\.json$/);
       expect(moves.map((m) => m.name)).toEqual(["Agility", "Thunderbolt"]);
+      expect(warnSpy).not.toHaveBeenCalled();
+    });
+
+    it("returns empty array and warns when moves payload is not an array", async () => {
+      fetchSpy.mockResolvedValueOnce(mockJsonResponse({ invalid: true }));
+
+      const moves = await getMoves();
+
+      expect(moves).toEqual([]);
       expect(warnSpy).toHaveBeenCalledTimes(1);
     });
 
@@ -195,25 +207,31 @@ describe("Services integration tests", () => {
   });
 
   describe("teamsService", () => {
-    it("loads approved/user teams, discards invalid Zod records, and finds by ID", async () => {
-      const invalidTeam = { name: 42 };
+    it("loads approved/user teams and finds by ID", async () => {
       fetchSpy
-        .mockResolvedValueOnce(
-          mockJsonResponse([validTeamPayload, invalidTeam])
-        )
+        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
         .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
         .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]));
 
       const teams = await getTeams();
       expect(teams).toHaveLength(1);
       expect(teams[0]?.id).toBe("kanto-clear");
-      expect(warnSpy).toHaveBeenCalledTimes(1);
+      expect(warnSpy).not.toHaveBeenCalled();
 
       const found = await getUserTeam("kanto-clear");
       expect(found?.name).toBe("Kanto Clear");
 
       const missing = await getUserTeam("non-existent");
       expect(missing).toBeNull();
+    });
+
+    it("returns empty array and warns when teams payload is not an array", async () => {
+      fetchSpy.mockResolvedValueOnce(mockJsonResponse({ invalid: true }));
+
+      const teams = await getTeams();
+
+      expect(teams).toEqual([]);
+      expect(warnSpy).toHaveBeenCalledTimes(1);
     });
 
     it("throws on HTTP 500 when loading teams", async () => {
@@ -261,7 +279,6 @@ describe("Services integration tests", () => {
 
     it("rejects persistTeams outside of DEV mode", async () => {
       vi.stubEnv("DEV", false);
-      fetchSpy.mockResolvedValueOnce(mockJsonResponse([validTeamPayload]));
 
       await expect(
         createUserTeam({
@@ -272,8 +289,8 @@ describe("Services integration tests", () => {
         "Team persistence is only available in development mode."
       );
 
-      // Should only have fetched static teams, never POSTed to /__local-api/teams
-      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      // Should reject immediately without fetching or POSTing
+      expect(fetchSpy).not.toHaveBeenCalled();
     });
   });
 });

@@ -1,4 +1,4 @@
-import { type Team, TeamSchema } from "@/types/teams";
+import type { Team } from "@/types/teams";
 
 const BASE = import.meta.env.BASE_URL || "/";
 
@@ -9,17 +9,12 @@ async function fetchStaticTeams(): Promise<Team[]> {
   if (!response.ok) {
     throw new Error(`Failed to load teams: ${response.status}`);
   }
-  const rawList = (await response.json()) as unknown[];
-  const teams: Team[] = [];
-  for (const item of rawList) {
-    const parsed = TeamSchema.safeParse(item);
-    if (parsed.success) {
-      teams.push(parsed.data);
-    } else {
-      console.warn("[Zod Validation] Invalid Team data", parsed.error);
-    }
+  const rawList: unknown = await response.json();
+  if (!Array.isArray(rawList)) {
+    console.warn("[teamsService] Expected array for teams payload");
+    return [];
   }
-  return teams;
+  return rawList as Team[];
 }
 
 async function persistTeams(teams: Team[]): Promise<void> {
@@ -48,6 +43,10 @@ export async function getUserTeam(teamId: string): Promise<Team | null> {
 }
 
 export async function createUserTeam(teamData: Partial<Team>): Promise<string> {
+  if (!import.meta.env.DEV) {
+    throw new Error("Team persistence is only available in development mode.");
+  }
+  const { TeamSchema } = await import("@/types/teams");
   const validatedData = TeamSchema.parse(teamData);
   const teams = await getTeams();
   const id = validatedData.id || crypto.randomUUID();
@@ -66,6 +65,10 @@ export async function updateUserTeam(
   teamId: string,
   updates: Partial<Team>
 ): Promise<void> {
+  if (!import.meta.env.DEV) {
+    throw new Error("Team persistence is only available in development mode.");
+  }
+  const { TeamSchema } = await import("@/types/teams");
   const validatedUpdates = TeamSchema.partial().parse(updates);
   const teams = await getTeams();
   const updatedTeams: Team[] = teams.map((t) => {
