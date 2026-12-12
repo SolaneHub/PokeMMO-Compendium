@@ -20,7 +20,7 @@ test.describe("Core User Flows", () => {
   test("/elite-four selects team, region, member and opens public team strategy without overflow", async ({
     page,
   }) => {
-    await page.goto("/elite-four");
+    await page.goto("./elite-four");
     await expect(
       page.getByRole("heading", { name: "Elite Four Strategy" })
     ).toBeVisible();
@@ -51,31 +51,31 @@ test.describe("Core User Flows", () => {
   test("navigates and renders /boss-fights, /raids, /pickup, /trainer-rerun, and /super-trainers", async ({
     page,
   }) => {
-    await page.goto("/boss-fights");
+    await page.goto("./boss-fights");
     await expect(
       page.getByRole("heading", { name: "Boss Fights Strategies" })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    await page.goto("/raids");
+    await page.goto("./raids");
     await expect(
       page.getByRole("heading", { name: "Raid Strategies" })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    await page.goto("/pickup");
+    await page.goto("./pickup");
     await expect(
       page.getByRole("heading", { name: "Pickup Guide" })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    await page.goto("/trainer-rerun");
+    await page.goto("./trainer-rerun");
     await expect(
       page.getByRole("heading", { name: "Trainer Rerun Guide" })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    await page.goto("/super-trainers");
+    await page.goto("./super-trainers");
     await expect(
       page.getByRole("heading", { name: "Super Trainers Strategies" })
     ).toBeVisible();
@@ -83,12 +83,49 @@ test.describe("Core User Flows", () => {
   });
 
   test("redirects /my-teams to / in production build", async ({ page }) => {
-    await page.goto("/my-teams");
+    await page.goto("./my-teams");
     await expect(page).toHaveURL(/\/$/);
     await expect(
       page.getByRole("heading", { name: "Tools & Guides" })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
+  });
+
+  test("loads deep-linked ./pokedex directly without 404 or asset errors", async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? "http://127.0.0.1:4173/").origin;
+    const failedLocalRequests: string[] = [];
+    const errorLocalResponses: string[] = [];
+
+    page.on("requestfailed", (req) => {
+      if (req.url().startsWith(origin)) {
+        failedLocalRequests.push(`${req.method()} ${req.url()}`);
+      }
+    });
+
+    page.on("response", (res) => {
+      if (res.url().startsWith(origin) && res.status() >= 400) {
+        errorLocalResponses.push(`${res.status()} ${res.url()}`);
+      }
+    });
+
+    const response = await page.goto("./pokedex");
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { name: "Pokédex" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Bulbasaur/i })
+    ).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+
+    if (baseURL?.includes("/PokeMMO-Compendium/")) {
+      const fallbackRes = await page.request.get("./404.html");
+      expect(fallbackRes.status()).toBe(200);
+    }
+
+    expect(failedLocalRequests).toEqual([]);
+    expect(errorLocalResponses).toEqual([]);
   });
 });
 
@@ -99,7 +136,7 @@ test.describe("Network Error Resilience", () => {
     attachErrorListeners(page);
     await stubNetworkError(page, "**/data/pokedex-summary.json", 500);
 
-    await page.goto("/pokedex");
+    await page.goto("./pokedex");
     await expect(page.getByRole("heading", { name: "Pokédex" })).toBeVisible();
     await expect(page.getByText("No Pokémon found.")).toBeVisible();
 

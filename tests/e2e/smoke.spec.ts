@@ -18,7 +18,7 @@ test.describe("Smoke Suite", () => {
   test("navigates from Home to main routes without crashes or horizontal overflow", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("./");
     await expect(
       page.getByRole("heading", { name: "Tools & Guides" })
     ).toBeVisible();
@@ -51,7 +51,7 @@ test.describe("Smoke Suite", () => {
   test("/catch-calculator selects parameters and displays catch probability", async ({
     page,
   }) => {
-    await page.goto("/catch-calculator");
+    await page.goto("./catch-calculator");
     await expect(
       page.getByRole("heading", { name: "Catch Calculator" })
     ).toBeVisible();
@@ -72,7 +72,7 @@ test.describe("Smoke Suite", () => {
   test("/breeding selects IV count and renders the breeding tree", async ({
     page,
   }) => {
-    await page.goto("/breeding");
+    await page.goto("./breeding");
     await expect(
       page.getByRole("heading", { name: "Breeding Planner" })
     ).toBeVisible();
@@ -89,7 +89,7 @@ test.describe("Smoke Suite", () => {
   test("/pokedex loads real summary, filters by search, and opens summary modal", async ({
     page,
   }) => {
-    await page.goto("/pokedex");
+    await page.goto("./pokedex");
     await expect(
       page.getByRole("button", { name: /Bulbasaur/i })
     ).toBeVisible();
