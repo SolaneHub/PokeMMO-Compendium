@@ -31,6 +31,28 @@ export default defineConfig({
         viewport: { width: 390, height: 844 },
       },
     },
+    ...(process.env["E2E_FULL_MATRIX"] === "true"
+      ? [
+          {
+            name: "desktop-firefox",
+            use: {
+              ...devices["Desktop Firefox"],
+            },
+          },
+          {
+            name: "desktop-webkit",
+            use: {
+              ...devices["Desktop Safari"],
+            },
+          },
+          {
+            name: "mobile-webkit",
+            use: {
+              ...devices["iPhone 13"],
+            },
+          },
+        ]
+      : []),
   ],
   webServer: {
     command: `pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort --base ${basePath}`,

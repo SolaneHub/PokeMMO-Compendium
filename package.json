@@ -23,9 +23,11 @@
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run build && pnpm run check:bundle && pnpm run test:e2e",
+    "test:e2e:matrix": "E2E_FULL_MATRIX=true playwright test",
+    "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run build && pnpm run check:bundle && pnpm run test:e2e:matrix",
     "build": "pnpm run type-check && vite build",
     "check:bundle": "tsx --tsconfig ./tsconfig.app.json scripts/checkBundleBudget.ts",
+    "sync:sprites": "tsx --tsconfig ./tsconfig.app.json scripts/syncPokemonSprites.ts",
     "validate:data": "tsx --tsconfig ./tsconfig.app.json scripts/validateGameData.ts"
   },
   "engines": {
