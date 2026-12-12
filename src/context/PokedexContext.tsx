@@ -20,6 +20,7 @@ export interface PokedexContextType {
   pokemonMap: Map<string, Pokemon>;
   pokemonColorMap: Record<string, string>;
   isLoading: boolean;
+  error: Error | null;
   refetch: () => Promise<void>;
   getPokemonDetails: (id: string | number) => Promise<Pokemon | null>;
 }
@@ -49,7 +50,7 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
     setIsEnabled(true);
   }, []);
 
-  const { data, isLoading, refetch } = usePokedexSummaryQuery({
+  const { data, isLoading, error, refetch } = usePokedexSummaryQuery({
     enabled: isEnabled,
   });
 
@@ -72,13 +73,14 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
   const value = useMemo(
     () => ({
       ...(data || emptyData),
-      isLoading,
+      isLoading: !isEnabled || isLoading,
+      error,
       refetch: async () => {
         await refetch();
       },
       getPokemonDetails,
     }),
-    [data, isLoading, refetch, getPokemonDetails]
+    [data, isEnabled, isLoading, error, refetch, getPokemonDetails]
   );
 
   return (

@@ -130,7 +130,7 @@ test.describe("Core User Flows", () => {
 });
 
 test.describe("Network Error Resilience", () => {
-  test("handles HTTP 500 on pokedex fetch without unhandled crash and keeps UI interactive", async ({
+  test("handles HTTP 500 on pokedex fetch without unhandled crash and recovers via Retry", async ({
     page,
   }) => {
     attachErrorListeners(page);
@@ -138,12 +138,19 @@ test.describe("Network Error Resilience", () => {
 
     await page.goto("./pokedex");
     await expect(page.getByRole("heading", { name: "Pokédex" })).toBeVisible();
-    await expect(page.getByText("No Pokémon found.")).toBeVisible();
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByText("No Pokémon found.")).toHaveCount(0);
 
     const searchInput = page.getByLabel("Search Pokémon");
     await expect(searchInput).toBeEnabled();
     await searchInput.fill("Pikachu");
     await expect(searchInput).toHaveValue("Pikachu");
+
+    await page.unroute("**/data/pokedex-summary.json");
+    await page.getByRole("button", { name: "Retry" }).click();
+
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Pikachu/i })).toBeVisible();
 
     await expect(page.getByText(/Something went wrong/i)).toHaveCount(0);
     await assertNoHorizontalOverflow(page);

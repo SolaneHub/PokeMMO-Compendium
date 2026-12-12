@@ -16,6 +16,7 @@ export interface MovesContextType {
   movesById: Map<number, Move>;
   movesByName: Map<string, Move>;
   isLoading: boolean;
+  error: Error | null;
   refetch: () => Promise<void>;
 }
 
@@ -43,6 +44,7 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
   const {
     data: moves = [],
     isLoading,
+    error,
     refetch,
   } = useDataQuery<Move[]>("moves:master", fetcher, {
     enabled: isEnabled,
@@ -64,12 +66,13 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
       moves,
       movesById,
       movesByName,
-      isLoading,
+      isLoading: !isEnabled || isLoading,
+      error,
       refetch: async () => {
         await refetch();
       },
     }),
-    [moves, movesById, movesByName, isLoading, refetch]
+    [moves, movesById, movesByName, isEnabled, isLoading, error, refetch]
   );
 
   return (
@@ -96,6 +99,7 @@ export const useMoves = () => {
       movesById: EMPTY_MOVES_BY_ID,
       movesByName: EMPTY_MOVES_BY_NAME,
       isLoading: false,
+      error: null,
       refetch: () => Promise.resolve(),
     };
   }
