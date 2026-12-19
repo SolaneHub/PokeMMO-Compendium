@@ -4,7 +4,7 @@ import {
   resetMockDatabase,
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import EliteFourPage from "@/pages/elite-four/EliteFourPage";
 
 const renderEliteFourFlow = () => {
@@ -17,6 +17,10 @@ describe("EliteFourPage Integration Flow", () => {
   beforeEach(() => {
     resetMockDatabase();
     setupMockDatabase();
+  });
+
+  afterEach(() => {
+    resetMockDatabase();
   });
 
   it("mounts with real providers and executes full user flow: Select Team -> Select Region -> Select Member -> Click Dewgong -> Asserts StrategyModal displays steps", async () => {

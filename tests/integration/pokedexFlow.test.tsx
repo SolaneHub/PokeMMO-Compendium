@@ -1,12 +1,13 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import {
+  failNextFetch,
+  getFetchCallCount,
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import PokedexPage from "@/pages/pokedex/PokedexPage";
-import * as pokedexService from "@/services/pokedexService";
 
 describe("PokedexPage Integration Flow", () => {
   beforeEach(() => {
@@ -15,7 +16,7 @@ describe("PokedexPage Integration Flow", () => {
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    resetMockDatabase();
   });
 
   it("loads pokemon list, filters via live search, opens PokemonSummary with on-demand details, and closes modal", async () => {
@@ -90,9 +91,7 @@ describe("PokedexPage Integration Flow", () => {
   });
 
   it("displays an accessible error alert on fetch failure and recovers via Retry", async () => {
-    const spy = vi
-      .spyOn(pokedexService, "getPokedexSummary")
-      .mockRejectedValueOnce(new Error("HTTP 500"));
+    failNextFetch("data/pokedex-summary.json", 500);
 
     renderWithAppProviders(<PokedexPage />, { route: "/pokedex" });
 
@@ -108,6 +107,6 @@ describe("PokedexPage Integration Flow", () => {
       expect(screen.getByText("Dewgong")).toBeInTheDocument();
       expect(screen.getByText("Lapras")).toBeInTheDocument();
     });
-    expect(spy).toHaveBeenCalledTimes(2);
+    expect(getFetchCallCount("data/pokedex-summary.json")).toBe(2);
   });
 });

@@ -1,12 +1,34 @@
 import "@testing-library/jest-dom/vitest";
 
 import { cleanup } from "@testing-library/react";
-import { afterEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
 import { clearQueryCache } from "@/hooks/useDataQuery";
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;
+}
+
+let originalConsoleError: typeof console.error | null = null;
+let unexpectedConsoleErrors: unknown[][] = [];
+let isSuppressingConsoleError = false;
+
+function formatConsoleArg(arg: unknown): string {
+  if (arg instanceof Error) {
+    return arg.stack ?? arg.message;
+  }
+  if (typeof arg === "string") {
+    return arg;
+  }
+  try {
+    return JSON.stringify(arg);
+  } catch {
+    return String(arg);
+  }
+}
+
+export function suppressExpectedConsoleError(): void {
+  isSuppressingConsoleError = true;
 }
 
 // Mock HTMLDialogElement methods for JSDOM
@@ -36,10 +58,42 @@ if (typeof window !== "undefined") {
   window.scrollTo = vi.fn();
 }
 
+beforeEach(() => {
+  unexpectedConsoleErrors = [];
+  isSuppressingConsoleError = false;
+  originalConsoleError = console.error;
+  console.error = (...args: unknown[]) => {
+    if (isSuppressingConsoleError) {
+      return;
+    }
+    unexpectedConsoleErrors.push(args);
+    originalConsoleError?.apply(console, args);
+  };
+});
+
 // Automatically cleanup after each test
 afterEach(() => {
   cleanup();
   clearQueryCache();
+
+  if (originalConsoleError) {
+    console.error = originalConsoleError;
+    originalConsoleError = null;
+  }
+
+  const errors = unexpectedConsoleErrors;
+  const suppressed = isSuppressingConsoleError;
+  unexpectedConsoleErrors = [];
+  isSuppressingConsoleError = false;
+
+  if (!suppressed && errors.length > 0) {
+    const formatted = errors
+      .map((args) => args.map(formatConsoleArg).join(" "))
+      .join("\n");
+    throw new Error(
+      `Unexpected console.error called ${errors.length} time(s):\n${formatted}`
+    );
+  }
 });
 
 // Set environment for React act()

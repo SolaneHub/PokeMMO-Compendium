@@ -4,7 +4,7 @@ import {
   resetMockDatabase,
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import BreedingPage from "@/pages/breeding/BreedingPage";
 import CatchCalculatorPage from "@/pages/catch-calculator/CatchCalculatorPage";
 
@@ -18,6 +18,10 @@ describe("Calculators Integration Flows", () => {
     localStorage.clear();
     resetMockDatabase();
     setupMockDatabase();
+  });
+
+  afterEach(() => {
+    resetMockDatabase();
   });
 
   it("CatchCalculatorPage: selecting Pokemon, Poké Ball, HP%, and Status updates catch probability", async () => {

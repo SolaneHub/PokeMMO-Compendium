@@ -5,18 +5,22 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {
+  listMockTempTeamsDir,
+  readMockTempTeamsFile,
   resetMockDatabase,
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { z } from "zod";
 import { ConfirmationProvider } from "@/context/ConfirmationContext";
 import { MovesProvider } from "@/context/MovesContext";
 import { PokedexProvider } from "@/context/PokedexContext";
 import { ToastProvider } from "@/context/ToastContext";
+import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
-import * as teamsService from "@/services/teamsService";
 import { type Team, TeamSchema } from "@/types/teams";
 
 const mockTeam: Team = {
@@ -61,24 +65,50 @@ const renderTeamEditorFlow = (teamId: string) => {
   );
 };
 
+const renderMyTeamsFlow = () => {
+  return render(
+    <MemoryRouter initialEntries={["/my-teams"]}>
+      <PokedexProvider>
+        <MovesProvider>
+          <ConfirmationProvider>
+            <ToastProvider>
+              <Routes>
+                <Route path="/my-teams" element={<MyTeamsPage />} />
+                <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
+              </Routes>
+            </ToastProvider>
+          </ConfirmationProvider>
+        </MovesProvider>
+      </PokedexProvider>
+    </MemoryRouter>
+  );
+};
+
+async function readPersistedTeams(): Promise<Team[]> {
+  const raw = await readMockTempTeamsFile();
+  const parsed: unknown = JSON.parse(raw);
+  const validation = z.array(TeamSchema).safeParse(parsed);
+  expect(validation.success).toBe(true);
+  if (!validation.success) {
+    throw new Error("Persisted teams JSON failed TeamSchema validation");
+  }
+  return validation.data;
+}
+
 describe("UserTeamEditorPage Integration Flow", () => {
   beforeEach(() => {
     resetMockDatabase();
-    setupMockDatabase();
+    setupMockDatabase({
+      teams: [structuredClone(mockTeam)],
+      persistToTempFile: true,
+    });
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    resetMockDatabase();
   });
 
-  it("loads team, allows editing team metadata, and saves valid payload", async () => {
-    vi.spyOn(teamsService, "getUserTeam").mockResolvedValueOnce(
-      structuredClone(mockTeam)
-    );
-    const updateSpy = vi
-      .spyOn(teamsService, "updateUserTeam")
-      .mockResolvedValueOnce();
-
+  it("loads team, allows editing team metadata, and saves valid payload to disk", async () => {
     renderTeamEditorFlow("team-1");
 
     await waitFor(() => {
@@ -96,31 +126,25 @@ describe("UserTeamEditorPage Integration Flow", () => {
     const saveBtn = screen.getByRole("button", { name: /save/i });
     fireEvent.click(saveBtn);
 
-    await waitFor(() => {
-      expect(updateSpy).toHaveBeenCalledTimes(1);
+    await waitFor(async () => {
+      const teams = await readPersistedTeams();
+      expect(teams[0]?.name).toBe("Updated Team Name");
     });
 
-    const [savedId, savedPayload] = updateSpy.mock.calls[0] ?? [];
-    expect(savedId).toBe("team-1");
-    expect(savedPayload).toEqual(
+    const savedTeams = await readPersistedTeams();
+    expect(savedTeams).toHaveLength(1);
+    expect(savedTeams[0]).toEqual(
       expect.objectContaining({
+        id: "team-1",
         name: "Updated Team Name",
         region: "Kanto",
       })
     );
-
-    const parsed = TeamSchema.safeParse({ id: savedId, ...savedPayload });
-    expect(parsed.success).toBe(true);
+    expect(savedTeams[0]?.updatedAt).toBeDefined();
+    expect(await listMockTempTeamsDir()).toEqual(["eliteFourTeams.json"]);
   });
 
-  it("edits a Pokémon slot in the roster (Pokémon, item, stats, moves) and saves valid payload", async () => {
-    vi.spyOn(teamsService, "getUserTeam").mockResolvedValueOnce(
-      structuredClone(mockTeam)
-    );
-    const updateSpy = vi
-      .spyOn(teamsService, "updateUserTeam")
-      .mockResolvedValueOnce();
-
+  it("edits a Pokémon slot in the roster (Pokémon, item, stats, moves) and saves valid payload to disk", async () => {
     renderTeamEditorFlow("team-1");
 
     await waitFor(() => {
@@ -159,14 +183,15 @@ describe("UserTeamEditorPage Integration Flow", () => {
     const saveBtn = screen.getByRole("button", { name: /^save$/i });
     fireEvent.click(saveBtn);
 
-    await waitFor(() => {
-      expect(updateSpy).toHaveBeenCalledTimes(1);
+    await waitFor(async () => {
+      const teams = await readPersistedTeams();
+      expect(teams[0]?.members?.[1]?.name).toBe("Charizard");
     });
 
-    const [savedId, savedPayload] = updateSpy.mock.calls[0] ?? [];
-    expect(savedId).toBe("team-1");
-    expect(savedPayload?.members?.[0]?.name).toBe("Starmie");
-    expect(savedPayload?.members?.[1]).toEqual(
+    const savedTeam = (await readPersistedTeams())[0];
+    expect(savedTeam?.id).toBe("team-1");
+    expect(savedTeam?.members?.[0]?.name).toBe("Starmie");
+    expect(savedTeam?.members?.[1]).toEqual(
       expect.objectContaining({
         name: "Charizard",
         item: "Choice Specs",
@@ -178,19 +203,9 @@ describe("UserTeamEditorPage Integration Flow", () => {
         dexId: 6,
       })
     );
-
-    const parsed = TeamSchema.safeParse({ id: savedId, ...savedPayload });
-    expect(parsed.success).toBe(true);
   });
 
-  it("creates a strategy step and nested variation for an opponent, saves, and validates with TeamSchema", async () => {
-    vi.spyOn(teamsService, "getUserTeam").mockResolvedValueOnce(
-      structuredClone(mockTeam)
-    );
-    const updateSpy = vi
-      .spyOn(teamsService, "updateUserTeam")
-      .mockResolvedValueOnce();
-
+  it("creates a strategy step and nested variation for an opponent, saves to disk, and validates with TeamSchema", async () => {
     renderTeamEditorFlow("team-1");
 
     await waitFor(() => {
@@ -245,15 +260,16 @@ describe("UserTeamEditorPage Integration Flow", () => {
     // Save team
     fireEvent.click(screen.getByText(/^save$/i));
 
-    await waitFor(() => {
-      expect(updateSpy).toHaveBeenCalledTimes(1);
+    await waitFor(async () => {
+      const teams = await readPersistedTeams();
+      expect(teams[0]?.enemyPools?.["Lorelei"]).toContain("Dewgong");
     });
 
-    const [savedId, savedPayload] = updateSpy.mock.calls[0] ?? [];
-    expect(savedId).toBe("team-1");
-    expect(savedPayload?.enemyPools?.["Lorelei"]).toContain("Dewgong");
+    const savedTeam = (await readPersistedTeams())[0];
+    expect(savedTeam?.id).toBe("team-1");
+    expect(savedTeam?.enemyPools?.["Lorelei"]).toContain("Dewgong");
 
-    const dewgongSteps = savedPayload?.strategies?.["Lorelei"]?.["Dewgong"];
+    const dewgongSteps = savedTeam?.strategies?.["Lorelei"]?.["Dewgong"];
     expect(dewgongSteps).toHaveLength(1);
     expect(dewgongSteps?.[0]).toEqual(
       expect.objectContaining({
@@ -273,8 +289,125 @@ describe("UserTeamEditorPage Integration Flow", () => {
         ],
       })
     );
+  });
+});
 
-    const parsed = TeamSchema.safeParse({ id: savedId, ...savedPayload });
-    expect(parsed.success).toBe(true);
+describe("MyTeamsPage Integration Flow", () => {
+  beforeEach(() => {
+    resetMockDatabase();
+    setupMockDatabase({
+      teams: [structuredClone(mockTeam)],
+      persistToTempFile: true,
+    });
+  });
+
+  afterEach(() => {
+    resetMockDatabase();
+  });
+
+  it("validates empty/whitespace team name, creates a new team via CreateTeamModal, persists to JSON, and navigates to /my-teams/:id", async () => {
+    const user = userEvent.setup();
+    renderMyTeamsFlow();
+
+    expect(
+      await screen.findByRole("heading", { name: /my teams/i })
+    ).toBeInTheDocument();
+    expect(await screen.findByText("Kanto E4 Speed Clear")).toBeInTheDocument();
+
+    // Open CreateTeamModal
+    await user.click(screen.getByRole("button", { name: /create new team/i }));
+    expect(
+      screen.getByRole("heading", { name: /create new team/i })
+    ).toBeInTheDocument();
+
+    const nameInput = screen.getByLabelText(/team name/i);
+    const submitBtn = screen.getByRole("button", { name: /^create team$/i });
+
+    // Whitespace-only name triggers action validation error
+    await user.type(nameInput, "   ");
+    await user.click(submitBtn);
+    expect(
+      await screen.findByText(/team name is required/i)
+    ).toBeInTheDocument();
+    expect(await readPersistedTeams()).toHaveLength(1);
+
+    // Valid name creates the team, persists to eliteFourTeams.json, and navigates to /my-teams/:id
+    await user.clear(nameInput);
+    await user.type(nameInput, "Johto Farm Team");
+    await user.click(submitBtn);
+
+    await waitFor(async () => {
+      const teams = await readPersistedTeams();
+      expect(teams).toHaveLength(2);
+      expect(teams.some((t) => t.name === "Johto Farm Team")).toBe(true);
+    });
+
+    // Verify navigation to UserTeamEditorPage for the new team
+    const editorNameInput = (await screen.findByLabelText(
+      /team name/i
+    )) as HTMLInputElement;
+    expect(editorNameInput.value).toBe("Johto Farm Team");
+    expect(await listMockTempTeamsDir()).toEqual(["eliteFourTeams.json"]);
+  });
+
+  it("deletes a team through the real ConfirmationModal (Cancel keeps it, Confirm removes it from UI and disk)", async () => {
+    const user = userEvent.setup();
+    renderMyTeamsFlow();
+
+    const teamHeading = await screen.findByRole("heading", {
+      name: "Kanto E4 Speed Clear",
+    });
+    expect(teamHeading).toBeInTheDocument();
+
+    // Locate the card's delete button (the sibling button without an Edit Strategies aria-label)
+    const cardRoot =
+      teamHeading.closest("div")?.parentElement?.parentElement?.parentElement;
+    expect(cardRoot).not.toBeNull();
+    const deleteBtn = within(cardRoot as HTMLElement)
+      .getAllByRole("button")
+      .find((btn) => !btn.getAttribute("aria-label"));
+    expect(deleteBtn).toBeDefined();
+
+    // 1. Open ConfirmationModal and click Cancel
+    await user.click(deleteBtn as HTMLButtonElement);
+    const cancelDialog = await screen.findByRole("dialog");
+    expect(
+      within(cancelDialog).getByRole("heading", { name: /delete team/i })
+    ).toBeInTheDocument();
+    expect(
+      within(cancelDialog).getByText(
+        /are you sure you want to delete this team/i
+      )
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(cancelDialog).getByRole("button", { name: /cancel/i })
+    );
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+    expect(screen.getByText("Kanto E4 Speed Clear")).toBeInTheDocument();
+    expect(await readPersistedTeams()).toHaveLength(1);
+
+    // 2. Open ConfirmationModal again and click Delete
+    await user.click(deleteBtn as HTMLButtonElement);
+    const confirmDialog = await screen.findByRole("dialog");
+    await user.click(
+      within(confirmDialog).getByRole("button", { name: /^delete$/i })
+    );
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("Kanto E4 Speed Clear")
+      ).not.toBeInTheDocument();
+    });
+
+    await waitFor(async () => {
+      expect(await readPersistedTeams()).toHaveLength(0);
+    });
+    expect(
+      screen.getByText(/you haven't created any teams yet/i)
+    ).toBeInTheDocument();
   });
 });
