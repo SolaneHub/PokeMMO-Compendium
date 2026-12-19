@@ -37,8 +37,20 @@ export function getPageErrors(page: Page): string[] {
   return pageErrorsMap.get(page) ?? [];
 }
 
-export function assertNoRuntimeErrors(page: Page) {
+export function getConsoleErrors(page: Page): string[] {
+  return consoleErrorsMap.get(page) ?? [];
+}
+
+export function assertNoRuntimeErrors(
+  page: Page,
+  options: { allowConsoleErrors?: RegExp[] } = {}
+) {
   expect(getPageErrors(page)).toEqual([]);
+  const allow = options.allowConsoleErrors ?? [];
+  const unexpectedConsoleErrors = getConsoleErrors(page).filter(
+    (msg) => !allow.some((pattern) => pattern.test(msg))
+  );
+  expect(unexpectedConsoleErrors).toEqual([]);
 }
 
 export async function assertNoHorizontalOverflow(page: Page) {

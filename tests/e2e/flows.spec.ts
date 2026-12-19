@@ -4,7 +4,6 @@ import {
   assertNoHorizontalOverflow,
   assertNoRuntimeErrors,
   attachErrorListeners,
-  getPageErrors,
   stubNetworkError,
 } from "./fixtures/testHelpers";
 
@@ -48,7 +47,7 @@ test.describe("Core User Flows", () => {
     await assertNoHorizontalOverflow(page);
   });
 
-  test("navigates and renders /boss-fights, /raids, /pickup, /trainer-rerun, and /super-trainers", async ({
+  test("navigates and exercises /boss-fights, /raids, /pickup, /trainer-rerun, and /super-trainers", async ({
     page,
   }) => {
     await page.goto("./boss-fights");
@@ -57,10 +56,38 @@ test.describe("Core User Flows", () => {
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
+    const bossCard = page.getByRole("button", { name: /Ho-Oh/i }).first();
+    await expect(bossCard).toBeVisible();
+    await bossCard.click();
+
+    const bossDialog = page.locator("dialog[open]");
+    await expect(bossDialog).toBeVisible();
+    await expect(
+      bossDialog.getByRole("heading", { name: "Ho-Oh" })
+    ).toBeVisible();
+    await expect(bossDialog.getByText(/Ancient Power/i).first()).toBeVisible();
+    await bossDialog.getByRole("button", { name: "Close modal" }).click();
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+
     await page.goto("./raids");
     await expect(
       page.getByRole("heading", { name: "Raid Strategies" })
     ).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+
+    await page.getByRole("button", { name: "4★" }).click();
+    const raidCard = page.getByRole("button", { name: /Absol/i }).first();
+    await expect(raidCard).toBeVisible();
+    await raidCard.click();
+
+    const raidDialog = page.locator("dialog[open]");
+    await expect(raidDialog).toBeVisible();
+    await expect(
+      raidDialog.getByRole("heading", { name: "Absol" })
+    ).toBeVisible();
+    await raidDialog.getByRole("button", { name: "Close modal" }).click();
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
 
     await page.goto("./pickup");
@@ -154,6 +181,10 @@ test.describe("Network Error Resilience", () => {
 
     await expect(page.getByText(/Something went wrong/i)).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
-    expect(getPageErrors(page)).toEqual([]);
+    assertNoRuntimeErrors(page, {
+      allowConsoleErrors: [
+        /500|Internal Server Error|Failed to load resource.*500/i,
+      ],
+    });
   });
 });

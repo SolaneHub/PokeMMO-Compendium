@@ -69,7 +69,7 @@ test.describe("Smoke Suite", () => {
     expect(textContent).toMatch(/^\d+\.\d+%$/);
   });
 
-  test("/breeding selects IV count and renders the breeding tree", async ({
+  test("/breeding selects 6 IV + Nature Breeding and clicks a tree node without console errors or overflow", async ({
     page,
   }) => {
     await page.goto("./breeding");
@@ -77,13 +77,20 @@ test.describe("Smoke Suite", () => {
       page.getByRole("heading", { name: "Breeding Planner" })
     ).toBeVisible();
 
-    await page.getByRole("button", { name: "4 IV" }).click();
+    await page.getByRole("button", { name: "6 IV" }).click();
     await page.getByRole("button", { name: /Nature Breeding/i }).click();
 
     await expect(page.getByText("Breeding Tree")).toBeVisible();
     await expect(
       page.getByText("Select nodes to highlight path")
     ).toBeVisible();
+
+    const firstTreeNode = page.locator(".min-w-max button").first();
+    await expect(firstTreeNode).toBeVisible();
+    await firstTreeNode.click();
+    await expect(firstTreeNode).toHaveClass(/ring-2/);
+
+    await assertNoHorizontalOverflow(page);
   });
 
   test("/pokedex loads real summary, filters by search, and opens summary modal", async ({
