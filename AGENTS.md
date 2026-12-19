@@ -78,9 +78,9 @@
   pnpm pre-release
   ```
 
-  - `pnpm test:fast`: Fast algorithmic domain & CI invariant tests on pure Node (`vitest.config.domain.ts`).
-  - `pnpm test:ci`: Architectural invariant tests (`tests/ci`).
-  - `pnpm test:integration`: Integration tests (`tests/integration`).
+  - `pnpm test:fast`: Fast algorithmic domain, fuzz & CI invariant tests on pure Node (`vitest.config.domain.ts`).
+  - `pnpm test:ci`: Architectural invariant tests (`tests/ci`, including exact partition with zero orphan tests).
+  - `pnpm test:integration`: JSDOM integration tests (`tests/integration`). No `*.test.tsx` in `src/` and no tests in `src/{context,hooks,app,components}/`.
   - `pnpm test:e2e`: End-to-end tests with Playwright (Chromium desktop + mobile).
   - `pnpm test:e2e:matrix`: Full 3-engine E2E matrix (`E2E_FULL_MATRIX=true` — Chromium, Firefox, WebKit).
   - `pnpm pre-release`: Full release pipeline (`validate`, `test:integration`, `build`, `check:bundle`, `test:e2e:matrix`).
