@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-19
+
+### Added
+
+- Fuzz suites `tests/fuzz/dataQueryCacheFuzzer.test.ts` and `tests/fuzz/pokemonMoveTokenizerFuzzer.test.ts` covering LRU cache eviction and move/Pokémon color tokenization.
+- Consolidated `tests/integration/appShellFlow.test.tsx` and expanded `tests/harness/offlineMockHarness.ts`, `tests/harness/setup.ts`, `guidesFlow`, and `teamEditorFlow` integration coverage.
+- Architectural invariant forbidding `*.test.tsx` in `src/`, tests in `src/{context,hooks,app,components}/`, and orphan test files outside `test:fast` / `test:integration`.
+
+### Changed
+
+- Extracted pure `src/utils/pokemonMoveTokenizer.ts` from `src/utils/pokemonMoveColors.tsx`.
+- Tightened E2E `assertNoRuntimeErrors` to enforce unexpected console errors and expanded `/breeding` smoke coverage to 6 IV + Nature Breeding node selection.
+- Scoped `.github/workflows/ci.yml` test job to `pnpm run test:integration`, aligned `vite.config.ts` test globs, and updated `AGENTS.md` and `ARCHITECTURE.md`.
+- Sped up `teamEditorFlow` queries and configured JSDOM `testTimeout` in `vite.config.ts`.
+
+### Fixed
+
+- Used deterministic positional keys for rows and pairs in `src/pages/breeding/components/TreeScheme.tsx` to avoid duplicate React keys in 6 IV + Nature Breeding trees.
+
+### Removed
+
+- Redundant unit/component test files in `src/` replaced by fuzz and `tests/integration/` suites.
+
 ## [0.3.4] - 2026-12-12
 
 ### Added
