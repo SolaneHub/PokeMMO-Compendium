@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-20
+
+### Added
+
+- Performance benchmark script `scripts/benchHotPaths.ts` (`pnpm run bench:perf`), wired into `pre-release` and `.github/workflows/release.yml`.
+- Extracted `tests/harness/localTeamsInvoker.ts` helper for invoking the DEV-only local teams middleware.
+
+### Changed
+
+- Moved `zod` from `dependencies` to `devDependencies` in `package.json` and updated `pnpm-lock.yaml`.
+- Updated `.github/workflows/ci.yml` to build once with `VITE_BASE_PATH=/PokeMMO-Compendium/`, add `dist/404.html`, and share `dist-e2e` as a workflow artifact with the E2E job.
+- Updated `pre-release` script to include `bench:perf`, `404.html` fallback, and `/PokeMMO-Compendium/` base path.
+- Expanded `tests/e2e/flows.spec.ts` assertions for Pickup Guide, Trainer Rerun Guide, and Super Trainers modal interactions.
+- Relocated `tests/integration/localTeamsApi.test.ts` to `scripts/localTeamsMiddleware.test.ts` and trimmed redundant assertions across unit and integration tests.
+
 ## [0.3.5] - 2026-12-19
 
 ### Added
