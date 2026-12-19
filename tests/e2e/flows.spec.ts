@@ -94,18 +94,106 @@ test.describe("Core User Flows", () => {
     await expect(
       page.getByRole("heading", { name: "Pickup Guide" })
     ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Region:\s*Kanto/i })
+    ).toBeVisible();
+    await expect(page.getByText("Leftovers").first()).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+
+    await page.getByRole("button", { name: "Show Pickup Pokémon" }).click();
+
+    const pickupDialog = page.getByRole("dialog");
+    await expect(pickupDialog).toBeVisible();
+    await expect(
+      pickupDialog.getByRole("heading", { name: "Pickup Pokémon Build" })
+    ).toBeVisible();
+    await expect(pickupDialog.getByText("Teddiursa")).toBeVisible();
+    await expect(
+      pickupDialog.getByText("Choice Specs or Choice Band")
+    ).toBeVisible();
+    await expect(pickupDialog.getByText("Meowth")).toBeVisible();
+    await expect(pickupDialog.getByText("Pay Day").first()).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+
+    await pickupDialog.getByRole("button", { name: "Close modal" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
 
     await page.goto("./trainer-rerun");
     await expect(
       page.getByRole("heading", { name: "Trainer Rerun Guide" })
     ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Requirements" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Trainer Routes" })
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Unova/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Route 9 Shopping Mall" })
+    ).toBeVisible();
+    await expect(page.getByText(/Socialite Marian/i)).toBeVisible();
+
+    const lastRouteHeading = page
+      .getByRole("heading", { name: "Route 210" })
+      .last();
+    await lastRouteHeading.scrollIntoViewIfNeeded();
+    await expect(lastRouteHeading).toBeVisible();
+    await expect(page.getByText(/Double Team Zac & Jen/i)).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
     await page.goto("./super-trainers");
     await expect(
       page.getByRole("heading", { name: "Super Trainers Strategies" })
     ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Red" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Pokémon for Skunkrow" })
+    ).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+
+    await page.getByRole("button", { name: "Skunkrow", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: "Pokémon for Skunkrow" })
+    ).toBeVisible();
+
+    const superTrainerCard = page
+      .getByRole("button", { name: /Blastoise/i })
+      .first();
+    await expect(superTrainerCard).toBeVisible();
+    await superTrainerCard.click();
+
+    const superTrainerDialog = page.getByRole("dialog");
+    await expect(superTrainerDialog).toBeVisible();
+    await expect(
+      superTrainerDialog.getByRole("heading", { name: "Blastoise" })
+    ).toBeVisible();
+    await expect(
+      superTrainerDialog.getByText(/Use Sucker Punch/i).first()
+    ).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+
+    await superTrainerDialog
+      .getByRole("button", { name: /2nd Pokémon/i })
+      .click();
+    await superTrainerDialog
+      .getByRole("button", { name: /Charizard/i })
+      .click();
+    await expect(
+      superTrainerDialog.getByText(/Use Protect, use Sucker Punch/i)
+    ).toBeVisible();
+    await superTrainerDialog
+      .getByRole("button", { name: "Back", exact: true })
+      .click();
+    await expect(
+      superTrainerDialog.getByRole("button", { name: /Charizard/i })
+    ).toBeVisible();
+
+    await superTrainerDialog
+      .getByRole("button", { name: "Close modal" })
+      .click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
   });
 
