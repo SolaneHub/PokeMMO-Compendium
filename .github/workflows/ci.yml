@@ -44,10 +44,20 @@ jobs:
       - name: Verify Production Build
         run: pnpm run build
         env:
-          VITE_BASE_PATH: /
+          VITE_BASE_PATH: /PokeMMO-Compendium/
+
+      - name: Add SPA 404 fallback
+        run: cp dist/index.html dist/404.html
 
       - name: Check Bundle Budget
         run: pnpm run check:bundle
+
+      - name: Upload Build Artifact for E2E
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-e2e
+          path: dist
+          retention-days: 1
 
   # Job 2 (Integration Tests): Runs only after fast-gate passes (domain/CI tests already ran in test:fast).
   test:
@@ -108,13 +118,11 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build Production Bundle
-        run: pnpm run build
-        env:
-          VITE_BASE_PATH: /PokeMMO-Compendium/
-
-      - name: Add SPA 404 fallback
-        run: cp dist/index.html dist/404.html
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-e2e
+          path: dist
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium

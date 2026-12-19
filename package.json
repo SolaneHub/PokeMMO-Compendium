@@ -24,8 +24,9 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:matrix": "E2E_FULL_MATRIX=true playwright test",
-    "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run build && pnpm run check:bundle && pnpm run test:e2e:matrix",
+    "pre-release": "pnpm run validate && pnpm run test:integration && pnpm run bench:perf && VITE_BASE_PATH=/PokeMMO-Compendium/ pnpm run build && cp dist/index.html dist/404.html && pnpm run check:bundle && VITE_BASE_PATH=/PokeMMO-Compendium/ E2E_BASE_PATH=/PokeMMO-Compendium/ pnpm run test:e2e:matrix",
     "build": "pnpm run type-check && vite build",
+    "bench:perf": "tsx --tsconfig ./tsconfig.app.json scripts/benchHotPaths.ts",
     "check:bundle": "tsx --tsconfig ./tsconfig.app.json scripts/checkBundleBudget.ts",
     "sync:items": "tsx --tsconfig ./tsconfig.app.json scripts/syncItemSprites.ts",
     "sync:sprites": "tsx --tsconfig ./tsconfig.app.json scripts/syncPokemonSprites.ts",
@@ -44,8 +45,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-router-dom": "7.14.0",
-    "tailwindcss": "4.2.2",
-    "zod": "4.3.6"
+    "tailwindcss": "4.2.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
@@ -64,6 +64,7 @@
     "tsx": "^4.23.15",
     "typescript": "5.9.3",
     "vite": "7.3.1",
-    "vitest": "4.1.2"
+    "vitest": "4.1.2",
+    "zod": "4.3.6"
   }
 }

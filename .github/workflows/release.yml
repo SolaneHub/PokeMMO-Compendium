@@ -46,6 +46,9 @@ jobs:
       - name: Run Integration Tests
         run: pnpm run test:integration
 
+      - name: Run Performance Benchmark
+        run: pnpm run bench:perf
+
       - name: Build Production Bundle
         run: pnpm run build
         env:
