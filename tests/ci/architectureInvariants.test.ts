@@ -26,6 +26,47 @@ function collectSourceFiles(
   return results;
 }
 
+function collectRepoTestFiles(dir: string): string[] {
+  const results: string[] = [];
+  const ignoredDirs = new Set([
+    "node_modules",
+    "dist",
+    ".git",
+    "playwright-report",
+    "test-report",
+    "test-results",
+    "coverage",
+  ]);
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (ignoredDirs.has(entry.name)) continue;
+      const fullPath = path.join(dir, entry.name);
+      const rel = path.relative(rootDir, fullPath).replaceAll("\\", "/");
+      if (rel === "tests/e2e") continue;
+      results.push(...collectRepoTestFiles(fullPath));
+      continue;
+    }
+    if (/\.test\.(ts|tsx)$/.test(entry.name)) {
+      results.push(
+        path.relative(rootDir, path.join(dir, entry.name)).replaceAll("\\", "/")
+      );
+    }
+  }
+  return results;
+}
+
+const DOMAIN_TEST_PATTERNS = [
+  /^src\/pages\/breeding\/utils\/.*\.test\.ts$/,
+  /^src\/pages\/catch-calculator\/utils\/.*\.test\.ts$/,
+  /^src\/types\/.*\.test\.ts$/,
+  /^src\/utils\/.*\.test\.ts$/,
+  /^scripts\/.*\.test\.ts$/,
+  /^tests\/fuzz\/.*\.test\.ts$/,
+  /^tests\/ci\/.*\.test\.ts$/,
+];
+
+const INTEGRATION_TEST_PATTERN = /^tests\/integration\/.*\.test\.(ts|tsx)$/;
+
 describe("Architectural Invariants", () => {
   it("forbids Firebase imports in src/", () => {
     const violations: string[] = [];
@@ -132,15 +173,29 @@ describe("Architectural Invariants", () => {
     expect(broken).toEqual([]);
   });
 
-  it("forbids *.test.tsx files in src/pages/*/components/", () => {
-    const pagesDir = path.join(srcDir, "pages");
-    const violations = collectSourceFiles(pagesDir, { includeTests: true })
+  it("forbids *.test.tsx in src/ and tests in src/{context,hooks,app,components}/", () => {
+    const violations = collectSourceFiles(srcDir, { includeTests: true })
       .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"))
-      .filter((rel) =>
-        /^src\/pages\/[^/]+\/components\/.*\.test\.tsx$/.test(rel)
-      );
+      .filter((rel) => {
+        if (!/\.test\.(ts|tsx)$/.test(rel)) return false;
+        if (rel.endsWith(".test.tsx")) return true;
+        return /^src\/(context|hooks|app|components)\//.test(rel);
+      });
 
     expect(violations).toEqual([]);
+  });
+
+  it("ensures every test file outside tests/e2e/ belongs to test:fast or test:integration", () => {
+    const allTestFiles = collectRepoTestFiles(rootDir);
+    const orphans = allTestFiles.filter((rel) => {
+      const inDomain = DOMAIN_TEST_PATTERNS.some((pattern) =>
+        pattern.test(rel)
+      );
+      const inIntegration = INTEGRATION_TEST_PATTERN.test(rel);
+      return !inDomain && !inIntegration;
+    });
+
+    expect(orphans).toEqual([]);
   });
 
   it("forbids obsolete Firebase/Firestore/Emulator references in documentation", () => {
