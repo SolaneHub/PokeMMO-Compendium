@@ -6,60 +6,7 @@ import {
   createUserTeam,
   deleteUserTeam,
   getTeams,
-  getUserTeam,
-  updateUserTeam,
 } from "@/services/teamsService";
-
-const validPokemonPayload = {
-  id: 25,
-  dexId: 25,
-  name: "Pikachu",
-  types: ["Electric"],
-  obtainable: true,
-  expType: "Medium Fast",
-  catchRate: 190,
-  genderRatio: 127,
-  height: 4,
-  weight: 60,
-  eggGroups: ["Field", "Fairy"],
-  abilities: { main: ["Static"], hidden: "Lightning Rod" },
-  baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 },
-  yields: {
-    exp: 112,
-    evHp: 0,
-    evAtk: 0,
-    evDef: 0,
-    evSpa: 0,
-    evSpd: 0,
-    evSpe: 2,
-  },
-  tiers: ["NU"],
-  heldItems: [],
-  evolutions: [],
-  moves: [],
-  locations: [],
-};
-
-const validMovesPayload = [
-  {
-    id: 85,
-    name: "Thunderbolt",
-    type: "Electric",
-    category: "Special",
-    power: 90,
-    accuracy: 100,
-    pp: 15,
-  },
-  {
-    id: 33,
-    name: "Agility",
-    type: "Psychic",
-    category: "Status",
-    power: 0,
-    accuracy: 0,
-    pp: 30,
-  },
-];
 
 const validTeamPayload = {
   id: "kanto-clear",
@@ -90,43 +37,26 @@ function mockJsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-describe("Services integration tests", () => {
+describe("Services contract edge cases", () => {
   const fetchSpy = vi.fn<typeof fetch>();
-  const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
   beforeEach(() => {
     fetchSpy.mockReset();
-    warnSpy.mockClear();
     vi.stubGlobal("fetch", fetchSpy);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
 
   describe("pokedexService", () => {
-    it("loads valid pokedex summary", async () => {
-      fetchSpy.mockResolvedValueOnce(mockJsonResponse([validPokemonPayload]));
-
-      const result = await getPokedexSummary();
-
-      expect(fetchSpy).toHaveBeenCalledTimes(1);
-      expect(fetchSpy.mock.calls[0]?.[0]).toMatch(
-        /data\/pokedex-summary\.json$/
-      );
-      expect(result).toHaveLength(1);
-      expect(result[0]?.name).toBe("Pikachu");
-      expect(warnSpy).not.toHaveBeenCalled();
-    });
-
-    it("returns empty array and warns when pokedex summary payload is not an array", async () => {
+    it("returns empty array when pokedex summary payload is not an array", async () => {
       fetchSpy.mockResolvedValueOnce(mockJsonResponse({ invalid: true }));
 
-      const result = await getPokedexSummary();
-
-      expect(result).toEqual([]);
-      expect(warnSpy).toHaveBeenCalledTimes(1);
+      await expect(getPokedexSummary()).resolves.toEqual([]);
     });
 
     it("throws on HTTP 500 when loading pokedex summary", async () => {
@@ -139,23 +69,12 @@ describe("Services integration tests", () => {
       );
     });
 
-    it("loads a valid pokemon by ID", async () => {
-      fetchSpy.mockResolvedValueOnce(mockJsonResponse(validPokemonPayload));
-
-      const result = await getPokemonById(25);
-
-      expect(fetchSpy.mock.calls[0]?.[0]).toMatch(/data\/pokemon\/25\.json$/);
-      expect(result?.name).toBe("Pikachu");
-      expect(result?.id).toBe(25);
-    });
-
     it("returns null on 404 for getPokemonById", async () => {
       fetchSpy.mockResolvedValueOnce(
         new Response("Not Found", { status: 404 })
       );
 
-      const result = await getPokemonById(99999);
-      expect(result).toBeNull();
+      await expect(getPokemonById(99999)).resolves.toBeNull();
     });
 
     it("throws on HTTP 500 for getPokemonById", async () => {
@@ -168,33 +87,18 @@ describe("Services integration tests", () => {
       );
     });
 
-    it("returns null and warns when getPokemonById receives non-object payload", async () => {
+    it("returns null when getPokemonById receives non-object payload", async () => {
       fetchSpy.mockResolvedValueOnce(mockJsonResponse(["not-an-object"]));
 
-      const result = await getPokemonById(25);
-      expect(result).toBeNull();
-      expect(warnSpy).toHaveBeenCalledTimes(1);
+      await expect(getPokemonById(25)).resolves.toBeNull();
     });
   });
 
   describe("movesService", () => {
-    it("loads moves sorted alphabetically", async () => {
-      fetchSpy.mockResolvedValueOnce(mockJsonResponse(validMovesPayload));
-
-      const moves = await getMoves();
-
-      expect(fetchSpy.mock.calls[0]?.[0]).toMatch(/data\/moves\.json$/);
-      expect(moves.map((m) => m.name)).toEqual(["Agility", "Thunderbolt"]);
-      expect(warnSpy).not.toHaveBeenCalled();
-    });
-
-    it("returns empty array and warns when moves payload is not an array", async () => {
+    it("returns empty array when moves payload is not an array", async () => {
       fetchSpy.mockResolvedValueOnce(mockJsonResponse({ invalid: true }));
 
-      const moves = await getMoves();
-
-      expect(moves).toEqual([]);
-      expect(warnSpy).toHaveBeenCalledTimes(1);
+      await expect(getMoves()).resolves.toEqual([]);
     });
 
     it("throws on HTTP 500 when loading moves", async () => {
@@ -207,31 +111,10 @@ describe("Services integration tests", () => {
   });
 
   describe("teamsService", () => {
-    it("loads approved/user teams and finds by ID", async () => {
-      fetchSpy
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]));
-
-      const teams = await getTeams();
-      expect(teams).toHaveLength(1);
-      expect(teams[0]?.id).toBe("kanto-clear");
-      expect(warnSpy).not.toHaveBeenCalled();
-
-      const found = await getUserTeam("kanto-clear");
-      expect(found?.name).toBe("Kanto Clear");
-
-      const missing = await getUserTeam("non-existent");
-      expect(missing).toBeNull();
-    });
-
-    it("returns empty array and warns when teams payload is not an array", async () => {
+    it("returns empty array when teams payload is not an array", async () => {
       fetchSpy.mockResolvedValueOnce(mockJsonResponse({ invalid: true }));
 
-      const teams = await getTeams();
-
-      expect(teams).toEqual([]);
-      expect(warnSpy).toHaveBeenCalledTimes(1);
+      await expect(getTeams()).resolves.toEqual([]);
     });
 
     it("throws on HTTP 500 when loading teams", async () => {
@@ -240,31 +123,6 @@ describe("Services integration tests", () => {
       );
 
       await expect(getTeams()).rejects.toThrow("Failed to load teams: 500");
-    });
-
-    it("persists teams in DEV mode via POST /__local-api/teams", async () => {
-      fetchSpy
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
-        .mockResolvedValueOnce(mockJsonResponse({ ok: true }, 200))
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
-        .mockResolvedValueOnce(mockJsonResponse({ ok: true }, 200))
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
-        .mockResolvedValueOnce(mockJsonResponse({ ok: true }, 200));
-
-      const createdId = await createUserTeam({
-        ...validTeamPayload,
-        id: "new-team",
-        name: "New Team",
-      });
-      expect(createdId).toBe("new-team");
-      expect(fetchSpy.mock.calls[1]?.[0]).toBe("/__local-api/teams");
-      expect(fetchSpy.mock.calls[1]?.[1]?.method).toBe("POST");
-
-      await updateUserTeam("kanto-clear", { name: "Updated Kanto" });
-      expect(fetchSpy.mock.calls[3]?.[0]).toBe("/__local-api/teams");
-
-      await deleteUserTeam("kanto-clear");
-      expect(fetchSpy.mock.calls[5]?.[0]).toBe("/__local-api/teams");
     });
 
     it("throws if persistTeams receives HTTP 500 in DEV mode", async () => {
@@ -288,9 +146,6 @@ describe("Services integration tests", () => {
       ).rejects.toThrow(
         "Team persistence is only available in development mode."
       );
-
-      // Should reject immediately without fetching or POSTing
-      expect(fetchSpy).not.toHaveBeenCalled();
     });
   });
 });

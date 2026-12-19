@@ -12,6 +12,10 @@ import type { Move, Pokemon } from "@/types/pokemon";
 import { type Team, TeamSchema } from "@/types/teams";
 
 import { createMockMove, createMockPokemon } from "./factories";
+import {
+  invokeLocalTeamsMiddleware,
+  type LocalTeamsMiddlewareHandler,
+} from "./localTeamsInvoker";
 
 export const mockPokemonList: Pokemon[] = [
   createMockPokemon({
@@ -146,12 +150,6 @@ interface RecordedFetch {
   method: string;
 }
 
-interface MockResponseResult {
-  statusCode: number;
-  headers: Record<string, string>;
-  body: string;
-}
-
 interface NodeFsLike {
   mkdtempSync(prefix: string): string;
   writeFileSync(filePath: string, data: string, encoding: "utf8"): void;
@@ -172,21 +170,6 @@ interface NodePathLike {
   dirname(filePath: string): string;
 }
 
-interface PassThroughLike {
-  method?: string;
-  end(data?: string): void;
-}
-
-interface NodeStreamLike {
-  PassThrough: new () => PassThroughLike;
-}
-
-type LocalTeamsMiddlewareHandler = (
-  req: unknown,
-  res: unknown,
-  next: (err?: unknown) => void
-) => void;
-
 interface LocalTeamsMiddlewareModule {
   createLocalTeamsMiddleware(options: {
     targetPath?: string;
@@ -204,7 +187,6 @@ interface TempTeamsRuntime {
   middleware: LocalTeamsMiddlewareHandler;
   fs: NodeFsLike;
   path: NodePathLike;
-  PassThrough: new () => PassThroughLike;
 }
 
 let setupGeneration = 0;
@@ -249,14 +231,12 @@ async function initTempTeamsRuntime(
   const fsId = "node:fs";
   const osId = "node:os";
   const pathId = "node:path";
-  const streamId = "node:stream";
   const middlewareId = "../../scripts/localTeamsMiddleware";
 
-  const [fsMod, osMod, pathMod, streamMod, middlewareMod] = await Promise.all([
+  const [fsMod, osMod, pathMod, middlewareMod] = await Promise.all([
     import(/* @vite-ignore */ fsId) as Promise<{ default: NodeFsLike }>,
     import(/* @vite-ignore */ osId) as Promise<{ default: NodeOsLike }>,
     import(/* @vite-ignore */ pathId) as Promise<{ default: NodePathLike }>,
-    import(/* @vite-ignore */ streamId) as Promise<NodeStreamLike>,
     vi.importActual<LocalTeamsMiddlewareModule>(middlewareId),
   ]);
 
@@ -288,65 +268,9 @@ async function initTempTeamsRuntime(
     middleware,
     fs,
     path,
-    PassThrough: streamMod.PassThrough,
   };
   activeRuntime = runtime;
   return runtime;
-}
-
-function invokeLocalTeamsMiddleware(
-  runtime: TempTeamsRuntime,
-  options: { method: string; body?: string }
-): Promise<{ response: MockResponseResult; nextCalled: boolean }> {
-  return new Promise((resolve) => {
-    const req = new runtime.PassThrough();
-    req.method = options.method;
-
-    const headers: Record<string, string> = {};
-    let statusCode = 200;
-    let body = "";
-    let settled = false;
-
-    const finish = (nextCalled: boolean) => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      resolve({
-        response: { statusCode, headers, body },
-        nextCalled,
-      });
-    };
-
-    const res = {
-      get statusCode() {
-        return statusCode;
-      },
-      set statusCode(code: number) {
-        statusCode = code;
-      },
-      setHeader(name: string, value: string | number | readonly string[]) {
-        headers[name.toLowerCase()] = String(value);
-      },
-      end(chunk?: string | Uint8Array) {
-        if (chunk !== undefined) {
-          body +=
-            typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk);
-        }
-        finish(false);
-      },
-    };
-
-    const next = () => {
-      finish(true);
-    };
-
-    runtime.middleware(req, res, next);
-
-    if (options.method === "POST") {
-      req.end(options.body ?? "");
-    }
-  });
 }
 
 async function resolveRequestBody(
@@ -467,7 +391,7 @@ export function setupMockDatabase(options: MockDatabaseOptions = {}): void {
       const runtime = await runtimeInitPromise;
       const body = await resolveRequestBody(input, init);
       const { response, nextCalled } = await invokeLocalTeamsMiddleware(
-        runtime,
+        runtime.middleware,
         { method: "POST", body }
       );
       if (nextCalled) {
@@ -525,9 +449,10 @@ export function setupMockDatabase(options: MockDatabaseOptions = {}): void {
 
 export function renderWithAppProviders(
   ui: ReactElement,
-  options?: { route?: string }
+  options?: { route?: string; routes?: ReactElement }
 ): RenderResult {
   const route = options?.route || "/";
+  const content = options?.routes ?? ui;
   return rtlRender(
     createElement(
       MemoryRouter,
@@ -541,7 +466,7 @@ export function renderWithAppProviders(
           createElement(
             ConfirmationProvider,
             null,
-            createElement(ToastProvider, null, ui)
+            createElement(ToastProvider, null, content)
           )
         )
       )

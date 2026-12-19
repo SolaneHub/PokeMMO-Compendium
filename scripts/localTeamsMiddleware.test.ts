@@ -1,10 +1,9 @@
 import fs from "node:fs";
-import type { IncomingMessage, ServerResponse } from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { PassThrough } from "node:stream";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { invokeLocalTeamsMiddleware } from "@tests/harness/localTeamsInvoker";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import { TeamSchema } from "@/types/teams";
@@ -12,83 +11,7 @@ import { TeamSchema } from "@/types/teams";
 import {
   createLocalTeamsMiddleware,
   MAX_LOCAL_TEAMS_BODY_BYTES,
-} from "../../scripts/localTeamsMiddleware";
-
-interface MockResponseResult {
-  statusCode: number;
-  headers: Record<string, string>;
-  body: string;
-}
-
-function invokeMiddleware(
-  middleware: ReturnType<typeof createLocalTeamsMiddleware>,
-  options: {
-    method: string;
-    body?: string | Buffer;
-    chunks?: (string | Buffer)[];
-  }
-): Promise<{ response: MockResponseResult; nextCalled: boolean }> {
-  return new Promise((resolve) => {
-    const req = new PassThrough() as unknown as IncomingMessage;
-    req.method = options.method;
-
-    const headers: Record<string, string> = {};
-    let statusCode = 200;
-    let body = "";
-    let settled = false;
-
-    const finish = (nextCalled: boolean) => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      resolve({
-        response: { statusCode, headers, body },
-        nextCalled,
-      });
-    };
-
-    const res = {
-      get statusCode() {
-        return statusCode;
-      },
-      set statusCode(code: number) {
-        statusCode = code;
-      },
-      setHeader(name: string, value: string | number | readonly string[]) {
-        headers[name.toLowerCase()] = String(value);
-      },
-      end(chunk?: string | Buffer) {
-        if (chunk !== undefined) {
-          body += Buffer.isBuffer(chunk) ? chunk.toString("utf8") : chunk;
-        }
-        finish(false);
-      },
-    } as unknown as ServerResponse;
-
-    const next = vi.fn(() => {
-      finish(true);
-    });
-
-    middleware(req, res, next);
-
-    if (options.method === "POST") {
-      if (options.chunks) {
-        for (const chunk of options.chunks) {
-          if (req.destroyed) {
-            break;
-          }
-          (req as unknown as PassThrough).write(chunk);
-        }
-        if (!req.destroyed) {
-          (req as unknown as PassThrough).end();
-        }
-      } else {
-        (req as unknown as PassThrough).end(options.body ?? "");
-      }
-    }
-  });
-}
+} from "./localTeamsMiddleware";
 
 describe("localTeamsMiddleware integration", () => {
   let tempDir: string;
@@ -129,10 +52,13 @@ describe("localTeamsMiddleware integration", () => {
       },
     ];
 
-    const { response, nextCalled } = await invokeMiddleware(middleware, {
-      method: "POST",
-      body: JSON.stringify({ teams: validTeams }),
-    });
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      middleware,
+      {
+        method: "POST",
+        body: JSON.stringify({ teams: validTeams }),
+      }
+    );
 
     expect(nextCalled).toBe(false);
     expect(response.statusCode).toBe(200);
@@ -151,12 +77,15 @@ describe("localTeamsMiddleware integration", () => {
     const initialContent = "[]\n";
     fs.writeFileSync(targetPath, initialContent, "utf8");
 
-    const { response, nextCalled } = await invokeMiddleware(middleware, {
-      method: "POST",
-      body: JSON.stringify({
-        teams: [{ name: 123, region: null, members: "not-an-array" }],
-      }),
-    });
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      middleware,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          teams: [{ name: 123, region: null, members: "not-an-array" }],
+        }),
+      }
+    );
 
     expect(nextCalled).toBe(false);
     expect(response.statusCode).toBe(400);
@@ -177,10 +106,13 @@ describe("localTeamsMiddleware integration", () => {
     const initialContent = "[]\n";
     fs.writeFileSync(targetPath, initialContent, "utf8");
 
-    const { response, nextCalled } = await invokeMiddleware(middleware, {
-      method: "POST",
-      body: "{ invalid json",
-    });
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      middleware,
+      {
+        method: "POST",
+        body: "{ invalid json",
+      }
+    );
 
     expect(nextCalled).toBe(false);
     expect(response.statusCode).toBe(400);
@@ -197,10 +129,13 @@ describe("localTeamsMiddleware integration", () => {
 
     const oversizedChunk = Buffer.alloc(MAX_LOCAL_TEAMS_BODY_BYTES + 1, "a");
 
-    const { response, nextCalled } = await invokeMiddleware(middleware, {
-      method: "POST",
-      chunks: [oversizedChunk],
-    });
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      middleware,
+      {
+        method: "POST",
+        chunks: [oversizedChunk],
+      }
+    );
 
     expect(nextCalled).toBe(false);
     expect(response.statusCode).toBe(413);
@@ -210,9 +145,12 @@ describe("localTeamsMiddleware integration", () => {
   });
 
   it("calls next() for non-POST requests", async () => {
-    const { response, nextCalled } = await invokeMiddleware(middleware, {
-      method: "GET",
-    });
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      middleware,
+      {
+        method: "GET",
+      }
+    );
 
     expect(nextCalled).toBe(true);
     expect(response.body).toBe("");
@@ -297,10 +235,13 @@ describe("localTeamsMiddleware integration", () => {
       },
     ];
 
-    const { response, nextCalled } = await invokeMiddleware(middleware, {
-      method: "POST",
-      body: JSON.stringify({ teams: modifiedTeams }),
-    });
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      middleware,
+      {
+        method: "POST",
+        body: JSON.stringify({ teams: modifiedTeams }),
+      }
+    );
 
     expect(nextCalled).toBe(false);
     expect(response.statusCode).toBe(200);

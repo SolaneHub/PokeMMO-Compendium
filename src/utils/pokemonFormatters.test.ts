@@ -14,44 +14,30 @@ import {
 } from "./pokemonFormatters";
 
 describe("pokemonFormatters", () => {
-  it("formats height and weight from decimeters and hectograms", () => {
-    expect(formatHeight(7)).toBe("0.7 m");
-    expect(formatHeight(0)).toBe("-");
-    expect(formatWeight(69)).toBe("6.9 kg");
-    expect(formatWeight(0)).toBe("-");
+  it.each([
+    [7, "0.7 m", 69, "6.9 kg"],
+    [0, "-", 0, "-"],
+  ])(
+    "formats height (%i -> %s) and weight (%i -> %s)",
+    (height, expectedHeight, weight, expectedWeight) => {
+      expect(formatHeight(height)).toBe(expectedHeight);
+      expect(formatWeight(weight)).toBe(expectedWeight);
+    }
+  );
+
+  it.each([
+    [255, { isGenderless: true, male: 0, female: 0 }],
+    [0, { isGenderless: false, male: 100, female: 0 }],
+    [254, { isGenderless: false, male: 0, female: 100 }],
+    [31, { isGenderless: false, male: 87.5, female: 12.5 }],
+    [127, { isGenderless: false, male: 50, female: 50 }],
+  ])("formats PokéMMO gender ratio %i", (ratio, expected) => {
+    expect(formatGenderRatio(ratio)).toEqual(expected);
   });
 
-  it("formats PokéMMO gender_ratio values", () => {
-    expect(formatGenderRatio(255)).toEqual({
-      isGenderless: true,
-      male: 0,
-      female: 0,
-    });
-    expect(formatGenderRatio(0)).toEqual({
-      isGenderless: false,
-      male: 100,
-      female: 0,
-    });
-    expect(formatGenderRatio(254)).toEqual({
-      isGenderless: false,
-      male: 0,
-      female: 100,
-    });
-    expect(formatGenderRatio(31)).toEqual({
-      isGenderless: false,
-      male: 87.5,
-      female: 12.5,
-    });
-    expect(formatGenderRatio(127)).toEqual({
-      isGenderless: false,
-      male: 50,
-      female: 50,
-    });
-  });
-
-  it("formats EV yields cleanly", () => {
-    expect(
-      formatEvYield({
+  it.each([
+    [
+      {
         exp: 64,
         evHp: 0,
         evAtk: 0,
@@ -59,10 +45,11 @@ describe("pokemonFormatters", () => {
         evSpa: 2,
         evSpd: 0,
         evSpe: 0,
-      })
-    ).toBe("1 Def, 2 SpA");
-    expect(
-      formatEvYield({
+      },
+      "1 Def, 2 SpA",
+    ],
+    [
+      {
         exp: 0,
         evHp: 0,
         evAtk: 0,
@@ -70,32 +57,37 @@ describe("pokemonFormatters", () => {
         evSpa: 0,
         evSpd: 0,
         evSpe: 0,
-      })
-    ).toBe("None");
+      },
+      "None",
+    ],
+  ])("formats EV yields", (yields, expected) => {
+    expect(formatEvYield(yields)).toBe(expected);
   });
 
-  it("formats evolution methods including move and partner references", () => {
+  describe("formatEvolutionMethod", () => {
     const movesById = new Map([
       [205, createMockMoveMaster({ id: 205, name: "Rollout" })],
     ]);
-    expect(
-      formatEvolutionMethod({ id: 2, name: "Ivysaur", type: "LEVEL", val: 16 })
-    ).toBe("Lv. 16");
-    expect(
-      formatEvolutionMethod({
-        id: 26,
-        name: "Raichu",
-        type: "ITEM",
-        val: 5083,
-        itemName: "Thunderstone",
-      })
-    ).toBe("Thunderstone");
-    expect(
-      formatEvolutionMethod(
+
+    it.each([
+      [{ id: 2, name: "Ivysaur", type: "LEVEL", val: 16 }, "Lv. 16"],
+      [
+        {
+          id: 26,
+          name: "Raichu",
+          type: "ITEM",
+          val: 5083,
+          itemName: "Thunderstone",
+        },
+        "Thunderstone",
+      ],
+      [
         { id: 463, name: "Lickilicky", type: "LEVEL_WITH_SKILL", val: 205 },
-        movesById
-      )
-    ).toBe("Knows Rollout");
+        "Knows Rollout",
+      ],
+    ])("formats evolution method %o -> %s", (evo, expected) => {
+      expect(formatEvolutionMethod(evo, movesById)).toBe(expected);
+    });
   });
 
   it("builds full evolution stages from any member of the family", () => {
@@ -123,9 +115,10 @@ describe("pokemonFormatters", () => {
       ivysaur,
       venusaur,
     ]);
-    expect(stages).toHaveLength(3);
-    expect(stages[0]?.[0]?.pokemon.name).toBe("Bulbasaur");
-    expect(stages[1]?.[0]?.pokemon.name).toBe("Ivysaur");
-    expect(stages[2]?.[0]?.pokemon.name).toBe("Venusaur");
+    expect(stages.map((s) => s[0]?.pokemon.name)).toEqual([
+      "Bulbasaur",
+      "Ivysaur",
+      "Venusaur",
+    ]);
   });
 });

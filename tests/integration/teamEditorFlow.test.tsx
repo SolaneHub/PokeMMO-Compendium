@@ -1,24 +1,15 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   listMockTempTeamsDir,
   readMockTempTeamsFile,
+  renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { ConfirmationProvider } from "@/context/ConfirmationContext";
-import { MovesProvider } from "@/context/MovesContext";
-import { PokedexProvider } from "@/context/PokedexContext";
-import { ToastProvider } from "@/context/ToastContext";
 import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
 import { type Team, TeamSchema } from "@/types/teams";
@@ -48,39 +39,21 @@ const mockTeam: Team = {
 };
 
 const renderTeamEditorFlow = (teamId: string) => {
-  return render(
-    <MemoryRouter initialEntries={[`/my-teams/${teamId}`]}>
-      <PokedexProvider>
-        <MovesProvider>
-          <ConfirmationProvider>
-            <ToastProvider>
-              <Routes>
-                <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
-              </Routes>
-            </ToastProvider>
-          </ConfirmationProvider>
-        </MovesProvider>
-      </PokedexProvider>
-    </MemoryRouter>
+  return renderWithAppProviders(
+    <Routes>
+      <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
+    </Routes>,
+    { route: `/my-teams/${teamId}` }
   );
 };
 
 const renderMyTeamsFlow = () => {
-  return render(
-    <MemoryRouter initialEntries={["/my-teams"]}>
-      <PokedexProvider>
-        <MovesProvider>
-          <ConfirmationProvider>
-            <ToastProvider>
-              <Routes>
-                <Route path="/my-teams" element={<MyTeamsPage />} />
-                <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
-              </Routes>
-            </ToastProvider>
-          </ConfirmationProvider>
-        </MovesProvider>
-      </PokedexProvider>
-    </MemoryRouter>
+  return renderWithAppProviders(
+    <Routes>
+      <Route path="/my-teams" element={<MyTeamsPage />} />
+      <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
+    </Routes>,
+    { route: "/my-teams" }
   );
 };
 

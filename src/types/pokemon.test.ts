@@ -3,46 +3,52 @@ import { describe, expect, it } from "vitest";
 import { MoveSchema, PokemonSchema } from "./pokemon";
 
 describe("PokemonSchema", () => {
-  const minimalValidPokemon = {
-    id: 1,
-    dexId: 1,
-    name: "Bulbasaur",
-  };
-
-  it("successfully parses a minimal pokemon with all default fallbacks triggered", () => {
-    const result = PokemonSchema.safeParse(minimalValidPokemon);
+  it.each([
+    ["omitted optional fields", { id: 1, dexId: 1, name: "Bulbasaur" }],
+    [
+      "explicit null/undefined preprocessed fields",
+      {
+        id: 2,
+        dexId: 2,
+        name: "Ivysaur",
+        types: null,
+        abilities: undefined,
+        baseStats: null,
+        yields: null,
+        heldItems: null,
+        moves: null,
+        evolutions: undefined,
+        locations: null,
+      },
+    ],
+  ])("normalizes %s to default values", (_label, payload) => {
+    const result = PokemonSchema.safeParse(payload);
 
     expect(result.success).toBe(true);
     if (result.success) {
-      const data = result.data;
-      expect(data.types).toEqual([]);
-      expect(data.abilities).toEqual({ main: [], hidden: null });
-      expect(data.baseStats).toEqual({
-        hp: 0,
-        atk: 0,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 0,
+      expect(result.data).toMatchObject({
+        types: [],
+        abilities: { main: [], hidden: null },
+        baseStats: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+        yields: {
+          exp: 0,
+          evHp: 0,
+          evAtk: 0,
+          evDef: 0,
+          evSpa: 0,
+          evSpd: 0,
+          evSpe: 0,
+        },
+        heldItems: [],
+        moves: [],
+        evolutions: [],
+        locations: [],
       });
-      expect(data.yields).toEqual({
-        exp: 0,
-        evHp: 0,
-        evAtk: 0,
-        evDef: 0,
-        evSpa: 0,
-        evSpd: 0,
-        evSpe: 0,
-      });
-      expect(data.heldItems).toEqual([]);
-      expect(data.moves).toEqual([]);
-      expect(data.evolutions).toEqual([]);
-      expect(data.locations).toEqual([]);
     }
   });
 
-  it("successfully parses a full pokemon object", () => {
-    const fullPokemon = {
+  it("parses a complete pokemon payload", () => {
+    const result = PokemonSchema.safeParse({
       id: 25,
       dexId: 25,
       name: "Pikachu",
@@ -91,55 +97,13 @@ describe("PokemonSchema", () => {
         },
       ],
       _isFullData: true,
-    };
+    });
 
-    const result = PokemonSchema.safeParse(fullPokemon);
     expect(result.success).toBe(true);
   });
 
-  it("handles explicit nulls or undefined values in preprocessed fields", () => {
-    const nullFieldsPokemon = {
-      id: 2,
-      dexId: 2,
-      name: "Ivysaur",
-      types: null,
-      abilities: undefined,
-      baseStats: null,
-      yields: null,
-      heldItems: null,
-      moves: null,
-      evolutions: undefined,
-      locations: null,
-    };
-
-    const result = PokemonSchema.safeParse(nullFieldsPokemon);
-
-    expect(result.success).toBe(true);
-    if (result.success) {
-      const data = result.data;
-      expect(data.types).toEqual([]);
-      expect(data.abilities).toEqual({ main: [], hidden: null });
-      expect(data.baseStats).toEqual({
-        hp: 0,
-        atk: 0,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 0,
-      });
-      expect(data.moves).toEqual([]);
-      expect(data.evolutions).toEqual([]);
-      expect(data.locations).toEqual([]);
-    }
-  });
-
-  it("fails if required fields are completely missing or invalid type", () => {
-    const invalidPokemon = {
-      id: "invalid-id",
-    };
-
-    const result = PokemonSchema.safeParse(invalidPokemon);
-    expect(result.success).toBe(false);
+  it("rejects payloads with missing or invalid required fields", () => {
+    expect(PokemonSchema.safeParse({ id: "invalid-id" }).success).toBe(false);
   });
 
   it("validates MoveSchema correctly", () => {

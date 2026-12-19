@@ -10,15 +10,14 @@ import {
 describe("pokedexDataExtraction", () => {
   describe("extractPokedexData", () => {
     it("returns empty structure when pokedexData is null", () => {
-      const result = extractPokedexData(null);
-      expect(result).toEqual({
+      expect(extractPokedexData(null)).toEqual({
         pokemonNames: [],
         abilityNames: [],
         itemNames: [],
       });
     });
 
-    it("extracts unique names, abilities, and held items correctly", () => {
+    it("extracts unique sorted names, abilities, and held items", () => {
       const mockData: Partial<Pokemon>[] = [
         {
           name: "Bulbasaur",
@@ -38,13 +37,8 @@ describe("pokedexDataExtraction", () => {
           abilities: { main: ["Torrent", "Rain Dish"], hidden: null },
           heldItems: [{ id: 5243, name: "Mystic Water" }],
         },
-        {
-          name: "Bulbasaur",
-          catchRate: 45,
-        },
-        {
-          name: "",
-        },
+        { name: "Bulbasaur", catchRate: 45 },
+        { name: "" },
       ];
 
       const result = extractPokedexData(mockData as Pokemon[]);
@@ -54,7 +48,6 @@ describe("pokedexDataExtraction", () => {
         "Charmander",
         "Squirtle",
       ]);
-
       expect(result.abilityNames).toEqual([
         "Blaze",
         "Chlorophyll",
@@ -63,7 +56,6 @@ describe("pokedexDataExtraction", () => {
         "Solar Power",
         "Torrent",
       ]);
-
       expect(result.itemNames).toContain("Charcoal");
       expect(result.itemNames).toContain("Mystic Water");
       expect(result.itemNames).toContain("Choice Band");
@@ -77,17 +69,13 @@ describe("pokedexDataExtraction", () => {
       { id: 4, name: "Charmander" },
     ];
 
-    it("returns null if pokedexData is null", () => {
-      expect(getPokemonIdByName("Bulbasaur", null)).toBeNull();
-    });
-
-    it("returns the correct ID if pokemon exists", () => {
-      expect(getPokemonIdByName("Bulbasaur", mockData as Pokemon[])).toBe(1);
-      expect(getPokemonIdByName("Charmander", mockData as Pokemon[])).toBe(4);
-    });
-
-    it("returns null if pokemon does not exist", () => {
-      expect(getPokemonIdByName("Squirtle", mockData as Pokemon[])).toBeNull();
+    it.each([
+      ["null dataset", "Bulbasaur", null, null],
+      ["existing entry", "Bulbasaur", mockData as Pokemon[], 1],
+      ["second existing entry", "Charmander", mockData as Pokemon[], 4],
+      ["missing entry", "Squirtle", mockData as Pokemon[], null],
+    ])("returns expected ID for %s", (_label, name, data, expected) => {
+      expect(getPokemonIdByName(name, data)).toBe(expected);
     });
   });
 });
