@@ -80,3 +80,19 @@ export const getPokedexMainList = (pokedexData: Pokemon[]): Pokemon[] => {
   });
   return mainList;
 };
+
+/**
+ * Filters a list of Pokemon by name (case-insensitive) or dexId/id.
+ */
+export const filterPokedexByQuery = (
+  list: Pokemon[],
+  rawQuery: string
+): Pokemon[] => {
+  const query = rawQuery.trim().toLowerCase();
+  if (!query) return list;
+  return list.filter(
+    (pokemon) =>
+      pokemon.name.toLowerCase().includes(query) ||
+      String(pokemon.dexId ?? pokemon.id ?? "").includes(query)
+  );
+};

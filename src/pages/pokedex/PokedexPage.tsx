@@ -8,7 +8,10 @@ import SearchBar from "@/components/ui/SearchBar";
 import { usePokedexContext } from "@/context/PokedexContext";
 import type { Pokemon } from "@/types/pokemon";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
-import { getPokedexMainList } from "@/utils/pokemonHelpers";
+import {
+  filterPokedexByQuery,
+  getPokedexMainList,
+} from "@/utils/pokemonHelpers";
 
 function PokedexPage() {
   const { allPokemonData, isLoading, error, refetch } = usePokedexContext();
@@ -30,10 +33,7 @@ function PokedexPage() {
   }, [allPokemonData]);
 
   const filteredPokemon = useMemo(() => {
-    if (!deferredSearchTerm) return mainPokemonList;
-    return mainPokemonList.filter((p) =>
-      p.name.toLowerCase().includes(deferredSearchTerm.toLowerCase())
-    );
+    return filterPokedexByQuery(mainPokemonList, deferredSearchTerm);
   }, [mainPokemonList, deferredSearchTerm]);
 
   return (

@@ -7,7 +7,10 @@ import {
 } from "@/pages/breeding/utils/breedingTree";
 import { calculateCatchRate } from "@/pages/catch-calculator/utils/catchRateCalculation";
 import type { Pokemon } from "@/types/pokemon";
-import { getPokedexMainList } from "@/utils/pokemonHelpers";
+import {
+  filterPokedexByQuery,
+  getPokedexMainList,
+} from "@/utils/pokemonHelpers";
 import {
   initializePokemonColorMap,
   type MovesByNameMap,
@@ -217,16 +220,6 @@ function extractStrategyTexts(
     }
   }
   return samples;
-}
-
-function filterPokedexByQuery(list: Pokemon[], rawQuery: string): Pokemon[] {
-  const query = rawQuery.trim().toLowerCase();
-  if (!query) return list;
-  return list.filter(
-    (pokemon) =>
-      pokemon.name.toLowerCase().includes(query) ||
-      String(pokemon.dexId ?? pokemon.id ?? "").includes(query)
-  );
 }
 
 function benchTokenizer(
