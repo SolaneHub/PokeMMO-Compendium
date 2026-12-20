@@ -2,14 +2,23 @@ import { type RenderResult, render as rtlRender } from "@testing-library/react";
 import { createElement, type ReactElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
-import { z } from "zod";
 import { ConfirmationProvider } from "@/context/ConfirmationContext";
 import { MovesProvider } from "@/context/MovesContext";
 import { PokedexProvider } from "@/context/PokedexContext";
 import { ToastProvider } from "@/context/ToastContext";
 import { clearQueryCache } from "@/hooks/useDataQuery";
 import type { Move, Pokemon } from "@/types/pokemon";
-import { type Team, TeamSchema } from "@/types/teams";
+import {
+  MemberStrategyFileSchema,
+  type Team,
+  TeamSchema,
+  type TeamSummary,
+} from "@/types/teams";
+import {
+  computeTeamCoverage,
+  toTeamDataSlug,
+  toTeamSummary,
+} from "@/utils/teamDataPaths";
 
 import { createMockMove, createMockPokemon } from "./factories";
 import {
@@ -100,32 +109,36 @@ const mockTeamsList: Team[] = [
       null,
     ],
     enemyPools: {
-      Lorelei: ["Dewgong", "Lapras"],
+      Kanto: {
+        Lorelei: ["Dewgong", "Lapras"],
+      },
     },
     strategies: {
-      Lorelei: {
-        Dewgong: [
-          {
-            id: "step-1",
-            type: "main",
-            player: "Lead with Cloyster and use Shell Smash.",
-            warning: "Watch out for Dewgong.",
-            variations: [
-              {
-                name: "Opponent uses Surf",
-                type: "step",
-                steps: [
-                  {
-                    id: "step-1-var-1",
-                    type: "main",
-                    player: "Use Rock Blast to knock out Dewgong.",
-                    variations: [],
-                  },
-                ],
-              },
-            ],
-          },
-        ],
+      Kanto: {
+        Lorelei: {
+          Dewgong: [
+            {
+              id: "step-1",
+              type: "main",
+              player: "Lead with Cloyster and use Shell Smash.",
+              warning: "Watch out for Dewgong.",
+              variations: [
+                {
+                  name: "Opponent uses Surf",
+                  type: "step",
+                  steps: [
+                    {
+                      id: "step-1-var-1",
+                      type: "main",
+                      player: "Use Rock Blast to knock out Dewgong.",
+                      variations: [],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       },
     },
   },
@@ -152,6 +165,8 @@ interface RecordedFetch {
 
 interface NodeFsLike {
   mkdtempSync: (prefix: string) => string;
+  mkdirSync: (dirPath: string, options?: { recursive?: boolean }) => void;
+  existsSync: (targetPath: string) => boolean;
   writeFileSync: (filePath: string, data: string, encoding: "utf8") => void;
   readFileSync: (filePath: string, encoding: "utf8") => string;
   readdirSync: (dirPath: string) => string[];
@@ -172,18 +187,23 @@ interface NodePathLike {
 
 interface LocalTeamsMiddlewareModule {
   createLocalTeamsMiddleware: (options: {
-    targetPath?: string;
-    validateTeams?: (
-      teams: unknown
+    targetDir?: string;
+    validateTeam?: (
+      team: unknown
     ) =>
-      | { success: true; data: unknown }
+      | { success: true; data: Team }
+      | { success: false; error: { issues: unknown[] } };
+    validateMemberFile?: (file: unknown) =>
+      | {
+          success: true;
+          data: ReturnType<typeof MemberStrategyFileSchema.parse>;
+        }
       | { success: false; error: { issues: unknown[] } };
   }) => LocalTeamsMiddlewareHandler;
 }
 
 interface TempTeamsRuntime {
   tempDir: string;
-  tempTeamsPath: string;
   middleware: LocalTeamsMiddlewareHandler;
   fs: NodeFsLike;
   path: NodePathLike;
@@ -224,6 +244,53 @@ function cleanupTempDir(): void {
   runtimeInitPromise = null;
 }
 
+function seedTempTeamsDir(
+  fs: NodeFsLike,
+  path: NodePathLike,
+  tempDir: string,
+  initialTeams: Team[]
+): void {
+  const index: TeamSummary[] = [];
+  for (const team of initialTeams) {
+    const coverage = computeTeamCoverage(team.enemyPools, team.strategies);
+    index.push({ ...toTeamSummary(team), coverage });
+
+    const regions = new Set([
+      ...Object.keys(team.enemyPools ?? {}),
+      ...Object.keys(team.strategies ?? {}),
+    ]);
+    for (const region of regions) {
+      const regionPools = team.enemyPools?.[region] ?? {};
+      const regionStrategies = team.strategies?.[region] ?? {};
+      const members = new Set([
+        ...Object.keys(regionPools),
+        ...Object.keys(regionStrategies),
+      ]);
+      for (const member of members) {
+        const enemyPool = regionPools[member] ?? [];
+        const strategies = regionStrategies[member] ?? {};
+        const filePath = path.join(
+          tempDir,
+          team.id,
+          toTeamDataSlug(region),
+          `${toTeamDataSlug(member)}.json`
+        );
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(
+          filePath,
+          `${JSON.stringify({ enemyPool, strategies }, null, 2)}\n`,
+          "utf8"
+        );
+      }
+    }
+  }
+  fs.writeFileSync(
+    path.join(tempDir, "index.json"),
+    `${JSON.stringify(index, null, 2)}\n`,
+    "utf8"
+  );
+}
+
 async function initTempTeamsRuntime(
   generation: number,
   initialTeams: Team[]
@@ -250,21 +317,16 @@ async function initTempTeamsRuntime(
     throw new Error("Mock database was reset during temp dir initialization");
   }
 
-  const tempTeamsPath = path.join(tempDir, "eliteFourTeams.json");
-  fs.writeFileSync(
-    tempTeamsPath,
-    `${JSON.stringify(initialTeams, null, 2)}\n`,
-    "utf8"
-  );
+  seedTempTeamsDir(fs, path, tempDir, initialTeams);
 
   const middleware = middlewareMod.createLocalTeamsMiddleware({
-    targetPath: tempTeamsPath,
-    validateTeams: (teams) => z.array(TeamSchema).safeParse(teams),
+    targetDir: tempDir,
+    validateTeam: (team) => TeamSchema.safeParse(team),
+    validateMemberFile: (file) => MemberStrategyFileSchema.safeParse(file),
   });
 
   const runtime: TempTeamsRuntime = {
     tempDir,
-    tempTeamsPath,
     middleware,
     fs,
     path,
@@ -274,6 +336,8 @@ async function initTempTeamsRuntime(
 }
 
 const POKEMON_DATA_PATH_REGEX = /\/data\/pokemon\/(?<id>[^/]+)\.json$/u;
+const TEAM_MEMBER_PATH_REGEX =
+  /\/data\/teams\/(?<teamId>[^/]+)\/(?<region>[^/]+)\/(?<member>[^/]+)\.json$/u;
 
 function resolveRequestUrl(input: RequestInfo | URL): string {
   if (typeof input === "string") {
@@ -309,24 +373,30 @@ function failNextFetch(
   faultQueue.push({ pattern, status, body });
 }
 
-async function readMockTempTeamsFile(): Promise<string> {
+async function readMockTempTeamsFile(relPath = "index.json"): Promise<string> {
   if (!runtimeInitPromise) {
     throw new Error(
       "Expected persistToTempFile mock database to be initialized"
     );
   }
   const runtime = await runtimeInitPromise;
-  return runtime.fs.readFileSync(runtime.tempTeamsPath, "utf8");
+  return runtime.fs.readFileSync(
+    runtime.path.join(runtime.tempDir, relPath),
+    "utf8"
+  );
 }
 
-async function listMockTempTeamsDir(): Promise<string[]> {
+async function listMockTempTeamsDir(subPath = ""): Promise<string[]> {
   if (!runtimeInitPromise) {
     throw new Error(
       "Expected persistToTempFile mock database to be initialized"
     );
   }
   const runtime = await runtimeInitPromise;
-  return runtime.fs.readdirSync(runtime.tempDir);
+  const target = subPath
+    ? runtime.path.join(runtime.tempDir, subPath)
+    : runtime.tempDir;
+  return runtime.fs.readdirSync(target);
 }
 
 function getFetchCallCount(pattern?: string | RegExp): number {
@@ -388,9 +458,77 @@ function setupMockDatabase(options: MockDatabaseOptions = {}): void {
     });
   };
 
-  const handleGetData = async (pathname: string): Promise<Response | null> => {
+  const findInMemoryMemberFile = (
+    teamId: string,
+    regionSlug: string,
+    memberSlug: string
+  ): Response => {
+    const team = teamsList.find((t) => t.id === teamId);
+    if (!team) {
+      return jsonResponse({ error: "Not Found" }, 404);
+    }
+    const regionEntry = Object.entries(team.enemyPools ?? {}).find(
+      ([regionKey]) => toTeamDataSlug(regionKey) === regionSlug
+    );
+    if (!regionEntry) {
+      return jsonResponse({ error: "Not Found" }, 404);
+    }
+    const [region, memberEntries] = regionEntry;
+    const memberEntry = Object.entries(memberEntries).find(
+      ([memberKey]) => toTeamDataSlug(memberKey) === memberSlug
+    );
+    if (!memberEntry) {
+      return jsonResponse({ error: "Not Found" }, 404);
+    }
+    const [member, enemyPool] = memberEntry;
+    return jsonResponse({
+      enemyPool,
+      strategies: team.strategies?.[region]?.[member] ?? {},
+    });
+  };
+
+  const handleGetMemberData = async (
+    teamId: string,
+    regionSlug: string,
+    memberSlug: string
+  ): Promise<Response> => {
+    if (!runtimeInitPromise) {
+      return findInMemoryMemberFile(teamId, regionSlug, memberSlug);
+    }
+    const runtime = await runtimeInitPromise;
+    const fullPath = runtime.path.join(
+      runtime.tempDir,
+      teamId,
+      regionSlug,
+      `${memberSlug}.json`
+    );
+    if (!runtime.fs.existsSync(fullPath)) {
+      return jsonResponse({ error: "Not Found" }, 404);
+    }
+    return new Response(runtime.fs.readFileSync(fullPath, "utf8"), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+
+  const handleGetTeamsIndex = async (): Promise<Response> => {
+    if (!runtimeInitPromise) {
+      return jsonResponse(teamsList.map((t) => toTeamSummary(t)));
+    }
+    const runtime = await runtimeInitPromise;
+    const raw = runtime.fs.readFileSync(
+      runtime.path.join(runtime.tempDir, "index.json"),
+      "utf8"
+    );
+    return new Response(raw, {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+
+  const handleGetData = (pathname: string): Promise<Response | null> => {
     if (pathname.endsWith("/data/pokedex-summary.json")) {
-      return jsonResponse(pokemonList);
+      return Promise.resolve(jsonResponse(pokemonList));
     }
     const rawPokemonId = pathname.match(POKEMON_DATA_PATH_REGEX)?.groups?.[
       "id"
@@ -400,25 +538,29 @@ function setupMockDatabase(options: MockDatabaseOptions = {}): void {
       const found = pokemonList.find(
         (p) => p.id.toString() === id || p.name === id
       );
-      return found
-        ? jsonResponse(found)
-        : jsonResponse({ error: "Not Found" }, 404);
+      return Promise.resolve(
+        found ? jsonResponse(found) : jsonResponse({ error: "Not Found" }, 404)
+      );
     }
     if (pathname.endsWith("/data/moves.json")) {
-      return jsonResponse(movesList);
+      return Promise.resolve(jsonResponse(movesList));
     }
-    if (pathname.endsWith("/data/eliteFourTeams.json")) {
-      if (runtimeInitPromise) {
-        const runtime = await runtimeInitPromise;
-        const raw = runtime.fs.readFileSync(runtime.tempTeamsPath, "utf8");
-        return new Response(raw, {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      return jsonResponse(teamsList);
+    if (pathname.endsWith("/data/teams/index.json")) {
+      return handleGetTeamsIndex();
     }
-    return null;
+    const memberMatch = pathname.match(TEAM_MEMBER_PATH_REGEX)?.groups;
+    if (
+      memberMatch?.["teamId"] &&
+      memberMatch["region"] &&
+      memberMatch["member"]
+    ) {
+      return handleGetMemberData(
+        memberMatch["teamId"],
+        memberMatch["region"],
+        memberMatch["member"]
+      );
+    }
+    return Promise.resolve(null);
   };
 
   const consumeFault = (pathname: string, url: string): Response | null => {

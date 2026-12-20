@@ -17,12 +17,6 @@ const generateStrategyArbitrary = () => {
   const leafStepArb = fc.record<StrategyStep>({
     id: stepIdArb,
     type: fc.constantFrom("move", "switch", "item", "text", "faint"),
-    description: fc.option(fc.string({ minLength: 1, maxLength: 50 }), {
-      nil: undefined,
-    }),
-    notes: fc.option(fc.string({ minLength: 1, maxLength: 50 }), {
-      nil: undefined,
-    }),
     player: fc.option(fc.constantFrom("Player 1", "Player 2", "Boss"), {
       nil: undefined,
     }),
@@ -54,12 +48,6 @@ const generateStrategyArbitrary = () => {
     return fc.record<StrategyStep>({
       id: stepIdArb,
       type: fc.constantFrom("move", "switch", "item", "text", "faint"),
-      description: fc.option(fc.string({ minLength: 1, maxLength: 50 }), {
-        nil: undefined,
-      }),
-      notes: fc.option(fc.string({ minLength: 1, maxLength: 50 }), {
-        nil: undefined,
-      }),
       player: fc.option(fc.constantFrom("Player 1", "Player 2", "Boss"), {
         nil: undefined,
       }),
@@ -235,7 +223,8 @@ describe("Strategy State Machine Fuzzer", () => {
             for (const step of currentView) {
               expect(step).toBeDefined();
               expect(typeof step.id).toBe("string");
-              expect(step.id.length).toBeGreaterThan(0);
+              expect(typeof step.id).toBe("string");
+              expect(step.id?.length ?? 0).toBeGreaterThan(0);
             }
 
             for (const histView of state.strategyHistory) {
@@ -243,7 +232,8 @@ describe("Strategy State Machine Fuzzer", () => {
               for (const step of histView) {
                 expect(step).toBeDefined();
                 expect(typeof step.id).toBe("string");
-                expect(step.id.length).toBeGreaterThan(0);
+                expect(typeof step.id).toBe("string");
+                expect(step.id?.length ?? 0).toBeGreaterThan(0);
               }
             }
           };

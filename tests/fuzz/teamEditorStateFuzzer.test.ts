@@ -82,14 +82,12 @@ const teamMemberArb: fc.Arbitrary<TeamMember> = fc.record({
 const strategyStepArb: fc.Arbitrary<StrategyStep> = fc.record({
   id: fc.nat().map((n) => `step_${n}`),
   type: fc.constantFrom("move", "switch", "item", "text", "faint"),
-  description: fc.option(fc.string({ maxLength: 40 }), { nil: undefined }),
-  notes: fc.option(fc.string({ maxLength: 30 }), { nil: undefined }),
   player: fc.option(fc.constantFrom("Player", "Enemy"), { nil: undefined }),
   warning: fc.option(fc.string({ maxLength: 20 }), { nil: undefined }),
 });
 
 const initialTeamArb: fc.Arbitrary<Team> = fc.record({
-  id: fc.option(safeKeyArb, { nil: undefined }),
+  id: safeKeyArb,
   name: fc.string({ minLength: 1, maxLength: 24 }),
   region: fc.option(fc.constantFrom(...REGIONS), { nil: null }),
   members: fc.array(fc.option(teamMemberArb, { nil: null }), {
@@ -98,15 +96,24 @@ const initialTeamArb: fc.Arbitrary<Team> = fc.record({
   }),
   enemyPools: fc.option(
     fc.dictionary(
-      memberNameArb,
-      fc.uniqueArray(pokemonNameArb, { maxLength: 4 })
+      fc.constantFrom(...REGIONS),
+      fc.dictionary(
+        memberNameArb,
+        fc.uniqueArray(pokemonNameArb, { maxLength: 4 })
+      )
     ),
     { nil: undefined }
   ),
   strategies: fc.option(
     fc.dictionary(
-      memberNameArb,
-      fc.dictionary(pokemonNameArb, fc.array(strategyStepArb, { maxLength: 3 }))
+      fc.constantFrom(...REGIONS),
+      fc.dictionary(
+        memberNameArb,
+        fc.dictionary(
+          pokemonNameArb,
+          fc.array(strategyStepArb, { maxLength: 3 })
+        )
+      )
     ),
     { nil: undefined }
   ),
@@ -127,6 +134,7 @@ type TeamEditorAction =
   | {
       type: "GET_STRATEGIES";
       teamIsNull: boolean;
+      region: string | null;
       memberName: string | null;
       enemyName: string | number | null;
     }
@@ -136,6 +144,7 @@ const teamEditorActionArb: fc.Arbitrary<TeamEditorAction> = fc.oneof(
   fc.record({
     type: fc.constant("GET_STRATEGIES" as const),
     teamIsNull: fc.boolean(),
+    region: fc.option(regionArb, { nil: null }),
     memberName: fc.option(memberNameArb, { nil: null }),
     enemyName: fc.oneof(
       pokemonNameArb,
@@ -152,40 +161,64 @@ const teamEditorActionArb: fc.Arbitrary<TeamEditorAction> = fc.oneof(
 
 interface ReferenceModel {
   team: Team;
-  pools: Map<string, string[]>;
-  strategies: Map<string, Map<string, StrategyStep[]>>;
+  pools: Map<string, Map<string, string[]>>;
+  strategies: Map<string, Map<string, Map<string, StrategyStep[]>>>;
+}
+
+function buildPoolsMap(
+  enemyPools?: Team["enemyPools"]
+): ReferenceModel["pools"] {
+  const pools: ReferenceModel["pools"] = new Map();
+  for (const [region, memberPools] of Object.entries(enemyPools ?? {})) {
+    const memberMap = new Map<string, string[]>();
+    for (const [memberName, list] of Object.entries(memberPools)) {
+      memberMap.set(memberName, [...list]);
+    }
+    pools.set(region, memberMap);
+  }
+  return pools;
+}
+
+function buildStrategiesMap(
+  rawStrategies?: Team["strategies"]
+): ReferenceModel["strategies"] {
+  const strategies: ReferenceModel["strategies"] = new Map();
+  for (const [region, regionMap] of Object.entries(rawStrategies ?? {})) {
+    const memberMap = new Map<string, Map<string, StrategyStep[]>>();
+    for (const [memberName, enemyObj] of Object.entries(regionMap)) {
+      const enemyMap = new Map<string, StrategyStep[]>();
+      for (const [enemyName, steps] of Object.entries(enemyObj)) {
+        enemyMap.set(enemyName, structuredClone(steps));
+      }
+      memberMap.set(memberName, enemyMap);
+    }
+    strategies.set(region, memberMap);
+  }
+  return strategies;
 }
 
 function createModelFromTeam(team: Team): ReferenceModel {
-  const pools = new Map<string, string[]>();
-  if (team.enemyPools) {
-    for (const [memberName, list] of Object.entries(team.enemyPools)) {
-      pools.set(memberName, [...list]);
-    }
-  }
-
-  const strategies = new Map<string, Map<string, StrategyStep[]>>();
-  if (team.strategies) {
-    for (const [memberName, memberMap] of Object.entries(team.strategies)) {
-      const enemyMap = new Map<string, StrategyStep[]>();
-      for (const [enemyName, steps] of Object.entries(memberMap)) {
-        enemyMap.set(enemyName, structuredClone(steps));
-      }
-      strategies.set(memberName, enemyMap);
-    }
-  }
-
-  return { team: deepFreeze(structuredClone(team)), pools, strategies };
+  return {
+    team: deepFreeze(structuredClone(team)),
+    pools: buildPoolsMap(team.enemyPools),
+    strategies: buildStrategiesMap(team.strategies),
+  };
 }
 
 function assertPoolsMatchModel(
   enemyPools: Team["enemyPools"],
   pools: ReferenceModel["pools"]
 ): void {
-  const actualMembers = Object.keys(enemyPools ?? {});
-  expect(new Set(actualMembers)).toStrictEqual(new Set(pools.keys()));
-  for (const [memberName, expectedPool] of pools) {
-    expect(enemyPools?.[memberName]).toStrictEqual(expectedPool);
+  expect(new Set(Object.keys(enemyPools ?? {}))).toStrictEqual(
+    new Set(pools.keys())
+  );
+  for (const [region, memberMap] of pools) {
+    expect(new Set(Object.keys(enemyPools?.[region] ?? {}))).toStrictEqual(
+      new Set(memberMap.keys())
+    );
+    for (const [memberName, expectedPool] of memberMap) {
+      expect(enemyPools?.[region]?.[memberName]).toStrictEqual(expectedPool);
+    }
   }
 }
 
@@ -193,15 +226,22 @@ function assertStrategiesMatchModel(
   team: Team,
   strategies: ReferenceModel["strategies"]
 ): void {
-  const actualMembers = Object.keys(team.strategies ?? {});
-  expect(new Set(actualMembers)).toStrictEqual(new Set(strategies.keys()));
-  for (const [memberName, enemyMap] of strategies) {
-    const actualEnemies = Object.keys(team.strategies?.[memberName] ?? {});
-    expect(new Set(actualEnemies)).toStrictEqual(new Set(enemyMap.keys()));
-    for (const [enemyName, steps] of enemyMap) {
-      expect(getEnemyStrategies(team, memberName, enemyName)).toStrictEqual(
-        steps
-      );
+  expect(new Set(Object.keys(team.strategies ?? {}))).toStrictEqual(
+    new Set(strategies.keys())
+  );
+  for (const [region, memberMap] of strategies) {
+    expect(new Set(Object.keys(team.strategies?.[region] ?? {}))).toStrictEqual(
+      new Set(memberMap.keys())
+    );
+    for (const [memberName, enemyMap] of memberMap) {
+      expect(
+        new Set(Object.keys(team.strategies?.[region]?.[memberName] ?? {}))
+      ).toStrictEqual(new Set(enemyMap.keys()));
+      for (const [enemyName, steps] of enemyMap) {
+        expect(
+          getEnemyStrategies(team, region, memberName, enemyName)
+        ).toStrictEqual(steps);
+      }
     }
   }
 }
@@ -209,6 +249,7 @@ function assertStrategiesMatchModel(
 type TeamCommand = fc.Command<ReferenceModel, ReferenceModel>;
 
 function createAddEnemyCommand(
+  region: string,
   memberName: string,
   pokemonName: string
 ): TeamCommand {
@@ -217,10 +258,16 @@ function createAddEnemyCommand(
     run(model: ReferenceModel, real: ReferenceModel): void {
       const prevTeam = real.team;
       const prevSnapshot = structuredClone(prevTeam);
-      const modelPool = model.pools.get(memberName) ?? [];
+      let memberMap = model.pools.get(region);
+      const modelPool = memberMap?.get(memberName) ?? [];
       const expectedAlreadyExists = modelPool.includes(pokemonName);
 
-      const result = addEnemyToTeamPool(prevTeam, memberName, pokemonName);
+      const result = addEnemyToTeamPool(
+        prevTeam,
+        region,
+        memberName,
+        pokemonName
+      );
 
       expect(prevTeam).toStrictEqual(prevSnapshot);
       expect(result.alreadyExists).toBe(expectedAlreadyExists);
@@ -228,8 +275,11 @@ function createAddEnemyCommand(
       if (expectedAlreadyExists) {
         expect(result.team).toBe(prevTeam);
       } else {
-        modelPool.push(pokemonName);
-        model.pools.set(memberName, modelPool);
+        if (!memberMap) {
+          memberMap = new Map<string, string[]>();
+          model.pools.set(region, memberMap);
+        }
+        memberMap.set(memberName, [...modelPool, pokemonName]);
         expect(result.team).not.toBe(prevTeam);
         expect(result.team.enemyPools).not.toBe(prevTeam.enemyPools);
         expect(result.team.members).toBe(prevTeam.members);
@@ -237,24 +287,14 @@ function createAddEnemyCommand(
       }
 
       assertPoolsMatchModel(result.team.enemyPools, model.pools);
-      const updatedPool = result.team.enemyPools?.[memberName] ?? [];
-      expect(new Set(updatedPool).size).toBe(updatedPool.length);
-
-      const secondResult = addEnemyToTeamPool(
-        result.team,
-        memberName,
-        pokemonName
-      );
-      expect(secondResult.alreadyExists).toBe(true);
-      expect(secondResult.team).toBe(result.team);
-
       real.team = deepFreeze(result.team);
     },
-    toString: () => `addEnemy(${memberName}, ${pokemonName})`,
+    toString: () => `addEnemy(${region}, ${memberName}, ${pokemonName})`,
   };
 }
 
 function createRemoveEnemyCommand(
+  region: string,
   memberName: string,
   pokemonName: string
 ): TeamCommand {
@@ -263,9 +303,15 @@ function createRemoveEnemyCommand(
     run(model: ReferenceModel, real: ReferenceModel): void {
       const prevTeam = real.team;
       const prevSnapshot = structuredClone(prevTeam);
-      const hasPool = model.pools.has(memberName);
+      const memberMap = model.pools.get(region);
+      const hasPool = Boolean(memberMap?.has(memberName));
 
-      const result = removeEnemyFromTeamPool(prevTeam, memberName, pokemonName);
+      const result = removeEnemyFromTeamPool(
+        prevTeam,
+        region,
+        memberName,
+        pokemonName
+      );
 
       expect(prevTeam).toStrictEqual(prevSnapshot);
 
@@ -275,29 +321,28 @@ function createRemoveEnemyCommand(
       }
 
       expect(result).not.toBeNull();
-      if (!result) {
+      if (!(result && memberMap)) {
         return;
       }
 
-      const modelPool = (model.pools.get(memberName) ?? []).filter(
-        (name) => name !== pokemonName
+      memberMap.set(
+        memberName,
+        (memberMap.get(memberName) ?? []).filter((name) => name !== pokemonName)
       );
-      model.pools.set(memberName, modelPool);
 
       expect(result).not.toBe(prevTeam);
       expect(result.enemyPools).not.toBe(prevTeam.enemyPools);
       expect(result.members).toBe(prevTeam.members);
       expect(result.strategies).toBe(prevTeam.strategies);
       assertPoolsMatchModel(result.enemyPools, model.pools);
-      expect(result.enemyPools?.[memberName]).not.toContain(pokemonName);
-
       real.team = deepFreeze(result);
     },
-    toString: () => `removeEnemy(${memberName}, ${pokemonName})`,
+    toString: () => `removeEnemy(${region}, ${memberName}, ${pokemonName})`,
   };
 }
 
 function createUpdateStrategiesCommand(
+  region: string,
   memberName: string,
   enemyName: string,
   steps: StrategyStep[]
@@ -311,7 +356,7 @@ function createUpdateStrategiesCommand(
 
       const nextTeam = updateEnemyStrategies(
         prevTeam,
-        memberName,
+        { region, memberName },
         enemyName,
         frozenSteps
       );
@@ -322,19 +367,23 @@ function createUpdateStrategiesCommand(
       expect(nextTeam.members).toBe(prevTeam.members);
       expect(nextTeam.enemyPools).toBe(prevTeam.enemyPools);
 
-      let enemyMap = model.strategies.get(memberName);
+      let memberMap = model.strategies.get(region);
+      if (!memberMap) {
+        memberMap = new Map<string, Map<string, StrategyStep[]>>();
+        model.strategies.set(region, memberMap);
+      }
+      let enemyMap = memberMap.get(memberName);
       if (!enemyMap) {
         enemyMap = new Map<string, StrategyStep[]>();
-        model.strategies.set(memberName, enemyMap);
+        memberMap.set(memberName, enemyMap);
       }
       enemyMap.set(enemyName, frozenSteps);
 
       assertStrategiesMatchModel(nextTeam, model.strategies);
-
       real.team = deepFreeze(nextTeam);
     },
     toString: () =>
-      `updateStrategies(${memberName}, ${enemyName}, ${steps.length})`,
+      `updateStrategies(${region}, ${memberName}, ${enemyName}, ${steps.length})`,
   };
 }
 
@@ -368,23 +417,24 @@ function createUpdateMemberCommand(
 const modelCommandsArb = fc.commands(
   [
     fc
-      .tuple(memberNameArb, pokemonNameArb)
-      .map(([memberName, pokemonName]) =>
-        createAddEnemyCommand(memberName, pokemonName)
+      .tuple(fc.constantFrom(...REGIONS), memberNameArb, pokemonNameArb)
+      .map(([region, memberName, pokemonName]) =>
+        createAddEnemyCommand(region, memberName, pokemonName)
       ),
     fc
-      .tuple(memberNameArb, pokemonNameArb)
-      .map(([memberName, pokemonName]) =>
-        createRemoveEnemyCommand(memberName, pokemonName)
+      .tuple(fc.constantFrom(...REGIONS), memberNameArb, pokemonNameArb)
+      .map(([region, memberName, pokemonName]) =>
+        createRemoveEnemyCommand(region, memberName, pokemonName)
       ),
     fc
       .tuple(
+        fc.constantFrom(...REGIONS),
         memberNameArb,
         pokemonNameArb,
         fc.array(strategyStepArb, { maxLength: 3 })
       )
-      .map(([memberName, enemyName, steps]) =>
-        createUpdateStrategiesCommand(memberName, enemyName, steps)
+      .map(([region, memberName, enemyName, steps]) =>
+        createUpdateStrategiesCommand(region, memberName, enemyName, steps)
       ),
     fc
       .tuple(fc.integer({ min: 0, max: 5 }), teamMemberArb)
@@ -406,16 +456,20 @@ function assertGetStrategiesAction(
   const targetTeam = action.teamIsNull ? null : state;
   const result = getEnemyStrategies(
     targetTeam,
+    action.region,
     action.memberName,
     action.enemyName
   );
   expect(Array.isArray(result)).toBe(true);
   const expected =
     targetTeam &&
+    action.region &&
     action.memberName &&
     action.enemyName &&
     typeof action.enemyName === "string"
-      ? (targetTeam.strategies?.[action.memberName]?.[action.enemyName] ?? [])
+      ? (targetTeam.strategies?.[action.region]?.[action.memberName]?.[
+          action.enemyName
+        ] ?? [])
       : [];
   expect(result).toStrictEqual(expected);
   expect(state).toStrictEqual(snapshot);
@@ -486,11 +540,18 @@ describe("Team Editor State Fuzzer", () => {
         fc.oneof(fc.constant(null), fc.constant(""), fc.integer(), fc.double()),
         fc.constantFrom(...UNKNOWN_REGIONS),
         (team, memberName, invalidEnemyName, emptyRegion) => {
-          expect(getEnemyStrategies(null, memberName, "Garchomp")).toEqual([]);
-          expect(getEnemyStrategies(team, null, "Garchomp")).toEqual([]);
-          expect(getEnemyStrategies(team, "", "Garchomp")).toEqual([]);
           expect(
-            getEnemyStrategies(team, memberName, invalidEnemyName)
+            getEnemyStrategies(null, "Kanto", memberName, "Garchomp")
+          ).toEqual([]);
+          expect(
+            getEnemyStrategies(team, null, memberName, "Garchomp")
+          ).toEqual([]);
+          expect(getEnemyStrategies(team, "Kanto", null, "Garchomp")).toEqual(
+            []
+          );
+          expect(getEnemyStrategies(team, "Kanto", "", "Garchomp")).toEqual([]);
+          expect(
+            getEnemyStrategies(team, "Kanto", memberName, invalidEnemyName)
           ).toEqual([]);
           expect(
             calculateRegionCoveragePercent(

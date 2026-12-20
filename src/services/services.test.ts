@@ -119,6 +119,25 @@ describe("Services contract edge cases", () => {
       await expect(getTeams()).resolves.toEqual([]);
     });
 
+    it("returns teams sorted alphabetically by name", async () => {
+      fetchSpy.mockResolvedValueOnce(
+        mockJsonResponse([
+          { ...validTeamPayload, id: "t-z", name: "Wild Taste" },
+          { ...validTeamPayload, id: "t-b", name: "burning fist" },
+          { ...validTeamPayload, id: "t-a", name: "Balanced Nightmare" },
+          { ...validTeamPayload, id: "t-r", name: "Reckless" },
+        ])
+      );
+
+      const teams = await getTeams();
+      expect(teams.map((t) => t.name)).toEqual([
+        "Balanced Nightmare",
+        "burning fist",
+        "Reckless",
+        "Wild Taste",
+      ]);
+    });
+
     it("throws on HTTP 500 when loading teams", async () => {
       fetchSpy.mockResolvedValueOnce(
         new Response("Internal Server Error", { status: 500 })
@@ -128,9 +147,9 @@ describe("Services contract edge cases", () => {
     });
 
     it("throws if persistTeams receives HTTP 500 in DEV mode", async () => {
-      fetchSpy
-        .mockResolvedValueOnce(mockJsonResponse([validTeamPayload]))
-        .mockResolvedValueOnce(new Response("Disk Error", { status: 500 }));
+      fetchSpy.mockResolvedValueOnce(
+        new Response("Disk Error", { status: 500 })
+      );
 
       await expect(deleteUserTeam("kanto-clear")).rejects.toThrow(
         "Failed to save teams to disk: 500"

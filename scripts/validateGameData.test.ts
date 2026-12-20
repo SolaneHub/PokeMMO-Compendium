@@ -177,16 +177,13 @@ describe("validateGameDataRecords", () => {
     ).toBe(true);
   });
 
-  it("rileva errore se eliteFourTeams.json contiene un Pokémon inesistente", () => {
+  it("rileva errore se public/data/teams/index.json contiene un Pokémon inesistente", () => {
     const errors = validateGameDataRecords({
       readJsonFile: (relPath) => {
         const data = JSON.parse(
           fs.readFileSync(path.join(rootDir, relPath), "utf8")
         ) as unknown;
-        if (
-          relPath === "public/data/eliteFourTeams.json" &&
-          Array.isArray(data)
-        ) {
+        if (relPath === "public/data/teams/index.json" && Array.isArray(data)) {
           return [
             {
               ...data[0],
@@ -211,7 +208,7 @@ describe("validateGameDataRecords", () => {
     expect(
       errors.some(
         (err) =>
-          err.source.startsWith("public/data/eliteFourTeams.json[") &&
+          err.source.startsWith("public/data/teams/index.json[") &&
           err.message.includes(
             "Pokemon 'FakeMonXYZ' in members is missing from pokedex-summary.json and pokemonImageHelper"
           )
@@ -219,16 +216,13 @@ describe("validateGameDataRecords", () => {
     ).toBe(true);
   });
 
-  it("rileva errore se eliteFourTeams.json contiene una mossa inesistente", () => {
+  it("rileva errore se public/data/teams/index.json contiene una mossa inesistente", () => {
     const errors = validateGameDataRecords({
       readJsonFile: (relPath) => {
         const data = JSON.parse(
           fs.readFileSync(path.join(rootDir, relPath), "utf8")
         ) as unknown;
-        if (
-          relPath === "public/data/eliteFourTeams.json" &&
-          Array.isArray(data)
-        ) {
+        if (relPath === "public/data/teams/index.json" && Array.isArray(data)) {
           return [
             {
               ...data[0],
@@ -253,7 +247,7 @@ describe("validateGameDataRecords", () => {
     expect(
       errors.some(
         (err) =>
-          err.source.startsWith("public/data/eliteFourTeams.json[") &&
+          err.source.startsWith("public/data/teams/index.json[") &&
           err.message.includes(
             "Move 'FakeMoveXYZ' for member 'Pikachu' is missing from public/data/moves.json"
           )

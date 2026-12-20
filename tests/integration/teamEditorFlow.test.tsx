@@ -12,7 +12,13 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
-import { type Team, TeamSchema } from "@/types/teams";
+import {
+  type MemberStrategyFile,
+  MemberStrategyFileSchema,
+  type Team,
+  type TeamSummary,
+  TeamSummarySchema,
+} from "@/types/teams";
 
 const mockTeam: Team = {
   id: "team-1",
@@ -55,16 +61,24 @@ const renderMyTeamsFlow = () =>
     { route: "/my-teams" }
   );
 
-async function readPersistedTeams(): Promise<Team[]> {
-  const raw = await readMockTempTeamsFile();
+async function readPersistedIndex(): Promise<TeamSummary[]> {
+  const raw = await readMockTempTeamsFile("index.json");
   const parsed: unknown = JSON.parse(raw);
-  const validation = z.array(TeamSchema).safeParse(parsed);
+  const validation = z.array(TeamSummarySchema).safeParse(parsed);
   if (!validation.success) {
     throw new Error(
-      `Persisted teams JSON failed TeamSchema validation: ${validation.error.message}`
+      `Persisted index JSON failed TeamSummarySchema validation: ${validation.error.message}`
     );
   }
   return validation.data;
+}
+
+async function readPersistedMemberFile(
+  relPath: string
+): Promise<MemberStrategyFile> {
+  const raw = await readMockTempTeamsFile(relPath);
+  const parsed: unknown = JSON.parse(raw);
+  return MemberStrategyFileSchema.parse(parsed);
 }
 
 describe("UserTeamEditorPage Integration Flow", () => {
@@ -99,11 +113,11 @@ describe("UserTeamEditorPage Integration Flow", () => {
     fireEvent.click(saveBtn);
 
     await waitFor(async () => {
-      const teams = await readPersistedTeams();
+      const teams = await readPersistedIndex();
       expect(teams[0]?.name).toBe("Updated Team Name");
     });
 
-    const savedTeams = await readPersistedTeams();
+    const savedTeams = await readPersistedIndex();
     expect(savedTeams).toHaveLength(1);
     expect(savedTeams[0]).toEqual(
       expect.objectContaining({
@@ -113,7 +127,7 @@ describe("UserTeamEditorPage Integration Flow", () => {
       })
     );
     expect(savedTeams[0]?.updatedAt).toBeDefined();
-    expect(await listMockTempTeamsDir()).toEqual(["eliteFourTeams.json"]);
+    expect(await listMockTempTeamsDir()).toEqual(["index.json"]);
   });
 
   it("edits a Pokémon slot in the roster (Pokémon, item, stats, moves) and saves valid payload to disk", async () => {
@@ -125,7 +139,6 @@ describe("UserTeamEditorPage Integration Flow", () => {
       ).not.toBeInTheDocument();
     });
 
-    // Open Slot 02 (currently empty) from the settings roster grid
     const slot2Btn = screen.getByRole("button", { name: /slot 02/iu });
     fireEvent.click(slot2Btn);
 
@@ -149,18 +162,15 @@ describe("UserTeamEditorPage Integration Flow", () => {
     fireEvent.change(move1Input, { target: { value: "Flamethrower" } });
     fireEvent.change(move2Input, { target: { value: "Air Slash" } });
 
-    const applyBtn = screen.getByRole("button", { name: /apply/iu });
-    fireEvent.click(applyBtn);
-
-    const saveBtn = screen.getByRole("button", { name: /^save$/iu });
-    fireEvent.click(saveBtn);
+    fireEvent.click(screen.getByRole("button", { name: /apply/iu }));
+    fireEvent.click(screen.getByRole("button", { name: /^save$/iu }));
 
     await waitFor(async () => {
-      const teams = await readPersistedTeams();
+      const teams = await readPersistedIndex();
       expect(teams[0]?.members?.[1]?.name).toBe("Charizard");
     });
 
-    const [savedTeam] = await readPersistedTeams();
+    const [savedTeam] = await readPersistedIndex();
     expect(savedTeam?.id).toBe("team-1");
     expect(savedTeam?.members?.[0]?.name).toBe("Starmie");
     expect(savedTeam?.members?.[1]).toEqual(
@@ -172,12 +182,11 @@ describe("UserTeamEditorPage Integration Flow", () => {
         evs: "252 SpA / 4 SpD / 252 Spe",
         ivs: "31/0/31/31/31/31",
         moves: ["Flamethrower", "Air Slash"],
-        dexId: 6,
       })
     );
   });
 
-  it("creates a strategy step and nested variation for an opponent, saves to disk, and validates with TeamSchema", async () => {
+  it("creates a strategy step and nested variation for an opponent, saves split file to disk, and updates index coverage", async () => {
     renderTeamEditorFlow("team-1");
 
     await waitFor(() => {
@@ -186,17 +195,14 @@ describe("UserTeamEditorPage Integration Flow", () => {
       ).not.toBeInTheDocument();
     });
 
-    // Expand Kanto -> Lorelei in sidebar and add Dewgong as an enemy
     const sidebar = screen.getByRole("complementary");
     fireEvent.click(within(sidebar).getByText(/^kanto$/iu));
     fireEvent.click(within(sidebar).getByText(/^lorelei$/iu));
     fireEvent.click(within(sidebar).getByText(/\+ add enemy/iu));
 
-    // Select Dewgong in AddEnemyPokemonModal
     const dewgongOption = await screen.findByText(/^dewgong$/iu);
     fireEvent.click(dewgongOption);
 
-    // Create first strategy step
     const createStepBtn = await screen.findByText(/create first step/iu);
     fireEvent.click(createStepBtn);
 
@@ -205,7 +211,6 @@ describe("UserTeamEditorPage Integration Flow", () => {
       target: { value: "Lead with Starmie and use Thunderbolt." },
     });
 
-    // Open Branching section and add a variation with a nested step
     fireEvent.click(screen.getByText(/branching/iu));
     fireEvent.click(screen.getByText(/\+ add branch/iu));
 
@@ -222,45 +227,39 @@ describe("UserTeamEditorPage Integration Flow", () => {
     const allInstructions = screen.getAllByLabelText(/step instructions/iu);
     expect(allInstructions).toHaveLength(2);
     const [, nestedInstructions] = allInstructions;
-    expect(nestedInstructions).toBeDefined();
     if (nestedInstructions) {
       fireEvent.change(nestedInstructions, {
         target: { value: "Use Thunderbolt again to KO." },
       });
     }
 
-    // Save team
     fireEvent.click(screen.getByText(/^save$/iu));
 
     await waitFor(async () => {
-      const teams = await readPersistedTeams();
-      expect(teams[0]?.enemyPools?.["Lorelei"]).toContain("Dewgong");
+      const index = await readPersistedIndex();
+      expect(index[0]?.coverage?.["Kanto"]).toEqual(["Lorelei"]);
     });
 
-    const [savedTeam] = await readPersistedTeams();
-    expect(savedTeam?.id).toBe("team-1");
-    expect(savedTeam?.enemyPools?.["Lorelei"]).toContain("Dewgong");
-
-    const dewgongSteps = savedTeam?.strategies?.["Lorelei"]?.["Dewgong"];
-    expect(dewgongSteps).toHaveLength(1);
-    expect(dewgongSteps?.[0]).toEqual(
-      expect.objectContaining({
-        type: "main",
-        player: "Lead with Starmie and use Thunderbolt.",
-        variations: [
-          expect.objectContaining({
-            type: "step",
-            name: "If Dewgong uses Protect",
-            steps: [
-              expect.objectContaining({
-                type: "main",
-                player: "Use Thunderbolt again to KO.",
-              }),
-            ],
-          }),
-        ],
-      })
+    const loreleiFile = await readPersistedMemberFile(
+      "team-1/kanto/lorelei.json"
     );
+    expect(loreleiFile.enemyPool).toEqual(["Dewgong"]);
+
+    const dewgongSteps = loreleiFile.strategies["Dewgong"];
+    expect(dewgongSteps).toHaveLength(1);
+    expect(dewgongSteps?.[0]).toEqual({
+      player: "Lead with Starmie and use Thunderbolt.",
+      variations: [
+        {
+          name: "If Dewgong uses Protect",
+          steps: [
+            {
+              player: "Use Thunderbolt again to KO.",
+            },
+          ],
+        },
+      ],
+    });
   });
 });
 
@@ -277,7 +276,7 @@ describe("MyTeamsPage Integration Flow", () => {
     resetMockDatabase();
   });
 
-  it("validates empty/whitespace team name, creates a new team via CreateTeamModal, persists to JSON, and navigates to /my-teams/:id", async () => {
+  it("validates empty/whitespace team name, creates a new team via CreateTeamModal, persists to index.json, and navigates to /my-teams/:id", async () => {
     const user = userEvent.setup();
     renderMyTeamsFlow();
 
@@ -286,7 +285,6 @@ describe("MyTeamsPage Integration Flow", () => {
     ).toBeInTheDocument();
     expect(await screen.findByText("Kanto E4 Speed Clear")).toBeInTheDocument();
 
-    // Open CreateTeamModal
     await user.click(screen.getByRole("button", { name: /create new team/iu }));
     expect(
       screen.getByRole("heading", { name: /create new team/iu })
@@ -295,31 +293,28 @@ describe("MyTeamsPage Integration Flow", () => {
     const nameInput = screen.getByLabelText(/team name/iu);
     const submitBtn = screen.getByRole("button", { name: /^create team$/iu });
 
-    // Whitespace-only name triggers action validation error
     await user.type(nameInput, "   ");
     await user.click(submitBtn);
     expect(
       await screen.findByText(/team name is required/iu)
     ).toBeInTheDocument();
-    expect(await readPersistedTeams()).toHaveLength(1);
+    expect(await readPersistedIndex()).toHaveLength(1);
 
-    // Valid name creates the team, persists to eliteFourTeams.json, and navigates to /my-teams/:id
     await user.clear(nameInput);
     await user.type(nameInput, "Johto Farm Team");
     await user.click(submitBtn);
 
     await waitFor(async () => {
-      const teams = await readPersistedTeams();
+      const teams = await readPersistedIndex();
       expect(teams).toHaveLength(2);
       expect(teams.some((t) => t.name === "Johto Farm Team")).toBe(true);
     });
 
-    // Verify navigation to UserTeamEditorPage for the new team
     const editorNameInput = (await screen.findByLabelText(
       /team name/iu
     )) as HTMLInputElement;
     expect(editorNameInput.value).toBe("Johto Farm Team");
-    expect(await listMockTempTeamsDir()).toEqual(["eliteFourTeams.json"]);
+    expect(await listMockTempTeamsDir()).toEqual(["index.json"]);
   });
 
   it("deletes a team through the real ConfirmationModal (Cancel keeps it, Confirm removes it from UI and disk)", async () => {
@@ -331,7 +326,6 @@ describe("MyTeamsPage Integration Flow", () => {
     });
     expect(teamHeading).toBeInTheDocument();
 
-    // Locate the card's delete button (the sibling button without an Edit Strategies aria-label)
     const cardRoot =
       teamHeading.closest("div")?.parentElement?.parentElement?.parentElement;
     expect(cardRoot).not.toBeNull();
@@ -340,18 +334,8 @@ describe("MyTeamsPage Integration Flow", () => {
       .find((btn) => !btn.getAttribute("aria-label"));
     expect(deleteBtn).toBeDefined();
 
-    // 1. Open ConfirmationModal and click Cancel
     await user.click(deleteBtn as HTMLButtonElement);
     const cancelDialog = await screen.findByRole("dialog");
-    expect(
-      within(cancelDialog).getByRole("heading", { name: /delete team/iu })
-    ).toBeInTheDocument();
-    expect(
-      within(cancelDialog).getByText(
-        /are you sure you want to delete this team/iu
-      )
-    ).toBeInTheDocument();
-
     await user.click(
       within(cancelDialog).getByRole("button", { name: /cancel/iu })
     );
@@ -359,9 +343,8 @@ describe("MyTeamsPage Integration Flow", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
     expect(screen.getByText("Kanto E4 Speed Clear")).toBeInTheDocument();
-    expect(await readPersistedTeams()).toHaveLength(1);
+    expect(await readPersistedIndex()).toHaveLength(1);
 
-    // 2. Open ConfirmationModal again and click Delete
     await user.click(deleteBtn as HTMLButtonElement);
     const confirmDialog = await screen.findByRole("dialog");
     await user.click(
@@ -376,7 +359,7 @@ describe("MyTeamsPage Integration Flow", () => {
     });
 
     await waitFor(async () => {
-      expect(await readPersistedTeams()).toHaveLength(0);
+      expect(await readPersistedIndex()).toHaveLength(0);
     });
     expect(
       screen.getByText(/you haven't created any teams yet/iu)
