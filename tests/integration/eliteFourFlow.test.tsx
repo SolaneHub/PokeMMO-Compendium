@@ -1,5 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import {
+  failNextFetch,
+  getFetchCallCount,
   renderWithAppProviders,
   resetMockDatabase,
   setupMockDatabase,
@@ -129,5 +131,64 @@ describe("EliteFourPage Integration Flow", () => {
         screen.queryByRole("heading", { name: "Dewgong", level: 2 })
       ).not.toBeInTheDocument();
     });
+  });
+
+  it("displays an accessible error alert on teams index fetch failure and recovers via Retry", async () => {
+    failNextFetch("data/teams/index.json", 500);
+
+    renderEliteFourFlow();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/failed to load community strategies/iu);
+
+    const retryButton = screen.getByRole("button", { name: /retry/iu });
+    fireEvent.click(retryButton);
+
+    const teamButton = await screen.findByRole("button", {
+      name: /kanto e4 speed clear/iu,
+    });
+    expect(teamButton).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(getFetchCallCount("data/teams/index.json")).toBe(2);
+  });
+
+  it("displays an accessible error alert on member strategy fetch failure and recovers via Retry", async () => {
+    renderEliteFourFlow();
+
+    const teamButton = await screen.findByRole("button", {
+      name: /kanto e4 speed clear/iu,
+    });
+    fireEvent.click(teamButton);
+
+    const kantoButton = await screen.findByRole("button", {
+      name: /^kanto$/iu,
+    });
+    fireEvent.click(kantoButton);
+
+    failNextFetch(
+      "data/teams/team-kanto-elite4-lorelei/kanto/lorelei.json",
+      500
+    );
+
+    const loreleiText = await screen.findByText("Lorelei");
+    const loreleiButton = loreleiText.closest("button");
+    expect(loreleiButton).not.toBeNull();
+    if (loreleiButton) {
+      fireEvent.click(loreleiButton);
+    }
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/failed to load strategies for lorelei/iu);
+
+    const retryButton = screen.getByRole("button", { name: /retry/iu });
+    fireEvent.click(retryButton);
+
+    expect(await screen.findByText("Dewgong")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(
+      getFetchCallCount(
+        "data/teams/team-kanto-elite4-lorelei/kanto/lorelei.json"
+      )
+    ).toBe(2);
   });
 });

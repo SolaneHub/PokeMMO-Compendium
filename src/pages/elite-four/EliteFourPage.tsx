@@ -34,6 +34,7 @@ function EliteFourPage() {
     data: approvedTeams = [],
     isLoading: loadingTeams,
     error: teamsError,
+    refetch: refetchTeams,
   } = useDataQuery<TeamSummary[]>(TEAMS_QUERY_KEY, getTeams, {
     ttl: 1000 * 60 * 10, // 10 minuti di cache per l'indice dei team
   });
@@ -80,28 +81,32 @@ function EliteFourPage() {
         }
       : null;
 
-  const { data: memberStrategyData, isLoading: loadingMemberStrategies } =
-    useDataQuery<MemberStrategyFile | null>(
+  const {
+    data: memberStrategyData,
+    isLoading: loadingMemberStrategies,
+    error: memberStrategiesError,
+    refetch: refetchMemberStrategies,
+  } = useDataQuery<MemberStrategyFile | null>(
+    memberQueryTarget
+      ? getTeamMemberQueryKey(
+          memberQueryTarget.teamId,
+          memberQueryTarget.region,
+          memberQueryTarget.member
+        )
+      : "teams:member:none",
+    () =>
       memberQueryTarget
-        ? getTeamMemberQueryKey(
+        ? getTeamMemberStrategies(
             memberQueryTarget.teamId,
             memberQueryTarget.region,
             memberQueryTarget.member
           )
-        : "teams:member:none",
-      () =>
-        memberQueryTarget
-          ? getTeamMemberStrategies(
-              memberQueryTarget.teamId,
-              memberQueryTarget.region,
-              memberQueryTarget.member
-            )
-          : Promise.resolve(null),
-      {
-        enabled: memberQueryTarget !== null,
-        ttl: 1000 * 60 * 10,
-      }
-    );
+        : Promise.resolve(null),
+    {
+      enabled: memberQueryTarget !== null,
+      ttl: 1000 * 60 * 10,
+    }
+  );
 
   const currentTeamBuilds = useMemo(() => {
     if (!currentTeamData?.members) {
@@ -204,7 +209,25 @@ function EliteFourPage() {
             );
           }
           if (error) {
-            return <div className="text-center text-red-500">{error}</div>;
+            return (
+              <div
+                role="alert"
+                className="mx-auto mt-6 flex max-w-xl flex-col items-center gap-4 rounded-xl border border-red-500/30 bg-red-950/30 px-6 py-6 text-center"
+              >
+                <p className="text-base font-medium text-red-200">{error}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    refetchTeams().catch(() => {
+                      // Error state is handled by useDataQuery
+                    });
+                  }}
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                >
+                  Retry
+                </button>
+              </div>
+            );
           }
           if (approvedTeams.length === 0) {
             return (
@@ -252,8 +275,33 @@ function EliteFourPage() {
         </div>
       )}
 
+      {Boolean(
+        selectedMember && !loadingMemberStrategies && memberStrategiesError
+      ) && (
+        <div
+          role="alert"
+          className="mx-auto mt-6 flex max-w-xl flex-col items-center gap-4 rounded-xl border border-red-500/30 bg-red-950/30 px-6 py-6 text-center"
+        >
+          <p className="text-base font-medium text-red-200">
+            Failed to load strategies for {selectedMember}. Please try again.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              refetchMemberStrategies().catch(() => {
+                // Error state is handled by useDataQuery
+              });
+            }}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
       {Boolean(selectedMember) &&
         !loadingMemberStrategies &&
+        !memberStrategiesError &&
         pokemonNamesForSelectedTeam.length > 0 && (
           <PokemonSelection
             pokemonNames={pokemonNamesForSelectedTeam}
