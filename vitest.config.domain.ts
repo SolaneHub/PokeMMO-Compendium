@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { configDefaults, defineConfig } from "vitest/config";
 
+import { DOMAIN_TEST_GLOBS } from "./tests/harness/testPatterns";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
@@ -15,16 +17,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
-    include: [
-      "src/pages/breeding/utils/**/*.test.ts",
-      "src/pages/catch-calculator/utils/**/*.test.ts",
-      "src/services/**/*.test.ts",
-      "src/types/**/*.test.ts",
-      "src/utils/**/*.test.ts",
-      "scripts/**/*.test.ts",
-      "tests/fuzz/**/*.test.ts",
-      "tests/ci/**/*.test.ts",
-    ],
+    include: [...DOMAIN_TEST_GLOBS],
     exclude: [...configDefaults.exclude, "tests/e2e/**"],
   },
 });

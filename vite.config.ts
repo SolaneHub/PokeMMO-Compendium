@@ -8,6 +8,10 @@ import { defineConfig, type Plugin } from "vite";
 import { configDefaults } from "vitest/config";
 
 import { createLocalTeamsMiddleware } from "./scripts/localTeamsMiddleware";
+import {
+  DOMAIN_TEST_GLOBS,
+  INTEGRATION_TEST_GLOBS,
+} from "./tests/harness/testPatterns";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const enableTestReports =
@@ -68,17 +72,7 @@ export default defineConfig(() => ({
     environment: "jsdom",
     testTimeout: 15_000,
     setupFiles: "./tests/harness/setup.ts",
-    include: [
-      "tests/integration/**/*.test.{ts,tsx}",
-      "src/pages/breeding/utils/**/*.test.ts",
-      "src/pages/catch-calculator/utils/**/*.test.ts",
-      "src/services/**/*.test.ts",
-      "src/types/**/*.test.ts",
-      "src/utils/**/*.test.ts",
-      "scripts/**/*.test.ts",
-      "tests/fuzz/**/*.test.ts",
-      "tests/ci/**/*.test.ts",
-    ],
+    include: [...INTEGRATION_TEST_GLOBS, ...DOMAIN_TEST_GLOBS],
     exclude: [...configDefaults.exclude, "tests/e2e/**"],
     reporters: enableTestReports ? ["default", "html", "json"] : ["default"],
     ...(enableTestReports

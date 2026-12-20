@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import {
+  DOMAIN_TEST_PATTERNS,
+  INTEGRATION_TEST_PATTERN,
+} from "../harness/testPatterns";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "../..");
 const srcDir = path.join(rootDir, "src");
@@ -56,19 +61,6 @@ function collectRepoTestFiles(dir: string): string[] {
   }
   return results;
 }
-
-const DOMAIN_TEST_PATTERNS = [
-  /^src\/pages\/breeding\/utils\/.*\.test\.ts$/u,
-  /^src\/pages\/catch-calculator\/utils\/.*\.test\.ts$/u,
-  /^src\/services\/.*\.test\.ts$/u,
-  /^src\/types\/.*\.test\.ts$/u,
-  /^src\/utils\/.*\.test\.ts$/u,
-  /^scripts\/.*\.test\.ts$/u,
-  /^tests\/fuzz\/.*\.test\.ts$/u,
-  /^tests\/ci\/.*\.test\.ts$/u,
-];
-
-const INTEGRATION_TEST_PATTERN = /^tests\/integration\/.*\.test\.(?:ts|tsx)$/u;
 
 describe("Architectural Invariants", () => {
   it("forbids Firebase imports in src/", () => {
@@ -175,17 +167,17 @@ describe("Architectural Invariants", () => {
     expect(broken).toEqual([]);
   });
 
-  it("forbids *.test.tsx in src/ and tests in src/{context,hooks,app,components}/", () => {
+  it("forbids unit tests in src/ except PBT suites in breeding/utils and catch-calculator/utils", () => {
+    const allowedSrcPbtPattern =
+      /^src\/pages\/(?:breeding|catch-calculator)\/utils\/.*\.pbt\.test\.ts$/u;
+
     const violations = collectSourceFiles(srcDir, { includeTests: true })
       .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"))
       .filter((rel) => {
         if (!TEST_FILE_REGEX.test(rel)) {
           return false;
         }
-        if (rel.endsWith(".test.tsx")) {
-          return true;
-        }
-        return /^src\/(?:context|hooks|app|components)\//u.test(rel);
+        return !allowedSrcPbtPattern.test(rel);
       });
 
     expect(violations).toEqual([]);
@@ -221,6 +213,34 @@ describe("Architectural Invariants", () => {
       const match = content.match(forbiddenPattern);
       if (match) {
         violations.push(`${relPath}: ${match[0]}`);
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
+
+  it("forbids obsolete eliteFourTeams.json references in documentation and scripts/", () => {
+    const docFiles = [
+      "AGENTS.md",
+      "ARCHITECTURE.md",
+      "README.md",
+      "docs/COMMANDS.md",
+      "docs/WORKFLOW.md",
+    ];
+    const violations: string[] = [];
+
+    for (const relPath of docFiles) {
+      const content = fs.readFileSync(path.join(rootDir, relPath), "utf8");
+      if (content.includes("eliteFourTeams.json")) {
+        violations.push(relPath);
+      }
+    }
+
+    const scriptsDir = path.join(rootDir, "scripts");
+    for (const file of collectSourceFiles(scriptsDir)) {
+      const content = fs.readFileSync(file, "utf8");
+      if (content.includes("eliteFourTeams.json")) {
+        violations.push(path.relative(rootDir, file).replaceAll("\\", "/"));
       }
     }
 
