@@ -17,7 +17,7 @@ L'applicazione è organizzata in layer indipendenti, senza librerie terze di sta
   - Fetch dei JSON statici in `public/data/` senza validazione Zod nel bundle client di produzione; la validazione degli schemi (`src/types/`) avviene a build/CI (`pnpm validate:data`).
   - Sprite self-hosted in `public/sprites/pokemon/` (`pnpm sync:sprites`) e `public/sprites/items/` (`pnpm sync:items`).
   - Dataset statici bundlati in `src/data/` e costanti di calcolo in `src/constants/`.
-  - **Editor `/my-teams` solo-DEV**: montato esclusivamente quando `import.meta.env.DEV` è attivo; salva le modifiche su `public/data/eliteFourTeams.json` tramite il middleware Vite `/__local-api/teams` (validato con Zod).
+  - **Editor `/my-teams` solo-DEV**: montato esclusivamente quando `import.meta.env.DEV` è attivo; salva le modifiche su `public/data/teams/index.json` e sui file sharded per membro in `public/data/teams/` tramite il middleware Vite `/__local-api/teams` (validato con Zod).
 
 ---
 
@@ -29,7 +29,7 @@ flowchart LR
     Context --> Service["src/services/ (Typed Fetch)"]
     Service --> StaticJSON["public/data/*.json & public/sprites/pokemon/"]
     UI -. "DEV-only (/my-teams)" .-> LocalAPI["/__local-api/teams (Vite Middleware)"]
-    LocalAPI -. "writeFileSync (Zod validated)" .-> TeamsJSON["public/data/eliteFourTeams.json"]
+    LocalAPI -. "writeFileSync (Zod validated)" .-> TeamsJSON["public/data/teams/ (index.json + sharded)"]
 ```
 
 ---

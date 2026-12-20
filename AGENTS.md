@@ -17,7 +17,7 @@
 
 ## Project Structure
 
-- **`public/data/`**: Static JSON datasets fetched at runtime (`pokedex-summary.json`, `pokemon/*.json`, `moves.json`, `eliteFourTeams.json`).
+- **`public/data/`**: Static JSON datasets fetched at runtime (`pokedex-summary.json`, `pokemon/*.json`, `moves.json`, `teams/index.json`, and sharded per-member strategy files under `teams/`).
 - **`public/sprites/pokemon/`**: Self-hosted Pokémon sprites (synced via `pnpm sync:sprites`).
 - **`src/app/`**: Application entry point, global styles, central routing and providers.
 - **`src/pages/`**: Feature-specific page components (lazy-loaded). `/my-teams` is mounted only when `import.meta.env.DEV` is true.
@@ -91,6 +91,6 @@
 - **Styling:** Use Tailwind CSS utility classes.
 - **Data Handling:**
   - **Static Game Data:** Served from `public/data/*.json` (fetched via `src/services/` and cached by `useDataQuery`) or bundled in `src/data/`. Schemas in `src/types/` are validated at build/CI (`pnpm validate:data`), not in the production client bundle.
-  - **DEV-Only Team Editor:** `/my-teams` is available only in `import.meta.env.DEV` and writes to `public/data/eliteFourTeams.json` via Vite's `/__local-api/teams` middleware.
+  - **DEV-Only Team Editor:** `/my-teams` is available only in `import.meta.env.DEV` and writes to `public/data/teams/index.json` and sharded per-member files under `public/data/teams/` via Vite's `/__local-api/teams` middleware.
 - **Routing:** All routes are defined in `src/app/router.tsx`.
 - **Component Structure:** Feature-based folder structure is preferred (`src/pages/<feature>/components`).
