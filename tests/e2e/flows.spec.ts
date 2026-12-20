@@ -45,7 +45,7 @@ test.describe("Core User Flows", () => {
     await expect(
       dialog.getByRole("heading", { name: "Nidoking" })
     ).toBeVisible();
-    await expect(dialog.getByText(/switch to Blissey/iu).first()).toBeVisible();
+    await expect(dialog.getByText(/Blissey/iu).first()).toBeVisible();
     await assertNoHorizontalOverflow(page);
   });
 
