@@ -56,7 +56,7 @@ test.describe("Smoke Suite", () => {
       page.getByRole("heading", { name: "Catch Calculator" })
     ).toBeVisible();
 
-    const searchInput = page.locator("#pokemon-search");
+    const searchInput = page.getByLabel("Search Pokémon");
     await searchInput.click();
     await searchInput.fill("Pikachu");
     await page.getByRole("button", { name: /Pikachu/iu }).click();
