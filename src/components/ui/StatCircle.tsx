@@ -5,6 +5,8 @@ interface StatCircleProps {
   isDimmed?: boolean;
   size?: number | string;
   className?: string;
+  "aria-label"?: string;
+  "aria-pressed"?: boolean;
 }
 
 const polarToCartesian = (
@@ -45,6 +47,8 @@ const StatCircle = ({
   isDimmed,
   size,
   className = "",
+  "aria-label": ariaLabel,
+  "aria-pressed": ariaPressed,
 }: StatCircleProps) => {
   const viewBoxSize = 50;
   const centerX = viewBoxSize / 2;
@@ -77,6 +81,8 @@ const StatCircle = ({
       style={baseStyle}
       onClick={onClick}
       disabled={!onClick}
+      aria-label={ariaLabel}
+      aria-pressed={ariaPressed}
     >
       <svg
         className="h-full w-full drop-shadow-sm"

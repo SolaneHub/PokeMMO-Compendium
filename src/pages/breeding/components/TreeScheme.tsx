@@ -82,6 +82,7 @@ function TreeScheme({
         <div className="ml-4 flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-black/40 p-1">
           <button
             type="button"
+            aria-label="Zoom out"
             onClick={() => setZoomLevel((z) => Math.max(z - 0.1, 0.3))}
             className="rounded p-1.5 transition-colors hover:bg-white/10"
           >
@@ -92,6 +93,7 @@ function TreeScheme({
           </span>
           <button
             type="button"
+            aria-label="Zoom in"
             onClick={() => setZoomLevel((z) => Math.min(z + 0.1, 2))}
             className="rounded p-1.5 transition-colors hover:bg-white/10"
           >
@@ -100,6 +102,7 @@ function TreeScheme({
           <div className="mx-1 h-4 w-px bg-white/10" />
           <button
             type="button"
+            aria-label="Reset zoom"
             onClick={() => setZoomLevel(1)}
             className="rounded p-1.5 transition-colors hover:bg-white/10"
             title="Reset Zoom"
@@ -157,6 +160,8 @@ function TreeScheme({
                               isDimmed={
                                 activeIds.size > 0 && !activeIds.has(id1)
                               }
+                              aria-label={`Breeding node row ${rowIndex + 1} column ${i + 1}`}
+                              aria-pressed={activeIds.has(id1)}
                             />
                           </div>
                           {next ? (
@@ -169,6 +174,8 @@ function TreeScheme({
                                 isDimmed={
                                   activeIds.size > 0 && !activeIds.has(id2)
                                 }
+                                aria-label={`Breeding node row ${rowIndex + 1} column ${i + 2}`}
+                                aria-pressed={activeIds.has(id2)}
                               />
                             </div>
                           ) : null}

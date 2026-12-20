@@ -85,10 +85,12 @@ test.describe("Smoke Suite", () => {
       page.getByText("Select nodes to highlight path")
     ).toBeVisible();
 
-    const firstTreeNode = page.locator(".min-w-max button").first();
+    const firstTreeNode = page
+      .getByRole("button", { name: /Breeding node row 1 column 1/iu })
+      .first();
     await expect(firstTreeNode).toBeVisible();
     await firstTreeNode.click();
-    await expect(firstTreeNode).toHaveClass(/ring-2/u);
+    await expect(firstTreeNode).toHaveAttribute("aria-pressed", "true");
 
     await assertNoHorizontalOverflow(page);
   });
