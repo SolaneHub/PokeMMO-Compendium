@@ -7,6 +7,9 @@ import {
 } from "@/pages/breeding/utils/breedingTree";
 import { calculateCatchRate } from "@/pages/catch-calculator/utils/catchRateCalculation";
 import type { Pokemon } from "@/types/pokemon";
+import type { StrategyStep } from "@/types/strategy";
+import type { Team, TeamSummary } from "@/types/teams";
+import { extractPokedexData } from "@/utils/pokedexDataExtraction";
 import {
   filterPokedexByQuery,
   getPokedexMainList,
@@ -16,14 +19,25 @@ import {
   type MovesByNameMap,
   tokenizeColoredText,
 } from "@/utils/pokemonMoveTokenizer";
+import {
+  computeTeamCoverage,
+  getMemberStrategyRelativePath,
+} from "@/utils/teamDataPaths";
 
 interface MoveEntry {
   name: string;
   type: string;
 }
 
-interface EliteFourTeamEntry {
-  strategies?: unknown;
+interface ShardedMemberData {
+  enemyPool?: string[];
+  strategies?: Record<string, StrategyStep[]>;
+}
+
+interface HydratedTeamData {
+  id: string;
+  enemyPools: NonNullable<Team["enemyPools"]>;
+  strategies: NonNullable<Team["strategies"]>;
 }
 
 interface BenchResult {
@@ -44,14 +58,19 @@ const BUDGETS_MS = {
   tokenizerColdPass: 250,
   tokenizerWarmPass: 150,
   pokedexMainListAvg: 10,
+  pokedexExtractAvg: 15,
   pokedexSearchFilterAvg: 5,
+  teamCoverageAvg: 10,
   breedingTreeAndToggles: 250,
   catchRateBatch: 150,
 } as const;
 
 const TOKENIZE_SAMPLE_SIZE = 500;
+const TOKENIZER_MEASURED_RUNS = 5;
 const MAIN_LIST_ITERATIONS = 200;
+const EXTRACT_POKEDEX_ITERATIONS = 100;
 const SEARCH_ITERATIONS = 50;
+const TEAM_COVERAGE_ITERATIONS = 200;
 const BREEDING_ITERATIONS = 50;
 
 const SEARCH_QUERIES = [
@@ -176,8 +195,19 @@ function readJsonFile<T>(filename: string): T {
   return JSON.parse(fs.readFileSync(fullPath, "utf8")) as T;
 }
 
+function computeMedian(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  if (sorted.length % 2 === 1) {
+    return sorted[mid] ?? 0;
+  }
+  const low = sorted[mid - 1] ?? 0;
+  const high = sorted[mid] ?? 0;
+  return (low + high) / 2;
+}
+
 function extractStrategyTexts(
-  teams: EliteFourTeamEntry[],
+  teams: HydratedTeamData[],
   limit: number
 ): string[] {
   const collected: string[] = [];
@@ -213,7 +243,7 @@ function extractStrategyTexts(
   }
 
   if (collected.length === 0) {
-    throw new Error("No strategy texts found in eliteFourTeams.json");
+    throw new Error("No strategy texts found in public/data/teams/");
   }
 
   const samples: string[] = [];
@@ -245,6 +275,25 @@ function buildMovesByNameMap(moves: MoveEntry[]): MovesByNameMap {
     }
   }
   return movesByName;
+}
+
+function runTokenizerPass(
+  strategyTexts: string[],
+  pokemonColorMap: Record<string, string>,
+  movesByName: MovesByNameMap
+): { durationMs: number; matched: number } {
+  let matched = 0;
+  const tStart = performance.now();
+  for (const text of strategyTexts) {
+    const tokens = tokenizeColoredText(text, pokemonColorMap, movesByName);
+    if (tokens !== null) {
+      matched += 1;
+    }
+  }
+  return {
+    durationMs: performance.now() - tStart,
+    matched,
+  };
 }
 
 function benchTokenizer({
@@ -280,27 +329,33 @@ function benchTokenizer({
     );
   }
 
-  // Pass 1 (cold Trie compilation + 500 tokenizations)
-  let coldMatched = 0;
-  const tColdStart = performance.now();
-  for (const text of strategyTexts) {
-    const tokens = tokenizeColoredText(text, pokemonColorMap, movesByName);
-    if (tokens !== null) {
-      coldMatched += 1;
-    }
-  }
-  const coldPassMs = performance.now() - tColdStart;
+  // Controlled warmup: one cold pass on a distinct map + one warm pass on the shared map
+  runTokenizerPass(strategyTexts, { ...pokemonColorMap }, movesByName);
+  runTokenizerPass(strategyTexts, pokemonColorMap, movesByName);
 
-  // Pass 2 (warm WeakMap Trie cache + 500 tokenizations)
+  // Multi-run measurement: distinct maps for cold passes vs shared map for warm passes
+  const coldDurationsMs: number[] = [];
+  const warmDurationsMs: number[] = [];
+  let coldMatched = 0;
   let warmMatched = 0;
-  const tWarmStart = performance.now();
-  for (const text of strategyTexts) {
-    const tokens = tokenizeColoredText(text, pokemonColorMap, movesByName);
-    if (tokens !== null) {
-      warmMatched += 1;
-    }
+
+  for (let i = 0; i < TOKENIZER_MEASURED_RUNS; i += 1) {
+    const freshColorMap = { ...pokemonColorMap };
+    const coldRun = runTokenizerPass(strategyTexts, freshColorMap, movesByName);
+    coldDurationsMs.push(coldRun.durationMs);
+    coldMatched = coldRun.matched;
+
+    const warmRun = runTokenizerPass(
+      strategyTexts,
+      pokemonColorMap,
+      movesByName
+    );
+    warmDurationsMs.push(warmRun.durationMs);
+    warmMatched = warmRun.matched;
   }
-  const warmPassMs = performance.now() - tWarmStart;
+
+  const coldPassMs = computeMedian(coldDurationsMs);
+  const warmPassMs = computeMedian(warmDurationsMs);
 
   if (coldMatched === 0) {
     failures.push(
@@ -316,7 +371,7 @@ function benchTokenizer({
   const cacheSpeedupOk = warmPassMs < coldPassMs;
   if (!cacheSpeedupOk) {
     failures.push(
-      `Tokenizer WeakMap cache regression: warm pass (${warmPassMs.toFixed(2)} ms) was not faster than cold pass (${coldPassMs.toFixed(2)} ms)`
+      `Tokenizer WeakMap cache regression: warm median (${warmPassMs.toFixed(2)} ms) was not faster than cold median (${coldPassMs.toFixed(2)} ms)`
     );
   }
 
@@ -324,13 +379,13 @@ function benchTokenizer({
     name: `Tokenizer: cold pass (Trie + ${strategyTexts.length} texts)`,
     measuredMs: coldPassMs,
     budgetMs: BUDGETS_MS.tokenizerColdPass,
-    unit: "total",
+    unit: `median/${TOKENIZER_MEASURED_RUNS}`,
     details: `${coldMatched}/${strategyTexts.length} matched`,
     passed: coldPassMs <= BUDGETS_MS.tokenizerColdPass,
   });
   if (coldPassMs > BUDGETS_MS.tokenizerColdPass) {
     failures.push(
-      `Tokenizer cold pass (${coldPassMs.toFixed(2)} ms) exceeded budget (${BUDGETS_MS.tokenizerColdPass} ms)`
+      `Tokenizer cold pass median (${coldPassMs.toFixed(2)} ms) exceeded budget (${BUDGETS_MS.tokenizerColdPass} ms)`
     );
   }
 
@@ -338,13 +393,13 @@ function benchTokenizer({
     name: `Tokenizer: warm pass (WeakMap + ${strategyTexts.length} texts)`,
     measuredMs: warmPassMs,
     budgetMs: BUDGETS_MS.tokenizerWarmPass,
-    unit: "total",
+    unit: `median/${TOKENIZER_MEASURED_RUNS}`,
     details: `speedup ${(coldPassMs / Math.max(warmPassMs, 0.001)).toFixed(2)}x`,
     passed: warmPassMs <= BUDGETS_MS.tokenizerWarmPass && cacheSpeedupOk,
   });
   if (warmPassMs > BUDGETS_MS.tokenizerWarmPass) {
     failures.push(
-      `Tokenizer warm pass (${warmPassMs.toFixed(2)} ms) exceeded budget (${BUDGETS_MS.tokenizerWarmPass} ms)`
+      `Tokenizer warm pass median (${warmPassMs.toFixed(2)} ms) exceeded budget (${BUDGETS_MS.tokenizerWarmPass} ms)`
     );
   }
 }
@@ -379,6 +434,38 @@ function benchPokedex(
   if (mainListAvgMs > BUDGETS_MS.pokedexMainListAvg) {
     failures.push(
       `getPokedexMainList avg (${mainListAvgMs.toFixed(3)} ms) exceeded budget (${BUDGETS_MS.pokedexMainListAvg} ms)`
+    );
+  }
+
+  let extractedSummary = extractPokedexData(pokedex);
+  const tExtractStart = performance.now();
+  for (let i = 0; i < EXTRACT_POKEDEX_ITERATIONS; i += 1) {
+    extractedSummary = extractPokedexData(pokedex);
+  }
+  const extractTotalMs = performance.now() - tExtractStart;
+  const extractAvgMs = extractTotalMs / EXTRACT_POKEDEX_ITERATIONS;
+
+  if (
+    extractedSummary.pokemonNames.length === 0 ||
+    extractedSummary.abilityNames.length === 0 ||
+    extractedSummary.itemNames.length === 0
+  ) {
+    failures.push(
+      `extractPokedexData returned empty fields (${extractedSummary.pokemonNames.length} pokemon, ${extractedSummary.abilityNames.length} abilities, ${extractedSummary.itemNames.length} items)`
+    );
+  }
+
+  results.push({
+    name: "Pokedex: extractPokedexData",
+    measuredMs: extractAvgMs,
+    budgetMs: BUDGETS_MS.pokedexExtractAvg,
+    unit: "avg/call",
+    details: `${extractedSummary.pokemonNames.length} names, ${extractedSummary.abilityNames.length} abilities, ${extractedSummary.itemNames.length} items (${EXTRACT_POKEDEX_ITERATIONS} runs)`,
+    passed: extractAvgMs <= BUDGETS_MS.pokedexExtractAvg,
+  });
+  if (extractAvgMs > BUDGETS_MS.pokedexExtractAvg) {
+    failures.push(
+      `extractPokedexData avg (${extractAvgMs.toFixed(3)} ms) exceeded budget (${BUDGETS_MS.pokedexExtractAvg} ms)`
     );
   }
 
@@ -509,36 +596,124 @@ function benchBreedingAndCatchRate(
   }
 }
 
-function readAllTeamStrategyEntries(): EliteFourTeamEntry[] {
-  const teamsDir = path.join(DATA_DIR, "teams");
-  const entries: EliteFourTeamEntry[] = [];
-  const walkDir = (dir: string): void => {
-    for (const dirent of fs.readdirSync(dir, { withFileTypes: true })) {
-      const fullPath = path.join(dir, dirent.name);
-      if (dirent.isDirectory()) {
-        walkDir(fullPath);
-      } else if (
-        dirent.isFile() &&
-        dirent.name.endsWith(".json") &&
-        fullPath !== path.join(teamsDir, "index.json")
-      ) {
-        const parsed = JSON.parse(
-          fs.readFileSync(fullPath, "utf8")
-        ) as EliteFourTeamEntry;
-        entries.push(parsed);
+function benchTeamCoverage(
+  teams: HydratedTeamData[],
+  results: BenchResult[],
+  failures: string[]
+): void {
+  if (teams.length === 0) {
+    failures.push("No teams found in public/data/teams/index.json");
+    return;
+  }
+
+  let coveredRegions = 0;
+  let coveredMembers = 0;
+  const tStart = performance.now();
+  for (let i = 0; i < TEAM_COVERAGE_ITERATIONS; i += 1) {
+    coveredRegions = 0;
+    coveredMembers = 0;
+    for (const team of teams) {
+      const coverage = computeTeamCoverage(team.enemyPools, team.strategies);
+      const regions = Object.keys(coverage);
+      coveredRegions += regions.length;
+      for (const region of regions) {
+        coveredMembers += coverage[region]?.length ?? 0;
       }
     }
+  }
+  const totalMs = performance.now() - tStart;
+  const avgPerPassMs = totalMs / TEAM_COVERAGE_ITERATIONS;
+
+  if (coveredRegions === 0 || coveredMembers === 0) {
+    failures.push(
+      `computeTeamCoverage produced empty coverage (${coveredRegions} regions, ${coveredMembers} members)`
+    );
+  }
+
+  results.push({
+    name: "Teams: computeTeamCoverage",
+    measuredMs: avgPerPassMs,
+    budgetMs: BUDGETS_MS.teamCoverageAvg,
+    unit: "avg/pass",
+    details: `${teams.length} teams, ${coveredRegions} regions, ${coveredMembers} members (${TEAM_COVERAGE_ITERATIONS} runs)`,
+    passed:
+      avgPerPassMs <= BUDGETS_MS.teamCoverageAvg &&
+      coveredRegions > 0 &&
+      coveredMembers > 0,
+  });
+  if (avgPerPassMs > BUDGETS_MS.teamCoverageAvg) {
+    failures.push(
+      `computeTeamCoverage avg (${avgPerPassMs.toFixed(3)} ms) exceeded budget (${BUDGETS_MS.teamCoverageAvg} ms)`
+    );
+  }
+}
+
+function loadRegionTeamData(
+  teamId: string,
+  region: string,
+  members: string[]
+): {
+  regionPools: Record<string, string[]>;
+  regionStrategies: Record<string, Record<string, StrategyStep[]>>;
+} {
+  const regionPools: Record<string, string[]> = {};
+  const regionStrategies: Record<string, Record<string, StrategyStep[]>> = {};
+
+  for (const member of members) {
+    const relativePath = getMemberStrategyRelativePath(teamId, region, member);
+    const fullPath = path.join(DATA_DIR, relativePath);
+    if (fs.existsSync(fullPath)) {
+      const sharded = JSON.parse(
+        fs.readFileSync(fullPath, "utf8")
+      ) as ShardedMemberData;
+      if (sharded.enemyPool) {
+        regionPools[member] = sharded.enemyPool;
+      }
+      if (sharded.strategies) {
+        regionStrategies[member] = sharded.strategies;
+      }
+    }
+  }
+
+  return { regionPools, regionStrategies };
+}
+
+function hydrateTeamSummary(summary: TeamSummary): HydratedTeamData {
+  const enemyPools: NonNullable<Team["enemyPools"]> = {};
+  const strategies: NonNullable<Team["strategies"]> = {};
+
+  for (const [region, members] of Object.entries(summary.coverage ?? {})) {
+    const { regionPools, regionStrategies } = loadRegionTeamData(
+      summary.id,
+      region,
+      members
+    );
+    if (Object.keys(regionPools).length > 0) {
+      enemyPools[region] = regionPools;
+    }
+    if (Object.keys(regionStrategies).length > 0) {
+      strategies[region] = regionStrategies;
+    }
+  }
+
+  return {
+    id: summary.id,
+    enemyPools,
+    strategies,
   };
-  walkDir(teamsDir);
-  return entries;
+}
+
+function loadHydratedTeams(): HydratedTeamData[] {
+  const summaries = readJsonFile<TeamSummary[]>("teams/index.json");
+  return summaries.map(hydrateTeamSummary);
 }
 
 function main(): void {
   const pokedex = readJsonFile<Pokemon[]>("pokedex-summary.json");
   const moves = readJsonFile<MoveEntry[]>("moves.json");
-  const eliteFourTeams = readAllTeamStrategyEntries();
+  const hydratedTeams = loadHydratedTeams();
   const strategyTexts = extractStrategyTexts(
-    eliteFourTeams,
+    hydratedTeams,
     TOKENIZE_SAMPLE_SIZE
   );
 
@@ -547,6 +722,7 @@ function main(): void {
 
   benchTokenizer({ pokedex, moves, strategyTexts, results, failures });
   benchPokedex(pokedex, results, failures);
+  benchTeamCoverage(hydratedTeams, results, failures);
   benchBreedingAndCatchRate(pokedex, results, failures);
 
   console.log("Hot path benchmark results:");
