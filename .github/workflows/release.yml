@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish-release:
-    name: Verify & Publish GitHub Release
+  verify-and-build:
+    name: Verify & Build Release Artifact
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -60,14 +60,76 @@ jobs:
       - name: Add SPA 404 fallback
         run: cp dist/index.html dist/404.html
 
-      - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Upload Release Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-release
+          path: dist
+          retention-days: 1
 
-      - name: Run 3-Engine E2E Matrix
-        run: pnpm run test:e2e:matrix
+  e2e-matrix:
+    name: E2E Matrix (${{ matrix.engine }})
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            projects: "--project=desktop-chromium --project=mobile-chromium"
+          - engine: firefox
+            projects: "--project=desktop-firefox"
+          - engine: webkit
+            projects: "--project=desktop-webkit --project=mobile-webkit"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download Release Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-release
+          path: dist
+
+      - name: Install Playwright (${{ matrix.engine }})
+        run: pnpm exec playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Run E2E Tests (${{ matrix.engine }})
+        run: pnpm exec playwright test ${{ matrix.projects }}
         env:
+          E2E_FULL_MATRIX: "true"
           VITE_BASE_PATH: /PokeMMO-Compendium/
           E2E_BASE_PATH: /PokeMMO-Compendium/
+
+      - name: Upload Playwright Report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.engine }}
+          path: playwright-report/
+          retention-days: 7
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [verify-and-build, e2e-matrix]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Resolve Tag & Extract Changelog Notes
         id: release_meta

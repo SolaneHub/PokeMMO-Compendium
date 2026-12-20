@@ -41,6 +41,9 @@ jobs:
       - name: Run Fast Quality Gate
         run: pnpm run validate
 
+      - name: Run Hot-Path Performance Benchmarks
+        run: pnpm run bench:perf
+
       - name: Verify Production Build
         run: pnpm run build
         env:
