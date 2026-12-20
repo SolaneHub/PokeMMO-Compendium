@@ -37,17 +37,63 @@ interface RaidEntry {
   mechanics?: { heldItem?: string | null };
 }
 
-function addItemName(slugs: Set<string>, rawItem: unknown): void {
-  if (typeof rawItem !== "string") return;
-  const trimmed = rawItem.trim();
-  if (!trimmed) return;
+const ITEM_SPLIT_OR_REGEX = /\s+or\s+/iu;
+const ITEM_ALPHANUMERIC_REGEX = /[a-zA-Z0-9]/u;
 
-  const parts = trimmed.split(/\s+or\s+/i);
+function addItemName(slugs: Set<string>, rawItem: unknown): void {
+  if (typeof rawItem !== "string") {
+    return;
+  }
+  const trimmed = rawItem.trim();
+  if (!trimmed) {
+    return;
+  }
+
+  const parts = trimmed.split(ITEM_SPLIT_OR_REGEX);
   for (const part of parts) {
     const slug = formatItemNameForUrl(part);
-    if (slug && /[a-zA-Z0-9]/.test(slug)) {
+    if (slug && ITEM_ALPHANUMERIC_REGEX.test(slug)) {
       slugs.add(slug);
     }
+  }
+}
+
+function collectPickupItems(
+  slugs: Set<string>,
+  regions: PickupRegionEntry[]
+): void {
+  for (const region of regions) {
+    for (const location of region.locations ?? []) {
+      for (const categoryItems of Object.values(location.items ?? {})) {
+        for (const item of categoryItems) {
+          addItemName(slugs, item);
+        }
+      }
+    }
+  }
+}
+
+function collectRaidItems(slugs: Set<string>, raids: RaidEntry[]): void {
+  for (const raid of raids) {
+    addItemName(slugs, raid.mechanics?.heldItem);
+    for (const drop of raid.drops ?? []) {
+      addItemName(slugs, drop);
+    }
+  }
+}
+
+function collectItemsFromDataFile(
+  slugs: Set<string>,
+  fileName: string,
+  data: unknown
+): void {
+  if (!Array.isArray(data)) {
+    return;
+  }
+  if (fileName === "pickup.json") {
+    collectPickupItems(slugs, data as PickupRegionEntry[]);
+  } else if (fileName === "raids.json") {
+    collectRaidItems(slugs, data as RaidEntry[]);
   }
 }
 
@@ -64,27 +110,10 @@ function collectRequiredItemSlugs(): string[] {
   }
 
   for (const fileName of fs.readdirSync(SRC_DATA_DIR)) {
-    if (!fileName.endsWith(".json")) continue;
-    const filePath = path.join(SRC_DATA_DIR, fileName);
-    const data = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
-
-    if (fileName === "pickup.json" && Array.isArray(data)) {
-      for (const region of data as PickupRegionEntry[]) {
-        for (const location of region.locations ?? []) {
-          for (const categoryItems of Object.values(location.items ?? {})) {
-            for (const item of categoryItems) {
-              addItemName(slugs, item);
-            }
-          }
-        }
-      }
-    } else if (fileName === "raids.json" && Array.isArray(data)) {
-      for (const raid of data as RaidEntry[]) {
-        addItemName(slugs, raid.mechanics?.heldItem);
-        for (const drop of raid.drops ?? []) {
-          addItemName(slugs, drop);
-        }
-      }
+    if (fileName.endsWith(".json")) {
+      const filePath = path.join(SRC_DATA_DIR, fileName);
+      const data = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
+      collectItemsFromDataFile(slugs, fileName, data);
     }
   }
 
@@ -102,7 +131,7 @@ function collectRequiredItemSlugs(): string[] {
 function toPokeApiItemFilename(slug: string): string {
   const ascii = slug
     .normalize("NFD")
-    .replaceAll(/[\u0300-\u036f]/g, "")
+    .replaceAll(/[\u0300-\u036f]/gu, "")
     .toLowerCase()
     .replaceAll("_", "-");
   return `${ascii}.png`;
@@ -159,14 +188,15 @@ async function runWithConcurrency<T>(
 ): Promise<void> {
   let index = 0;
 
-  async function next(): Promise<void> {
-    while (index < items.length) {
-      const currentIndex = index++;
-      const item = items[currentIndex];
-      if (item !== undefined) {
-        await worker(item);
-      }
+  function next(): Promise<void> {
+    const currentIndex = index;
+    if (currentIndex >= items.length) {
+      return Promise.resolve();
     }
+    index += 1;
+    const item = items[currentIndex];
+    const work = item === undefined ? Promise.resolve() : worker(item);
+    return work.then(next);
   }
 
   const workers = Array.from({ length: Math.min(limit, items.length) }, () =>
@@ -192,9 +222,9 @@ async function main(): Promise<void> {
     try {
       const result = await downloadItemSprite(slug);
       if (result === "downloaded") {
-        downloaded++;
+        downloaded += 1;
       } else if (result === "skipped") {
-        skipped++;
+        skipped += 1;
       } else {
         missing.push(slug);
       }

@@ -27,14 +27,20 @@ const OTHER_METHODS = new Set<MoveLearnMethod>([
 ]);
 
 const getCategoryStyles = (cat: string) => {
-  if (cat === "Physical") return "bg-orange-500 text-white";
-  if (cat === "Special") return "bg-sky-500 text-white";
+  if (cat === "Physical") {
+    return "bg-orange-500 text-white";
+  }
+  if (cat === "Special") {
+    return "bg-sky-500 text-white";
+  }
   return "bg-slate-600 text-slate-200";
 };
 
 const formatLearnBadge = (move: PokemonMove): string => {
   if (move.learnMethod === "level") {
-    return move.level != null ? `Lv.${move.level}` : "Lv.1";
+    return move.level === null || move.level === undefined
+      ? "Lv.1"
+      : `Lv.${move.level}`;
   }
   return move.learnMethod;
 };
@@ -45,11 +51,17 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
   const [methodFilter, setMethodFilter] = useState<LearnFilter>("ALL");
 
   const filteredMoves = useMemo(() => {
-    if (!moves) return [];
+    if (!moves) {
+      return [];
+    }
 
     const byMethod = moves.filter((m) => {
-      if (methodFilter === "ALL") return true;
-      if (methodFilter === "OTHER") return OTHER_METHODS.has(m.learnMethod);
+      if (methodFilter === "ALL") {
+        return true;
+      }
+      if (methodFilter === "OTHER") {
+        return OTHER_METHODS.has(m.learnMethod);
+      }
       return m.learnMethod === methodFilter;
     });
 
@@ -63,14 +75,23 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
       if (a.learnMethod === "level" && b.learnMethod === "level") {
         return (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name);
       }
-      if (a.learnMethod === "level") return -1;
-      if (b.learnMethod === "level") return 1;
+      if (a.learnMethod === "level") {
+        return -1;
+      }
+      if (b.learnMethod === "level") {
+        return 1;
+      }
       return (
         a.learnMethod.localeCompare(b.learnMethod) ||
         a.name.localeCompare(b.name)
       );
     });
   }, [moves, moveSearch, methodFilter]);
+
+  const formatPositiveMetric = (
+    value: number | undefined,
+    fallback: string
+  ): string | number => (value !== undefined && value > 0 ? value : fallback);
 
   const gridTemplate = "grid-cols-[75px_1fr_80px_60px_65px_45px_50px]";
   const minTableWidth = "min-w-[460px]";
@@ -136,11 +157,9 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
                   const typeBg =
                     typeBackgrounds[moveType] || typeBackgrounds[""];
                   const moveCat = master?.category || "";
-                  const movePwr =
-                    master && master.power > 0 ? master.power : "---";
-                  const moveAcc =
-                    master && master.accuracy > 0 ? master.accuracy : "---";
-                  const movePp = master && master.pp > 0 ? master.pp : "-";
+                  const movePwr = formatPositiveMetric(master?.power, "---");
+                  const moveAcc = formatPositiveMetric(master?.accuracy, "---");
+                  const movePp = formatPositiveMetric(master?.pp, "-");
 
                   return (
                     <div
@@ -174,7 +193,7 @@ const PokemonMoves = ({ moves }: PokemonMovesProps) => {
                         <span
                           className={`inline-block w-10 rounded-sm py-0.5 text-center text-[8px] font-black uppercase ${getCategoryStyles(moveCat)}`}
                         >
-                          {moveCat.substring(0, 4) || "-"}
+                          {moveCat.slice(0, 4) || "-"}
                         </span>
                       </div>
 

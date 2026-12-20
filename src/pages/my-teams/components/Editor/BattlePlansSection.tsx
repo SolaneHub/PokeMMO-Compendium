@@ -131,7 +131,7 @@ const BattlePlansSection = ({
             )}
             <MapIcon size={14} className="text-slate-500" /> {region}
           </button>
-          {expandedRegions[region] && (
+          {Boolean(expandedRegions[region]) && (
             <div className="ml-4 border-l border-white/5 pl-2">
               {availableMembers
                 .filter((m) => m.region === region)
@@ -151,7 +151,7 @@ const BattlePlansSection = ({
                       <Shield size={14} className="text-slate-500" />
                       {member.name}
                     </button>
-                    {expandedMembers[member.name] && (
+                    {Boolean(expandedMembers[member.name]) && (
                       <div className="ml-4 border-l border-white/5 pl-2">
                         <button
                           type="button"

@@ -36,7 +36,7 @@ const AddEnemyPokemonModal = ({
   }, [isOpen]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    const { value } = e.target;
     setSearchTerm(value);
     startTransition(() => {
       setDeferredSearchTerm(value);
@@ -95,7 +95,9 @@ const AddEnemyPokemonModal = ({
     );
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+    return null;
+  }
 
   return (
     <dialog
@@ -132,7 +134,7 @@ const AddEnemyPokemonModal = ({
             />
             <input
               type="text"
-              autoFocus
+              autoFocus={true}
               placeholder="Search Pokémon..."
               value={searchTerm}
               onChange={handleSearchChange}

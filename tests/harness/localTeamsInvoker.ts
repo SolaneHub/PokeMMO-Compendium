@@ -1,16 +1,16 @@
-export interface MockResponseResult {
+interface MockResponseResult {
   statusCode: number;
   headers: Record<string, string>;
   body: string;
 }
 
-export type LocalTeamsMiddlewareHandler = (
+type LocalTeamsMiddlewareHandler = (
   req: never,
   res: never,
   next: (err?: unknown) => void
 ) => void;
 
-export interface InvokeLocalTeamsMiddlewareOptions {
+interface InvokeLocalTeamsMiddlewareOptions {
   method: string;
   body?: string | Uint8Array;
   chunks?: readonly (string | Uint8Array)[];
@@ -19,15 +19,37 @@ export interface InvokeLocalTeamsMiddlewareOptions {
 interface PassThroughStreamLike {
   method?: string;
   destroyed?: boolean;
-  write(chunk: string | Uint8Array): boolean;
-  end(data?: string | Uint8Array): void;
+  write: (chunk: string | Uint8Array) => boolean;
+  end: (data?: string | Uint8Array) => void;
 }
 
 interface NodeStreamModuleLike {
   PassThrough: new () => PassThroughStreamLike;
 }
 
-export async function invokeLocalTeamsMiddleware(
+function feedPostBody(
+  req: PassThroughStreamLike,
+  options: InvokeLocalTeamsMiddlewareOptions
+): void {
+  if (options.method !== "POST") {
+    return;
+  }
+  if (!options.chunks) {
+    req.end(options.body ?? "");
+    return;
+  }
+  for (const chunk of options.chunks) {
+    if (req.destroyed) {
+      break;
+    }
+    req.write(chunk);
+  }
+  if (!req.destroyed) {
+    req.end();
+  }
+}
+
+async function invokeLocalTeamsMiddleware(
   middleware: LocalTeamsMiddlewareHandler,
   options: InvokeLocalTeamsMiddlewareOptions
 ): Promise<{ response: MockResponseResult; nextCalled: boolean }> {
@@ -75,26 +97,16 @@ export async function invokeLocalTeamsMiddleware(
       },
     };
 
-    const next = () => {
+    middleware(req as never, res as never, () => {
       finish(true);
-    };
-
-    middleware(req as never, res as never, next);
-
-    if (options.method === "POST") {
-      if (options.chunks) {
-        for (const chunk of options.chunks) {
-          if (req.destroyed) {
-            break;
-          }
-          req.write(chunk);
-        }
-        if (!req.destroyed) {
-          req.end();
-        }
-      } else {
-        req.end(options.body ?? "");
-      }
-    }
+    });
+    feedPostBody(req, options);
   });
 }
+
+export type {
+  InvokeLocalTeamsMiddlewareOptions,
+  LocalTeamsMiddlewareHandler,
+  MockResponseResult,
+};
+export { invokeLocalTeamsMiddleware };

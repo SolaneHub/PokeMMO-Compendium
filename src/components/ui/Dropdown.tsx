@@ -56,7 +56,7 @@ const Dropdown = ({
       >
         {trigger}
       </button>
-      {isOpen && (
+      {Boolean(isOpen) && (
         <div
           className={`absolute top-full z-50 mt-2 animate-[fade-in_0.1s_ease-out] ${alignmentClasses[align]} ${contentClassName}`}
         >

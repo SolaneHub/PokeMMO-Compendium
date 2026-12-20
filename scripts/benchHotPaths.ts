@@ -183,24 +183,28 @@ function extractStrategyTexts(
   const collected: string[] = [];
   const ignoredKeys = new Set(["id", "type"]);
 
+  const collectString = (value: string, parentKey: string): void => {
+    const trimmed = value.trim();
+    if (trimmed.length > 0 && !ignoredKeys.has(parentKey)) {
+      collected.push(trimmed);
+    }
+  };
+
+  const walkEntries = (node: object): void => {
+    for (const [key, value] of Object.entries(node)) {
+      walk(value, key);
+    }
+  };
+
   const walk = (node: unknown, parentKey: string): void => {
     if (typeof node === "string") {
-      const trimmed = node.trim();
-      if (trimmed.length > 0 && !ignoredKeys.has(parentKey)) {
-        collected.push(trimmed);
-      }
-      return;
-    }
-    if (Array.isArray(node)) {
+      collectString(node, parentKey);
+    } else if (Array.isArray(node)) {
       for (const item of node) {
         walk(item, parentKey);
       }
-      return;
-    }
-    if (node && typeof node === "object") {
-      for (const [key, value] of Object.entries(node)) {
-        walk(value, key);
-      }
+    } else if (node && typeof node === "object") {
+      walkEntries(node);
     }
   };
 
@@ -213,7 +217,7 @@ function extractStrategyTexts(
   }
 
   const samples: string[] = [];
-  for (let i = 0; i < limit; i++) {
+  for (let i = 0; i < limit; i += 1) {
     const entry = collected[i % collected.length];
     if (entry !== undefined) {
       samples.push(entry);
@@ -222,24 +226,37 @@ function extractStrategyTexts(
   return samples;
 }
 
-function benchTokenizer(
-  pokedex: Pokemon[],
-  moves: MoveEntry[],
-  strategyTexts: string[],
-  results: BenchResult[],
-  failures: string[]
-): void {
-  const tMapStart = performance.now();
-  const pokemonColorMap = initializePokemonColorMap(pokedex);
+interface BenchTokenizerParams {
+  pokedex: Pokemon[];
+  moves: MoveEntry[];
+  strategyTexts: string[];
+  results: BenchResult[];
+  failures: string[];
+}
+
+function buildMovesByNameMap(moves: MoveEntry[]): MovesByNameMap {
   const movesByName: MovesByNameMap = new Map();
   for (const move of moves) {
-    if (move?.name) {
+    if (move.name) {
       movesByName.set(move.name.toLowerCase(), {
         name: move.name,
         type: move.type,
       });
     }
   }
+  return movesByName;
+}
+
+function benchTokenizer({
+  pokedex,
+  moves,
+  strategyTexts,
+  results,
+  failures,
+}: BenchTokenizerParams): void {
+  const tMapStart = performance.now();
+  const pokemonColorMap = initializePokemonColorMap(pokedex);
+  const movesByName = buildMovesByNameMap(moves);
   const mapBuildMs = performance.now() - tMapStart;
 
   if (Object.keys(pokemonColorMap).length === 0) {
@@ -268,7 +285,9 @@ function benchTokenizer(
   const tColdStart = performance.now();
   for (const text of strategyTexts) {
     const tokens = tokenizeColoredText(text, pokemonColorMap, movesByName);
-    if (tokens !== null) coldMatched++;
+    if (tokens !== null) {
+      coldMatched += 1;
+    }
   }
   const coldPassMs = performance.now() - tColdStart;
 
@@ -277,7 +296,9 @@ function benchTokenizer(
   const tWarmStart = performance.now();
   for (const text of strategyTexts) {
     const tokens = tokenizeColoredText(text, pokemonColorMap, movesByName);
-    if (tokens !== null) warmMatched++;
+    if (tokens !== null) {
+      warmMatched += 1;
+    }
   }
   const warmPassMs = performance.now() - tWarmStart;
 
@@ -335,7 +356,7 @@ function benchPokedex(
 ): void {
   let mainList: Pokemon[] = [];
   const tMainStart = performance.now();
-  for (let i = 0; i < MAIN_LIST_ITERATIONS; i++) {
+  for (let i = 0; i < MAIN_LIST_ITERATIONS; i += 1) {
     mainList = getPokedexMainList(pokedex);
   }
   const mainListTotalMs = performance.now() - tMainStart;
@@ -364,7 +385,7 @@ function benchPokedex(
   let totalMatches = 0;
   const totalFilterCalls = SEARCH_ITERATIONS * SEARCH_QUERIES.length;
   const tSearchStart = performance.now();
-  for (let i = 0; i < SEARCH_ITERATIONS; i++) {
+  for (let i = 0; i < SEARCH_ITERATIONS; i += 1) {
     for (const query of SEARCH_QUERIES) {
       totalMatches += filterPokedexByQuery(mainList, query).length;
     }
@@ -399,7 +420,7 @@ function benchBreedingAndCatchRate(
   let finalRowCount = 0;
   let lastActiveCount = 0;
   const tBreedStart = performance.now();
-  for (let i = 0; i < BREEDING_ITERATIONS; i++) {
+  for (let i = 0; i < BREEDING_ITERATIONS; i += 1) {
     const tree = generateBreedingTree(6, BREEDING_STATS, true);
     finalRowCount = tree.length;
     let activeIds = new Set<string>();
@@ -451,14 +472,14 @@ function benchBreedingAndCatchRate(
         selectedPokemon: pokemon,
         ...scenario,
       });
-      totalCalculations++;
+      totalCalculations += 1;
       if (
         !Number.isFinite(rate) ||
         Number.isNaN(rate) ||
         rate < 0 ||
         rate > 100
       ) {
-        invalidResults++;
+        invalidResults += 1;
       }
     }
   }
@@ -502,7 +523,7 @@ function main(): void {
   const results: BenchResult[] = [];
   const failures: string[] = [];
 
-  benchTokenizer(pokedex, moves, strategyTexts, results, failures);
+  benchTokenizer({ pokedex, moves, strategyTexts, results, failures });
   benchPokedex(pokedex, results, failures);
   benchBreedingAndCatchRate(pokedex, results, failures);
 

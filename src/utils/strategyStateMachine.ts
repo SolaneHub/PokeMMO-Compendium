@@ -26,7 +26,7 @@ export function initializeStrategyState(
 
 export function navigateToVariationState(
   state: StrategyNavigationState,
-  item: StrategyVariation
+  item: StrategyVariation | null | undefined
 ): StrategyNavigationState {
   if (item?.steps && Array.isArray(item.steps)) {
     return {

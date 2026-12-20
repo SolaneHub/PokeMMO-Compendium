@@ -21,14 +21,14 @@ describe("breedingTree property-based testing", () => {
 
           expect(tree.length).toBe(expectedTotalLevels);
 
-          for (let r = 0; r < tree.length; r++) {
+          for (let r = 0; r < tree.length; r += 1) {
             const expectedNodesInRow = 2 ** (tree.length - 1 - r);
             const row = tree[r];
             expect(row).toBeDefined();
             expect(row?.length).toBe(expectedNodesInRow);
           }
 
-          const rootRow = tree[tree.length - 1];
+          const rootRow = tree.at(-1);
           expect(rootRow).toBeDefined();
           expect(rootRow?.length).toBe(1);
         }
@@ -66,11 +66,10 @@ describe("breedingTree property-based testing", () => {
             const tree = generateBreedingTree(ivCount, stats, nature);
             const totalRows = tree.length;
 
-            for (let r = 0; r < totalRows; r++) {
+            for (let r = 0; r < totalRows; r += 1) {
               const row = tree[r];
-              if (!row) continue;
-              const rowLength = row.length;
-              for (let c = 0; c < rowLength; c++) {
+              const rowLength = row?.length ?? 0;
+              for (let c = 0; c < rowLength; c += 1) {
                 const nodeId = `${r}-${c}`;
                 const initialActiveIds = new Set<string>([nodeId]);
                 const nextActiveIds = toggleTreeNode(

@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 
 interface ConfirmationModalProps {
   message: string;
@@ -19,6 +19,7 @@ const ConfirmationModal = ({
   onCancel,
 }: ConfirmationModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -43,7 +44,7 @@ const ConfirmationModal = ({
       <div className="relative z-10 flex max-h-[85vh] w-100 max-w-[90vw] animate-[scale-in_0.3s_ease-out] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1a1b20] shadow-2xl">
         {/* Modal Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/5 p-4 text-white">
-          <h2 id="modal-title" className="text-xl font-bold">
+          <h2 id={titleId} className="text-xl font-bold">
             {title}
           </h2>
           <button

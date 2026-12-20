@@ -11,7 +11,7 @@ test.describe("Smoke Suite", () => {
     attachErrorListeners(page);
   });
 
-  test.afterEach(async ({ page }) => {
+  test.afterEach(({ page }) => {
     assertNoRuntimeErrors(page);
   });
 
@@ -34,15 +34,15 @@ test.describe("Smoke Suite", () => {
       await assertNoHorizontalOverflow(page);
     };
 
-    await navigateViaSidebar("Pokédex", /\/pokedex$/);
+    await navigateViaSidebar("Pokédex", /\/pokedex$/u);
     await expect(page.getByRole("heading", { name: "Pokédex" })).toBeVisible();
 
-    await navigateViaSidebar("Breeding", /\/breeding$/);
+    await navigateViaSidebar("Breeding", /\/breeding$/u);
     await expect(
       page.getByRole("heading", { name: "Breeding Planner" })
     ).toBeVisible();
 
-    await navigateViaSidebar("Catch Calculator", /\/catch-calculator$/);
+    await navigateViaSidebar("Catch Calculator", /\/catch-calculator$/u);
     await expect(
       page.getByRole("heading", { name: "Catch Calculator" })
     ).toBeVisible();
@@ -59,14 +59,14 @@ test.describe("Smoke Suite", () => {
     const searchInput = page.locator("#pokemon-search");
     await searchInput.click();
     await searchInput.fill("Pikachu");
-    await page.getByRole("button", { name: /Pikachu/i }).click();
+    await page.getByRole("button", { name: /Pikachu/iu }).click();
 
     await page.getByRole("button", { name: "Asleep", exact: true }).click();
 
     const probabilityText = page.locator("text=/\\d+\\.\\d+%/").first();
     await expect(probabilityText).toBeVisible();
     const textContent = await probabilityText.textContent();
-    expect(textContent).toMatch(/^\d+\.\d+%$/);
+    expect(textContent).toMatch(/^\d+\.\d+%$/u);
   });
 
   test("/breeding selects 6 IV + Nature Breeding and clicks a tree node without console errors or overflow", async ({
@@ -78,7 +78,7 @@ test.describe("Smoke Suite", () => {
     ).toBeVisible();
 
     await page.getByRole("button", { name: "6 IV" }).click();
-    await page.getByRole("button", { name: /Nature Breeding/i }).click();
+    await page.getByRole("button", { name: /Nature Breeding/iu }).click();
 
     await expect(page.getByText("Breeding Tree")).toBeVisible();
     await expect(
@@ -88,7 +88,7 @@ test.describe("Smoke Suite", () => {
     const firstTreeNode = page.locator(".min-w-max button").first();
     await expect(firstTreeNode).toBeVisible();
     await firstTreeNode.click();
-    await expect(firstTreeNode).toHaveClass(/ring-2/);
+    await expect(firstTreeNode).toHaveClass(/ring-2/u);
 
     await assertNoHorizontalOverflow(page);
   });
@@ -98,19 +98,19 @@ test.describe("Smoke Suite", () => {
   }) => {
     await page.goto("./pokedex");
     await expect(
-      page.getByRole("button", { name: /Bulbasaur/i })
+      page.getByRole("button", { name: /Bulbasaur/iu })
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: /Pikachu/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Pikachu/iu })).toBeVisible();
 
     const searchInput = page.getByLabel("Search Pokémon");
     await searchInput.fill("Pikachu");
 
-    await expect(page.getByRole("button", { name: /Pikachu/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Bulbasaur/i })).toHaveCount(
+    await expect(page.getByRole("button", { name: /Pikachu/iu })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Bulbasaur/iu })).toHaveCount(
       0
     );
 
-    await page.getByRole("button", { name: /Pikachu/i }).click();
+    await page.getByRole("button", { name: /Pikachu/iu }).click();
 
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();

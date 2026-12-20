@@ -14,7 +14,7 @@ import type { StrategyStep } from "@/types/strategy";
 import type { Team, TeamMember } from "@/types/teams";
 import { eliteFourMembers } from "@/utils/eliteFourMembers";
 
-const FUZZ_SEED = 20261220;
+const FUZZ_SEED = 20_261_220;
 const FUZZ_RUNS = 100;
 
 const KNOWN_MEMBER_NAMES = Array.from(
@@ -113,7 +113,9 @@ const initialTeamArb: fc.Arbitrary<Team> = fc.record({
 });
 
 function deepFreeze<T>(value: T): T {
-  if (value === null || typeof value !== "object") return value;
+  if (value === null || typeof value !== "object") {
+    return value;
+  }
   Object.freeze(value);
   for (const key of Object.keys(value as Record<string, unknown>)) {
     deepFreeze((value as Record<string, unknown>)[key]);
@@ -206,193 +208,174 @@ function assertStrategiesMatchModel(
 
 type TeamCommand = fc.Command<ReferenceModel, ReferenceModel>;
 
-class AddEnemyCommand implements TeamCommand {
-  constructor(
-    readonly memberName: string,
-    readonly pokemonName: string
-  ) {}
+function createAddEnemyCommand(
+  memberName: string,
+  pokemonName: string
+): TeamCommand {
+  return {
+    check: () => true,
+    run(model: ReferenceModel, real: ReferenceModel): void {
+      const prevTeam = real.team;
+      const prevSnapshot = structuredClone(prevTeam);
+      const modelPool = model.pools.get(memberName) ?? [];
+      const expectedAlreadyExists = modelPool.includes(pokemonName);
 
-  check = () => true;
+      const result = addEnemyToTeamPool(prevTeam, memberName, pokemonName);
 
-  run(model: ReferenceModel, real: ReferenceModel): void {
-    const prevTeam = real.team;
-    const prevSnapshot = structuredClone(prevTeam);
-    const modelPool = model.pools.get(this.memberName) ?? [];
-    const expectedAlreadyExists = modelPool.includes(this.pokemonName);
+      expect(prevTeam).toStrictEqual(prevSnapshot);
+      expect(result.alreadyExists).toBe(expectedAlreadyExists);
 
-    const result = addEnemyToTeamPool(
-      prevTeam,
-      this.memberName,
-      this.pokemonName
-    );
+      if (expectedAlreadyExists) {
+        expect(result.team).toBe(prevTeam);
+      } else {
+        modelPool.push(pokemonName);
+        model.pools.set(memberName, modelPool);
+        expect(result.team).not.toBe(prevTeam);
+        expect(result.team.enemyPools).not.toBe(prevTeam.enemyPools);
+        expect(result.team.members).toBe(prevTeam.members);
+        expect(result.team.strategies).toBe(prevTeam.strategies);
+      }
 
-    expect(prevTeam).toStrictEqual(prevSnapshot);
-    expect(result.alreadyExists).toBe(expectedAlreadyExists);
+      assertPoolsMatchModel(result.team.enemyPools, model.pools);
+      const updatedPool = result.team.enemyPools?.[memberName] ?? [];
+      expect(new Set(updatedPool).size).toBe(updatedPool.length);
 
-    if (expectedAlreadyExists) {
-      expect(result.team).toBe(prevTeam);
-    } else {
-      modelPool.push(this.pokemonName);
-      model.pools.set(this.memberName, modelPool);
-      expect(result.team).not.toBe(prevTeam);
-      expect(result.team.enemyPools).not.toBe(prevTeam.enemyPools);
-      expect(result.team.members).toBe(prevTeam.members);
-      expect(result.team.strategies).toBe(prevTeam.strategies);
-    }
+      const secondResult = addEnemyToTeamPool(
+        result.team,
+        memberName,
+        pokemonName
+      );
+      expect(secondResult.alreadyExists).toBe(true);
+      expect(secondResult.team).toBe(result.team);
 
-    assertPoolsMatchModel(result.team.enemyPools, model.pools);
-    const updatedPool = result.team.enemyPools?.[this.memberName] ?? [];
-    expect(new Set(updatedPool).size).toBe(updatedPool.length);
-
-    // Idempotence check: adding the same enemy again must report alreadyExists
-    const secondResult = addEnemyToTeamPool(
-      result.team,
-      this.memberName,
-      this.pokemonName
-    );
-    expect(secondResult.alreadyExists).toBe(true);
-    expect(secondResult.team).toBe(result.team);
-
-    real.team = deepFreeze(result.team);
-  }
-
-  toString = () => `addEnemy(${this.memberName}, ${this.pokemonName})`;
+      real.team = deepFreeze(result.team);
+    },
+    toString: () => `addEnemy(${memberName}, ${pokemonName})`,
+  };
 }
 
-class RemoveEnemyCommand implements TeamCommand {
-  constructor(
-    readonly memberName: string,
-    readonly pokemonName: string
-  ) {}
+function createRemoveEnemyCommand(
+  memberName: string,
+  pokemonName: string
+): TeamCommand {
+  return {
+    check: () => true,
+    run(model: ReferenceModel, real: ReferenceModel): void {
+      const prevTeam = real.team;
+      const prevSnapshot = structuredClone(prevTeam);
+      const hasPool = model.pools.has(memberName);
 
-  check = () => true;
+      const result = removeEnemyFromTeamPool(prevTeam, memberName, pokemonName);
 
-  run(model: ReferenceModel, real: ReferenceModel): void {
-    const prevTeam = real.team;
-    const prevSnapshot = structuredClone(prevTeam);
-    const hasPool = model.pools.has(this.memberName);
+      expect(prevTeam).toStrictEqual(prevSnapshot);
 
-    const result = removeEnemyFromTeamPool(
-      prevTeam,
-      this.memberName,
-      this.pokemonName
-    );
+      if (!hasPool) {
+        expect(result).toBeNull();
+        return;
+      }
 
-    expect(prevTeam).toStrictEqual(prevSnapshot);
+      expect(result).not.toBeNull();
+      if (!result) {
+        return;
+      }
 
-    if (!hasPool) {
-      expect(result).toBeNull();
-      return;
-    }
+      const modelPool = (model.pools.get(memberName) ?? []).filter(
+        (name) => name !== pokemonName
+      );
+      model.pools.set(memberName, modelPool);
 
-    expect(result).not.toBeNull();
-    if (!result) return;
+      expect(result).not.toBe(prevTeam);
+      expect(result.enemyPools).not.toBe(prevTeam.enemyPools);
+      expect(result.members).toBe(prevTeam.members);
+      expect(result.strategies).toBe(prevTeam.strategies);
+      assertPoolsMatchModel(result.enemyPools, model.pools);
+      expect(result.enemyPools?.[memberName]).not.toContain(pokemonName);
 
-    const modelPool = (model.pools.get(this.memberName) ?? []).filter(
-      (name) => name !== this.pokemonName
-    );
-    model.pools.set(this.memberName, modelPool);
-
-    expect(result).not.toBe(prevTeam);
-    expect(result.enemyPools).not.toBe(prevTeam.enemyPools);
-    expect(result.members).toBe(prevTeam.members);
-    expect(result.strategies).toBe(prevTeam.strategies);
-    assertPoolsMatchModel(result.enemyPools, model.pools);
-    expect(result.enemyPools?.[this.memberName]).not.toContain(
-      this.pokemonName
-    );
-
-    real.team = deepFreeze(result);
-  }
-
-  toString = () => `removeEnemy(${this.memberName}, ${this.pokemonName})`;
+      real.team = deepFreeze(result);
+    },
+    toString: () => `removeEnemy(${memberName}, ${pokemonName})`,
+  };
 }
 
-class UpdateStrategiesCommand implements TeamCommand {
-  constructor(
-    readonly memberName: string,
-    readonly enemyName: string,
-    readonly steps: StrategyStep[]
-  ) {}
+function createUpdateStrategiesCommand(
+  memberName: string,
+  enemyName: string,
+  steps: StrategyStep[]
+): TeamCommand {
+  return {
+    check: () => true,
+    run(model: ReferenceModel, real: ReferenceModel): void {
+      const prevTeam = real.team;
+      const prevSnapshot = structuredClone(prevTeam);
+      const frozenSteps = deepFreeze(structuredClone(steps));
 
-  check = () => true;
+      const nextTeam = updateEnemyStrategies(
+        prevTeam,
+        memberName,
+        enemyName,
+        frozenSteps
+      );
 
-  run(model: ReferenceModel, real: ReferenceModel): void {
-    const prevTeam = real.team;
-    const prevSnapshot = structuredClone(prevTeam);
-    const frozenSteps = deepFreeze(structuredClone(this.steps));
+      expect(prevTeam).toStrictEqual(prevSnapshot);
+      expect(nextTeam).not.toBe(prevTeam);
+      expect(nextTeam.strategies).not.toBe(prevTeam.strategies);
+      expect(nextTeam.members).toBe(prevTeam.members);
+      expect(nextTeam.enemyPools).toBe(prevTeam.enemyPools);
 
-    const nextTeam = updateEnemyStrategies(
-      prevTeam,
-      this.memberName,
-      this.enemyName,
-      frozenSteps
-    );
+      let enemyMap = model.strategies.get(memberName);
+      if (!enemyMap) {
+        enemyMap = new Map<string, StrategyStep[]>();
+        model.strategies.set(memberName, enemyMap);
+      }
+      enemyMap.set(enemyName, frozenSteps);
 
-    expect(prevTeam).toStrictEqual(prevSnapshot);
-    expect(nextTeam).not.toBe(prevTeam);
-    expect(nextTeam.strategies).not.toBe(prevTeam.strategies);
-    expect(nextTeam.members).toBe(prevTeam.members);
-    expect(nextTeam.enemyPools).toBe(prevTeam.enemyPools);
+      assertStrategiesMatchModel(nextTeam, model.strategies);
 
-    let enemyMap = model.strategies.get(this.memberName);
-    if (!enemyMap) {
-      enemyMap = new Map<string, StrategyStep[]>();
-      model.strategies.set(this.memberName, enemyMap);
-    }
-    enemyMap.set(this.enemyName, frozenSteps);
-
-    assertStrategiesMatchModel(nextTeam, model.strategies);
-
-    real.team = deepFreeze(nextTeam);
-  }
-
-  toString = () =>
-    `updateStrategies(${this.memberName}, ${this.enemyName}, ${this.steps.length})`;
+      real.team = deepFreeze(nextTeam);
+    },
+    toString: () =>
+      `updateStrategies(${memberName}, ${enemyName}, ${steps.length})`,
+  };
 }
 
-class UpdateMemberCommand implements TeamCommand {
-  constructor(
-    readonly slotIndex: number,
-    readonly member: TeamMember
-  ) {}
+function createUpdateMemberCommand(
+  slotIndex: number,
+  member: TeamMember
+): TeamCommand {
+  return {
+    check: () => true,
+    run(_model: ReferenceModel, real: ReferenceModel): void {
+      const prevTeam = real.team;
+      const prevSnapshot = structuredClone(prevTeam);
+      const frozenMember = deepFreeze(structuredClone(member));
 
-  check = () => true;
+      const nextTeam = updateTeamMemberAt(prevTeam, slotIndex, frozenMember);
 
-  run(_model: ReferenceModel, real: ReferenceModel): void {
-    const prevTeam = real.team;
-    const prevSnapshot = structuredClone(prevTeam);
-    const frozenMember = deepFreeze(structuredClone(this.member));
+      expect(prevTeam).toStrictEqual(prevSnapshot);
+      expect(nextTeam).not.toBe(prevTeam);
+      expect(nextTeam.members).not.toBe(prevTeam.members);
+      expect(nextTeam.members.length).toBe(prevTeam.members.length);
+      expect(nextTeam.members[slotIndex]).toStrictEqual(frozenMember);
+      expect(nextTeam.enemyPools).toBe(prevTeam.enemyPools);
+      expect(nextTeam.strategies).toBe(prevTeam.strategies);
 
-    const nextTeam = updateTeamMemberAt(prevTeam, this.slotIndex, frozenMember);
-
-    expect(prevTeam).toStrictEqual(prevSnapshot);
-    expect(nextTeam).not.toBe(prevTeam);
-    expect(nextTeam.members).not.toBe(prevTeam.members);
-    expect(nextTeam.members.length).toBe(prevTeam.members.length);
-    expect(nextTeam.members[this.slotIndex]).toStrictEqual(frozenMember);
-    expect(nextTeam.enemyPools).toBe(prevTeam.enemyPools);
-    expect(nextTeam.strategies).toBe(prevTeam.strategies);
-
-    real.team = deepFreeze(nextTeam);
-  }
-
-  toString = () => `updateMember(${this.slotIndex}, ${this.member.name})`;
+      real.team = deepFreeze(nextTeam);
+    },
+    toString: () => `updateMember(${slotIndex}, ${member.name})`,
+  };
 }
 
 const modelCommandsArb = fc.commands(
   [
     fc
       .tuple(memberNameArb, pokemonNameArb)
-      .map(
-        ([memberName, pokemonName]) =>
-          new AddEnemyCommand(memberName, pokemonName)
+      .map(([memberName, pokemonName]) =>
+        createAddEnemyCommand(memberName, pokemonName)
       ),
     fc
       .tuple(memberNameArb, pokemonNameArb)
-      .map(
-        ([memberName, pokemonName]) =>
-          new RemoveEnemyCommand(memberName, pokemonName)
+      .map(([memberName, pokemonName]) =>
+        createRemoveEnemyCommand(memberName, pokemonName)
       ),
     fc
       .tuple(
@@ -400,93 +383,99 @@ const modelCommandsArb = fc.commands(
         pokemonNameArb,
         fc.array(strategyStepArb, { maxLength: 3 })
       )
-      .map(
-        ([memberName, enemyName, steps]) =>
-          new UpdateStrategiesCommand(memberName, enemyName, steps)
+      .map(([memberName, enemyName, steps]) =>
+        createUpdateStrategiesCommand(memberName, enemyName, steps)
       ),
     fc
       .tuple(fc.integer({ min: 0, max: 5 }), teamMemberArb)
-      .map(([slotIndex, member]) => new UpdateMemberCommand(slotIndex, member)),
+      .map(([slotIndex, member]) =>
+        createUpdateMemberCommand(slotIndex, member)
+      ),
   ],
   { maxCommands: 40 }
 );
 
+function assertGetStrategiesAction(
+  state: Team,
+  snapshot: Team,
+  action: Extract<
+    ReturnType<typeof teamEditorActionArb.generate>["value"],
+    { type: "GET_STRATEGIES" }
+  >
+): void {
+  const targetTeam = action.teamIsNull ? null : state;
+  const result = getEnemyStrategies(
+    targetTeam,
+    action.memberName,
+    action.enemyName
+  );
+  expect(Array.isArray(result)).toBe(true);
+  const expected =
+    targetTeam &&
+    action.memberName &&
+    action.enemyName &&
+    typeof action.enemyName === "string"
+      ? (targetTeam.strategies?.[action.memberName]?.[action.enemyName] ?? [])
+      : [];
+  expect(result).toStrictEqual(expected);
+  expect(state).toStrictEqual(snapshot);
+}
+
+function assertCalcCoverageAction(
+  state: Team,
+  snapshot: Team,
+  region: string
+): void {
+  const percent = calculateRegionCoveragePercent(
+    region,
+    eliteFourMembers,
+    state.strategies
+  );
+  expect(Number.isInteger(percent)).toBe(true);
+  expect(percent).toBeGreaterThanOrEqual(0);
+  expect(percent).toBeLessThanOrEqual(100);
+  const regionMembers = eliteFourMembers.filter((m) => m.region === region);
+  if (regionMembers.length === 0) {
+    expect(percent).toBe(0);
+  }
+  expect(state).toStrictEqual(snapshot);
+}
+
 describe("Team Editor State Fuzzer", () => {
   it("verifies getEnemyStrategies and calculateRegionCoveragePercent across random action sequences", () => {
-    fc.assert(
-      fc.property(
-        initialTeamArb,
-        fc.array(teamEditorActionArb, { minLength: 1, maxLength: 50 }),
-        (initialTeam, actions) => {
-          const state: Team = deepFreeze(structuredClone(initialTeam));
-          const snapshot = structuredClone(state);
-
-          for (const action of actions) {
-            switch (action.type) {
-              case "GET_STRATEGIES": {
-                const targetTeam = action.teamIsNull ? null : state;
-                const result = getEnemyStrategies(
-                  targetTeam,
-                  action.memberName,
-                  action.enemyName
-                );
-
-                expect(Array.isArray(result)).toBe(true);
-                if (
-                  !targetTeam ||
-                  !action.memberName ||
-                  !action.enemyName ||
-                  typeof action.enemyName !== "string"
-                ) {
-                  expect(result).toStrictEqual([]);
-                } else {
-                  expect(result).toStrictEqual(
-                    targetTeam.strategies?.[action.memberName]?.[
-                      action.enemyName
-                    ] ?? []
-                  );
-                }
-                expect(state).toStrictEqual(snapshot);
-                break;
-              }
-              case "CALC_COVERAGE": {
-                const percent = calculateRegionCoveragePercent(
-                  action.region,
-                  eliteFourMembers,
-                  state.strategies
-                );
-
-                expect(Number.isInteger(percent)).toBe(true);
-                expect(percent).toBeGreaterThanOrEqual(0);
-                expect(percent).toBeLessThanOrEqual(100);
-
-                const regionMembers = eliteFourMembers.filter(
-                  (m) => m.region === action.region
-                );
-                if (regionMembers.length === 0) {
-                  expect(percent).toBe(0);
-                }
-
-                expect(state).toStrictEqual(snapshot);
-                break;
+    expect(() => {
+      fc.assert(
+        fc.property(
+          initialTeamArb,
+          fc.array(teamEditorActionArb, { minLength: 1, maxLength: 50 }),
+          (initialTeam, actions) => {
+            const state: Team = deepFreeze(structuredClone(initialTeam));
+            const snapshot = structuredClone(state);
+            for (const action of actions) {
+              if (action.type === "GET_STRATEGIES") {
+                assertGetStrategiesAction(state, snapshot, action);
+              } else {
+                assertCalcCoverageAction(state, snapshot, action.region);
               }
             }
           }
-        }
-      ),
-      { seed: FUZZ_SEED, numRuns: FUZZ_RUNS }
-    );
+        ),
+        { seed: FUZZ_SEED, numRuns: FUZZ_RUNS }
+      );
+    }).not.toThrow();
   });
 
   it("matches the stateful reference model under fc.modelRun", () => {
-    fc.assert(
-      fc.property(initialTeamArb, modelCommandsArb, (initialTeam, cmds) => {
-        const model = createModelFromTeam(initialTeam);
-        const real = createModelFromTeam(initialTeam);
-        fc.modelRun(() => ({ model, real }), cmds);
-      }),
-      { seed: FUZZ_SEED, numRuns: FUZZ_RUNS }
-    );
+    expect(() => {
+      fc.assert(
+        fc.property(initialTeamArb, modelCommandsArb, (initialTeam, cmds) => {
+          const model = createModelFromTeam(initialTeam);
+          const real = createModelFromTeam(initialTeam);
+          fc.modelRun(() => ({ model, real }), cmds);
+        }),
+        { seed: FUZZ_SEED, numRuns: FUZZ_RUNS }
+      );
+    }).not.toThrow();
   });
 
   it("returns empty arrays for null or numeric getEnemyStrategies inputs and 0% for empty regions", () => {

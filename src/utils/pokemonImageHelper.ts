@@ -1,31 +1,35 @@
 import { standardPokemonList } from "@/constants/standardPokemonList";
 
-export const variantIds: Record<string, number> = {
-  "Castform (Sunny)": 10013,
-  "Castform (Rainy)": 10014,
-  "Castform (Snowy)": 10015,
-  "Deoxys (Attack)": 10001,
-  "Deoxys (Defense)": 10002,
-  "Deoxys (Speed)": 10003,
+const WORD_SPLIT_REGEX = /[\s_]+/u;
+const CAMEL_CASE_BOUNDARY_REGEX = /(?<lower>[a-z])(?<upper>[A-Z])/gu;
+const ALPHANUMERIC_REGEX = /[a-zA-Z0-9]/u;
+
+const variantIds: Record<string, number> = {
+  "Castform (Sunny)": 10_013,
+  "Castform (Rainy)": 10_014,
+  "Castform (Snowy)": 10_015,
+  "Deoxys (Attack)": 10_001,
+  "Deoxys (Defense)": 10_002,
+  "Deoxys (Speed)": 10_003,
   "Wormadam (Plant)": 413,
-  "Wormadam (Sandy)": 10004,
-  "Wormadam (Trash)": 10005,
-  "Heat Rotom": 10008,
-  "Wash Rotom": 10009,
-  "Frost Rotom": 10010,
-  "Fan Rotom": 10011,
-  "Mow Rotom": 10012,
-  "Giratina (Origin)": 10007,
-  "Shaymin (Sky)": 10006,
-  "Basculin (Blue-Striped)": 10016,
+  "Wormadam (Sandy)": 10_004,
+  "Wormadam (Trash)": 10_005,
+  "Heat Rotom": 10_008,
+  "Wash Rotom": 10_009,
+  "Frost Rotom": 10_010,
+  "Fan Rotom": 10_011,
+  "Mow Rotom": 10_012,
+  "Giratina (Origin)": 10_007,
+  "Shaymin (Sky)": 10_006,
+  "Basculin (Blue-Striped)": 10_016,
   "Darmanitan (Zen)": 555,
-  "Tornadus (Therian)": 10019,
-  "Thundurus (Therian)": 10020,
-  "Landorus (Therian)": 10021,
-  "Kyurem (Black)": 10022,
-  "Kyurem (White)": 10023,
-  "Keldeo (Resolute)": 10024,
-  "Meloetta (Pirouette)": 10018,
+  "Tornadus (Therian)": 10_019,
+  "Thundurus (Therian)": 10_020,
+  "Landorus (Therian)": 10_021,
+  "Kyurem (Black)": 10_022,
+  "Kyurem (White)": 10_023,
+  "Keldeo (Resolute)": 10_024,
+  "Meloetta (Pirouette)": 10_018,
 };
 
 const STANDARD_POKEMON_MAP = new Map<string, number>(
@@ -37,18 +41,23 @@ const getSpriteBaseUrl = (): string => {
   return `${base.endsWith("/") ? base : `${base}/`}sprites/pokemon`;
 };
 
-export const getSpriteUrlById = (id: number): string => {
-  return `${getSpriteBaseUrl()}/${id}.svg`;
-};
+const getSpriteUrlById = (id: number): string =>
+  `${getSpriteBaseUrl()}/${id}.svg`;
 
-export const getSpriteUrlByName = (name: string): string | null => {
+const getSpriteUrlByName = (name: string): string | null => {
   if (variantIds[name]) {
     return getSpriteUrlById(variantIds[name]);
   }
   let cleanName = name.split(" (")[0] || "";
-  if (name === "Nidoran♀") cleanName = "Nidoran♀";
-  if (name === "Nidoran♂") cleanName = "Nidoran♂";
-  if (name === "Basculin (Red-Striped)") cleanName = "Basculin";
+  if (name === "Nidoran♀") {
+    cleanName = "Nidoran♀";
+  }
+  if (name === "Nidoran♂") {
+    cleanName = "Nidoran♂";
+  }
+  if (name === "Basculin (Red-Striped)") {
+    cleanName = "Basculin";
+  }
 
   if (cleanName) {
     const dexNum = STANDARD_POKEMON_MAP.get(cleanName);
@@ -59,17 +68,21 @@ export const getSpriteUrlByName = (name: string): string | null => {
   return null;
 };
 
-export const formatItemNameForUrl = (itemName: string): string => {
-  if (!itemName) return "";
+const formatItemNameForUrl = (itemName: string): string => {
+  if (!itemName) {
+    return "";
+  }
 
   // Remove anything in parentheses (like probabilities) explicitly to avoid ReDoS Security Hotspot
   let formatted = "";
   let depth = 0;
   for (const char of itemName) {
     if (char === "(") {
-      depth++;
+      depth += 1;
     } else if (char === ")") {
-      if (depth > 0) depth--;
+      if (depth > 0) {
+        depth -= 1;
+      }
     } else if (depth === 0) {
       formatted += char;
     }
@@ -103,11 +116,11 @@ export const formatItemNameForUrl = (itemName: string): string => {
 
   // Standard formatting: Title Case words and join with underscores
   return formatted
-    .split(/[\s_]+/)
+    .split(WORD_SPLIT_REGEX)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join("_")
     .replaceAll(".", "")
-    .replaceAll(/([a-z])([A-Z])/g, "$1_$2");
+    .replaceAll(CAMEL_CASE_BOUNDARY_REGEX, "$<lower>_$<upper>");
 };
 
 const getItemSpriteBaseUrl = (): string => {
@@ -115,11 +128,21 @@ const getItemSpriteBaseUrl = (): string => {
   return `${base.endsWith("/") ? base : `${base}/`}sprites/items`;
 };
 
-export const getItemSpriteUrl = (itemName: string): string | null => {
-  if (!itemName?.trim()) return null;
+const getItemSpriteUrl = (itemName: string): string | null => {
+  if (!itemName.trim()) {
+    return null;
+  }
   const formatted = formatItemNameForUrl(itemName);
-  if (!formatted || !/[a-zA-Z0-9]/.test(formatted)) {
+  if (!(formatted && ALPHANUMERIC_REGEX.test(formatted))) {
     return null;
   }
   return `${getItemSpriteBaseUrl()}/${formatted}.png`;
+};
+
+export {
+  formatItemNameForUrl,
+  getItemSpriteUrl,
+  getSpriteUrlById,
+  getSpriteUrlByName,
+  variantIds,
 };

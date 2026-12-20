@@ -100,7 +100,6 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
         fc.boolean(),
         async (key, concurrency, payload, shouldReject) => {
           clearQueryCache();
-
           const deferred = createDeferred<number>();
           let invocations = 0;
           const queryFn = () => {
@@ -111,14 +110,11 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
           const promises = Array.from({ length: concurrency }, () =>
             fetchDataQuery(key, queryFn)
           );
-
-          // All concurrent callers must reuse the single in-flight request
           expect(invocations).toBe(1);
 
-          if (shouldReject) {
+          const checkRejected = async () => {
             const expectedError = new Error(`boom-${payload}`);
             deferred.reject(expectedError);
-
             const results = await Promise.allSettled(promises);
             for (const result of results) {
               expect(result.status).toBe("rejected");
@@ -126,31 +122,30 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
                 expect(result.reason).toBe(expectedError);
               }
             }
-
-            // Rejected promise must NOT remain stuck in inflight or cache
             const retryValue = payload + 1;
-            const retried = await fetchDataQuery(key, async () => {
+            const retried = await fetchDataQuery(key, () => {
               invocations += 1;
-              return retryValue;
+              return Promise.resolve(retryValue);
             });
             expect(invocations).toBe(2);
             expect(retried).toBe(retryValue);
-          } else {
-            deferred.resolve(payload);
+          };
 
+          const checkResolved = async () => {
+            deferred.resolve(payload);
             const results = await Promise.all(promises);
             for (const value of results) {
               expect(value).toBe(payload);
             }
-
-            // Subsequent call must hit cache without re-invoking queryFn
-            const cached = await fetchDataQuery(key, async () => {
+            const cached = await fetchDataQuery(key, () => {
               invocations += 1;
-              return payload + 999;
+              return Promise.resolve(payload + 999);
             });
             expect(invocations).toBe(1);
             expect(cached).toBe(payload);
-          }
+          };
+
+          await (shouldReject ? checkRejected() : checkResolved());
         }
       ),
       { numRuns: 100 }
@@ -158,6 +153,15 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
   });
 
   it("enforces MAX_CACHE_ENTRIES LRU capacity and refreshes recency on cache hits", async () => {
+    const runSeq = <T>(
+      items: readonly T[],
+      fn: (item: T) => Promise<void>
+    ): Promise<void> =>
+      items.reduce(
+        (chain, item) => chain.then(() => fn(item)),
+        Promise.resolve()
+      );
+
     await fc.assert(
       fc.asyncProperty(
         fc.integer({ min: 1, max: 35 }),
@@ -167,85 +171,88 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
         }),
         async (overflowCount, rawRefreshIndices) => {
           clearQueryCache();
-
           const model = new Map<string, number>();
-          const touchModel = (key: string): number | undefined => {
+
+          const touchModel = (key: string): void => {
             const val = model.get(key);
-            if (val === undefined) return undefined;
-            model.delete(key);
-            model.set(key, val);
-            return val;
+            if (val !== undefined) {
+              model.delete(key);
+              model.set(key, val);
+            }
           };
           const setModel = (key: string, val: number) => {
-            if (model.has(key)) model.delete(key);
+            model.delete(key);
             model.set(key, val);
             while (model.size > MAX_CACHE_ENTRIES) {
               const oldest = model.keys().next().value;
-              if (oldest === undefined) break;
+              if (oldest === undefined) {
+                break;
+              }
               model.delete(oldest);
             }
           };
 
-          // 1. Fill cache to exact capacity
-          for (let i = 0; i < MAX_CACHE_ENTRIES; i++) {
+          const initialIndices = Array.from(
+            { length: MAX_CACHE_ENTRIES },
+            (_, i) => i
+          );
+          await runSeq(initialIndices, async (i) => {
             const key = `k-${i}`;
-            const val = await fetchDataQuery(key, async () => i);
+            const val = await fetchDataQuery(key, () => Promise.resolve(i));
             expect(val).toBe(i);
             setModel(key, i);
-          }
+          });
           expect(model.size).toBe(MAX_CACHE_ENTRIES);
 
-          // 2. Access a random subset of keys (hits must refresh LRU recency)
-          for (const idx of rawRefreshIndices) {
+          await runSeq(rawRefreshIndices, async (idx) => {
             const key = `k-${idx}`;
             let called = false;
-            const val = await fetchDataQuery(key, async () => {
+            const val = await fetchDataQuery(key, () => {
               called = true;
-              return -1;
+              return Promise.resolve(-1);
             });
             expect(called).toBe(false);
             expect(val).toBe(idx);
             touchModel(key);
-          }
+          });
 
-          // 3. Insert overflowCount new keys to trigger LRU eviction
           const totalKeys = MAX_CACHE_ENTRIES + overflowCount;
-          for (let i = MAX_CACHE_ENTRIES; i < totalKeys; i++) {
+          const overflowIndices = Array.from(
+            { length: overflowCount },
+            (_, i) => MAX_CACHE_ENTRIES + i
+          );
+          await runSeq(overflowIndices, async (i) => {
             const key = `k-${i}`;
-            const val = await fetchDataQuery(key, async () => i);
+            const val = await fetchDataQuery(key, () => Promise.resolve(i));
             expect(val).toBe(i);
             setModel(key, i);
-          }
+          });
           expect(model.size).toBe(MAX_CACHE_ENTRIES);
 
-          // 4. Every key predicted alive by the LRU model must be a cache HIT
-          //    (checking hits first never causes additional evictions)
-          for (const [key, expectedVal] of [...model.entries()]) {
+          await runSeq([...model.entries()], async ([key, expectedVal]) => {
             let called = false;
-            const actual = await fetchDataQuery(key, async () => {
+            const actual = await fetchDataQuery(key, () => {
               called = true;
-              return -999;
+              return Promise.resolve(-999);
             });
             expect(called).toBe(false);
             expect(actual).toBe(expectedVal);
-          }
+          });
 
-          // 5. Every key predicted evicted by the LRU model must be a cache MISS
-          const evictedKeys: string[] = [];
-          for (let i = 0; i < totalKeys; i++) {
-            const key = `k-${i}`;
-            if (!model.has(key)) evictedKeys.push(key);
-          }
+          const evictedKeys = Array.from(
+            { length: totalKeys },
+            (_, i) => `k-${i}`
+          ).filter((key) => !model.has(key));
           expect(evictedKeys.length).toBe(overflowCount);
 
-          for (const key of evictedKeys) {
+          await runSeq(evictedKeys, async (key) => {
             let called = false;
-            await fetchDataQuery(key, async () => {
+            await fetchDataQuery(key, () => {
               called = true;
-              return 42;
+              return Promise.resolve(42);
             });
             expect(called).toBe(true);
-          }
+          });
         }
       ),
       { numRuns: 30 }
@@ -254,6 +261,175 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
 
   it("matches reference LRU + TTL + error-cleanup model across random concurrent command sequences", async () => {
     const TTL = 1000;
+    type CacheModel = Map<string, { data: number; timestamp: number }>;
+
+    const modelGet = (model: CacheModel, key: string) => {
+      const entry = model.get(key);
+      if (!entry) {
+        return undefined;
+      }
+      if (Date.now() - entry.timestamp >= TTL) {
+        model.delete(key);
+        return undefined;
+      }
+      model.delete(key);
+      model.set(key, entry);
+      return entry;
+    };
+
+    const modelSet = (model: CacheModel, key: string, data: number) => {
+      model.delete(key);
+      model.set(key, { data, timestamp: Date.now() });
+      while (model.size > MAX_CACHE_ENTRIES) {
+        const oldest = model.keys().next().value;
+        if (oldest === undefined) {
+          break;
+        }
+        model.delete(oldest);
+      }
+    };
+
+    const handleFetchOk = async (
+      model: CacheModel,
+      cmd: Extract<CacheCommand, { type: "FETCH_OK" }>
+    ) => {
+      const key = `key-${cmd.keyIdx}`;
+      const expected = modelGet(model, key);
+      let invocations = 0;
+      const result = await fetchDataQuery(
+        key,
+        () => {
+          invocations += 1;
+          return Promise.resolve(cmd.value);
+        },
+        { ttl: TTL }
+      );
+      if (expected) {
+        expect(invocations).toBe(0);
+        expect(result).toBe(expected.data);
+      } else {
+        expect(invocations).toBe(1);
+        expect(result).toBe(cmd.value);
+        modelSet(model, key, cmd.value);
+      }
+    };
+
+    const handleFetchErr = async (
+      model: CacheModel,
+      cmd: Extract<CacheCommand, { type: "FETCH_ERR" }>
+    ) => {
+      const key = `key-${cmd.keyIdx}`;
+      const expected = modelGet(model, key);
+      let invocations = 0;
+      const err = new Error(`err-${cmd.errId}`);
+      if (expected) {
+        const result = await fetchDataQuery(
+          key,
+          () => {
+            invocations += 1;
+            return Promise.reject(err);
+          },
+          { ttl: TTL }
+        );
+        expect(invocations).toBe(0);
+        expect(result).toBe(expected.data);
+        return;
+      }
+      await expect(
+        fetchDataQuery(
+          key,
+          () => {
+            invocations += 1;
+            return Promise.reject(err);
+          },
+          { ttl: TTL }
+        )
+      ).rejects.toBe(err);
+      expect(invocations).toBe(1);
+      let retryInvocations = 0;
+      const recoveryVal = await fetchDataQuery(
+        key,
+        () => {
+          retryInvocations += 1;
+          return Promise.resolve(cmd.errId);
+        },
+        { ttl: TTL }
+      );
+      expect(retryInvocations).toBe(1);
+      expect(recoveryVal).toBe(cmd.errId);
+      modelSet(model, key, cmd.errId);
+    };
+
+    const handleFetchParallel = async (
+      model: CacheModel,
+      cmd: Extract<CacheCommand, { type: "FETCH_PARALLEL" }>
+    ) => {
+      const key = `key-${cmd.keyIdx}`;
+      const expected = modelGet(model, key);
+      const deferred = createDeferred<number>();
+      let invocations = 0;
+      const calls = Array.from({ length: cmd.count }, () =>
+        fetchDataQuery(
+          key,
+          () => {
+            invocations += 1;
+            return deferred.promise;
+          },
+          { ttl: TTL }
+        )
+      );
+      if (expected) {
+        const results = await Promise.all(calls);
+        expect(invocations).toBe(0);
+        for (const value of results) {
+          expect(value).toBe(expected.data);
+        }
+        return;
+      }
+      expect(invocations).toBe(1);
+      deferred.resolve(cmd.value);
+      const results = await Promise.all(calls);
+      for (const value of results) {
+        expect(value).toBe(cmd.value);
+      }
+      modelSet(model, key, cmd.value);
+    };
+
+    const runCommand = async (model: CacheModel, cmd: CacheCommand) => {
+      switch (cmd.type) {
+        case "ADVANCE_TIME": {
+          vi.advanceTimersByTime(cmd.ms);
+          break;
+        }
+        case "CLEAR_ALL": {
+          clearQueryCache();
+          model.clear();
+          break;
+        }
+        case "CLEAR_KEY": {
+          const key = `key-${cmd.keyIdx}`;
+          clearQueryCache(key);
+          model.delete(key);
+          break;
+        }
+        case "FETCH_OK": {
+          await handleFetchOk(model, cmd);
+          break;
+        }
+        case "FETCH_ERR": {
+          await handleFetchErr(model, cmd);
+          break;
+        }
+        case "FETCH_PARALLEL": {
+          await handleFetchParallel(model, cmd);
+          break;
+        }
+        default: {
+          throw new Error(`Unhandled cache command: ${JSON.stringify(cmd)}`);
+        }
+      }
+      expect(model.size).toBeLessThanOrEqual(MAX_CACHE_ENTRIES);
+    };
 
     await fc.assert(
       fc.asyncProperty(
@@ -261,156 +437,11 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
         async (commands) => {
           clearQueryCache();
           vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
-
-          const model = new Map<string, { data: number; timestamp: number }>();
-
-          const modelGet = (key: string) => {
-            const entry = model.get(key);
-            if (!entry) return undefined;
-            if (Date.now() - entry.timestamp >= TTL) {
-              model.delete(key);
-              return undefined;
-            }
-            model.delete(key);
-            model.set(key, entry);
-            return entry;
-          };
-
-          const modelSet = (key: string, data: number) => {
-            if (model.has(key)) model.delete(key);
-            model.set(key, { data, timestamp: Date.now() });
-            while (model.size > MAX_CACHE_ENTRIES) {
-              const oldest = model.keys().next().value;
-              if (oldest === undefined) break;
-              model.delete(oldest);
-            }
-          };
-
-          for (const cmd of commands) {
-            switch (cmd.type) {
-              case "ADVANCE_TIME": {
-                vi.advanceTimersByTime(cmd.ms);
-                break;
-              }
-              case "CLEAR_ALL": {
-                clearQueryCache();
-                model.clear();
-                break;
-              }
-              case "CLEAR_KEY": {
-                const key = `key-${cmd.keyIdx}`;
-                clearQueryCache(key);
-                model.delete(key);
-                break;
-              }
-              case "FETCH_OK": {
-                const key = `key-${cmd.keyIdx}`;
-                const expected = modelGet(key);
-                let invocations = 0;
-
-                const result = await fetchDataQuery(
-                  key,
-                  async () => {
-                    invocations += 1;
-                    return cmd.value;
-                  },
-                  { ttl: TTL }
-                );
-
-                if (expected) {
-                  expect(invocations).toBe(0);
-                  expect(result).toBe(expected.data);
-                } else {
-                  expect(invocations).toBe(1);
-                  expect(result).toBe(cmd.value);
-                  modelSet(key, cmd.value);
-                }
-                break;
-              }
-              case "FETCH_ERR": {
-                const key = `key-${cmd.keyIdx}`;
-                const expected = modelGet(key);
-                let invocations = 0;
-                const err = new Error(`err-${cmd.errId}`);
-
-                if (expected) {
-                  const result = await fetchDataQuery(
-                    key,
-                    async () => {
-                      invocations += 1;
-                      throw err;
-                    },
-                    { ttl: TTL }
-                  );
-                  expect(invocations).toBe(0);
-                  expect(result).toBe(expected.data);
-                } else {
-                  await expect(
-                    fetchDataQuery(
-                      key,
-                      async () => {
-                        invocations += 1;
-                        throw err;
-                      },
-                      { ttl: TTL }
-                    )
-                  ).rejects.toBe(err);
-                  expect(invocations).toBe(1);
-                  // After rejection, retry must invoke queryFn again (not stuck in inflight/cache)
-                  let retryInvocations = 0;
-                  const recoveryVal = await fetchDataQuery(
-                    key,
-                    async () => {
-                      retryInvocations += 1;
-                      return cmd.errId;
-                    },
-                    { ttl: TTL }
-                  );
-                  expect(retryInvocations).toBe(1);
-                  expect(recoveryVal).toBe(cmd.errId);
-                  modelSet(key, cmd.errId);
-                }
-                break;
-              }
-              case "FETCH_PARALLEL": {
-                const key = `key-${cmd.keyIdx}`;
-                const expected = modelGet(key);
-                const deferred = createDeferred<number>();
-                let invocations = 0;
-
-                const calls = Array.from({ length: cmd.count }, () =>
-                  fetchDataQuery(
-                    key,
-                    () => {
-                      invocations += 1;
-                      return deferred.promise;
-                    },
-                    { ttl: TTL }
-                  )
-                );
-
-                if (expected) {
-                  const results = await Promise.all(calls);
-                  expect(invocations).toBe(0);
-                  for (const value of results) {
-                    expect(value).toBe(expected.data);
-                  }
-                } else {
-                  expect(invocations).toBe(1);
-                  deferred.resolve(cmd.value);
-                  const results = await Promise.all(calls);
-                  for (const value of results) {
-                    expect(value).toBe(cmd.value);
-                  }
-                  modelSet(key, cmd.value);
-                }
-                break;
-              }
-            }
-
-            // Capacity invariant always holds
-            expect(model.size).toBeLessThanOrEqual(MAX_CACHE_ENTRIES);
-          }
+          const model: CacheModel = new Map();
+          await commands.reduce(
+            (chain, cmd) => chain.then(() => runCommand(model, cmd)),
+            Promise.resolve()
+          );
         }
       ),
       { numRuns: 60 }
@@ -420,21 +451,23 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
   it("expires cached entries strictly when elapsed time >= ttl", async () => {
     await fc.assert(
       fc.asyncProperty(
-        fc.string({ minLength: 1, maxLength: 16 }),
-        fc.integer({ min: 1, max: 10_000 }),
-        fc.integer({ min: 0, max: 20_000 }),
-        fc.integer(),
-        fc.integer(),
-        async (key, ttl, elapsedMs, firstValue, secondValue) => {
+        fc.record({
+          key: fc.string({ minLength: 1, maxLength: 16 }),
+          ttl: fc.integer({ min: 1, max: 10_000 }),
+          elapsedMs: fc.integer({ min: 0, max: 20_000 }),
+          firstValue: fc.integer(),
+          secondValue: fc.integer(),
+        }),
+        async ({ key, ttl, elapsedMs, firstValue, secondValue }) => {
           clearQueryCache();
           vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
 
           let calls = 0;
           const v1 = await fetchDataQuery(
             key,
-            async () => {
+            () => {
               calls += 1;
-              return firstValue;
+              return Promise.resolve(firstValue);
             },
             { ttl }
           );
@@ -445,9 +478,9 @@ describe("useDataQuery Cache & In-Flight Fuzzer", () => {
 
           const v2 = await fetchDataQuery(
             key,
-            async () => {
+            () => {
               calls += 1;
-              return secondValue;
+              return Promise.resolve(secondValue);
             },
             { ttl }
           );

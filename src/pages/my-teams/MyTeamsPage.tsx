@@ -16,7 +16,7 @@ interface ActionResult {
 }
 
 const MyTeamsPage = () => {
-  const accentColor = FEATURE_CONFIG?.["my-teams"]?.color;
+  const accentColor = FEATURE_CONFIG["my-teams"].color;
   const navigate = useNavigate();
 
   const { teams, loading, error, refetch, createTeam, deleteTeam } =
@@ -30,16 +30,17 @@ const MyTeamsPage = () => {
   ): Promise<ActionResult> => {
     const nameValue = formData.get("teamName");
     const name = nameValue instanceof File ? "" : (nameValue || "").trim();
-    if (!name) return { error: "Team name is required" };
+    if (!name) {
+      return { error: "Team name is required" };
+    }
 
     try {
       const teamId = await createTeam(name);
       if (teamId) {
         navigate(`/my-teams/${teamId}`);
         return { success: true };
-      } else {
-        return { error: "Failed to create team. Please try again." };
       }
+      return { error: "Failed to create team. Please try again." };
     } catch {
       // Error handled by returning an error message to the component
       return { error: "An unexpected error occurred." };
@@ -57,6 +58,37 @@ const MyTeamsPage = () => {
     if (confirmed) {
       await deleteTeam(teamId);
     }
+  };
+
+  const renderContent = () => {
+    if (loading) {
+      return (
+        <div className="p-8 text-center text-slate-400">Loading teams...</div>
+      );
+    }
+    if (teams.length === 0) {
+      return (
+        <div className="animate-fade-in flex flex-col items-center justify-center rounded-2xl border border-white/5 bg-[#1a1b20] py-20 text-center text-white">
+          <p className="mb-4 text-xl text-slate-400">
+            You haven&apos;t created any teams yet.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowCreateModal(true)}
+            className="text-blue-400 hover:text-blue-300 hover:underline"
+          >
+            Create your first team now
+          </button>
+        </div>
+      );
+    }
+    return (
+      <TeamList
+        teams={teams}
+        onTeamClick={(id) => navigate(`/my-teams/${id}`)}
+        onDeleteTeam={handleDeleteTeam}
+      />
+    );
   };
 
   return (
@@ -81,7 +113,7 @@ const MyTeamsPage = () => {
         </Button>
       </div>
 
-      {error && (
+      {error !== null && (
         <div className="mb-6 rounded-xl border border-red-500/50 bg-red-900/20 p-4 text-center text-red-300">
           <p className="font-semibold">
             {error.message || "Failed to load teams"}
@@ -100,31 +132,10 @@ const MyTeamsPage = () => {
         </div>
       )}
 
-      {loading ? (
-        <div className="p-8 text-center text-slate-400">Loading teams...</div>
-      ) : teams.length === 0 ? (
-        <div className="animate-fade-in flex flex-col items-center justify-center rounded-2xl border border-white/5 bg-[#1a1b20] py-20 text-center text-white">
-          <p className="mb-4 text-xl text-slate-400">
-            You haven&apos;t created any teams yet.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowCreateModal(true)}
-            className="text-blue-400 hover:text-blue-300 hover:underline"
-          >
-            Create your first team now
-          </button>
-        </div>
-      ) : (
-        <TeamList
-          teams={teams}
-          onTeamClick={(id) => navigate(`/my-teams/${id}`)}
-          onDeleteTeam={handleDeleteTeam}
-        />
-      )}
+      {renderContent()}
 
       {/* Create Team Modal */}
-      {showCreateModal && (
+      {Boolean(showCreateModal) && (
         <CreateTeamModal
           onClose={() => setShowCreateModal(false)}
           onSubmit={handleCreateTeam}

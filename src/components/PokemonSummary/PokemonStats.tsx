@@ -18,7 +18,9 @@ const PokemonStats = ({ stats, defenses }: PokemonStatsProps) => {
   ];
 
   const getTypesByMultiplier = (mult: number) => {
-    if (!defenses) return [];
+    if (!defenses) {
+      return [];
+    }
     return Object.entries(defenses)
       .filter(([, val]) => val === mult)
       .map(([type]) => type as PokemonType);
@@ -31,10 +33,12 @@ const PokemonStats = ({ stats, defenses }: PokemonStatsProps) => {
         <h4 className="border-b border-white/5 pb-1 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
           Base Stats
         </h4>
-        {stats &&
+        {Boolean(stats) &&
           statOrder.map((key) => {
             const val = stats[key];
-            if (val === undefined) return null;
+            if (val === undefined) {
+              return null;
+            }
             const barWidth = `${Math.min((val / 255) * 100, 100)}%`;
             let barColor = "#f87171";
             if (val > 100) {
@@ -74,7 +78,9 @@ const PokemonStats = ({ stats, defenses }: PokemonStatsProps) => {
           <div className="flex flex-col gap-2 rounded-lg border border-white/10 bg-white/5 p-3">
             {[4, 2, 0.5, 0.25, 0].map((mult) => {
               const types = getTypesByMultiplier(mult);
-              if (types.length === 0) return null;
+              if (types.length === 0) {
+                return null;
+              }
 
               const label = mult === 0.25 ? "¼x" : `${mult}x`;
               let colorClass = "text-emerald-400";

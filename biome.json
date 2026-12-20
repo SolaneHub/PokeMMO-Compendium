@@ -38,45 +38,92 @@
   },
   "linter": {
     "enabled": true,
+    "domains": {
+      "next": "none",
+      "project": "all",
+      "qwik": "none",
+      "reactNative": "none",
+      "solid": "none",
+      "types": "all"
+    },
     "rules": {
-      "preset": "recommended",
+      "preset": "all",
       "a11y": {
-        "noAutofocus": "warn",
-        "noLabelWithoutControl": "warn",
-        "noStaticElementInteractions": "warn",
-        "noSvgWithoutTitle": "warn",
-        "useAriaPropsSupportedByRole": "warn",
-        "useButtonType": "warn"
+        "noNoninteractiveElementInteractions": "off"
       },
       "complexity": {
+        "noExcessiveLinesPerFunction": "off",
+        "noUselessUndefined": "off",
         "useLiteralKeys": "off"
       },
       "correctness": {
-        "noUnusedImports": "error",
-        "noUnusedVariables": "error",
+        "noUnresolvedImports": "off",
         "useExhaustiveDependencies": {
           "level": "error",
           "options": {
             "reportUnnecessaryDependencies": false
           }
-        }
+        },
+        "useImportExtensions": "off"
+      },
+      "performance": {
+        "noJsxPropsBind": "off"
+      },
+      "security": {
+        "noSecrets": "off"
       },
       "style": {
-        "noNonNullAssertion": "error"
+        "noDefaultExport": "off",
+        "noExcessiveLinesPerFile": "off",
+        "noHexColors": "off",
+        "noInlineStyles": "off",
+        "noJsxLiterals": "off",
+        "noMagicNumbers": "off",
+        "noTernary": "off",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["PascalCase", "camelCase", "kebab-case"],
+            "strictCase": false
+          }
+        },
+        "useNamingConvention": "off",
+        "useVarsOnTop": "off"
       },
       "suspicious": {
-        "noArrayIndexKey": "warn",
-        "noExplicitAny": "error",
         "noConsole": {
           "level": "error",
           "options": {
             "allow": ["warn", "error"]
           }
-        }
+        },
+        "useBaseline": "off"
       }
     }
   },
   "overrides": [
+    {
+      "includes": [
+        "scripts/**",
+        "vite.config.ts",
+        "vitest.config*.ts",
+        "playwright.config.ts",
+        "tests/**",
+        "**/*.test.{ts,tsx}",
+        "**/*.spec.{ts,tsx}"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off",
+            "noProcessGlobal": "off"
+          },
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["scripts/**"],
       "linter": {
@@ -88,11 +135,61 @@
       }
     },
     {
+      "includes": ["src/components/ui/ErrorBoundary.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useThisInClassMethods": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/context/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useComponentExportOnlyModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["tests/e2e/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTestIt": {
+              "level": "error",
+              "options": {
+                "function": "test",
+                "withinDescribe": "test"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["tests/fuzz/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConditionalExpect": "off",
+            "noMisplacedAssertion": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}"],
       "linter": {
         "rules": {
           "correctness": {
             "noComponentHookFactories": "off"
+          },
+          "performance": {
+            "useTopLevelRegex": "off"
           }
         }
       }
@@ -102,7 +199,10 @@
     "enabled": true,
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "noDuplicateClasses": "on",
+        "organizeImports": "on",
+        "useSortedPackageJson": "on",
+        "useSortedProperties": "on"
       }
     }
   }

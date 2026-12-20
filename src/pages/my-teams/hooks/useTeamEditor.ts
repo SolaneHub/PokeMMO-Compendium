@@ -12,7 +12,9 @@ import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 import type { Team } from "@/types/teams";
 
 const ensureStepIds = (steps: StrategyStep[]): StrategyStep[] => {
-  if (!Array.isArray(steps)) return [];
+  if (!Array.isArray(steps)) {
+    return [];
+  }
   return steps.map((step) => {
     const newStep: StrategyStep = {
       ...step,
@@ -30,36 +32,45 @@ const ensureStepIds = (steps: StrategyStep[]): StrategyStep[] => {
   });
 };
 
+const sanitizeStrategies = (
+  strategies: Team["strategies"]
+): Team["strategies"] => {
+  if (!strategies || typeof strategies !== "object") {
+    return {};
+  }
+  for (const memberName of Object.keys(strategies)) {
+    const memberStrats = strategies[memberName];
+    if (memberStrats && typeof memberStrats === "object") {
+      for (const enemyName of Object.keys(memberStrats)) {
+        const steps = memberStrats[enemyName];
+        if (steps) {
+          memberStrats[enemyName] = ensureStepIds(steps);
+        }
+      }
+    }
+  }
+  return strategies;
+};
+
 const sanitizeTeam = (teamData: Team | null): Team | null => {
-  if (!teamData) return null;
+  if (!teamData) {
+    return null;
+  }
   const sanitized: Team = structuredClone(teamData);
-  sanitized.strategies ??= {};
+  sanitized.strategies = sanitizeStrategies(sanitized.strategies);
   sanitized.enemyPools ??= {};
   sanitized.members ??= [];
-  if (sanitized.region === undefined) sanitized.region = null;
-
-  if (sanitized.strategies && typeof sanitized.strategies === "object") {
-    const strategies = sanitized.strategies;
-    Object.keys(strategies).forEach((memberName) => {
-      const memberStrats = strategies[memberName];
-      if (memberStrats && typeof memberStrats === "object") {
-        Object.keys(memberStrats).forEach((enemyName) => {
-          const steps = memberStrats[enemyName];
-          if (steps) {
-            memberStrats[enemyName] = ensureStepIds(steps);
-          }
-        });
-      }
-    });
+  if (sanitized.region === undefined) {
+    sanitized.region = null;
   }
 
   if (sanitized.enemyPools && typeof sanitized.enemyPools === "object") {
     const pools = sanitized.enemyPools;
-    Object.keys(pools).forEach((key) => {
+    for (const key of Object.keys(pools)) {
       if (!Array.isArray(pools[key])) {
         pools[key] = [];
       }
-    });
+    }
   }
   return sanitized;
 };
@@ -76,7 +87,9 @@ export function useTeamEditor() {
 
   useEffect(() => {
     async function load() {
-      if (!teamId) return;
+      if (!teamId) {
+        return;
+      }
       try {
         const found = await getUserTeam(teamId);
         if (found) {
@@ -98,10 +111,14 @@ export function useTeamEditor() {
 
   const saveTeam = async (updatedTeam?: Team) => {
     const teamToSave = updatedTeam || team;
-    if (!teamToSave || !teamId) return;
+    if (!(teamToSave && teamId)) {
+      return;
+    }
     setSaving(true);
     const sanitizedToSave = sanitizeTeam(teamToSave);
-    if (!sanitizedToSave) return;
+    if (!sanitizedToSave) {
+      return;
+    }
 
     try {
       await updateUserTeam(teamId, {

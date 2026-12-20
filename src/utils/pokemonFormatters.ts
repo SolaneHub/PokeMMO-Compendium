@@ -1,16 +1,20 @@
 import type { Evolution, Move, Pokemon, PokemonYields } from "@/types/pokemon";
 
-export function formatHeight(decimeters: number | null | undefined): string {
-  if (decimeters == null || decimeters <= 0) return "-";
+function formatHeight(decimeters: number | null | undefined): string {
+  if (decimeters === null || decimeters === undefined || decimeters <= 0) {
+    return "-";
+  }
   return `${(decimeters / 10).toFixed(1)} m`;
 }
 
-export function formatWeight(hectograms: number | null | undefined): string {
-  if (hectograms == null || hectograms <= 0) return "-";
+function formatWeight(hectograms: number | null | undefined): string {
+  if (hectograms === null || hectograms === undefined || hectograms <= 0) {
+    return "-";
+  }
   return `${(hectograms / 10).toFixed(1)} kg`;
 }
 
-export interface GenderRatioDisplay {
+interface GenderRatioDisplay {
   isGenderless: boolean;
   male: number;
   female: number;
@@ -22,10 +26,10 @@ export interface GenderRatioDisplay {
  * 31 = 87.5% M / 12.5% F, 63 = 75% M / 25% F,
  * 127 = 50% M / 50% F, 191 = 25% M / 75% F.
  */
-export function formatGenderRatio(
+function formatGenderRatio(
   rawRatio: number | null | undefined
 ): GenderRatioDisplay {
-  if (rawRatio == null || rawRatio === 255) {
+  if (rawRatio === null || rawRatio === undefined || rawRatio === 255) {
     return { isGenderless: true, male: 0, female: 0 };
   }
   if (rawRatio <= 0) {
@@ -51,21 +55,33 @@ export function formatGenderRatio(
   return { isGenderless: false, male, female };
 }
 
-export function formatEvYield(
-  yields: PokemonYields | null | undefined
-): string {
-  if (!yields) return "None";
+function formatEvYield(yields: PokemonYields | null | undefined): string {
+  if (!yields) {
+    return "None";
+  }
   const parts: string[] = [];
-  if (yields.evHp > 0) parts.push(`${yields.evHp} HP`);
-  if (yields.evAtk > 0) parts.push(`${yields.evAtk} Atk`);
-  if (yields.evDef > 0) parts.push(`${yields.evDef} Def`);
-  if (yields.evSpa > 0) parts.push(`${yields.evSpa} SpA`);
-  if (yields.evSpd > 0) parts.push(`${yields.evSpd} SpD`);
-  if (yields.evSpe > 0) parts.push(`${yields.evSpe} Spe`);
+  if (yields.evHp > 0) {
+    parts.push(`${yields.evHp} HP`);
+  }
+  if (yields.evAtk > 0) {
+    parts.push(`${yields.evAtk} Atk`);
+  }
+  if (yields.evDef > 0) {
+    parts.push(`${yields.evDef} Def`);
+  }
+  if (yields.evSpa > 0) {
+    parts.push(`${yields.evSpa} SpA`);
+  }
+  if (yields.evSpd > 0) {
+    parts.push(`${yields.evSpd} SpD`);
+  }
+  if (yields.evSpe > 0) {
+    parts.push(`${yields.evSpe} Spe`);
+  }
   return parts.length > 0 ? parts.join(", ") : "None";
 }
 
-export function formatEvolutionMethod(
+function formatEvolutionMethod(
   evo: Evolution,
   movesById?: Map<number, Move>,
   pokemonById?: Map<number, Pokemon>
@@ -133,30 +149,18 @@ export function formatEvolutionMethod(
   }
 }
 
-export interface EvolutionStageNode {
+interface EvolutionStageNode {
   pokemon: Pokemon;
   method?: string;
 }
 
-/**
- * Builds the full evolution family stages (e.g., [[Pichu], [Pikachu], [Raichu]]
- * or [[Eevee], [Vaporeon, Jolteon, Flareon, ...]]) starting from the root ancestor
- * of the given Pokemon.
- */
-export function buildEvolutionStages(
-  pokemon: Pokemon,
-  allPokemon: Pokemon[],
-  movesById?: Map<number, Move>
-): EvolutionStageNode[][] {
-  if (!allPokemon || allPokemon.length === 0) return [];
-
+function buildPokemonIndex(allPokemon: Pokemon[]) {
   const byId = new Map<number, Pokemon>();
   const parentOf = new Map<number, Pokemon>();
 
   for (const p of allPokemon) {
     byId.set(p.id, p);
   }
-
   for (const p of allPokemon) {
     for (const evo of p.evolutions || []) {
       if (!parentOf.has(evo.id)) {
@@ -164,37 +168,39 @@ export function buildEvolutionStages(
       }
     }
   }
+  return { byId, parentOf };
+}
 
-  // Walk up to root ancestor (using base dexId if this is an alt form)
-  const startNode = byId.get(pokemon.dexId) ?? byId.get(pokemon.id) ?? pokemon;
+function findEvolutionRoot(
+  startNode: Pokemon,
+  parentOf: Map<number, Pokemon>
+): Pokemon {
   let root = startNode;
   const visitedAncestors = new Set<number>([root.id]);
   while (parentOf.has(root.id)) {
     const parent = parentOf.get(root.id);
-    if (!parent || visitedAncestors.has(parent.id)) break;
+    if (!parent || visitedAncestors.has(parent.id)) {
+      break;
+    }
     visitedAncestors.add(parent.id);
     root = parent;
   }
+  return root;
+}
 
-  // If root has no evolutions at all, no evolution family exists
-  if (!root.evolutions || root.evolutions.length === 0) {
-    return [];
-  }
+function expandEvolutionLevel(
+  currentLevel: Pokemon[],
+  visited: Set<number>,
+  byId: Map<number, Pokemon>,
+  movesById?: Map<number, Move>
+): { nextStage: EvolutionStageNode[]; nextPokemon: Pokemon[] } {
+  const nextStage: EvolutionStageNode[] = [];
+  const nextPokemon: Pokemon[] = [];
 
-  // BFS by stage depth
-  const stages: EvolutionStageNode[][] = [[{ pokemon: root, method: "Base" }]];
-  const visited = new Set<number>([root.id]);
-
-  let currentLevel: Pokemon[] = [root];
-  while (currentLevel.length > 0) {
-    const nextStage: EvolutionStageNode[] = [];
-    const nextPokemon: Pokemon[] = [];
-
-    for (const node of currentLevel) {
-      for (const evo of node.evolutions || []) {
-        if (visited.has(evo.id)) continue;
-        const target = byId.get(evo.id);
-        if (!target) continue;
+  for (const node of currentLevel) {
+    for (const evo of node.evolutions || []) {
+      const target = visited.has(evo.id) ? undefined : byId.get(evo.id);
+      if (target) {
         visited.add(evo.id);
         nextStage.push({
           pokemon: target,
@@ -203,7 +209,43 @@ export function buildEvolutionStages(
         nextPokemon.push(target);
       }
     }
+  }
+  return { nextStage, nextPokemon };
+}
 
+/**
+ * Builds the full evolution family stages (e.g., [[Pichu], [Pikachu], [Raichu]]
+ * or [[Eevee], [Vaporeon, Jolteon, Flareon, ...]]) starting from the root ancestor
+ * of the given Pokemon.
+ */
+function buildEvolutionStages(
+  pokemon: Pokemon,
+  allPokemon: Pokemon[],
+  movesById?: Map<number, Move>
+): EvolutionStageNode[][] {
+  if (!allPokemon || allPokemon.length === 0) {
+    return [];
+  }
+
+  const { byId, parentOf } = buildPokemonIndex(allPokemon);
+  const startNode = byId.get(pokemon.dexId) ?? byId.get(pokemon.id) ?? pokemon;
+  const root = findEvolutionRoot(startNode, parentOf);
+
+  if (!root.evolutions || root.evolutions.length === 0) {
+    return [];
+  }
+
+  const stages: EvolutionStageNode[][] = [[{ pokemon: root, method: "Base" }]];
+  const visited = new Set<number>([root.id]);
+
+  let currentLevel: Pokemon[] = [root];
+  while (currentLevel.length > 0) {
+    const { nextStage, nextPokemon } = expandEvolutionLevel(
+      currentLevel,
+      visited,
+      byId,
+      movesById
+    );
     if (nextStage.length > 0) {
       stages.push(nextStage);
     }
@@ -212,3 +254,13 @@ export function buildEvolutionStages(
 
   return stages;
 }
+
+export type { EvolutionStageNode, GenderRatioDisplay };
+export {
+  buildEvolutionStages,
+  formatEvolutionMethod,
+  formatEvYield,
+  formatGenderRatio,
+  formatHeight,
+  formatWeight,
+};

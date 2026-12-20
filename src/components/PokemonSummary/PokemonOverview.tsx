@@ -16,7 +16,9 @@ const PokemonOverview = ({ pokemon }: PokemonOverviewProps) => {
   const gender = formatGenderRatio(pokemon.genderRatio);
 
   const renderHeldItems = () => {
-    if (!pokemon.heldItems || pokemon.heldItems.length === 0) return "None";
+    if (!pokemon.heldItems || pokemon.heldItems.length === 0) {
+      return "None";
+    }
 
     return (
       <div className="mt-1 flex flex-wrap gap-2">
@@ -51,7 +53,7 @@ const PokemonOverview = ({ pokemon }: PokemonOverviewProps) => {
               {a}
             </div>
           ))}
-          {pokemon.abilities?.hidden && (
+          {Boolean(pokemon.abilities?.hidden) && (
             <div className="flex-1 rounded-md border border-red-500/50 bg-red-900/10 p-2 text-center text-sm">
               {pokemon.abilities.hidden}
               <small className="mt-0.5 block text-[10px] text-slate-400">

@@ -12,7 +12,7 @@ test.describe("Core User Flows", () => {
     attachErrorListeners(page);
   });
 
-  test.afterEach(async ({ page }) => {
+  test.afterEach(({ page }) => {
     assertNoRuntimeErrors(page);
   });
 
@@ -31,19 +31,21 @@ test.describe("Core User Flows", () => {
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Kanto", exact: true }).click();
-    await expect(page.getByRole("button", { name: /Lorelei/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Lorelei/iu })).toBeVisible();
 
-    await page.getByRole("button", { name: /Lorelei/i }).click();
-    await expect(page.getByRole("button", { name: /Nidoking/i })).toBeVisible();
+    await page.getByRole("button", { name: /Lorelei/iu }).click();
+    await expect(
+      page.getByRole("button", { name: /Nidoking/iu })
+    ).toBeVisible();
 
-    await page.getByRole("button", { name: /Nidoking/i }).click();
+    await page.getByRole("button", { name: /Nidoking/iu }).click();
 
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();
     await expect(
       dialog.getByRole("heading", { name: "Nidoking" })
     ).toBeVisible();
-    await expect(dialog.getByText(/switch to Blissey/i).first()).toBeVisible();
+    await expect(dialog.getByText(/switch to Blissey/iu).first()).toBeVisible();
     await assertNoHorizontalOverflow(page);
   });
 
@@ -56,7 +58,7 @@ test.describe("Core User Flows", () => {
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    const bossCard = page.getByRole("button", { name: /Ho-Oh/i }).first();
+    const bossCard = page.getByRole("button", { name: /Ho-Oh/iu }).first();
     await expect(bossCard).toBeVisible();
     await bossCard.click();
 
@@ -65,7 +67,7 @@ test.describe("Core User Flows", () => {
     await expect(
       bossDialog.getByRole("heading", { name: "Ho-Oh" })
     ).toBeVisible();
-    await expect(bossDialog.getByText(/Ancient Power/i).first()).toBeVisible();
+    await expect(bossDialog.getByText(/Ancient Power/iu).first()).toBeVisible();
     await bossDialog.getByRole("button", { name: "Close modal" }).click();
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
@@ -77,7 +79,7 @@ test.describe("Core User Flows", () => {
     await assertNoHorizontalOverflow(page);
 
     await page.getByRole("button", { name: "4★" }).click();
-    const raidCard = page.getByRole("button", { name: /Absol/i }).first();
+    const raidCard = page.getByRole("button", { name: /Absol/iu }).first();
     await expect(raidCard).toBeVisible();
     await raidCard.click();
 
@@ -95,7 +97,7 @@ test.describe("Core User Flows", () => {
       page.getByRole("heading", { name: "Pickup Guide" })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /Region:\s*Kanto/i })
+      page.getByRole("heading", { name: /Region:\s*Kanto/iu })
     ).toBeVisible();
     await expect(page.getByText("Leftovers").first()).toBeVisible();
     await assertNoHorizontalOverflow(page);
@@ -129,18 +131,18 @@ test.describe("Core User Flows", () => {
     await expect(
       page.getByRole("heading", { name: "Trainer Routes" })
     ).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Unova/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Unova/iu })).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Route 9 Shopping Mall" })
     ).toBeVisible();
-    await expect(page.getByText(/Socialite Marian/i)).toBeVisible();
+    await expect(page.getByText(/Socialite Marian/iu)).toBeVisible();
 
     const lastRouteHeading = page
       .getByRole("heading", { name: "Route 210" })
       .last();
     await lastRouteHeading.scrollIntoViewIfNeeded();
     await expect(lastRouteHeading).toBeVisible();
-    await expect(page.getByText(/Double Team Zac & Jen/i)).toBeVisible();
+    await expect(page.getByText(/Double Team Zac & Jen/iu)).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
     await page.goto("./super-trainers");
@@ -159,7 +161,7 @@ test.describe("Core User Flows", () => {
     ).toBeVisible();
 
     const superTrainerCard = page
-      .getByRole("button", { name: /Blastoise/i })
+      .getByRole("button", { name: /Blastoise/iu })
       .first();
     await expect(superTrainerCard).toBeVisible();
     await superTrainerCard.click();
@@ -170,24 +172,24 @@ test.describe("Core User Flows", () => {
       superTrainerDialog.getByRole("heading", { name: "Blastoise" })
     ).toBeVisible();
     await expect(
-      superTrainerDialog.getByText(/Use Sucker Punch/i).first()
+      superTrainerDialog.getByText(/Use Sucker Punch/iu).first()
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
     await superTrainerDialog
-      .getByRole("button", { name: /2nd Pokémon/i })
+      .getByRole("button", { name: /2nd Pokémon/iu })
       .click();
     await superTrainerDialog
-      .getByRole("button", { name: /Charizard/i })
+      .getByRole("button", { name: /Charizard/iu })
       .click();
     await expect(
-      superTrainerDialog.getByText(/Use Protect, use Sucker Punch/i)
+      superTrainerDialog.getByText(/Use Protect, use Sucker Punch/iu)
     ).toBeVisible();
     await superTrainerDialog
       .getByRole("button", { name: "Back", exact: true })
       .click();
     await expect(
-      superTrainerDialog.getByRole("button", { name: /Charizard/i })
+      superTrainerDialog.getByRole("button", { name: /Charizard/iu })
     ).toBeVisible();
 
     await superTrainerDialog
@@ -199,7 +201,7 @@ test.describe("Core User Flows", () => {
 
   test("redirects /my-teams to / in production build", async ({ page }) => {
     await page.goto("./my-teams");
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/u);
     await expect(
       page.getByRole("heading", { name: "Tools & Guides" })
     ).toBeVisible();
@@ -210,7 +212,7 @@ test.describe("Core User Flows", () => {
     page,
     baseURL,
   }) => {
-    const origin = new URL(baseURL ?? "http://127.0.0.1:4173/").origin;
+    const { origin } = new URL(baseURL ?? "http://127.0.0.1:4173/");
     const failedLocalRequests: string[] = [];
     const errorLocalResponses: string[] = [];
 
@@ -230,14 +232,14 @@ test.describe("Core User Flows", () => {
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { name: "Pokédex" })).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Bulbasaur/i })
+      page.getByRole("button", { name: /Bulbasaur/iu })
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    if (baseURL?.includes("/PokeMMO-Compendium/")) {
-      const fallbackRes = await page.request.get("./404.html");
-      expect(fallbackRes.status()).toBe(200);
-    }
+    const fallbackStatus = baseURL?.includes("/PokeMMO-Compendium/")
+      ? (await page.request.get("./404.html")).status()
+      : 200;
+    expect(fallbackStatus).toBe(200);
 
     expect(failedLocalRequests).toEqual([]);
     expect(errorLocalResponses).toEqual([]);
@@ -265,13 +267,13 @@ test.describe("Network Error Resilience", () => {
     await page.getByRole("button", { name: "Retry" }).click();
 
     await expect(page.getByRole("alert")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /Pikachu/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Pikachu/iu })).toBeVisible();
 
-    await expect(page.getByText(/Something went wrong/i)).toHaveCount(0);
+    await expect(page.getByText(/Something went wrong/iu)).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
     assertNoRuntimeErrors(page, {
       allowConsoleErrors: [
-        /500|Internal Server Error|Failed to load resource.*500/i,
+        /500|Internal Server Error|Failed to load resource.*500/iu,
       ],
     });
   });

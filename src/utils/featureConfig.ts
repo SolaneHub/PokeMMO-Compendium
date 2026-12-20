@@ -13,7 +13,7 @@ import {
   Users,
 } from "lucide-react";
 
-export type FeatureKey =
+type FeatureKey =
   | "pokedex"
   | "breeding"
   | "catch-calculator"
@@ -25,7 +25,7 @@ export type FeatureKey =
   | "boss-fights"
   | "my-teams";
 
-export interface Feature {
+interface Feature {
   title: string;
   description: string;
   icon: LucideIcon;
@@ -37,7 +37,7 @@ export interface Feature {
 
 const IS_DEV = import.meta.env?.DEV;
 
-export const FEATURE_CONFIG: Record<FeatureKey, Feature> = {
+const FEATURE_CONFIG: Record<FeatureKey, Feature> = {
   pokedex: {
     title: "Pokédex",
     description:
@@ -125,3 +125,6 @@ export const FEATURE_CONFIG: Record<FeatureKey, Feature> = {
       }
     : {}),
 } as Record<FeatureKey, Feature>;
+
+export type { Feature, FeatureKey };
+export { FEATURE_CONFIG };

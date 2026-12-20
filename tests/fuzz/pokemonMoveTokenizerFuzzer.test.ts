@@ -40,8 +40,8 @@ const NON_TOKEN_CHARS = [
   '"',
 ];
 
-const FEMALE_SIGN_CODE = 0x2640; // ♀
-const MALE_SIGN_CODE = 0x2642; // ♂
+const FEMALE_SIGN_CODE = 0x26_40; // ♀
+const MALE_SIGN_CODE = 0x26_42; // ♂
 
 function isTokenChar(code: number): boolean {
   return (
@@ -54,7 +54,9 @@ function isTokenChar(code: number): boolean {
 }
 
 function isTokenCharAt(text: string, idx: number): boolean {
-  if (idx < 0 || idx >= text.length) return false;
+  if (idx < 0 || idx >= text.length) {
+    return false;
+  }
   return isTokenChar(text.charCodeAt(idx));
 }
 
@@ -63,7 +65,7 @@ function randomCaseVariant(
   upperFlags: readonly boolean[]
 ): string {
   let result = "";
-  for (let i = 0; i < name.length; i++) {
+  for (let i = 0; i < name.length; i += 1) {
     const ch = name[i] ?? "";
     const makeUpper = upperFlags[i % Math.max(upperFlags.length, 1)] ?? false;
     result += makeUpper ? ch.toUpperCase() : ch.toLowerCase();
@@ -124,7 +126,7 @@ function buildDictionaries(
   moveEntries: { name: string; type: PokemonType }[]
 ): { pokemonColorMap: Record<string, string>; movesByName: MovesByNameMap } {
   const pokemonColorMap: Record<string, string> = {};
-  for (let i = 0; i < pokemonNames.length; i++) {
+  for (let i = 0; i < pokemonNames.length; i += 1) {
     const name = pokemonNames[i];
     if (name) {
       pokemonColorMap[name] = `pokemon-gradient-${i}`;
@@ -138,6 +140,28 @@ function buildDictionaries(
     });
   }
   return { pokemonColorMap, movesByName };
+}
+
+function assertValidTokenBoundaries(
+  text: string,
+  tokens: NonNullable<ReturnType<typeof tokenizeColoredText>>
+): void {
+  let hasColoredToken = false;
+  let offset = 0;
+
+  for (const token of tokens) {
+    expect(token.text.length).toBeGreaterThan(0);
+    if (token.gradient !== undefined) {
+      hasColoredToken = true;
+      // Token boundary invariant: no match inside alphanumeric or ♀/♂ identifiers
+      expect(isTokenCharAt(text, offset - 1)).toBe(false);
+      expect(isTokenCharAt(text, offset + token.text.length)).toBe(false);
+    }
+    offset += token.text.length;
+  }
+
+  // Must never return tokens without at least one matched segment
+  expect(hasColoredToken).toBe(true);
 }
 
 describe("Pokemon Move Tokenizer Fuzzer", () => {
@@ -160,16 +184,11 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
             moveEntries
           );
 
-          let text = textParts.join("");
-          if (
-            injectMatches &&
-            (pokemonNames.length > 0 || moveEntries.length > 0)
-          ) {
-            const firstMatch = pokemonNames[0] ?? moveEntries[0]?.name ?? "";
-            if (firstMatch) {
-              text = `${text} ${firstMatch}!`;
-            }
-          }
+          const firstMatch = injectMatches
+            ? (pokemonNames[0] ?? moveEntries[0]?.name ?? "")
+            : "";
+          const baseText = textParts.join("");
+          const text = firstMatch ? `${baseText} ${firstMatch}!` : baseText;
 
           const tokens = tokenizeColoredText(
             text,
@@ -178,33 +197,13 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
           );
 
           if (tokens === null) {
-            // Fast-path: no match should have been produced
             expect(tokens).toBeNull();
             return;
           }
 
-          // Lossless reconstruction invariant
           expect(tokens.length).toBeGreaterThan(0);
           expect(tokens.map((t) => t.text).join("")).toBe(text);
-
-          let hasColoredToken = false;
-          let offset = 0;
-
-          for (const token of tokens) {
-            expect(token.text.length).toBeGreaterThan(0);
-            if (token.gradient !== undefined) {
-              hasColoredToken = true;
-              // Token boundary invariant: no match inside alphanumeric or ♀/♂ identifiers
-              expect(isTokenCharAt(text, offset - 1)).toBe(false);
-              expect(isTokenCharAt(text, offset + token.text.length)).toBe(
-                false
-              );
-            }
-            offset += token.text.length;
-          }
-
-          // Must never return tokens without at least one matched segment
-          expect(hasColoredToken).toBe(true);
+          assertValidTokenBoundaries(text, tokens);
         }
       ),
       { numRuns: 300 }
@@ -251,13 +250,15 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
   it("enforces longest-match precedence across shared prefixes (including ♀/♂ suffixes)", () => {
     fc.assert(
       fc.property(
-        identifierTokenArb,
-        fc.constantFrom("♀", "♂", "zard", "bolt", "2", "X", "EX"),
-        fc.constantFrom("♀", "♂", "Mega", "Pro", "Max", "99"),
-        separatorArb,
-        separatorArb,
-        fc.array(fc.boolean(), { minLength: 1, maxLength: 12 }),
-        (base, ext1, ext2, before, after, upperFlags) => {
+        fc.record({
+          base: identifierTokenArb,
+          ext1: fc.constantFrom("♀", "♂", "zard", "bolt", "2", "X", "EX"),
+          ext2: fc.constantFrom("♀", "♂", "Mega", "Pro", "Max", "99"),
+          before: separatorArb,
+          after: separatorArb,
+          upperFlags: fc.array(fc.boolean(), { minLength: 1, maxLength: 12 }),
+        }),
+        ({ base, ext1, ext2, before, after, upperFlags }) => {
           const shortName = base;
           const midName = `${base}${ext1}`;
           const longName = `${base}${ext1}${ext2}`;
@@ -273,7 +274,9 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
           const tokens = tokenizeColoredText(text, pokemonColorMap);
 
           expect(tokens).not.toBeNull();
-          if (!tokens) return;
+          if (!tokens) {
+            return;
+          }
 
           expect(tokens.map((t) => t.text).join("")).toBe(text);
           const colored = tokens.filter((t) => t.gradient !== undefined);
@@ -287,7 +290,9 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
           const midText = `${before}${casedMid}${after}`;
           const midTokens = tokenizeColoredText(midText, pokemonColorMap);
           expect(midTokens).not.toBeNull();
-          if (!midTokens) return;
+          if (!midTokens) {
+            return;
+          }
           expect(midTokens.map((t) => t.text).join("")).toBe(midText);
           const midColored = midTokens.filter((t) => t.gradient !== undefined);
           expect(midColored).toHaveLength(1);
@@ -304,13 +309,28 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
   it("prioritizes move gradients over Pokémon gradients on case-insensitive name collisions", () => {
     fc.assert(
       fc.property(
-        pokemonBaseNameArb,
-        moveTypeArb,
-        fc.array(fc.boolean(), { minLength: 1, maxLength: 12 }),
-        fc.array(fc.boolean(), { minLength: 1, maxLength: 12 }),
-        separatorArb,
-        separatorArb,
-        (baseName, moveType, moveCaseFlags, textCaseFlags, before, after) => {
+        fc.record({
+          baseName: pokemonBaseNameArb,
+          moveType: moveTypeArb,
+          moveCaseFlags: fc.array(fc.boolean(), {
+            minLength: 1,
+            maxLength: 12,
+          }),
+          textCaseFlags: fc.array(fc.boolean(), {
+            minLength: 1,
+            maxLength: 12,
+          }),
+          before: separatorArb,
+          after: separatorArb,
+        }),
+        ({
+          baseName,
+          moveType,
+          moveCaseFlags,
+          textCaseFlags,
+          before,
+          after,
+        }) => {
           const pokemonKey = baseName;
           const moveName = randomCaseVariant(baseName, moveCaseFlags);
           const textName = randomCaseVariant(baseName, textCaseFlags);
@@ -330,7 +350,9 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
           );
 
           expect(tokens).not.toBeNull();
-          if (!tokens) return;
+          if (!tokens) {
+            return;
+          }
 
           expect(tokens.map((t) => t.text).join("")).toBe(text);
           const colored = tokens.filter((t) => t.gradient !== undefined);
@@ -349,12 +371,14 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
 
     fc.assert(
       fc.property(
-        identifierTokenArb,
-        boundaryCharArb,
-        boundaryCharArb,
-        fc.constantFrom("prefix", "suffix", "both"),
-        moveTypeArb,
-        (name, prefixChar, suffixChar, mode, moveType) => {
+        fc.record({
+          name: identifierTokenArb,
+          prefixChar: boundaryCharArb,
+          suffixChar: boundaryCharArb,
+          mode: fc.constantFrom("prefix", "suffix", "both"),
+          moveType: moveTypeArb,
+        }),
+        ({ name, prefixChar, suffixChar, mode, moveType }) => {
           const pokemonColorMap: Record<string, string> = {
             [name]: "pokemon-grad",
           };
@@ -362,12 +386,12 @@ describe("Pokemon Move Tokenizer Fuzzer", () => {
             [name.toLowerCase(), { name, type: moveType }],
           ]);
 
-          const wrapped =
-            mode === "prefix"
-              ? `${prefixChar}${name}`
-              : mode === "suffix"
-                ? `${name}${suffixChar}`
-                : `${prefixChar}${name}${suffixChar}`;
+          let wrapped = `${prefixChar}${name}${suffixChar}`;
+          if (mode === "prefix") {
+            wrapped = `${prefixChar}${name}`;
+          } else if (mode === "suffix") {
+            wrapped = `${name}${suffixChar}`;
+          }
 
           const tokens = tokenizeColoredText(
             wrapped,

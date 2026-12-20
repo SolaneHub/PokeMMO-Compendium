@@ -1,13 +1,13 @@
 import type { PokemonType } from "./pokemonColors";
 
-export interface EliteFourMember {
+interface EliteFourMember {
   name: string;
   region: string;
   type: PokemonType;
   image: string;
 }
 
-export const eliteFourMembers: EliteFourMember[] = [
+const eliteFourMembers: EliteFourMember[] = [
   { name: "Lorelei", region: "Kanto", type: "Ice", image: "LoreleiLGPE.png" },
   { name: "Bruno", region: "Kanto", type: "Fighting", image: "BrunoLGPE.png" },
   { name: "Agatha", region: "Kanto", type: "Ghost", image: "AgathaLGPE.png" },
@@ -49,17 +49,22 @@ const membersMap = new Map<string, EliteFourMember>(
   eliteFourMembers.map((m) => [m.name, m])
 );
 
-export const getAllEliteFourMembers = (): EliteFourMember[] => {
-  return eliteFourMembers;
-};
+const getAllEliteFourMembers = (): EliteFourMember[] => eliteFourMembers;
 
-export const getMembersByRegion = (
-  regionName: string | null
-): EliteFourMember[] => {
-  if (!regionName) return [];
+const getMembersByRegion = (regionName: string | null): EliteFourMember[] => {
+  if (!regionName) {
+    return [];
+  }
   return eliteFourMembers.filter((m) => m.region === regionName);
 };
 
-export const getMemberByName = (memberName: string): EliteFourMember | null => {
-  return membersMap.get(memberName) || null;
+const getMemberByName = (memberName: string): EliteFourMember | null =>
+  membersMap.get(memberName) || null;
+
+export type { EliteFourMember };
+export {
+  eliteFourMembers,
+  getAllEliteFourMembers,
+  getMemberByName,
+  getMembersByRegion,
 };

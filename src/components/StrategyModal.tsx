@@ -5,6 +5,11 @@ import MoveColoredText from "@/components/MoveColoredText";
 import type { Pokemon } from "@/types/pokemon";
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 
+const getStrategyStepKey = (
+  item: Omit<StrategyStep, "id"> & { id?: string | undefined }
+): string =>
+  item.id ?? `${item.type}-${item.player ?? ""}-${item.warning ?? ""}`;
+
 interface StrategyModalProps {
   readonly currentPokemonObject: Pokemon | { name: string };
   readonly detailsTitleBackground: string;
@@ -94,58 +99,53 @@ const StrategyModal = ({
                 No strategy available for this Pokémon.
               </p>
             ) : (
-              currentStrategyView.map((item) => {
-                return (
-                  <div
-                    key={
-                      item.id ??
-                      `${item.type}-${item.player ?? ""}-${item.warning ?? ""}`
-                    }
-                    className="flex animate-[fade-in_0.3s_ease-out] flex-col"
-                  >
-                    {(item.type === "main" || item.type === "step") && (
-                      <>
-                        {item.player && (
-                          <div
-                            className={`mb-3 rounded-xl border p-4 ${
-                              item.type === "main"
-                                ? "border-white/5 bg-[#25272e] shadow-sm"
-                                : "border-transparent bg-transparent"
-                            }`}
-                          >
-                            <p className="m-0 text-center text-base leading-relaxed">
-                              <MoveColoredText text={item.player} />
-                            </p>
-                          </div>
-                        )}
-                        {renderWarning(item.warning)}
-                      </>
-                    )}
+              currentStrategyView.map((item) => (
+                <div
+                  key={getStrategyStepKey(item)}
+                  className="flex animate-[fade-in_0.3s_ease-out] flex-col"
+                >
+                  {(item.type === "main" || item.type === "step") && (
+                    <>
+                      {item.player ? (
+                        <div
+                          className={`mb-3 rounded-xl border p-4 ${
+                            item.type === "main"
+                              ? "border-white/5 bg-[#25272e] shadow-sm"
+                              : "border-transparent bg-transparent"
+                          }`}
+                        >
+                          <p className="m-0 text-center text-base leading-relaxed">
+                            <MoveColoredText text={item.player} />
+                          </p>
+                        </div>
+                      ) : null}
+                      {renderWarning(item.warning)}
+                    </>
+                  )}
 
-                    {item.variations && (
-                      <div className="my-2 flex flex-col gap-2.5 border-l-2 border-white/5 pl-4">
-                        {item.variations.map((v) => (
-                          <button
-                            type="button"
-                            key={`${v.name}-${v.type}`}
-                            className="group w-full rounded-xl border border-white/5 bg-[#25272e] p-3 text-left transition-all hover:border-blue-500/50 hover:bg-[#2d3038] hover:text-blue-200"
-                            onClick={() => onStepClick(v)}
-                          >
-                            <div className="m-0 flex items-center justify-between text-sm font-semibold">
-                              <MoveColoredText text={v.name || "Next"} />
-                              <ArrowRight
-                                size={16}
-                                className="text-blue-400 opacity-0 transition-opacity group-hover:opacity-100"
-                              />
-                            </div>
-                            {renderWarning(v.warning)}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })
+                  {item.variations ? (
+                    <div className="my-2 flex flex-col gap-2.5 border-l-2 border-white/5 pl-4">
+                      {item.variations.map((v) => (
+                        <button
+                          type="button"
+                          key={`${v.name}-${v.type}`}
+                          className="group w-full rounded-xl border border-white/5 bg-[#25272e] p-3 text-left transition-all hover:border-blue-500/50 hover:bg-[#2d3038] hover:text-blue-200"
+                          onClick={() => onStepClick(v)}
+                        >
+                          <div className="m-0 flex items-center justify-between text-sm font-semibold">
+                            <MoveColoredText text={v.name || "Next"} />
+                            <ArrowRight
+                              size={16}
+                              className="text-blue-400 opacity-0 transition-opacity group-hover:opacity-100"
+                            />
+                          </div>
+                          {renderWarning(v.warning)}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ))
             )}
           </div>
         </div>

@@ -7,27 +7,27 @@ import { z } from "zod";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-export const MAX_LOCAL_TEAMS_BODY_BYTES = 2 * 1024 * 1024;
-export const DEFAULT_LOCAL_TEAMS_PATH = resolve(
+const MAX_LOCAL_TEAMS_BODY_BYTES = 2 * 1024 * 1024;
+const DEFAULT_LOCAL_TEAMS_PATH = resolve(
   __dirname,
   "../public/data/eliteFourTeams.json"
 );
 
-export type TeamsValidationResult =
+type TeamsValidationResult =
   | { success: true; data: unknown }
   | { success: false; error: { issues: unknown[] } };
 
-export type ValidateTeamsFn = (
+type ValidateTeamsFn = (
   teams: unknown
 ) => TeamsValidationResult | Promise<TeamsValidationResult>;
 
-export interface LocalTeamsMiddlewareOptions {
+interface LocalTeamsMiddlewareOptions {
   targetPath?: string;
   validateTeams?: ValidateTeamsFn;
   maxBodyBytes?: number;
 }
 
-export type LocalTeamsNextFn = (err?: unknown) => void;
+type LocalTeamsNextFn = (err?: unknown) => void;
 
 function sendJson(
   res: ServerResponse,
@@ -68,9 +68,44 @@ function writeJsonAtomically(targetPath: string, data: unknown): void {
   }
 }
 
-export function createLocalTeamsMiddleware(
-  options: LocalTeamsMiddlewareOptions = {}
-) {
+async function handleTeamsPostBody(
+  body: string,
+  targetPath: string,
+  validateTeams: ValidateTeamsFn,
+  res: ServerResponse
+): Promise<void> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    sendJson(res, 400, { error: "Invalid JSON payload" });
+    return;
+  }
+
+  try {
+    const teams =
+      parsed && typeof parsed === "object"
+        ? (parsed as { teams?: unknown }).teams
+        : undefined;
+    const validation = await validateTeams(teams);
+    if (!validation.success) {
+      sendJson(res, 400, {
+        error: "Invalid teams payload",
+        details: validation.error.issues,
+      });
+      return;
+    }
+
+    writeJsonAtomically(targetPath, validation.data);
+    sendJson(res, 200, { ok: true });
+  } catch (error) {
+    sendJson(res, 500, {
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+}
+
+function createLocalTeamsMiddleware(options: LocalTeamsMiddlewareOptions = {}) {
   const targetPath = options.targetPath ?? DEFAULT_LOCAL_TEAMS_PATH;
   const validateTeams = options.validateTeams ?? defaultValidateTeams;
   const maxBodyBytes = options.maxBodyBytes ?? MAX_LOCAL_TEAMS_BODY_BYTES;
@@ -110,41 +145,31 @@ export function createLocalTeamsMiddleware(
       chunks.push(buffer);
     });
 
-    req.on("end", async () => {
+    req.on("end", () => {
       if (aborted) {
         return;
       }
 
       const body = Buffer.concat(chunks).toString("utf8");
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(body);
-      } catch {
-        sendJson(res, 400, { error: "Invalid JSON payload" });
-        return;
-      }
-
-      try {
-        const teams =
-          parsed && typeof parsed === "object"
-            ? (parsed as { teams?: unknown }).teams
-            : undefined;
-        const validation = await validateTeams(teams);
-        if (!validation.success) {
-          sendJson(res, 400, {
-            error: "Invalid teams payload",
-            details: validation.error.issues,
+      handleTeamsPostBody(body, targetPath, validateTeams, res).catch(
+        (error: unknown) => {
+          sendJson(res, 500, {
+            error: error instanceof Error ? error.message : "Unknown error",
           });
-          return;
         }
-
-        writeJsonAtomically(targetPath, validation.data);
-        sendJson(res, 200, { ok: true });
-      } catch (error) {
-        sendJson(res, 500, {
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
+      );
     });
   };
 }
+
+export type {
+  LocalTeamsMiddlewareOptions,
+  LocalTeamsNextFn,
+  TeamsValidationResult,
+  ValidateTeamsFn,
+};
+export {
+  createLocalTeamsMiddleware,
+  DEFAULT_LOCAL_TEAMS_PATH,
+  MAX_LOCAL_TEAMS_BODY_BYTES,
+};

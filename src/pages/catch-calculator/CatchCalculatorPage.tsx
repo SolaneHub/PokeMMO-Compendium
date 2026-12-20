@@ -34,18 +34,16 @@ const CatchCalculatorPage = () => {
     "calc_repeat_captures",
     0
   );
-  const [selectedPokemonName, setSelectedPokemonName] = usePersistentState(
-    "calc_pokemon",
-    "Bulbasaur"
-  );
+  const [selectedPokemonName, setSelectedPokemonName] =
+    usePersistentState<string>("calc_pokemon", "Bulbasaur");
   const [isNightOrCave, setIsNightOrCave] = usePersistentState(
     "calc_night_cave",
     false
   );
 
   useEffect(() => {
-    if (!selectedPokemonName && allPokemonData && allPokemonData.length > 0) {
-      const firstPokemon = allPokemonData[0];
+    if (!selectedPokemonName && allPokemonData.length > 0) {
+      const [firstPokemon] = allPokemonData;
       if (firstPokemon) {
         setSelectedPokemonName(firstPokemon.name);
       }
@@ -88,8 +86,12 @@ const CatchCalculatorPage = () => {
   }, []);
 
   const filteredPokemon = (() => {
-    if (isLoading) return [];
-    if (!deferredSearchTerm) return allPokemonData;
+    if (isLoading) {
+      return [];
+    }
+    if (!deferredSearchTerm) {
+      return allPokemonData;
+    }
     return allPokemonData.filter((pokemon) =>
       pokemon.name.toLowerCase().includes(deferredSearchTerm.toLowerCase())
     );
@@ -124,15 +126,25 @@ const CatchCalculatorPage = () => {
   );
 
   const getProbabilityColor = (prob: number) => {
-    if (prob >= 100) return "text-green-400";
-    if (prob > 50) return "text-blue-400";
-    if (prob > 20) return "text-yellow-400";
+    if (prob >= 100) {
+      return "text-green-400";
+    }
+    if (prob > 50) {
+      return "text-blue-400";
+    }
+    if (prob > 20) {
+      return "text-yellow-400";
+    }
     return "text-red-400";
   };
 
   const getProbabilityMessage = (prob: number) => {
-    if (prob < 1) return "Don't give up!";
-    if (prob > 50) return "It's in the bag!";
+    if (prob < 1) {
+      return "Don't give up!";
+    }
+    if (prob > 50) {
+      return "It's in the bag!";
+    }
     return "Keep trying!";
   };
 

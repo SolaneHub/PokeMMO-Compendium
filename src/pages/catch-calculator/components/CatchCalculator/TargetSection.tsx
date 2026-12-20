@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import type React from "react";
+import { useId } from "react";
 
 import type { Pokemon } from "@/types/pokemon";
 
@@ -38,6 +39,7 @@ const TargetSection = ({
   background,
   baseCatchRate,
 }: TargetSectionProps) => {
+  const searchId = useId();
   return (
     <div className="flex flex-col gap-6 rounded-2xl border border-white/5 bg-[#1a1b20] p-6 shadow-xl">
       <div className="flex items-center gap-2 border-b border-white/5 pb-2">
@@ -48,20 +50,20 @@ const TargetSection = ({
       {/* Search */}
       <div className="h-22">
         <label
-          htmlFor="pokemon-search"
+          htmlFor={searchId}
           className="mb-3 block text-sm font-bold text-slate-500"
         >
           Search Pokémon
         </label>
         <div className="relative z-20" ref={searchRef}>
           <input
-            id="pokemon-search"
+            id={searchId}
             type="text"
             placeholder="Search Pokémon..."
             value={searchTerm}
             onFocus={() => setIsSearchOpen(true)}
             onChange={(e) => {
-              const value = e.target.value;
+              const { value } = e.target;
               setSearchTerm(value);
               startTransition(() => {
                 setDeferredSearchTerm(value);
@@ -70,7 +72,7 @@ const TargetSection = ({
             }}
             className="w-full rounded-lg border border-white/5 bg-[#0f1014] px-4 py-3 text-slate-200 transition-colors placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
-          {isSearchOpen && (
+          {Boolean(isSearchOpen) && (
             <div
               className={`scrollbar-thin scrollbar-thumb-slate-700 absolute top-full right-0 left-0 z-50 mt-2 max-h-48 overflow-y-auto rounded-lg border border-white/5 bg-[#0f1014] shadow-xl transition-opacity duration-200 ${
                 isPending ? "opacity-50" : "opacity-100"
@@ -104,11 +106,11 @@ const TargetSection = ({
       </div>
 
       {/* Selected Preview */}
-      {selectedPokemon && (
+      {Boolean(selectedPokemon) && (
         <div className="relative flex min-h-50 grow flex-col items-center justify-center overflow-hidden rounded-xl border border-white/5 bg-[#0f1014] p-6">
           <div
             className="absolute inset-0 opacity-20 blur-xl transition-colors duration-500"
-            style={{ background: background }}
+            style={{ background }}
           />
           <img
             src={sprite || ""}

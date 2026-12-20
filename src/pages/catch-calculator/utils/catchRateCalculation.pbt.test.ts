@@ -53,18 +53,20 @@ describe("catchRateCalculation property-based testing", () => {
   it("always returns a valid rate between 0 and 100 without NaN/Infinity for random inputs", () => {
     fc.assert(
       fc.property(
-        hpArbitrary,
-        fc.integer({ min: 1, max: 255 }), // catchRate
-        ballTypeArbitrary,
-        statusConditionArbitrary,
-        fc.integer({ min: 1, max: 100 }), // targetLevel
-        fc.integer({ min: 1, max: 50 }), // turnsPassed
-        fc.integer({ min: 0, max: 10 }), // dreamBallTurns
-        fc.integer({ min: 0, max: 30 }), // repeatBallCaptures
-        fc.boolean(), // isNightOrCave
-        fc.integer({ min: 1, max: 200 }), // baseSpeed
-        (
-          { currentHp, maxHp },
+        fc.record({
+          hp: hpArbitrary,
+          catchRate: fc.integer({ min: 1, max: 255 }),
+          ballType: ballTypeArbitrary,
+          statusCondition: statusConditionArbitrary,
+          targetLevel: fc.integer({ min: 1, max: 100 }),
+          turnsPassed: fc.integer({ min: 1, max: 50 }),
+          dreamBallTurns: fc.integer({ min: 0, max: 10 }),
+          repeatBallCaptures: fc.integer({ min: 0, max: 30 }),
+          isNightOrCave: fc.boolean(),
+          baseSpeed: fc.integer({ min: 1, max: 200 }),
+        }),
+        ({
+          hp: { currentHp, maxHp },
           catchRate,
           ballType,
           statusCondition,
@@ -73,8 +75,8 @@ describe("catchRateCalculation property-based testing", () => {
           dreamBallTurns,
           repeatBallCaptures,
           isNightOrCave,
-          baseSpeed
-        ) => {
+          baseSpeed,
+        }) => {
           const targetHpPercentage = (currentHp / maxHp) * 100;
           const pokemon: Pokemon = createMockPokemon({
             id: 1,
@@ -122,19 +124,21 @@ describe("catchRateCalculation property-based testing", () => {
   it("satisfies monotonicity: lower current HP never decreases the catch rate", () => {
     fc.assert(
       fc.property(
-        fc.integer({ min: 1, max: 1000 }), // maxHp
-        fc.integer({ min: 1, max: 1000 }), // rawHp1
-        fc.integer({ min: 1, max: 1000 }), // rawHp2
-        fc.integer({ min: 1, max: 255 }), // catchRate
-        ballTypeArbitrary,
-        statusConditionArbitrary,
-        fc.integer({ min: 1, max: 100 }), // targetLevel
-        fc.integer({ min: 1, max: 50 }), // turnsPassed
-        fc.integer({ min: 0, max: 10 }), // dreamBallTurns
-        fc.integer({ min: 0, max: 30 }), // repeatBallCaptures
-        fc.boolean(), // isNightOrCave
-        fc.integer({ min: 1, max: 200 }), // baseSpeed
-        (
+        fc.record({
+          maxHp: fc.integer({ min: 1, max: 1000 }),
+          rawHp1: fc.integer({ min: 1, max: 1000 }),
+          rawHp2: fc.integer({ min: 1, max: 1000 }),
+          catchRate: fc.integer({ min: 1, max: 255 }),
+          ballType: ballTypeArbitrary,
+          statusCondition: statusConditionArbitrary,
+          targetLevel: fc.integer({ min: 1, max: 100 }),
+          turnsPassed: fc.integer({ min: 1, max: 50 }),
+          dreamBallTurns: fc.integer({ min: 0, max: 10 }),
+          repeatBallCaptures: fc.integer({ min: 0, max: 30 }),
+          isNightOrCave: fc.boolean(),
+          baseSpeed: fc.integer({ min: 1, max: 200 }),
+        }),
+        ({
           maxHp,
           rawHp1,
           rawHp2,
@@ -146,8 +150,8 @@ describe("catchRateCalculation property-based testing", () => {
           dreamBallTurns,
           repeatBallCaptures,
           isNightOrCave,
-          baseSpeed
-        ) => {
+          baseSpeed,
+        }) => {
           const hpA = (rawHp1 % maxHp) + 1;
           const hpB = (rawHp2 % maxHp) + 1;
 

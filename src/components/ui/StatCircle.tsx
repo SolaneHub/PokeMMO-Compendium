@@ -20,13 +20,15 @@ const polarToCartesian = (
   };
 };
 
-const describeArc = (
-  x: number,
-  y: number,
-  radius: number,
-  startAngle: number,
-  endAngle: number
-) => {
+interface ArcParams {
+  x: number;
+  y: number;
+  radius: number;
+  startAngle: number;
+  endAngle: number;
+}
+
+const describeArc = ({ x, y, radius, startAngle, endAngle }: ArcParams) => {
   const start = polarToCartesian(x, y, radius, endAngle);
   const end = polarToCartesian(x, y, radius, startAngle);
   if (Math.abs(endAngle - startAngle) >= 359.99) {
@@ -49,7 +51,9 @@ const StatCircle = ({
   const centerY = viewBoxSize / 2;
   const radius = 24;
   const numSectors = ivColors.length;
-  if (numSectors === 0) return null;
+  if (numSectors === 0) {
+    return null;
+  }
   const sectorAngle = 360 / numSectors;
   const baseStyle = size ? { width: size, height: size } : {};
   const containerClasses = ` relative rounded-full transition-all duration-300 ease-out overflow-hidden border-0 p-0 ${
@@ -83,13 +87,13 @@ const StatCircle = ({
         {ivColors.map((color, idx) => {
           const startAngle = idx * sectorAngle;
           const endAngle = (idx + 1) * sectorAngle;
-          const pathData = describeArc(
-            centerX,
-            centerY,
+          const pathData = describeArc({
+            x: centerX,
+            y: centerY,
             radius,
             startAngle,
-            endAngle
-          );
+            endAngle,
+          });
           return (
             <path
               key={`${color}-${pathData}`}

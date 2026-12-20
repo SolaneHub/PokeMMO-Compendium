@@ -1,4 +1,5 @@
 import { Zap } from "lucide-react";
+import { useId } from "react";
 
 import Slider from "@/components/ui/Slider";
 import { STATUS_CONDITIONS } from "@/constants/calculatorConstants";
@@ -16,9 +17,14 @@ const ConditionsSection = ({
   statusCondition,
   setStatusCondition,
 }: ConditionsSectionProps) => {
+  const statusLabelId = useId();
   const getHpColorClass = (hp: number) => {
-    if (hp > 50) return "bg-green-500";
-    if (hp > 20) return "bg-yellow-500";
+    if (hp > 50) {
+      return "bg-green-500";
+    }
+    if (hp > 20) {
+      return "bg-yellow-500";
+    }
     return "bg-red-500";
   };
 
@@ -42,7 +48,7 @@ const ConditionsSection = ({
       {/* Status Conditions */}
       <fieldset className="space-y-3">
         <legend
-          id="status-condition-label"
+          id={statusLabelId}
           className="block text-sm font-bold text-slate-500"
         >
           Status Condition

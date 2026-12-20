@@ -1,6 +1,6 @@
 import { Save, Search } from "lucide-react";
 import type React from "react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import Button from "@/components/ui/Button";
 import { useMoves } from "@/context/MovesContext";
@@ -23,6 +23,11 @@ interface PokemonEditorViewProps {
 }
 
 const PokemonEditorView = ({ data, onSave }: PokemonEditorViewProps) => {
+  const formId = useId();
+  const nameInputId = useId();
+  const pokemonListId = useId();
+  const heldItemInputId = useId();
+  const itemsListId = useId();
   const {
     pokemonNames: allPokemonNames = [],
     itemNames: allItems = [],
@@ -51,8 +56,12 @@ const PokemonEditorView = ({ data, onSave }: PokemonEditorViewProps) => {
   };
 
   const handleSubmit = (e?: React.SyntheticEvent<HTMLFormElement>) => {
-    if (e) e.preventDefault();
-    if (!formData.name.trim()) return;
+    if (e) {
+      e.preventDefault();
+    }
+    if (!formData.name.trim()) {
+      return;
+    }
     onSave(buildSavedTeamMember(formData, allPokemonData));
   };
 
@@ -81,7 +90,7 @@ const PokemonEditorView = ({ data, onSave }: PokemonEditorViewProps) => {
         </div>
 
         {/* Form Body */}
-        <form id="pokemon-form" onSubmit={handleSubmit} className="space-y-8">
+        <form id={formId} onSubmit={handleSubmit} className="space-y-8">
           <fieldset>
             <legend className="mb-4 text-sm font-bold tracking-wider text-blue-400 uppercase">
               Core Info
@@ -89,17 +98,17 @@ const PokemonEditorView = ({ data, onSave }: PokemonEditorViewProps) => {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="group">
                 <label
-                  htmlFor="editor-pokemon-name"
+                  htmlFor={nameInputId}
                   className="mb-2 block text-sm font-medium"
                 >
                   Pokémon Name
                 </label>
                 <div className="relative">
                   <input
-                    id="editor-pokemon-name"
-                    list="pokemon-list"
+                    id={nameInputId}
+                    list={pokemonListId}
                     type="text"
-                    required
+                    required={true}
                     className="w-full rounded-lg border border-white/5 bg-[#0a0b0e] p-3 text-white transition-colors focus:border-blue-400 focus:outline-none"
                     placeholder="e.g. Garchomp"
                     value={formData.name}
@@ -109,28 +118,28 @@ const PokemonEditorView = ({ data, onSave }: PokemonEditorViewProps) => {
                     className="absolute top-3.5 left-3 text-slate-500"
                     size={18}
                   />
-                  <datalist id="pokemon-list">
+                  <datalist id={pokemonListId}>
                     <DataListOptions options={allPokemonNames} />
                   </datalist>
                 </div>
               </div>
               <div>
                 <label
-                  htmlFor="editor-held-item"
+                  htmlFor={heldItemInputId}
                   className="mb-2 block text-sm font-medium"
                 >
                   Held Item
                 </label>
                 <input
-                  id="editor-held-item"
-                  list="items-list"
+                  id={heldItemInputId}
+                  list={itemsListId}
                   type="text"
                   className="w-full rounded-lg border border-white/5 bg-[#0a0b0e] p-3 text-white transition-colors focus:border-blue-400 focus:outline-none"
                   placeholder="e.g. Choice Scarf"
                   value={formData.item}
                   onChange={(e) => handleChange("item", e.target.value)}
                 />
-                <datalist id="items-list">
+                <datalist id={itemsListId}>
                   <DataListOptions options={allItems} />
                 </datalist>
               </div>

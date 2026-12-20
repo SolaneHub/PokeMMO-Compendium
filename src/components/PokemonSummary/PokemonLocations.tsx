@@ -18,7 +18,9 @@ const SEASON_FILTERS: { id: SeasonFilter; label: string }[] = [
 ];
 
 function formatLevels(minLevel: number, maxLevel: number): string {
-  if (minLevel === maxLevel) return `${minLevel}`;
+  if (minLevel === maxLevel) {
+    return `${minLevel}`;
+  }
   return `${minLevel}-${maxLevel}`;
 }
 
@@ -38,8 +40,12 @@ function getSeasonBadgeClasses(season: string): string {
 }
 
 function matchesSeason(locSeason: string, filter: SeasonFilter): boolean {
-  if (filter === "ALL") return true;
-  if (!locSeason || locSeason === "Any") return true;
+  if (filter === "ALL") {
+    return true;
+  }
+  if (!locSeason || locSeason === "Any") {
+    return true;
+  }
   return locSeason.toLowerCase().includes(filter.toLowerCase());
 }
 
@@ -92,27 +98,39 @@ const PokemonLocations = ({ locations }: PokemonLocationsProps) => {
 
   const regions = useMemo(() => {
     const set = new Set<string>();
-    (locations || []).forEach((l) => {
-      if (l.region) set.add(l.region);
-    });
+    for (const l of locations || []) {
+      if (l.region) {
+        set.add(l.region);
+      }
+    }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [locations]);
 
   const methods = useMemo(() => {
     const set = new Set<string>();
-    (locations || []).forEach((l) => {
-      if (l.type) set.add(l.type);
-    });
+    for (const l of locations || []) {
+      if (l.type) {
+        set.add(l.type);
+      }
+    }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [locations]);
 
   const filteredLocations = useMemo(() => {
-    if (!locations) return [];
+    if (!locations) {
+      return [];
+    }
     const term = searchTerm.trim().toLowerCase();
     return locations.filter((loc) => {
-      if (regionFilter !== "ALL" && loc.region !== regionFilter) return false;
-      if (!matchesSeason(loc.season, seasonFilter)) return false;
-      if (methodFilter !== "ALL" && loc.type !== methodFilter) return false;
+      if (regionFilter !== "ALL" && loc.region !== regionFilter) {
+        return false;
+      }
+      if (!matchesSeason(loc.season, seasonFilter)) {
+        return false;
+      }
+      if (methodFilter !== "ALL" && loc.type !== methodFilter) {
+        return false;
+      }
       if (
         term &&
         !loc.location.toLowerCase().includes(term) &&
@@ -259,7 +277,7 @@ const PokemonLocations = ({ locations }: PokemonLocationsProps) => {
                       <span className="max-w-[76px] truncate rounded bg-white/10 px-1.5 py-0.5 text-center text-[10px]">
                         {loc.type || "-"}
                       </span>
-                      {(loc.isHorde3x || loc.isHorde5x) && (
+                      {Boolean(loc.isHorde3x || loc.isHorde5x) && (
                         <span className="rounded bg-purple-500/20 px-1 text-[9px] font-bold text-purple-300">
                           {loc.isHorde5x ? "5x Horde" : "3x Horde"}
                         </span>

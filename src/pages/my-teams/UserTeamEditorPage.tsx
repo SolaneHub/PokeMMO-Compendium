@@ -50,7 +50,9 @@ const UserTeamEditorPage = () => {
   };
 
   const handleUpdateMember = (newMemberData: TeamMember) => {
-    if (activeId === null || typeof activeId !== "number" || !team) return;
+    if (activeId === null || typeof activeId !== "number" || !team) {
+      return;
+    }
     setTeam(updateTeamMemberAt(team, activeId, newMemberData));
     showToast("Roster updated locally", "success");
   };
@@ -64,9 +66,13 @@ const UserTeamEditorPage = () => {
     memberName: string,
     pokemonName: string
   ) => {
-    if (!team) return;
+    if (!team) {
+      return;
+    }
     const updated = removeEnemyFromTeamPool(team, memberName, pokemonName);
-    if (!updated) return;
+    if (!updated) {
+      return;
+    }
     setTeam(updated);
     if (
       activeView === "strategy" &&
@@ -78,7 +84,9 @@ const UserTeamEditorPage = () => {
   };
 
   const handleAddEnemyPokemon = (pokemonName: string) => {
-    if (!targetMemberForAdd || !team) return;
+    if (!(targetMemberForAdd && team)) {
+      return;
+    }
     const memberName = targetMemberForAdd.name;
     const { team: updated, alreadyExists } = addEnemyToTeamPool(
       team,
@@ -107,7 +115,9 @@ const UserTeamEditorPage = () => {
   };
 
   const handleNameChange = (newName: string) => {
-    if (!team) return;
+    if (!team) {
+      return;
+    }
     setTeam({ ...team, name: newName });
   };
 
@@ -119,7 +129,9 @@ const UserTeamEditorPage = () => {
     );
   }
 
-  if (!team) return null;
+  if (!team) {
+    return null;
+  }
 
   let mainContent: React.ReactNode = null;
   if (activeView === "settings") {
@@ -158,7 +170,7 @@ const UserTeamEditorPage = () => {
 
   return (
     <div className="animate-fade-in flex h-full flex-1 overflow-hidden bg-[#1a1b20]">
-      {isSidebarOpen && (
+      {Boolean(isSidebarOpen) && (
         <button
           type="button"
           aria-label="Close Sidebar"
@@ -197,7 +209,7 @@ const UserTeamEditorPage = () => {
         <div className="relative flex-1 overflow-hidden">{mainContent}</div>
       </div>
 
-      {showAddEnemyModal && (
+      {Boolean(showAddEnemyModal) && (
         <AddEnemyPokemonModal
           isOpen={showAddEnemyModal}
           onClose={() => setShowAddEnemyModal(false)}

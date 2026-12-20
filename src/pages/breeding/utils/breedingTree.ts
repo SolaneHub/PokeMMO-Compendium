@@ -24,10 +24,12 @@ export function generateBreedingTree(
   selectedIvStats: string[],
   nature: boolean
 ): string[][][] {
-  const clampedCount = Math.min(selectedIvCount ?? 0, 6);
+  const clampedCount = Math.min(selectedIvCount, 6);
   const baseStats = selectedIvStats.slice(0, clampedCount);
   const stats = nature ? ["Nature", ...baseStats] : baseStats;
-  if (stats.length === 0) return [];
+  if (stats.length === 0) {
+    return [];
+  }
 
   const levels: string[][][] = [];
   let currentLevel: string[][] = [stats];
@@ -35,11 +37,11 @@ export function generateBreedingTree(
   while (currentLevel.length > 0) {
     levels.push(currentLevel);
     const nextLevel: string[][] = [];
-    currentLevel.forEach((nodeStats) => {
+    for (const nodeStats of currentLevel) {
       if (nodeStats.length > 1) {
         nextLevel.push(nodeStats.slice(0, -1), nodeStats.slice(1));
       }
-    });
+    }
     currentLevel = nextLevel;
   }
 
@@ -65,7 +67,9 @@ export function toggleTreeNode(
   if (isTurningOn) {
     newSet.add(clickedId);
     const activateAncestors = (r: number, c: number) => {
-      if (r === 0) return;
+      if (r === 0) {
+        return;
+      }
       const parentRow = r - 1;
       newSet.add(`${parentRow}-${c * 2}`);
       newSet.add(`${parentRow}-${c * 2 + 1}`);
@@ -77,7 +81,9 @@ export function toggleTreeNode(
     newSet.delete(clickedId);
     const deactivateDescendants = (r: number, c: number) => {
       const childRow = r + 1;
-      if (childRow >= totalRows) return;
+      if (childRow >= totalRows) {
+        return;
+      }
       const childCol = Math.floor(c / 2);
       const childId = `${childRow}-${childCol}`;
       if (newSet.has(childId)) {
@@ -88,7 +94,9 @@ export function toggleTreeNode(
     deactivateDescendants(rowIndex, colIndex);
 
     const deactivateAncestors = (r: number, c: number) => {
-      if (r === 0) return;
+      if (r === 0) {
+        return;
+      }
       const parentRow = r - 1;
       const leftP = `${parentRow}-${c * 2}`;
       const rightP = `${parentRow}-${c * 2 + 1}`;
@@ -118,14 +126,14 @@ export function calculateRowConfigs(totalRows: number): RowConfig[] {
   }));
 
   if (rowConfigs.length > 0) {
-    const firstConfig = rowConfigs[0];
+    const [firstConfig] = rowConfigs;
     if (firstConfig) {
       firstConfig.pairGap = BASE_PAIR_GAP;
       firstConfig.rowGap = BASE_ROW_GAP;
     }
   }
 
-  for (let i = 0; i < totalRows - 1; i++) {
+  for (let i = 0; i < totalRows - 1; i += 1) {
     const current = rowConfigs[i];
     const next = rowConfigs[i + 1];
     if (current && next) {

@@ -100,7 +100,7 @@ function BossFightsPage() {
         ))}
       </div>
 
-      {isPokemonDetailsVisible && currentPokemonObject && (
+      {isPokemonDetailsVisible && currentPokemonObject ? (
         <StrategyModal
           currentPokemonObject={currentPokemonObject}
           detailsTitleBackground={detailsTitleBackground}
@@ -110,7 +110,7 @@ function BossFightsPage() {
           onBack={navigateBack}
           onStepClick={navigateToStep}
         />
-      )}
+      ) : null}
     </PageLayout>
   );
 }

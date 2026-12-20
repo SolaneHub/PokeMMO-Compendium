@@ -20,7 +20,9 @@ export async function getPokemonById(
 ): Promise<Pokemon | null> {
   const response = await fetch(`${BASE}data/pokemon/${id}.json`);
   if (!response.ok) {
-    if (response.status === 404) return null;
+    if (response.status === 404) {
+      return null;
+    }
     throw new Error(`Failed to load pokemon ${id}: ${response.status}`);
   }
   const raw: unknown = await response.json();

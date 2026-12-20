@@ -38,7 +38,9 @@ const TeamBuildModal = ({
     }
   }, []);
 
-  if (!builds || builds.length === 0) return null;
+  if (builds.length === 0) {
+    return null;
+  }
 
   return (
     <dialog

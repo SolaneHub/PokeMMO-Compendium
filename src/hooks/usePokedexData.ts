@@ -2,7 +2,7 @@ import { useDataQuery } from "@/hooks/useDataQuery";
 import { getPokedexSummary } from "@/services/pokedexService";
 import type { Pokemon } from "@/types/pokemon";
 import { extractPokedexData } from "@/utils/pokedexDataExtraction";
-import { initializePokemonColorMap } from "@/utils/pokemonMoveColors";
+import { initializePokemonColorMap } from "@/utils/pokemonMoveTokenizer";
 
 export const usePokedexSummaryQuery = (options?: { enabled?: boolean }) => {
   return useDataQuery(
@@ -16,10 +16,10 @@ export const usePokedexSummaryQuery = (options?: { enabled?: boolean }) => {
       const processed = extractPokedexData(rawData);
 
       const pokemonMap = new Map<string, Pokemon>();
-      rawData.forEach((p) => {
+      for (const p of rawData) {
         pokemonMap.set(p.name, p);
         pokemonMap.set(p.id.toString(), p);
-      });
+      }
 
       return {
         ...processed,

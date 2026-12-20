@@ -1,16 +1,11 @@
 import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
 import type React from "react";
 
-import type { StrategyStep } from "@/types/strategy";
-
-import StepForm from "./StepForm";
-
 interface SortableStepItemProps {
-  readonly step: StrategyStep;
   readonly id: string;
   readonly index: number;
   readonly variant?: "main" | "nested";
-  readonly onChange: (updatedStep: StrategyStep) => void;
+  readonly children: React.ReactNode;
   readonly onRemove: () => void;
   readonly onMoveUp?: () => void;
   readonly onMoveDown?: () => void;
@@ -23,10 +18,9 @@ interface SortableStepItemProps {
 }
 
 export function SortableStepItem({
-  step,
   index,
   variant = "main",
-  onChange,
+  children,
   onRemove,
   onMoveUp,
   onMoveDown,
@@ -101,7 +95,7 @@ export function SortableStepItem({
           {isNested ? "Remove Nested" : "Remove Step"}
         </button>
       </div>
-      <StepForm step={step} onChange={onChange} />
+      {children}
     </li>
   );
 }

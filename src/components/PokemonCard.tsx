@@ -61,7 +61,7 @@ const PokemonCard = memo(
         onClick={handleClick}
         aria-pressed={isSelected}
       >
-        {pokemonName && (
+        {Boolean(pokemonName) && (
           <div
             className="px-2 py-1.5 text-center"
             style={{ background: nameBackground }}

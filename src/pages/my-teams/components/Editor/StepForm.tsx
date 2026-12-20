@@ -15,9 +15,9 @@ interface StepFormProps {
 const StepForm = ({ step, onChange }: StepFormProps) => {
   const instructionsId = useId();
   const warningId = useId();
-  const [showWarning, setShowWarning] = useState(!!step.warning);
+  const [showWarning, setShowWarning] = useState(Boolean(step.warning));
   const [showAdvanced, setShowAdvanced] = useState(
-    !!(step.variations && step.variations.length > 0)
+    Boolean(step.variations && step.variations.length > 0)
   );
 
   const update = (
@@ -91,7 +91,7 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
       </div>
 
       {/* Optional Warning Field */}
-      {showWarning && (
+      {Boolean(showWarning) && (
         <div className="animate-fade-in flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/5 p-2">
           <AlertTriangle
             size={16}
@@ -124,7 +124,7 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
       )}
 
       {/* Advanced / Variations Section */}
-      {showAdvanced && (
+      {Boolean(showAdvanced) && (
         <div className="animate-fade-in rounded-xl border border-dashed border-purple-500/20 bg-purple-500/5 p-4">
           <div className="mb-4 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[10px] font-black tracking-[0.2em] text-purple-400 uppercase">
@@ -163,6 +163,9 @@ const StepForm = ({ step, onChange }: StepFormProps) => {
                 <div className="absolute top-0 bottom-0 left-0 w-px bg-purple-500/20" />
                 <VariationForm
                   variation={variation}
+                  renderStepContent={(nestedStep, onNestedChange) => (
+                    <StepForm step={nestedStep} onChange={onNestedChange} />
+                  )}
                   onChange={(upd: StrategyVariation) => {
                     const nv = [...(step.variations || [])];
                     nv[i] = upd;

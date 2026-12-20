@@ -33,7 +33,7 @@ async function persistTeams(teams: Team[]): Promise<void> {
 
 export const TEAMS_QUERY_KEY = "teams:all";
 
-export async function getTeams(): Promise<Team[]> {
+export function getTeams(): Promise<Team[]> {
   return fetchStaticTeams();
 }
 
@@ -72,7 +72,9 @@ export async function updateUserTeam(
   const validatedUpdates = TeamSchema.partial().parse(updates);
   const teams = await getTeams();
   const updatedTeams: Team[] = teams.map((t) => {
-    if (t.id !== teamId) return t;
+    if (t.id !== teamId) {
+      return t;
+    }
     return {
       ...t,
       ...validatedUpdates,

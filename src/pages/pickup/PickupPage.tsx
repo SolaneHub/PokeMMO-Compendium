@@ -57,7 +57,7 @@ function PickupPage() {
           ))}
         </div>
 
-        {isPickupPokemonModalOpen && pokemonMap && (
+        {isPickupPokemonModalOpen && Boolean(pokemonMap) && (
           <TeamBuildModal
             teamName="Pickup Pokémon"
             builds={pickupPokemonBuilds}

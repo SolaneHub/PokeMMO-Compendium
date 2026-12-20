@@ -35,19 +35,21 @@ const PokemonGrid = ({
 
   useEffect(() => {
     if (
-      typeof window !== "undefined" &&
-      typeof window.scrollTo === "function"
+      typeof globalThis !== "undefined" &&
+      typeof globalThis.scrollTo === "function"
     ) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      globalThis.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [pokemonList]);
 
   useEffect(() => {
-    if (!pokemonList || pokemonList.length === 0) return;
+    if (!pokemonList || pokemonList.length === 0) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
+        const [entry] = entries;
         if (entry?.isIntersecting) {
           setPagination((prev) => {
             const currentCount =
@@ -65,11 +67,15 @@ const PokemonGrid = ({
       { root: null, rootMargin: "400px", threshold: 0.1 }
     );
 
-    const current = loadMoreRef.current;
-    if (current) observer.observe(current);
+    const { current } = loadMoreRef;
+    if (current) {
+      observer.observe(current);
+    }
 
     return () => {
-      if (current) observer.unobserve(current);
+      if (current) {
+        observer.unobserve(current);
+      }
     };
   }, [pokemonList]);
 

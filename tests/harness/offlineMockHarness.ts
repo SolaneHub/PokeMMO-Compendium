@@ -17,7 +17,7 @@ import {
   type LocalTeamsMiddlewareHandler,
 } from "./localTeamsInvoker";
 
-export const mockPokemonList: Pokemon[] = [
+const mockPokemonList: Pokemon[] = [
   createMockPokemon({
     id: 6,
     dexId: 6,
@@ -72,13 +72,13 @@ export const mockPokemonList: Pokemon[] = [
   }),
 ];
 
-export const mockMovesList: Move[] = [
+const mockMovesList: Move[] = [
   createMockMove({ id: 1, name: "Hydro Pump", type: "Water" }),
   createMockMove({ id: 2, name: "Flamethrower", type: "Fire" }),
   createMockMove({ id: 3, name: "Ice Beam", type: "Ice" }),
 ];
 
-export const mockTeamsList: Team[] = [
+const mockTeamsList: Team[] = [
   {
     id: "team-kanto-elite4-lorelei",
     name: "Kanto E4 Speed Clear (Lorelei Counter)",
@@ -131,7 +131,7 @@ export const mockTeamsList: Team[] = [
   },
 ];
 
-export interface MockDatabaseOptions {
+interface MockDatabaseOptions {
   pokemon?: Pokemon[];
   moves?: Move[];
   teams?: Team[];
@@ -151,34 +151,34 @@ interface RecordedFetch {
 }
 
 interface NodeFsLike {
-  mkdtempSync(prefix: string): string;
-  writeFileSync(filePath: string, data: string, encoding: "utf8"): void;
-  readFileSync(filePath: string, encoding: "utf8"): string;
-  readdirSync(dirPath: string): string[];
-  rmSync(
+  mkdtempSync: (prefix: string) => string;
+  writeFileSync: (filePath: string, data: string, encoding: "utf8") => void;
+  readFileSync: (filePath: string, encoding: "utf8") => string;
+  readdirSync: (dirPath: string) => string[];
+  rmSync: (
     targetPath: string,
     options: { recursive: boolean; force: boolean }
-  ): void;
+  ) => void;
 }
 
 interface NodeOsLike {
-  tmpdir(): string;
+  tmpdir: () => string;
 }
 
 interface NodePathLike {
-  join(...paths: string[]): string;
-  dirname(filePath: string): string;
+  join: (...paths: string[]) => string;
+  dirname: (filePath: string) => string;
 }
 
 interface LocalTeamsMiddlewareModule {
-  createLocalTeamsMiddleware(options: {
+  createLocalTeamsMiddleware: (options: {
     targetPath?: string;
     validateTeams?: (
       teams: unknown
     ) =>
       | { success: true; data: unknown }
       | { success: false; error: { issues: unknown[] } };
-  }): LocalTeamsMiddlewareHandler;
+  }) => LocalTeamsMiddlewareHandler;
 }
 
 interface TempTeamsRuntime {
@@ -273,23 +273,35 @@ async function initTempTeamsRuntime(
   return runtime;
 }
 
-async function resolveRequestBody(
+const POKEMON_DATA_PATH_REGEX = /\/data\/pokemon\/(?<id>[^/]+)\.json$/u;
+
+function resolveRequestUrl(input: RequestInfo | URL): string {
+  if (typeof input === "string") {
+    return input;
+  }
+  if (input instanceof URL) {
+    return input.toString();
+  }
+  return input.url;
+}
+
+function resolveRequestBody(
   input: RequestInfo | URL,
   init?: RequestInit
 ): Promise<string> {
   if (typeof init?.body === "string") {
-    return init.body;
+    return Promise.resolve(init.body);
   }
   if (init?.body instanceof Uint8Array || init?.body instanceof ArrayBuffer) {
-    return new TextDecoder().decode(init.body);
+    return Promise.resolve(new TextDecoder().decode(init.body));
   }
   if (input instanceof Request) {
     return input.clone().text();
   }
-  return "";
+  return Promise.resolve("");
 }
 
-export function failNextFetch(
+function failNextFetch(
   pattern: string | RegExp,
   status: number,
   body?: unknown
@@ -297,7 +309,7 @@ export function failNextFetch(
   faultQueue.push({ pattern, status, body });
 }
 
-export async function readMockTempTeamsFile(): Promise<string> {
+async function readMockTempTeamsFile(): Promise<string> {
   if (!runtimeInitPromise) {
     throw new Error(
       "Expected persistToTempFile mock database to be initialized"
@@ -307,7 +319,7 @@ export async function readMockTempTeamsFile(): Promise<string> {
   return runtime.fs.readFileSync(runtime.tempTeamsPath, "utf8");
 }
 
-export async function listMockTempTeamsDir(): Promise<string[]> {
+async function listMockTempTeamsDir(): Promise<string[]> {
   if (!runtimeInitPromise) {
     throw new Error(
       "Expected persistToTempFile mock database to be initialized"
@@ -317,7 +329,7 @@ export async function listMockTempTeamsDir(): Promise<string[]> {
   return runtime.fs.readdirSync(runtime.tempDir);
 }
 
-export function getFetchCallCount(pattern?: string | RegExp): number {
+function getFetchCallCount(pattern?: string | RegExp): number {
   if (!pattern) {
     return recordedFetches.length;
   }
@@ -326,7 +338,7 @@ export function getFetchCallCount(pattern?: string | RegExp): number {
   ).length;
 }
 
-export function resetMockDatabase(): void {
+function resetMockDatabase(): void {
   setupGeneration += 1;
   faultQueue = [];
   recordedFetches = [];
@@ -336,7 +348,7 @@ export function resetMockDatabase(): void {
   clearQueryCache();
 }
 
-export function setupMockDatabase(options: MockDatabaseOptions = {}): void {
+function setupMockDatabase(options: MockDatabaseOptions = {}): void {
   setupGeneration += 1;
   const currentGeneration = setupGeneration;
   cleanupTempDir();
@@ -351,82 +363,51 @@ export function setupMockDatabase(options: MockDatabaseOptions = {}): void {
     runtimeInitPromise = initTempTeamsRuntime(currentGeneration, teamsList);
   }
 
-  const mockFetch: typeof fetch = async (
+  const handleLocalTeamsPost = async (
     input: RequestInfo | URL,
     init?: RequestInit
   ): Promise<Response> => {
-    const url =
-      typeof input === "string"
-        ? input
-        : input instanceof URL
-          ? input.toString()
-          : input.url;
-    const method = (
-      init?.method ?? (input instanceof Request ? input.method : "GET")
-    ).toUpperCase();
-    const pathname = new URL(url, "http://localhost").pathname;
-
-    recordedFetches.push({ url, pathname, method });
-
-    const faultIndex = faultQueue.findIndex((fault) =>
-      matchesPattern(fault.pattern, pathname, url)
-    );
-    if (faultIndex !== -1) {
-      const [fault] = faultQueue.splice(faultIndex, 1);
-      if (fault) {
-        return jsonResponse(
-          fault.body ?? { error: `HTTP ${fault.status}` },
-          fault.status
-        );
-      }
-    }
-
-    if (method === "POST" && pathname.endsWith("/__local-api/teams")) {
-      if (!runtimeInitPromise) {
-        return jsonResponse(
-          { error: "Local teams persistence is not enabled" },
-          501
-        );
-      }
-      const runtime = await runtimeInitPromise;
-      const body = await resolveRequestBody(input, init);
-      const { response, nextCalled } = await invokeLocalTeamsMiddleware(
-        runtime.middleware,
-        { method: "POST", body }
+    if (!runtimeInitPromise) {
+      return jsonResponse(
+        { error: "Local teams persistence is not enabled" },
+        501
       );
-      if (nextCalled) {
-        return jsonResponse({ error: "Not Found" }, 404);
-      }
-      return new Response(response.body, {
-        status: response.statusCode,
-        headers: response.headers,
-      });
     }
+    const runtime = await runtimeInitPromise;
+    const body = await resolveRequestBody(input, init);
+    const { response, nextCalled } = await invokeLocalTeamsMiddleware(
+      runtime.middleware,
+      { method: "POST", body }
+    );
+    if (nextCalled) {
+      return jsonResponse({ error: "Not Found" }, 404);
+    }
+    return new Response(response.body, {
+      status: response.statusCode,
+      headers: response.headers,
+    });
+  };
 
-    if (method === "GET" && pathname.endsWith("/data/pokedex-summary.json")) {
+  const handleGetData = async (pathname: string): Promise<Response | null> => {
+    if (pathname.endsWith("/data/pokedex-summary.json")) {
       return jsonResponse(pokemonList);
     }
-
-    const pokemonMatch =
-      method === "GET"
-        ? pathname.match(/\/data\/pokemon\/([^/]+)\.json$/)
-        : null;
-    if (pokemonMatch?.[1]) {
-      const id = decodeURIComponent(pokemonMatch[1]);
+    const rawPokemonId = pathname.match(POKEMON_DATA_PATH_REGEX)?.groups?.[
+      "id"
+    ];
+    if (rawPokemonId) {
+      const id = decodeURIComponent(rawPokemonId);
       const found = pokemonList.find(
         (p) => p.id.toString() === id || p.name === id
       );
-      if (!found) {
-        return jsonResponse({ error: "Not Found" }, 404);
-      }
-      return jsonResponse(found);
+      return found
+        ? jsonResponse(found)
+        : jsonResponse({ error: "Not Found" }, 404);
     }
-
-    if (method === "GET" && pathname.endsWith("/data/moves.json")) {
+    if (pathname.endsWith("/data/moves.json")) {
       return jsonResponse(movesList);
     }
-
-    if (method === "GET" && pathname.endsWith("/data/eliteFourTeams.json")) {
+    if (pathname.endsWith("/data/eliteFourTeams.json")) {
       if (runtimeInitPromise) {
         const runtime = await runtimeInitPromise;
         const raw = runtime.fs.readFileSync(runtime.tempTeamsPath, "utf8");
@@ -437,7 +418,49 @@ export function setupMockDatabase(options: MockDatabaseOptions = {}): void {
       }
       return jsonResponse(teamsList);
     }
+    return null;
+  };
 
+  const consumeFault = (pathname: string, url: string): Response | null => {
+    const faultIndex = faultQueue.findIndex((entry) =>
+      matchesPattern(entry.pattern, pathname, url)
+    );
+    if (faultIndex === -1) {
+      return null;
+    }
+    const [fault] = faultQueue.splice(faultIndex, 1);
+    return fault
+      ? jsonResponse(
+          fault.body ?? { error: `HTTP ${fault.status}` },
+          fault.status
+        )
+      : null;
+  };
+
+  const mockFetch: typeof fetch = async (
+    input: RequestInfo | URL,
+    init?: RequestInit
+  ): Promise<Response> => {
+    const url = resolveRequestUrl(input);
+    const method = (
+      init?.method ?? (input instanceof Request ? input.method : "GET")
+    ).toUpperCase();
+    const { pathname } = new URL(url, "http://localhost");
+    recordedFetches.push({ url, pathname, method });
+
+    const faultResponse = consumeFault(pathname, url);
+    if (faultResponse) {
+      return faultResponse;
+    }
+    if (method === "POST" && pathname.endsWith("/__local-api/teams")) {
+      return handleLocalTeamsPost(input, init);
+    }
+    if (method === "GET") {
+      const dataResponse = await handleGetData(pathname);
+      if (dataResponse) {
+        return dataResponse;
+      }
+    }
     return jsonResponse(
       { error: `Unhandled mock fetch: ${method} ${pathname}` },
       404
@@ -447,7 +470,7 @@ export function setupMockDatabase(options: MockDatabaseOptions = {}): void {
   vi.stubGlobal("fetch", mockFetch);
 }
 
-export function renderWithAppProviders(
+function renderWithAppProviders(
   ui: ReactElement,
   options?: { route?: string; routes?: ReactElement }
 ): RenderResult {
@@ -473,3 +496,17 @@ export function renderWithAppProviders(
     )
   );
 }
+
+export type { MockDatabaseOptions };
+export {
+  failNextFetch,
+  getFetchCallCount,
+  listMockTempTeamsDir,
+  mockMovesList,
+  mockPokemonList,
+  mockTeamsList,
+  readMockTempTeamsFile,
+  renderWithAppProviders,
+  resetMockDatabase,
+  setupMockDatabase,
+};

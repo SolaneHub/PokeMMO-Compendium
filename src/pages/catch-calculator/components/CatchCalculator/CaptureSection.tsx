@@ -68,9 +68,15 @@ const DreamBallOptions = ({
   setDreamBallTurns,
 }: Pick<BallOptionsProps, "dreamBallTurns" | "setDreamBallTurns">) => {
   const getMultiplier = (turns: number) => {
-    if (turns >= 3) return "4x";
-    if (turns === 2) return "2.5x";
-    if (turns === 1) return "1.5x";
+    if (turns >= 3) {
+      return "4x";
+    }
+    if (turns === 2) {
+      return "2.5x";
+    }
+    if (turns === 1) {
+      return "1.5x";
+    }
     return "1x";
   };
 
@@ -94,7 +100,7 @@ const DreamBallOptions = ({
                 : "text-slate-500 hover:bg-white/5 hover:text-slate-300"
             } `}
           >
-            {turn === 3 ? "3+" : turn}
+            {turn === 3 ? "3+" : String(turn)}
           </button>
         ))}
       </div>
@@ -107,8 +113,12 @@ const NestBallOptions = ({
   setTargetLevel,
 }: Pick<BallOptionsProps, "targetLevel" | "setTargetLevel">) => {
   const getLabel = (level: number) => {
-    if (level <= 16) return "Max Rate (4x)";
-    if (level >= 31) return "Base Rate (1x)";
+    if (level <= 16) {
+      return "Max Rate (4x)";
+    }
+    if (level >= 31) {
+      return "Base Rate (1x)";
+    }
     return "Reduced Rate";
   };
 
@@ -185,7 +195,9 @@ const QuickBallOptions = ({
   "turnsPassed" | "setTurnsPassed" | "baseCatchRate"
 >) => {
   const getQuickBallRateLabel = () => {
-    if (turnsPassed !== 1) return "1x Rate";
+    if (turnsPassed !== 1) {
+      return "1x Rate";
+    }
     return baseCatchRate >= 154 ? "Guaranteed" : "5x Rate";
   };
 

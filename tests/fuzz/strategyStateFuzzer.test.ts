@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import type { StrategyStep, StrategyVariation } from "@/types/strategy";
 import {
-  createInitialStrategyState,
+  type createInitialStrategyState,
   initializeStrategyState,
   navigateBackState,
   navigateToVariationState,
@@ -33,7 +33,9 @@ const generateStrategyArbitrary = () => {
   });
 
   const stepArb: fc.Memo<StrategyStep> = fc.memo((n) => {
-    if (n <= 0) return leafStepArb;
+    if (n <= 0) {
+      return leafStepArb;
+    }
 
     const variationArb = fc.record<StrategyVariation>({
       type: fc.constantFrom("branch", "critical", "alternate", "contingency"),
@@ -126,6 +128,44 @@ const arbitraryActionCommand: fc.Arbitrary<ActionCommand> = fc.oneof(
   })
 );
 
+function collectAllStepIds(steps: StrategyStep[]): Set<string> {
+  const ids = new Set<string>();
+  const stack: (StrategyStep[] | undefined)[] = [steps];
+  while (stack.length > 0) {
+    const stepList = stack.pop();
+    for (const step of stepList ?? []) {
+      if (step.id) {
+        ids.add(step.id);
+      }
+      for (const variation of step.variations ?? []) {
+        stack.push(variation.steps);
+      }
+    }
+  }
+  return ids;
+}
+
+function findTargetVariation(
+  state: ReturnType<typeof createInitialStrategyState>,
+  pickFromCurrent: boolean,
+  variationIndex: number,
+  fallbackVar: StrategyVariation | null | undefined
+): StrategyVariation | null | undefined {
+  if (!pickFromCurrent || state.currentStrategyView.length === 0) {
+    return fallbackVar;
+  }
+  for (const step of state.currentStrategyView) {
+    if (step.variations && step.variations.length > 0) {
+      const selectedVar =
+        step.variations[variationIndex % step.variations.length];
+      if (selectedVar) {
+        return selectedVar;
+      }
+    }
+  }
+  return fallbackVar;
+}
+
 describe("Strategy State Machine Fuzzer", () => {
   it("maintains invariants across random sequences of navigation, branching, and backtracking", () => {
     fc.assert(
@@ -133,98 +173,63 @@ describe("Strategy State Machine Fuzzer", () => {
         generateStrategyArbitrary(),
         fc.array(arbitraryActionCommand, { minLength: 1, maxLength: 50 }),
         (initialSteps, commands) => {
-          let state = createInitialStrategyState();
-
-          // Initially initialize with generated strategy
-          state = initializeStrategyState(initialSteps);
-
-          // Helper to gather all reachable step IDs in a tree
-          const collectAllStepIds = (steps: StrategyStep[]): Set<string> => {
-            const ids = new Set<string>();
-            const traverse = (stepList?: StrategyStep[]) => {
-              if (!stepList) return;
-              for (const s of stepList) {
-                if (s?.id) ids.add(s.id);
-                if (s?.variations) {
-                  for (const v of s.variations) {
-                    if (v?.steps) traverse(v.steps);
-                  }
-                }
-              }
-            };
-            traverse(steps);
-            return ids;
-          };
-
+          let state = initializeStrategyState(initialSteps);
           const initialValidIds = collectAllStepIds(initialSteps);
 
-          // Track state execution
-          for (const cmd of commands) {
+          const applySafely = (
+            fn: () => ReturnType<typeof createInitialStrategyState>
+          ) => {
+            let nextState = state;
+            expect(() => {
+              nextState = fn();
+            }).not.toThrow();
+            state = nextState;
+          };
+
+          const executeCommand = (cmd: (typeof commands)[number]): void => {
             switch (cmd.type) {
               case "NAVIGATE": {
-                let targetVariation: StrategyVariation | null = null;
-                if (
-                  cmd.pickFromCurrent &&
-                  state.currentStrategyView.length > 0
-                ) {
-                  for (const step of state.currentStrategyView) {
-                    if (step?.variations && step.variations.length > 0) {
-                      const selectedVar =
-                        step.variations[
-                          cmd.variationIndex % step.variations.length
-                        ];
-                      if (selectedVar) {
-                        targetVariation = selectedVar;
-                        break;
-                      }
-                    }
-                  }
-                }
-                if (!targetVariation) {
-                  targetVariation = cmd.fallbackVar;
-                }
-
-                // Fuzz navigateToVariationState: must never throw unhandled exception
-                expect(() => {
-                  state = navigateToVariationState(
-                    state,
-                    targetVariation as StrategyVariation
-                  );
-                }).not.toThrow();
+                const target = findTargetVariation(
+                  state,
+                  cmd.pickFromCurrent,
+                  cmd.variationIndex,
+                  cmd.fallbackVar
+                );
+                const currentState = state;
+                applySafely(() =>
+                  navigateToVariationState(currentState, target)
+                );
                 break;
               }
               case "BACK": {
-                expect(() => {
-                  state = navigateBackState(state);
-                }).not.toThrow();
+                const currentState = state;
+                applySafely(() => navigateBackState(currentState));
                 break;
               }
               case "RESET": {
-                expect(() => {
-                  state = resetStrategyState();
-                }).not.toThrow();
+                applySafely(() => resetStrategyState());
                 break;
               }
               case "INITIALIZE": {
-                expect(() => {
-                  state = initializeStrategyState(
-                    cmd.useNull ? null : initialSteps
-                  );
-                }).not.toThrow();
+                const initArg = cmd.useNull ? null : initialSteps;
+                applySafely(() => initializeStrategyState(initArg));
                 break;
               }
+              default: {
+                throw new Error(
+                  `Unhandled strategy command: ${JSON.stringify(cmd)}`
+                );
+              }
             }
+          };
 
-            // --- Assert Invariants After Each Action ---
-
-            // Invariant 1: History length is non-negative and matches breadcrumbs
+          const assertStateInvariants = () => {
             const historyLen = state.strategyHistory.length;
             const breadcrumbsLen = state.breadcrumbs.length;
             expect(historyLen).toBeGreaterThanOrEqual(0);
             expect(breadcrumbsLen).toBeGreaterThanOrEqual(0);
             expect(historyLen).toBe(breadcrumbsLen);
 
-            // Invariant 2: Active steps always reference valid IDs (defined and non-empty string)
             const currentView = state.currentStrategyView;
             expect(Array.isArray(currentView)).toBe(true);
             for (const step of currentView) {
@@ -233,7 +238,6 @@ describe("Strategy State Machine Fuzzer", () => {
               expect(step.id.length).toBeGreaterThan(0);
             }
 
-            // Invariant 3: History items are all valid step arrays
             for (const histView of state.strategyHistory) {
               expect(Array.isArray(histView)).toBe(true);
               for (const step of histView) {
@@ -242,6 +246,11 @@ describe("Strategy State Machine Fuzzer", () => {
                 expect(step.id.length).toBeGreaterThan(0);
               }
             }
+          };
+
+          for (const cmd of commands) {
+            executeCommand(cmd);
+            assertStateInvariants();
           }
 
           // Resetting returns to initial empty state without leaving dangling references

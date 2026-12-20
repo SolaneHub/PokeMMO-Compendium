@@ -16,21 +16,19 @@ const PageLayout = ({
   className = "",
   containerClassName = "",
   withTitle = true,
-}: PageLayoutProps) => {
-  return (
+}: PageLayoutProps) => (
+  <div
+    className={`flex flex-1 animate-[fade-in_0.3s_ease-out] flex-col overflow-x-hidden overflow-y-auto scroll-smooth p-4 lg:p-8 ${className}`}
+  >
+    {withTitle && Boolean(title) && (
+      <PageTitle title={`PokéMMO Compendium: ${title}`} />
+    )}
     <div
-      className={`flex flex-1 animate-[fade-in_0.3s_ease-out] flex-col overflow-x-hidden overflow-y-auto scroll-smooth p-4 lg:p-8 ${className}`}
+      className={`mx-auto w-full flex-1 space-y-8 pb-24 ${containerClassName}`}
     >
-      {withTitle && title && (
-        <PageTitle title={`PokéMMO Compendium: ${title}`} />
-      )}
-      <div
-        className={`mx-auto w-full flex-1 space-y-8 pb-24 ${containerClassName}`}
-      >
-        {children}
-      </div>
+      {children}
     </div>
-  );
-};
+  </div>
+);
 
 export default PageLayout;

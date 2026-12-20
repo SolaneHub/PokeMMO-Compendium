@@ -53,19 +53,25 @@ const RaidModal = ({ onClose, pokemonMap, currentRaid }: RaidModalProps) => {
   const recommendedList = activeTeamStrategy?.recommended || [];
 
   const detailsTitleBackground = (() => {
-    if (!currentRaid) return typeBackgrounds[""];
+    if (!currentRaid) {
+      return typeBackgrounds[""];
+    }
     const pokemon = pokemonMap.get(currentRaid.name);
     return getPokemonBackgroundStyle(pokemon?.types || []);
   })();
 
   const buildGroups = (() => {
-    if (!recommendedList.length) return null;
+    if (recommendedList.length === 0) {
+      return null;
+    }
 
     const buildsOnly = recommendedList.filter(
       (item): item is RaidBuild => typeof item === "object" && item !== null
     );
 
-    if (buildsOnly.length === 0) return null;
+    if (buildsOnly.length === 0) {
+      return null;
+    }
 
     const groups = buildsOnly.reduce(
       (acc: Record<string, RaidBuild[]>, build: RaidBuild) => {
@@ -77,16 +83,17 @@ const RaidModal = ({ onClose, pokemonMap, currentRaid }: RaidModalProps) => {
       {}
     );
 
-    Object.keys(groups).forEach((key) => {
+    for (const key of Object.keys(groups)) {
       const group = groups[key];
       if (group) {
         group.sort((a: RaidBuild, b: RaidBuild) => {
-          if (a.order !== undefined && b.order !== undefined)
+          if (a.order !== undefined && b.order !== undefined) {
             return a.order - b.order;
+          }
           return (a.name || "").localeCompare(b.name || "");
         });
       }
-    });
+    }
     return groups;
   })();
 
@@ -107,18 +114,26 @@ const RaidModal = ({ onClose, pokemonMap, currentRaid }: RaidModalProps) => {
   };
 
   const effectiveSelectedRole = (() => {
-    if (!rolesSource) return "";
-    if (selectedRole && rolesSource[selectedRole]) return selectedRole;
-    if (rolesSource["player1"]) return "player1";
+    if (!rolesSource) {
+      return "";
+    }
+    if (selectedRole && rolesSource[selectedRole]) {
+      return selectedRole;
+    }
+    if (rolesSource["player1"]) {
+      return "player1";
+    }
     const keys = Object.keys(rolesSource);
-    return keys.length ? keys[0] || "" : "";
+    return keys.length > 0 ? keys[0] || "" : "";
   })();
 
   const roleOptions = rolesSource
     ? Object.keys(rolesSource).sort((a, b) => {
-        const numA = Number.parseInt(a.replaceAll(/\D/g, ""), 10) || 0;
-        const numB = Number.parseInt(b.replaceAll(/\D/g, ""), 10) || 0;
-        if (numA !== numB) return numA - numB;
+        const numA = Number.parseInt(a.replaceAll(/\D/gu, ""), 10) || 0;
+        const numB = Number.parseInt(b.replaceAll(/\D/gu, ""), 10) || 0;
+        if (numA !== numB) {
+          return numA - numB;
+        }
         return a.localeCompare(b);
       })
     : [];
@@ -128,7 +143,9 @@ const RaidModal = ({ onClose, pokemonMap, currentRaid }: RaidModalProps) => {
       ? rolesSource[effectiveSelectedRole] || []
       : [];
 
-  if (!currentRaid) return null;
+  if (!currentRaid) {
+    return null;
+  }
 
   return (
     <dialog

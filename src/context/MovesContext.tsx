@@ -11,7 +11,7 @@ import { useDataQuery } from "@/hooks/useDataQuery";
 import { getMoves } from "@/services/movesService";
 import type { Move } from "@/types/pokemon";
 
-export interface MovesContextType {
+interface MovesContextType {
   moves: Move[];
   movesById: Map<number, Move>;
   movesByName: Map<string, Move>;
@@ -26,7 +26,7 @@ const MovesEnableContext = createContext<(() => void) | undefined>(undefined);
 const EMPTY_MOVES_BY_ID = new Map<number, Move>();
 const EMPTY_MOVES_BY_NAME = new Map<string, Move>();
 
-export const MovesProvider = ({ children }: { children: ReactNode }) => {
+const MovesProvider = ({ children }: { children: ReactNode }) => {
   const [isEnabled, setIsEnabled] = useState(false);
   const enable = useCallback(() => {
     setIsEnabled(true);
@@ -35,9 +35,9 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
   const fetcher = useCallback(async () => {
     try {
       return await getMoves();
-    } catch (error) {
-      console.error("Error fetching moves:", error);
-      throw error;
+    } catch (caughtError) {
+      console.error("Error fetching moves:", caughtError);
+      throw caughtError;
     }
   }, []);
 
@@ -82,7 +82,7 @@ export const MovesProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useMoves = () => {
+const useMoves = () => {
   const context = useContext(MovesContext);
   const enable = useContext(MovesEnableContext);
 
@@ -105,3 +105,6 @@ export const useMoves = () => {
   }
   return context;
 };
+
+export type { MovesContextType };
+export { MovesProvider, useMoves };

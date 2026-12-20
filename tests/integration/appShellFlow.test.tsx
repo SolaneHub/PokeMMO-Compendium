@@ -57,7 +57,7 @@ describe("App Shell Integration Flows", () => {
       render(<RouterProvider router={memoryRouter} />);
 
       expect(
-        await screen.findByRole("heading", { name: /tools & guides/i })
+        await screen.findByRole("heading", { name: /tools & guides/iu })
       ).toBeInTheDocument();
       expect(getFetchCallCount("pokedex-summary.json")).toBe(0);
       expect(getFetchCallCount("moves.json")).toBe(0);
@@ -71,7 +71,7 @@ describe("App Shell Integration Flows", () => {
       render(<RouterProvider router={memoryRouter} />);
 
       expect(
-        await screen.findByRole("heading", { name: /tools & guides/i })
+        await screen.findByRole("heading", { name: /tools & guides/iu })
       ).toBeInTheDocument();
       expect(memoryRouter.state.location.pathname).toBe("/");
     });
@@ -79,15 +79,15 @@ describe("App Shell Integration Flows", () => {
     it("renders errorElement on route loader failure and navigates to BASE_URL on Back to Home", async () => {
       suppressExpectedConsoleError();
       const user = userEvent.setup();
-      const originalLocation = window.location;
+      const originalLocation = globalThis.window.location;
       const assignMock = vi.fn();
-      Object.defineProperty(window, "location", {
+      Object.defineProperty(globalThis.window, "location", {
         configurable: true,
         value: { ...originalLocation, assign: assignMock },
       });
 
       try {
-        const rootRoute = routes[0];
+        const [rootRoute] = routes;
         if (!rootRoute) {
           throw new Error("Expected root route to be defined");
         }
@@ -117,16 +117,18 @@ describe("App Shell Integration Flows", () => {
         render(<RouterProvider router={memoryRouter} />);
 
         expect(
-          await screen.findByRole("heading", { name: /something went wrong/i })
+          await screen.findByRole("heading", { name: /something went wrong/iu })
         ).toBeInTheDocument();
         expect(
-          screen.getByText(/unable to load the requested page/i)
+          screen.getByText(/unable to load the requested page/iu)
         ).toBeInTheDocument();
 
-        await user.click(screen.getByRole("button", { name: /back to home/i }));
+        await user.click(
+          screen.getByRole("button", { name: /back to home/iu })
+        );
         expect(assignMock).toHaveBeenCalledWith(import.meta.env.BASE_URL);
       } finally {
-        Object.defineProperty(window, "location", {
+        Object.defineProperty(globalThis.window, "location", {
           configurable: true,
           value: originalLocation,
         });
@@ -137,7 +139,9 @@ describe("App Shell Integration Flows", () => {
   describe("ErrorBoundary", () => {
     it("displays fallback on runtime exception and recovers when Try Again is clicked", async () => {
       suppressExpectedConsoleError();
-      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {
+        // Suppress expected ErrorBoundary warnings during test
+      });
       const user = userEvent.setup();
 
       const FlakyChild = ({ shouldThrow }: { shouldThrow: boolean }) => {
@@ -164,16 +168,16 @@ describe("App Shell Integration Flows", () => {
       render(<Wrapper />);
 
       expect(
-        screen.getByRole("heading", { name: /something went wrong/i })
+        screen.getByRole("heading", { name: /something went wrong/iu })
       ).toBeInTheDocument();
-      expect(screen.getByText(/boom during render/i)).toBeInTheDocument();
+      expect(screen.getByText(/boom during render/iu)).toBeInTheDocument();
 
-      await user.click(screen.getByRole("button", { name: /fix child/i }));
-      await user.click(screen.getByRole("button", { name: /try again/i }));
+      await user.click(screen.getByRole("button", { name: /fix child/iu }));
+      await user.click(screen.getByRole("button", { name: /try again/iu }));
 
       expect(screen.getByText("Recovered content")).toBeInTheDocument();
       expect(
-        screen.queryByRole("heading", { name: /something went wrong/i })
+        screen.queryByRole("heading", { name: /something went wrong/iu })
       ).not.toBeInTheDocument();
 
       warnSpy.mockRestore();
@@ -203,7 +207,7 @@ describe("App Shell Integration Flows", () => {
       );
 
       act(() => {
-        screen.getByRole("button", { name: /notify/i }).click();
+        screen.getByRole("button", { name: /notify/iu }).click();
       });
 
       expect(screen.getByText("Team saved!")).toBeInTheDocument();
@@ -261,9 +265,9 @@ describe("App Shell Integration Flows", () => {
 
     it("supports enabled: false and manual refetch()", async () => {
       let counter = 0;
-      const queryFn = vi.fn(async () => {
+      const queryFn = vi.fn(() => {
         counter += 1;
-        return `value-${counter}`;
+        return Promise.resolve(`value-${counter}`);
       });
 
       const { result, rerender } = renderHook(

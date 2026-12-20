@@ -1,10 +1,10 @@
-import { memo } from "react";
+import { memo, useId } from "react";
 
 interface DataListOptionsProps {
   options: string[];
 }
 
-export const DataListOptions = memo(({ options }: DataListOptionsProps) => (
+const DataListOptions = memo(({ options }: DataListOptionsProps) => (
   <>
     {options.map((val) => (
       <option key={val} value={val} />
@@ -19,11 +19,12 @@ interface PokemonMovesetSectionProps {
   onMoveChange: (index: number, value: string) => void;
 }
 
-export const PokemonMovesetSection = ({
+const PokemonMovesetSection = ({
   moves,
   allMoves,
   onMoveChange,
 }: PokemonMovesetSectionProps) => {
+  const movesListId = useId();
   const moveCounts = new Map<string, number>();
 
   return (
@@ -42,7 +43,7 @@ export const PokemonMovesetSection = ({
                 #{idx + 1}
               </span>
               <input
-                list="moves-list"
+                list={movesListId}
                 type="text"
                 aria-label={`Move ${idx + 1}`}
                 className="w-full rounded-lg border border-white/5 bg-[#0a0b0e] p-2.5 pl-10 text-white focus:border-blue-400 focus:outline-none"
@@ -54,9 +55,11 @@ export const PokemonMovesetSection = ({
           );
         })}
       </div>
-      <datalist id="moves-list">
+      <datalist id={movesListId}>
         <DataListOptions options={allMoves} />
       </datalist>
     </fieldset>
   );
 };
+
+export { DataListOptions, PokemonMovesetSection };

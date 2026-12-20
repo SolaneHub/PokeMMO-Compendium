@@ -12,7 +12,7 @@ import { usePokedexSummaryQuery } from "@/hooks/usePokedexData";
 import { getPokemonById } from "@/services/pokedexService";
 import type { Pokemon } from "@/types/pokemon";
 
-export interface PokedexContextType {
+interface PokedexContextType {
   pokemonNames: string[];
   abilityNames: string[];
   itemNames: string[];
@@ -25,9 +25,7 @@ export interface PokedexContextType {
   getPokemonDetails: (id: string | number) => Promise<Pokemon | null>;
 }
 
-export const PokedexContext = createContext<PokedexContextType | undefined>(
-  undefined
-);
+const PokedexContext = createContext<PokedexContextType | undefined>(undefined);
 
 const PokedexEnableContext = createContext<(() => void) | undefined>(undefined);
 
@@ -44,7 +42,7 @@ const emptyData = {
   pokemonColorMap: {},
 };
 
-export const PokedexProvider = ({ children }: PokedexProviderProps) => {
+const PokedexProvider = ({ children }: PokedexProviderProps) => {
   const [isEnabled, setIsEnabled] = useState(false);
   const enable = useCallback(() => {
     setIsEnabled(true);
@@ -54,7 +52,7 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
     enabled: isEnabled,
   });
 
-  const getPokemonDetails = useCallback(async (id: string | number) => {
+  const getPokemonDetails = useCallback((id: string | number) => {
     const idStr = id.toString();
 
     return fetchDataQuery(
@@ -66,7 +64,7 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
         }
         return null;
       },
-      { ttl: Infinity }
+      { ttl: Number.POSITIVE_INFINITY }
     );
   }, []);
 
@@ -92,7 +90,7 @@ export const PokedexProvider = ({ children }: PokedexProviderProps) => {
   );
 };
 
-export const usePokedexContext = () => {
+const usePokedexContext = () => {
   const context = useContext(PokedexContext);
   const enable = useContext(PokedexEnableContext);
 
@@ -105,3 +103,6 @@ export const usePokedexContext = () => {
   }
   return context;
 };
+
+export type { PokedexContextType };
+export { PokedexContext, PokedexProvider, usePokedexContext };

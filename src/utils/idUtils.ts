@@ -23,7 +23,7 @@ export function generateId(prefix = "id"): string {
     if (typeof cryptoObj.getRandomValues === "function") {
       const array = new Uint32Array(1);
       cryptoObj.getRandomValues(array);
-      const randomVal = array[0];
+      const [randomVal] = array;
       if (randomVal !== undefined) {
         return `${prefix}-${Date.now()}-${randomVal.toString(36)}`;
       }
@@ -36,5 +36,5 @@ export function generateId(prefix = "id"): string {
    * SAFE HERE: These IDs are used only for UI elements (list keys, temp form IDs)
    * and never for security-critical tokens, passwords, or encryption seeds.
    */
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }

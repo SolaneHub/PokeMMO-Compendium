@@ -137,7 +137,7 @@ function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                   <div className="absolute top-1/2 left-0 h-8 w-1 -translate-y-1/2 rounded-r-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.5)]" />
                 )}
                 {/* Tooltip for Collapsed State */}
-                {isCollapsed && (
+                {Boolean(isCollapsed) && (
                   <div className="absolute left-full z-50 ml-2 hidden rounded border border-white/10 bg-slate-800 px-2 py-1 text-xs whitespace-nowrap shadow-lg lg:group-hover:block">
                     {item.name}
                   </div>

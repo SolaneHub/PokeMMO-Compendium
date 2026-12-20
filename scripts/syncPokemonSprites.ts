@@ -83,14 +83,15 @@ async function runWithConcurrency<T>(
 ): Promise<void> {
   let index = 0;
 
-  async function next(): Promise<void> {
-    while (index < items.length) {
-      const currentIndex = index++;
-      const item = items[currentIndex];
-      if (item !== undefined) {
-        await worker(item);
-      }
+  function next(): Promise<void> {
+    const currentIndex = index;
+    if (currentIndex >= items.length) {
+      return Promise.resolve();
     }
+    index += 1;
+    const item = items[currentIndex];
+    const work = item === undefined ? Promise.resolve() : worker(item);
+    return work.then(next);
   }
 
   const workers = Array.from({ length: Math.min(limit, items.length) }, () =>
@@ -115,9 +116,9 @@ async function main(): Promise<void> {
     try {
       const result = await downloadSprite(id);
       if (result === "downloaded") {
-        downloaded++;
+        downloaded += 1;
       } else {
-        skipped++;
+        skipped += 1;
       }
     } catch (error) {
       failures.push({

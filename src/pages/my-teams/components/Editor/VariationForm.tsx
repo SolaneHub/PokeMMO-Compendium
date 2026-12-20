@@ -18,12 +18,17 @@ interface VariationFormProps {
   variation: StrategyVariation;
   onChange: (updatedVariation: StrategyVariation) => void;
   onRemove: () => void;
+  renderStepContent: (
+    step: StrategyStep,
+    onChange: (updatedStep: StrategyStep) => void
+  ) => React.ReactNode;
 }
 
 const VariationForm = ({
   variation,
   onChange,
   onRemove,
+  renderStepContent,
 }: VariationFormProps) => {
   const logicTypeId = useId();
   const triggerNameId = useId();
@@ -161,22 +166,22 @@ const VariationForm = ({
                 id={step.id}
                 index={i}
                 variant="nested"
-                step={step}
                 isFirst={i === 0}
                 isLast={i === currentNestedSteps.length - 1}
                 onMoveUp={() => reorderSteps(i, i - 1)}
                 onMoveDown={() => reorderSteps(i, i + 1)}
-                draggable
+                draggable={true}
                 onDragStart={(e) => handleDragStart(i, e)}
                 onDragOver={handleDragOver}
                 onDrop={(e) => handleDrop(i, e)}
-                onChange={(updated: StrategyStep) => {
+                onRemove={() => removeStep(step.id)}
+              >
+                {renderStepContent(step, (updated: StrategyStep) => {
                   const newSteps = [...currentNestedSteps];
                   newSteps[i] = updated;
                   updateNestedSteps(newSteps);
-                }}
-                onRemove={() => removeStep(step.id)}
-              />
+                })}
+              </SortableStepItem>
             ))}
           </ol>
         ) : (

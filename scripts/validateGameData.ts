@@ -30,12 +30,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-export interface ValidationError {
+interface ValidationError {
   source: string;
   message: string;
 }
 
-export interface ValidateGameDataOptions {
+interface ValidateGameDataOptions {
   checkFileExists?: (relPath: string) => boolean;
   checkPokemonFileExists?: (id: number) => boolean;
   checkSpriteFileExists?: (relPath: string) => boolean;
@@ -57,17 +57,40 @@ function formatZodIssues(error: z.ZodError): string {
     .join("; ");
 }
 
-const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
+const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/u;
+const ITEM_SPLIT_OR_REGEX = /\s+or\s+/iu;
+const PNG_EXTENSION_REGEX = /\.png$/u;
 const OPTIONAL_ITEM_SPRITE_SLUGS = new Set(["Plain_Bitter_Seed"]);
 
-export function validateGameDataRecords(
-  options?: ValidateGameDataOptions
-): ValidationError[] {
-  const errors: ValidationError[] = [];
+interface ValidatorContext {
+  options?: ValidateGameDataOptions | undefined;
+  addError: (source: string, message: string) => void;
+  checkSpriteExists: (spriteUrl: string, source: string, label: string) => void;
+  checkItemSpriteExists: (itemName: string, source: string) => void;
+  validateStringField: (
+    val: unknown,
+    fieldName: string,
+    source: string
+  ) => boolean;
+  readJson: (relPath: string) => { ok: true; data: unknown } | { ok: false };
+  validateJsonWithSchema: <T>(
+    relPath: string,
+    schema: z.ZodType<T>
+  ) => T | null;
+}
 
-  function addError(source: string, message: string) {
+function createValidatorContext(
+  errors: ValidationError[],
+  options?: ValidateGameDataOptions
+): ValidatorContext {
+  const addError = (source: string, message: string) => {
     errors.push({ source, message });
-  }
+  };
+
+  const checkSpriteFile = (relPath: string): boolean =>
+    options?.checkSpriteFileExists
+      ? options.checkSpriteFileExists(relPath)
+      : fs.existsSync(path.join(rootDir, relPath));
 
   const checkSpriteExists = (
     spriteUrl: string,
@@ -80,44 +103,39 @@ export function validateGameDataRecords(
       return;
     }
     const spriteRelPath = `public/sprites/pokemon/${fileName}`;
-    const exists = options?.checkSpriteFileExists
-      ? options.checkSpriteFileExists(spriteRelPath)
-      : fs.existsSync(path.join(rootDir, spriteRelPath));
-    if (!exists) {
+    if (!checkSpriteFile(spriteRelPath)) {
       addError(source, `Missing sprite file '${spriteRelPath}' for ${label}`);
     }
   };
 
-  const checkItemSpriteExists = (itemName: string, source: string) => {
-    const parts = itemName.split(/\s+or\s+/i);
-    for (const part of parts) {
-      const trimmed = part.trim();
-      if (!trimmed) continue;
-      const spriteUrl = getItemSpriteUrl(trimmed);
-      if (!spriteUrl) continue;
-      const fileName = spriteUrl.split("/").pop();
-      if (!fileName) continue;
-      const slug = fileName.replace(/\.png$/, "");
-      if (OPTIONAL_ITEM_SPRITE_SLUGS.has(slug)) continue;
-
-      const spriteRelPath = `public/sprites/items/${fileName}`;
-      const exists = options?.checkSpriteFileExists
-        ? options.checkSpriteFileExists(spriteRelPath)
-        : fs.existsSync(path.join(rootDir, spriteRelPath));
-      if (!exists) {
-        addError(
-          source,
-          `Missing item sprite file '${spriteRelPath}' for '${trimmed}'`
-        );
-      }
+  const checkSingleItemPart = (part: string, source: string) => {
+    const trimmed = part.trim();
+    const spriteUrl = trimmed ? getItemSpriteUrl(trimmed) : null;
+    const fileName = spriteUrl ? spriteUrl.split("/").pop() : undefined;
+    const slug = fileName ? fileName.replace(PNG_EXTENSION_REGEX, "") : "";
+    if (!fileName || OPTIONAL_ITEM_SPRITE_SLUGS.has(slug)) {
+      return;
+    }
+    const spriteRelPath = `public/sprites/items/${fileName}`;
+    if (!checkSpriteFile(spriteRelPath)) {
+      addError(
+        source,
+        `Missing item sprite file '${spriteRelPath}' for '${trimmed}'`
+      );
     }
   };
 
-  function validateStringField(
+  const checkItemSpriteExists = (itemName: string, source: string) => {
+    for (const part of itemName.split(ITEM_SPLIT_OR_REGEX)) {
+      checkSingleItemPart(part, source);
+    }
+  };
+
+  const validateStringField = (
     val: unknown,
     fieldName: string,
     source: string
-  ): boolean {
+  ): boolean => {
     if (typeof val !== "string" || val.trim().length === 0) {
       addError(
         source,
@@ -126,182 +144,8 @@ export function validateGameDataRecords(
       return false;
     }
     return true;
-  }
+  };
 
-  // 1. Validazione Regioni
-  const regionIds = new Set<string>();
-  const regionNames = new Set<string>();
-  for (const region of pokemonRegions) {
-    const src = `pokemonRegions[${region.id || "unknown"}]`;
-    if (validateStringField(region.id, "id", src)) {
-      if (regionIds.has(region.id)) {
-        addError(src, `Duplicate region ID detected: '${region.id}'`);
-      }
-      regionIds.add(region.id);
-    }
-    if (validateStringField(region.name, "name", src)) {
-      if (regionNames.has(region.name)) {
-        addError(src, `Duplicate region name detected: '${region.name}'`);
-      }
-      regionNames.add(region.name);
-    }
-    validateStringField(region.bgColor, "bgColor", src);
-  }
-
-  // 2. Validazione Membri Superquattro (Elite Four)
-  for (const member of eliteFourMembers) {
-    const src = `eliteFourMembers[${member.region} - ${member.name}]`;
-    validateStringField(member.name, "name", src);
-    validateStringField(member.region, "region", src);
-    validateStringField(member.type, "type", src);
-    if (validateStringField(member.image, "image", src)) {
-      const exists = options?.checkFileExists
-        ? options.checkFileExists(member.image)
-        : fs.existsSync(path.join(rootDir, "public", "trainers", member.image));
-      if (!exists) {
-        addError(
-          src,
-          `Trainer image file does not exist in public/trainers/: '${member.image}'`
-        );
-      }
-    }
-  }
-
-  // 3. Validazione pickupPokemonBuilds
-  const pickupPokemonNames = new Set<string>();
-  for (const build of pickupPokemonBuilds) {
-    const src = `pickupPokemonBuilds[${build.name}]`;
-    if (validateStringField(build.name, "name", src)) {
-      if (pickupPokemonNames.has(build.name)) {
-        addError(
-          src,
-          `Duplicate Pokemon build in pickupPokemonBuilds: '${build.name}'`
-        );
-      }
-      pickupPokemonNames.add(build.name);
-
-      const sprite = getSpriteUrlByName(build.name);
-      if (!sprite) {
-        addError(
-          src,
-          `Pokemon name '${build.name}' does not map to a valid sprite URL in pokemonImageHelper.`
-        );
-      } else {
-        checkSpriteExists(sprite, src, `'${build.name}'`);
-      }
-    }
-
-    if (build.item) {
-      checkItemSpriteExists(build.item, src);
-    }
-
-    if (build.moves) {
-      if (!Array.isArray(build.moves)) {
-        addError(src, `Field 'moves' must be an array`);
-      } else {
-        for (const move of build.moves) {
-          validateStringField(move, "move", src);
-        }
-      }
-    }
-  }
-
-  // 5. Validazione FEATURE_CONFIG
-  const targetFeatureConfig = options?.featureConfig ?? FEATURE_CONFIG;
-  for (const [key, feature] of Object.entries(targetFeatureConfig)) {
-    const src = `FEATURE_CONFIG[${key}]`;
-    validateStringField(feature.title, "title", src);
-    validateStringField(feature.description, "description", src);
-
-    if (validateStringField(feature.link, "link", src)) {
-      if (!feature.link.startsWith("/")) {
-        addError(
-          src,
-          `Field 'link' must start with '/', got: '${feature.link}'`
-        );
-      }
-    }
-
-    if (validateStringField(feature.color, "color", src)) {
-      if (!HEX_COLOR_REGEX.test(feature.color)) {
-        addError(
-          src,
-          `Field 'color' must be a valid 6-character hex string (#RRGGBB), got: '${feature.color}'`
-        );
-      }
-    }
-
-    if (feature.icon === null || feature.icon === undefined) {
-      addError(
-        src,
-        `Field 'icon' must be defined, got: ${String(feature.icon)}`
-      );
-    }
-  }
-
-  // 6. Validazione BALL_TYPES & STATUS_CONDITIONS
-  const targetBallTypes = options?.ballTypes ?? BALL_TYPES;
-  for (const ball of targetBallTypes) {
-    const src = `BALL_TYPES[${ball.name || "unknown"}]`;
-    if (validateStringField(ball.name, "name", src)) {
-      checkItemSpriteExists(ball.name, src);
-    }
-    if (
-      typeof ball.multiplier !== "number" ||
-      Number.isNaN(ball.multiplier) ||
-      ball.multiplier < 1
-    ) {
-      addError(
-        src,
-        `Field 'multiplier' must be a number >= 1, got: ${ball.multiplier}`
-      );
-    }
-  }
-
-  const targetStatusConditions = options?.statusConditions ?? STATUS_CONDITIONS;
-  for (const status of targetStatusConditions) {
-    const src = `STATUS_CONDITIONS[${status.name || "unknown"}]`;
-    validateStringField(status.name, "name", src);
-    if (
-      typeof status.multiplier !== "number" ||
-      Number.isNaN(status.multiplier) ||
-      status.multiplier < 1
-    ) {
-      addError(
-        src,
-        `Field 'multiplier' must be a number >= 1, got: ${status.multiplier}`
-      );
-    }
-    validateStringField(status.gradient, "gradient", src);
-  }
-
-  // 7. Validazione standardPokemonList
-  const targetPokemonList = options?.pokemonList ?? standardPokemonList;
-  const listSrc = "standardPokemonList";
-  if (!Array.isArray(targetPokemonList) || targetPokemonList.length < 600) {
-    addError(
-      listSrc,
-      `standardPokemonList must be an array with at least 600 elements, got: ${
-        Array.isArray(targetPokemonList)
-          ? targetPokemonList.length
-          : typeof targetPokemonList
-      }`
-    );
-  } else {
-    const uniquePokemon = new Set(targetPokemonList);
-    if (uniquePokemon.size !== targetPokemonList.length) {
-      addError(
-        listSrc,
-        `standardPokemonList contains duplicate entries (total: ${targetPokemonList.length}, unique: ${uniquePokemon.size})`
-      );
-    }
-
-    for (const name of targetPokemonList) {
-      validateStringField(name, "pokemon", listSrc);
-    }
-  }
-
-  // 8. Validazione dataset JSON statici con schemi Zod
   const readJson = (
     relPath: string
   ): { ok: true; data: unknown } | { ok: false } => {
@@ -342,63 +186,503 @@ export function validateGameDataRecords(
     return parsed.data;
   };
 
-  const pokedexSummary = validateJsonWithSchema(
-    "public/data/pokedex-summary.json",
-    z.array(PokemonSchema)
-  );
+  return {
+    options,
+    addError,
+    checkSpriteExists,
+    checkItemSpriteExists,
+    validateStringField,
+    readJson,
+    validateJsonWithSchema,
+  };
+}
 
-  const summaryNames = new Set<string>();
-  const summaryIdByName = new Map<string, number>();
-  if (pokedexSummary) {
-    for (const pokemon of pokedexSummary) {
-      summaryNames.add(pokemon.name);
-      summaryIdByName.set(pokemon.name, pokemon.id);
-      const pokemonRelPath = `public/data/pokemon/${pokemon.id}.json`;
-      const pokemonFileExists = options?.checkPokemonFileExists
-        ? options.checkPokemonFileExists(pokemon.id)
-        : fs.existsSync(path.join(rootDir, pokemonRelPath));
-      if (!pokemonFileExists) {
-        addError(
-          "public/data/pokedex-summary.json",
-          `Missing Pokemon detail file: ${pokemonRelPath}`
-        );
+function validateRegions(ctx: ValidatorContext): void {
+  const regionIds = new Set<string>();
+  const regionNames = new Set<string>();
+  for (const region of pokemonRegions) {
+    const src = `pokemonRegions[${region.id || "unknown"}]`;
+    if (ctx.validateStringField(region.id, "id", src)) {
+      if (regionIds.has(region.id)) {
+        ctx.addError(src, `Duplicate region ID detected: '${region.id}'`);
       }
+      regionIds.add(region.id);
+    }
+    if (ctx.validateStringField(region.name, "name", src)) {
+      if (regionNames.has(region.name)) {
+        ctx.addError(src, `Duplicate region name detected: '${region.name}'`);
+      }
+      regionNames.add(region.name);
+    }
+    ctx.validateStringField(region.bgColor, "bgColor", src);
+  }
+}
 
-      const sprite = getSpriteUrlByName(pokemon.name);
-      if (!sprite) {
-        addError(
-          "public/data/pokedex-summary.json",
-          `Pokemon '${pokemon.name}' does not map to a valid sprite URL in pokemonImageHelper.`
-        );
-      } else {
-        checkSpriteExists(
-          sprite,
-          "public/data/pokedex-summary.json",
-          `'${pokemon.name}'`
+function validateEliteFourMemberList(ctx: ValidatorContext): void {
+  for (const member of eliteFourMembers) {
+    const src = `eliteFourMembers[${member.region} - ${member.name}]`;
+    ctx.validateStringField(member.name, "name", src);
+    ctx.validateStringField(member.region, "region", src);
+    ctx.validateStringField(member.type, "type", src);
+    if (ctx.validateStringField(member.image, "image", src)) {
+      const exists = ctx.options?.checkFileExists
+        ? ctx.options.checkFileExists(member.image)
+        : fs.existsSync(path.join(rootDir, "public", "trainers", member.image));
+      if (!exists) {
+        ctx.addError(
+          src,
+          `Trainer image file does not exist in public/trainers/: '${member.image}'`
         );
       }
     }
+  }
+}
 
-    if (Array.isArray(targetPokemonList)) {
-      for (let i = 0; i < targetPokemonList.length; i++) {
-        const name = targetPokemonList[i];
-        if (typeof name !== "string") continue;
-        const foundId = summaryIdByName.get(name);
-        if (foundId === undefined) {
-          addError(
-            listSrc,
-            `Pokemon '${name}' in standardPokemonList is missing from public/data/pokedex-summary.json`
-          );
-        } else if (foundId !== i + 1) {
-          addError(
-            listSrc,
-            `Positional parity mismatch at index ${i} ('${name}'): expected id ${i + 1}, found ${foundId}`
+function validateSinglePickupBuild(
+  ctx: ValidatorContext,
+  build: { name: string; item?: string | undefined; moves?: unknown },
+  seenNames: Set<string>
+): void {
+  const src = `pickupPokemonBuilds[${build.name}]`;
+  if (ctx.validateStringField(build.name, "name", src)) {
+    if (seenNames.has(build.name)) {
+      ctx.addError(
+        src,
+        `Duplicate Pokemon build in pickupPokemonBuilds: '${build.name}'`
+      );
+    }
+    seenNames.add(build.name);
+    const sprite = getSpriteUrlByName(build.name);
+    if (sprite) {
+      ctx.checkSpriteExists(sprite, src, `'${build.name}'`);
+    } else {
+      ctx.addError(
+        src,
+        `Pokemon name '${build.name}' does not map to a valid sprite URL in pokemonImageHelper.`
+      );
+    }
+  }
+  if (build.item) {
+    ctx.checkItemSpriteExists(build.item, src);
+  }
+  if (build.moves !== undefined) {
+    if (Array.isArray(build.moves)) {
+      for (const move of build.moves) {
+        ctx.validateStringField(move, "move", src);
+      }
+    } else {
+      ctx.addError(src, "Field 'moves' must be an array");
+    }
+  }
+}
+
+function validatePickupBuilds(ctx: ValidatorContext): void {
+  const seenNames = new Set<string>();
+  for (const build of pickupPokemonBuilds) {
+    validateSinglePickupBuild(ctx, build, seenNames);
+  }
+}
+
+function validateFeatureConfigEntries(ctx: ValidatorContext): void {
+  const targetFeatureConfig = ctx.options?.featureConfig ?? FEATURE_CONFIG;
+  for (const [key, feature] of Object.entries(targetFeatureConfig)) {
+    const src = `FEATURE_CONFIG[${key}]`;
+    ctx.validateStringField(feature.title, "title", src);
+    ctx.validateStringField(feature.description, "description", src);
+    if (
+      ctx.validateStringField(feature.link, "link", src) &&
+      !feature.link.startsWith("/")
+    ) {
+      ctx.addError(
+        src,
+        `Field 'link' must start with '/', got: '${feature.link}'`
+      );
+    }
+    if (
+      ctx.validateStringField(feature.color, "color", src) &&
+      !HEX_COLOR_REGEX.test(feature.color)
+    ) {
+      ctx.addError(
+        src,
+        `Field 'color' must be a valid 6-character hex string (#RRGGBB), got: '${feature.color}'`
+      );
+    }
+    if (feature.icon === null || feature.icon === undefined) {
+      ctx.addError(
+        src,
+        `Field 'icon' must be defined, got: ${String(feature.icon)}`
+      );
+    }
+  }
+}
+
+function validateMultiplierField(
+  ctx: ValidatorContext,
+  multiplier: unknown,
+  src: string
+): void {
+  if (
+    typeof multiplier !== "number" ||
+    Number.isNaN(multiplier) ||
+    multiplier < 1
+  ) {
+    ctx.addError(
+      src,
+      `Field 'multiplier' must be a number >= 1, got: ${String(multiplier)}`
+    );
+  }
+}
+
+function validateCalculatorConstants(ctx: ValidatorContext): void {
+  for (const ball of ctx.options?.ballTypes ?? BALL_TYPES) {
+    const src = `BALL_TYPES[${ball.name || "unknown"}]`;
+    if (ctx.validateStringField(ball.name, "name", src)) {
+      ctx.checkItemSpriteExists(ball.name, src);
+    }
+    validateMultiplierField(ctx, ball.multiplier, src);
+  }
+  for (const status of ctx.options?.statusConditions ?? STATUS_CONDITIONS) {
+    const src = `STATUS_CONDITIONS[${status.name || "unknown"}]`;
+    ctx.validateStringField(status.name, "name", src);
+    validateMultiplierField(ctx, status.multiplier, src);
+    ctx.validateStringField(status.gradient, "gradient", src);
+  }
+}
+
+function validateStandardListBasics(
+  ctx: ValidatorContext,
+  targetPokemonList: readonly string[]
+): void {
+  const listSrc = "standardPokemonList";
+  if (!Array.isArray(targetPokemonList) || targetPokemonList.length < 600) {
+    ctx.addError(
+      listSrc,
+      `standardPokemonList must be an array with at least 600 elements, got: ${
+        Array.isArray(targetPokemonList)
+          ? targetPokemonList.length
+          : typeof targetPokemonList
+      }`
+    );
+    return;
+  }
+  const uniquePokemon = new Set(targetPokemonList);
+  if (uniquePokemon.size !== targetPokemonList.length) {
+    ctx.addError(
+      listSrc,
+      `standardPokemonList contains duplicate entries (total: ${targetPokemonList.length}, unique: ${uniquePokemon.size})`
+    );
+  }
+  for (const name of targetPokemonList) {
+    ctx.validateStringField(name, "pokemon", listSrc);
+  }
+}
+
+function validateStandardListParity(
+  ctx: ValidatorContext,
+  targetPokemonList: readonly string[],
+  summaryIdByName: Map<string, number>
+): void {
+  if (!Array.isArray(targetPokemonList)) {
+    return;
+  }
+  const listSrc = "standardPokemonList";
+  for (let i = 0; i < targetPokemonList.length; i += 1) {
+    const name = targetPokemonList[i];
+    if (typeof name === "string") {
+      const foundId = summaryIdByName.get(name);
+      if (foundId === undefined) {
+        ctx.addError(
+          listSrc,
+          `Pokemon '${name}' in standardPokemonList is missing from public/data/pokedex-summary.json`
+        );
+      } else if (foundId !== i + 1) {
+        ctx.addError(
+          listSrc,
+          `Positional parity mismatch at index ${i} ('${name}'): expected id ${i + 1}, found ${foundId}`
+        );
+      }
+    }
+  }
+}
+
+function validatePokedexSummaryEntries(
+  ctx: ValidatorContext,
+  pokedexSummary: z.infer<typeof PokemonSchema>[],
+  targetPokemonList: readonly string[]
+): Set<string> {
+  const summaryNames = new Set<string>();
+  const summaryIdByName = new Map<string, number>();
+  for (const pokemon of pokedexSummary) {
+    summaryNames.add(pokemon.name);
+    summaryIdByName.set(pokemon.name, pokemon.id);
+    const pokemonRelPath = `public/data/pokemon/${pokemon.id}.json`;
+    const pokemonFileExists = ctx.options?.checkPokemonFileExists
+      ? ctx.options.checkPokemonFileExists(pokemon.id)
+      : fs.existsSync(path.join(rootDir, pokemonRelPath));
+    if (!pokemonFileExists) {
+      ctx.addError(
+        "public/data/pokedex-summary.json",
+        `Missing Pokemon detail file: ${pokemonRelPath}`
+      );
+    }
+    const sprite = getSpriteUrlByName(pokemon.name);
+    if (sprite) {
+      ctx.checkSpriteExists(
+        sprite,
+        "public/data/pokedex-summary.json",
+        `'${pokemon.name}'`
+      );
+    } else {
+      ctx.addError(
+        "public/data/pokedex-summary.json",
+        `Pokemon '${pokemon.name}' does not map to a valid sprite URL in pokemonImageHelper.`
+      );
+    }
+  }
+  validateStandardListParity(ctx, targetPokemonList, summaryIdByName);
+  return summaryNames;
+}
+
+function validatePickupMoves(
+  ctx: ValidatorContext,
+  isValidMoveName: (move: string) => boolean
+): void {
+  for (const build of pickupPokemonBuilds) {
+    if (Array.isArray(build.moves)) {
+      const src = `pickupPokemonBuilds[${build.name}]`;
+      for (const move of build.moves) {
+        if (typeof move === "string" && move.trim() && !isValidMoveName(move)) {
+          ctx.addError(
+            src,
+            `Move '${move}' in pickupPokemonBuilds is missing from public/data/moves.json`
           );
         }
       }
     }
   }
+}
 
+interface TeamValidationDeps {
+  ctx: ValidatorContext;
+  hasMovesData: boolean;
+  isValidPokemonName: (name: string) => boolean;
+  isValidMoveName: (move: string) => boolean;
+}
+
+function validateMemberMoves(
+  deps: TeamValidationDeps,
+  memberName: string,
+  moves: string[],
+  teamSrc: string
+): void {
+  if (!deps.hasMovesData) {
+    return;
+  }
+  for (const move of moves) {
+    if (move.trim() && !deps.isValidMoveName(move)) {
+      deps.ctx.addError(
+        teamSrc,
+        `Move '${move}' for member '${memberName}' is missing from public/data/moves.json`
+      );
+    }
+  }
+}
+
+function validateTeamMembers(
+  deps: TeamValidationDeps,
+  team: z.infer<typeof TeamSchema>,
+  teamSrc: string
+): void {
+  for (const member of team.members) {
+    if (member?.item?.trim()) {
+      deps.ctx.checkItemSpriteExists(member.item, teamSrc);
+    }
+    if (member?.name.trim()) {
+      if (!deps.isValidPokemonName(member.name)) {
+        deps.ctx.addError(
+          teamSrc,
+          `Pokemon '${member.name}' in members is missing from pokedex-summary.json and pokemonImageHelper`
+        );
+      }
+      validateMemberMoves(deps, member.name, member.moves, teamSrc);
+    }
+  }
+}
+
+function validateStrategyEnemyRefs(
+  deps: TeamValidationDeps,
+  strategies: Record<string, Record<string, unknown>>,
+  teamSrc: string
+): void {
+  for (const [memberName, enemies] of Object.entries(strategies)) {
+    for (const enemyName of Object.keys(enemies)) {
+      if (!deps.isValidPokemonName(enemyName)) {
+        deps.ctx.addError(
+          teamSrc,
+          `Enemy Pokemon '${enemyName}' in strategies[${memberName}] is missing from pokedex-summary.json and pokemonImageHelper`
+        );
+      }
+    }
+  }
+}
+
+function validatePoolEnemyRefs(
+  deps: TeamValidationDeps,
+  enemyPools: Record<string, string[]>,
+  teamSrc: string
+): void {
+  for (const [poolKey, poolNames] of Object.entries(enemyPools)) {
+    for (const enemyName of poolNames) {
+      if (!deps.isValidPokemonName(enemyName)) {
+        deps.ctx.addError(
+          teamSrc,
+          `Enemy Pokemon '${enemyName}' in enemyPools[${poolKey}] is missing from pokedex-summary.json and pokemonImageHelper`
+        );
+      }
+    }
+  }
+}
+
+function validateEliteFourTeamRefs(
+  deps: TeamValidationDeps,
+  eliteFourTeams: z.infer<typeof TeamSchema>[]
+): void {
+  for (const team of eliteFourTeams) {
+    const teamSrc = `public/data/eliteFourTeams.json[${team.name}]`;
+    validateTeamMembers(deps, team, teamSrc);
+    validateStrategyEnemyRefs(deps, team.strategies ?? {}, teamSrc);
+    validatePoolEnemyRefs(deps, team.enemyPools ?? {}, teamSrc);
+  }
+}
+
+interface NameListValidation {
+  ctx: ValidatorContext;
+  names: string[];
+  entrySrc: string;
+  fieldLabel: string;
+  isValidPokemonName: (name: string) => boolean;
+}
+
+function validatePokemonNameList({
+  ctx,
+  names,
+  entrySrc,
+  fieldLabel,
+  isValidPokemonName,
+}: NameListValidation): void {
+  for (const pokemonName of names) {
+    if (!isValidPokemonName(pokemonName)) {
+      ctx.addError(
+        entrySrc,
+        `Pokemon '${pokemonName}' in ${fieldLabel} is missing from pokedex-summary.json and pokemonImageHelper`
+      );
+    }
+  }
+}
+
+function validateNamedTeamDataset(
+  ctx: ValidatorContext,
+  sourcePrefix: string,
+  entries: {
+    name: string;
+    teams: Record<
+      string,
+      { pokemonNames: string[]; pokemonStrategies: Record<string, unknown> }
+    >;
+  }[],
+  isValidPokemonName: (name: string) => boolean
+): void {
+  for (const entry of entries) {
+    const entrySrc = `${sourcePrefix}[${entry.name}]`;
+    for (const [teamKey, team] of Object.entries(entry.teams)) {
+      validatePokemonNameList({
+        ctx,
+        names: team.pokemonNames,
+        entrySrc,
+        fieldLabel: `teams[${teamKey}].pokemonNames`,
+        isValidPokemonName,
+      });
+      validatePokemonNameList({
+        ctx,
+        names: Object.keys(team.pokemonStrategies),
+        entrySrc,
+        fieldLabel: `teams[${teamKey}].pokemonStrategies`,
+        isValidPokemonName,
+      });
+    }
+  }
+}
+
+function validatePickupCategoryItems(
+  ctx: ValidatorContext,
+  categoryItems: unknown,
+  locSrc: string
+): void {
+  if (!Array.isArray(categoryItems)) {
+    return;
+  }
+  for (const item of categoryItems) {
+    if (typeof item === "string" && item.trim()) {
+      ctx.checkItemSpriteExists(item, locSrc);
+    }
+  }
+}
+
+function validatePickupItemsData(
+  ctx: ValidatorContext,
+  pickupRegions: z.infer<typeof PickupRegionSchema>[]
+): void {
+  for (const region of pickupRegions) {
+    for (const location of region.locations) {
+      const locSrc = `src/data/pickup.json[${region.name} - ${location.name}]`;
+      for (const categoryItems of Object.values(location.items)) {
+        validatePickupCategoryItems(ctx, categoryItems, locSrc);
+      }
+    }
+  }
+}
+
+function validateRaidsData(
+  ctx: ValidatorContext,
+  raids: z.infer<typeof RaidSchema>[],
+  isValidPokemonName: (name: string) => boolean
+): void {
+  for (const raid of raids) {
+    const raidSrc = `src/data/raids.json[${raid.name}]`;
+    if (!isValidPokemonName(raid.name)) {
+      ctx.addError(
+        raidSrc,
+        `Raid Pokemon '${raid.name}' is missing from pokedex-summary.json and pokemonImageHelper`
+      );
+    }
+    if (raid.mechanics?.heldItem) {
+      ctx.checkItemSpriteExists(raid.mechanics.heldItem, raidSrc);
+    }
+  }
+}
+
+function validateVariantSprites(
+  ctx: ValidatorContext,
+  options?: ValidateGameDataOptions
+): void {
+  for (const [variantName, variantId] of Object.entries(variantIds)) {
+    const spriteRelPath = `public/sprites/pokemon/${variantId}.svg`;
+    const exists = options?.checkSpriteFileExists
+      ? options.checkSpriteFileExists(spriteRelPath)
+      : fs.existsSync(path.join(rootDir, spriteRelPath));
+    if (!exists) {
+      ctx.addError(
+        `variantIds[${variantName}]`,
+        `Missing sprite file '${spriteRelPath}' for variant '${variantName}'`
+      );
+    }
+  }
+}
+
+function validatePokemonDetailFiles(
+  ctx: ValidatorContext,
+  options?: ValidateGameDataOptions
+): void {
   const pokemonDir = path.join(rootDir, "public", "data", "pokemon");
   const pokemonFiles = options?.listPokemonFiles
     ? options.listPokemonFiles()
@@ -406,228 +690,118 @@ export function validateGameDataRecords(
         .readdirSync(pokemonDir)
         .filter((file) => file.endsWith(".json"))
         .sort();
-
   for (const file of pokemonFiles) {
-    validateJsonWithSchema(`public/data/pokemon/${file}`, PokemonSchema);
+    ctx.validateJsonWithSchema(`public/data/pokemon/${file}`, PokemonSchema);
   }
+}
 
-  const movesData = validateJsonWithSchema(
+function validateGameDataRecords(
+  options?: ValidateGameDataOptions
+): ValidationError[] {
+  const errors: ValidationError[] = [];
+  const ctx = createValidatorContext(errors, options);
+  const targetPokemonList = options?.pokemonList ?? standardPokemonList;
+
+  validateRegions(ctx);
+  validateEliteFourMemberList(ctx);
+  validatePickupBuilds(ctx);
+  validateFeatureConfigEntries(ctx);
+  validateCalculatorConstants(ctx);
+  validateStandardListBasics(ctx, targetPokemonList);
+
+  const pokedexSummary = ctx.validateJsonWithSchema(
+    "public/data/pokedex-summary.json",
+    z.array(PokemonSchema)
+  );
+  const summaryNames = pokedexSummary
+    ? validatePokedexSummaryEntries(ctx, pokedexSummary, targetPokemonList)
+    : new Set<string>();
+
+  validatePokemonDetailFiles(ctx, options);
+
+  const movesData = ctx.validateJsonWithSchema(
     "public/data/moves.json",
     z.array(MoveSchema)
   );
-  const moveNames = new Set<string>();
-  if (movesData) {
-    for (const move of movesData) {
-      moveNames.add(move.name);
-    }
-  }
-
-  const isValidPokemonName = (name: string): boolean => {
-    return summaryNames.has(name) || getSpriteUrlByName(name) !== null;
-  };
-
-  const isValidMoveName = (move: string): boolean => {
-    if (moveNames.has(move)) return true;
-    if (move.startsWith("Hidden Power ") && moveNames.has("Hidden Power")) {
-      return true;
-    }
-    return false;
-  };
+  const moveNames = new Set((movesData ?? []).map((move) => move.name));
+  const isValidPokemonName = (name: string): boolean =>
+    summaryNames.has(name) || getSpriteUrlByName(name) !== null;
+  const isValidMoveName = (move: string): boolean =>
+    moveNames.has(move) ||
+    (move.startsWith("Hidden Power ") && moveNames.has("Hidden Power"));
 
   if (movesData) {
-    for (const build of pickupPokemonBuilds) {
-      if (Array.isArray(build.moves)) {
-        const src = `pickupPokemonBuilds[${build.name}]`;
-        for (const move of build.moves) {
-          if (
-            typeof move === "string" &&
-            move.trim() &&
-            !isValidMoveName(move)
-          ) {
-            addError(
-              src,
-              `Move '${move}' in pickupPokemonBuilds is missing from public/data/moves.json`
-            );
-          }
-        }
-      }
-    }
+    validatePickupMoves(ctx, isValidMoveName);
   }
 
-  const eliteFourTeams = validateJsonWithSchema(
+  const eliteFourTeams = ctx.validateJsonWithSchema(
     "public/data/eliteFourTeams.json",
     z.array(TeamSchema)
   );
   if (eliteFourTeams && pokedexSummary) {
-    for (const team of eliteFourTeams) {
-      const teamSrc = `public/data/eliteFourTeams.json[${team.name}]`;
-      for (const member of team.members) {
-        if (member?.item?.trim()) {
-          checkItemSpriteExists(member.item, teamSrc);
-        }
-        if (!member?.name.trim()) continue;
-        if (!isValidPokemonName(member.name)) {
-          addError(
-            teamSrc,
-            `Pokemon '${member.name}' in members is missing from pokedex-summary.json and pokemonImageHelper`
-          );
-        }
-        if (movesData) {
-          for (const move of member.moves) {
-            if (!move.trim()) continue;
-            if (!isValidMoveName(move)) {
-              addError(
-                teamSrc,
-                `Move '${move}' for member '${member.name}' is missing from public/data/moves.json`
-              );
-            }
-          }
-        }
-      }
-
-      if (team.strategies) {
-        for (const [memberName, enemies] of Object.entries(team.strategies)) {
-          for (const enemyName of Object.keys(enemies)) {
-            if (!isValidPokemonName(enemyName)) {
-              addError(
-                teamSrc,
-                `Enemy Pokemon '${enemyName}' in strategies[${memberName}] is missing from pokedex-summary.json and pokemonImageHelper`
-              );
-            }
-          }
-        }
-      }
-
-      if (team.enemyPools) {
-        for (const [poolKey, poolNames] of Object.entries(team.enemyPools)) {
-          for (const enemyName of poolNames) {
-            if (!isValidPokemonName(enemyName)) {
-              addError(
-                teamSrc,
-                `Enemy Pokemon '${enemyName}' in enemyPools[${poolKey}] is missing from pokedex-summary.json and pokemonImageHelper`
-              );
-            }
-          }
-        }
-      }
-    }
+    validateEliteFourTeamRefs(
+      {
+        ctx,
+        hasMovesData: Boolean(movesData),
+        isValidPokemonName,
+        isValidMoveName,
+      },
+      eliteFourTeams
+    );
   }
 
-  const bossFights = validateJsonWithSchema(
+  const bossFights = ctx.validateJsonWithSchema(
     "src/data/bossFights.json",
     z.array(BossFightSchema)
   );
   if (bossFights && pokedexSummary) {
-    for (const boss of bossFights) {
-      const bossSrc = `src/data/bossFights.json[${boss.name}]`;
-      for (const [teamKey, team] of Object.entries(boss.teams)) {
-        for (const pokemonName of team.pokemonNames) {
-          if (!isValidPokemonName(pokemonName)) {
-            addError(
-              bossSrc,
-              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonNames is missing from pokedex-summary.json and pokemonImageHelper`
-            );
-          }
-        }
-        for (const pokemonName of Object.keys(team.pokemonStrategies)) {
-          if (!isValidPokemonName(pokemonName)) {
-            addError(
-              bossSrc,
-              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonStrategies is missing from pokedex-summary.json and pokemonImageHelper`
-            );
-          }
-        }
-      }
-    }
+    validateNamedTeamDataset(
+      ctx,
+      "src/data/bossFights.json",
+      bossFights,
+      isValidPokemonName
+    );
   }
 
-  const pickupRegions = validateJsonWithSchema(
+  const pickupRegions = ctx.validateJsonWithSchema(
     "src/data/pickup.json",
     z.array(PickupRegionSchema)
   );
   if (pickupRegions) {
-    for (const region of pickupRegions) {
-      for (const location of region.locations) {
-        const locSrc = `src/data/pickup.json[${region.name} - ${location.name}]`;
-        for (const categoryItems of Object.values(location.items)) {
-          if (!Array.isArray(categoryItems)) continue;
-          for (const item of categoryItems) {
-            if (typeof item === "string" && item.trim()) {
-              checkItemSpriteExists(item, locSrc);
-            }
-          }
-        }
-      }
-    }
+    validatePickupItemsData(ctx, pickupRegions);
   }
 
-  const raids = validateJsonWithSchema(
+  const raids = ctx.validateJsonWithSchema(
     "src/data/raids.json",
     z.array(RaidSchema)
   );
   if (raids && pokedexSummary) {
-    for (const raid of raids) {
-      const raidSrc = `src/data/raids.json[${raid.name}]`;
-      if (!isValidPokemonName(raid.name)) {
-        addError(
-          raidSrc,
-          `Raid Pokemon '${raid.name}' is missing from pokedex-summary.json and pokemonImageHelper`
-        );
-      }
-      if (raid.mechanics?.heldItem) {
-        checkItemSpriteExists(raid.mechanics.heldItem, raidSrc);
-      }
-    }
+    validateRaidsData(ctx, raids, isValidPokemonName);
   }
 
-  const superTrainers = validateJsonWithSchema(
+  const superTrainers = ctx.validateJsonWithSchema(
     "src/data/superTrainers.json",
     z.array(SuperTrainerSchema)
   );
   if (superTrainers && pokedexSummary) {
-    for (const trainer of superTrainers) {
-      const trainerSrc = `src/data/superTrainers.json[${trainer.name}]`;
-      for (const [teamKey, team] of Object.entries(trainer.teams)) {
-        for (const pokemonName of team.pokemonNames) {
-          if (!isValidPokemonName(pokemonName)) {
-            addError(
-              trainerSrc,
-              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonNames is missing from pokedex-summary.json and pokemonImageHelper`
-            );
-          }
-        }
-        for (const pokemonName of Object.keys(team.pokemonStrategies)) {
-          if (!isValidPokemonName(pokemonName)) {
-            addError(
-              trainerSrc,
-              `Pokemon '${pokemonName}' in teams[${teamKey}].pokemonStrategies is missing from pokedex-summary.json and pokemonImageHelper`
-            );
-          }
-        }
-      }
-    }
+    validateNamedTeamDataset(
+      ctx,
+      "src/data/superTrainers.json",
+      superTrainers,
+      isValidPokemonName
+    );
   }
 
-  validateJsonWithSchema("src/data/trainerRerun.json", TrainerRerunDataSchema);
-
-  // 9. Validazione sprite per tutte le varianti in variantIds
-  for (const [variantName, variantId] of Object.entries(variantIds)) {
-    const spriteRelPath = `public/sprites/pokemon/${variantId}.svg`;
-    const exists = options?.checkSpriteFileExists
-      ? options.checkSpriteFileExists(spriteRelPath)
-      : fs.existsSync(path.join(rootDir, spriteRelPath));
-    if (!exists) {
-      addError(
-        `variantIds[${variantName}]`,
-        `Missing sprite file '${spriteRelPath}' for variant '${variantName}'`
-      );
-    }
-  }
+  ctx.validateJsonWithSchema(
+    "src/data/trainerRerun.json",
+    TrainerRerunDataSchema
+  );
+  validateVariantSprites(ctx, options);
 
   return errors;
 }
 
-if (process.argv[1]?.replace(/\\/g, "/").endsWith("validateGameData.ts")) {
+if (process.argv[1]?.replace(/\\/gu, "/").endsWith("validateGameData.ts")) {
   console.log("🔍 Avvio validazione programmaticità dati di gioco...\n");
   console.log("➡️ Validazione pokemonRegions...");
   console.log("➡️ Validazione eliteFourMembers...");
@@ -648,7 +822,7 @@ if (process.argv[1]?.replace(/\\/g, "/").endsWith("validateGameData.ts")) {
     for (const err of errors) {
       console.error(`  - [${err.source}] ${err.message}`);
     }
-    console.error(`\n❌ Validazione FALLITA.`);
+    console.error("\n❌ Validazione FALLITA.");
     process.exit(1);
   } else {
     console.log(
@@ -657,3 +831,6 @@ if (process.argv[1]?.replace(/\\/g, "/").endsWith("validateGameData.ts")) {
     process.exit(0);
   }
 }
+
+export type { ValidateGameDataOptions, ValidationError };
+export { validateGameDataRecords };

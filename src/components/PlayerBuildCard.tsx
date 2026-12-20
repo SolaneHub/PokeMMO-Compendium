@@ -57,7 +57,9 @@ const MarqueeText = ({
 };
 
 const BuildDetails = ({ build }: { build: RaidBuild }) => {
-  if (!build?.name) return null;
+  if (!build.name) {
+    return null;
+  }
   const sprite = getSpriteUrlByName(build.name);
 
   return (
@@ -71,7 +73,7 @@ const BuildDetails = ({ build }: { build: RaidBuild }) => {
           />
           <span className="truncate text-sm font-bold">{build.name}</span>
         </div>
-        {build.item && (
+        {build.item ? (
           <span className="ml-2 flex shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs">
             <ItemImage
               item={build.item}
@@ -79,7 +81,7 @@ const BuildDetails = ({ build }: { build: RaidBuild }) => {
             />
             {build.item}
           </span>
-        )}
+        ) : null}
       </div>
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 bg-white/2 px-3 py-2 text-xs">
@@ -139,17 +141,23 @@ const BuildDetails = ({ build }: { build: RaidBuild }) => {
 const PlayerBuildCard = ({ build }: PlayerBuildCardProps) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  if (!build) return null;
+  if (!build) {
+    return null;
+  }
 
   const options: RaidBuild[] = [build, ...(build.variants || [])].filter(
-    (opt): opt is RaidBuild => !!opt?.name
+    (opt): opt is RaidBuild => Boolean(opt?.name)
   );
 
-  if (options.length === 0) return null;
+  if (options.length === 0) {
+    return null;
+  }
 
   const activeBuild = options[selectedIndex] || options[0];
 
-  if (!activeBuild) return null;
+  if (!activeBuild) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-white/5 bg-[#0f1014] text-white shadow-sm transition-colors hover:border-white/20">

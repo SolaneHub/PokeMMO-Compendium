@@ -61,14 +61,13 @@ const guidesMockMoves = [
   createMockMove({ id: 533, name: "Sacred Sword", type: "Fighting" }),
 ];
 
-function expectColoredTokenSpan(container: HTMLElement, tokenText: string) {
+function findColoredTokenSpan(container: HTMLElement, tokenText: string) {
   const spans = Array.from(container.querySelectorAll("span"));
-  const matchingSpan = spans.find(
+  return spans.find(
     (span) =>
       span.textContent === tokenText &&
       (span.style.color !== "" || span.style.backgroundImage !== "")
   );
-  expect(matchingSpan).toBeDefined();
 }
 
 describe("Guides Integration Flows", () => {
@@ -89,10 +88,10 @@ describe("Guides Integration Flows", () => {
     renderWithAppProviders(<BossFightsPage />);
 
     expect(
-      await screen.findByRole("heading", { name: /boss fights strategies/i })
+      await screen.findByRole("heading", { name: /boss fights strategies/iu })
     ).toBeInTheDocument();
 
-    const firstBoss = bossFightsData[0];
+    const [firstBoss] = bossFightsData;
     expect(firstBoss).toBeDefined();
 
     // Click Ho-Oh card button in the Sacred Gold section
@@ -110,23 +109,23 @@ describe("Guides Integration Flows", () => {
 
     // Verify colored spans produced by renderColoredText for move and Pokémon
     await waitFor(() => {
-      expectColoredTokenSpan(dialog, "Ancient Power");
-      expectColoredTokenSpan(dialog, "Tyranitar");
+      expect(findColoredTokenSpan(dialog, "Ancient Power")).toBeDefined();
+      expect(findColoredTokenSpan(dialog, "Tyranitar")).toBeDefined();
     });
 
     // Navigate into nested variation step and back
     const variationBtn = within(dialog).getByRole("button", {
-      name: /tyranitar/i,
+      name: /tyranitar/iu,
     });
     await user.click(variationBtn);
-    expect(within(dialog).getByText(/crunch/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/crunch/iu)).toBeInTheDocument();
 
-    await user.click(within(dialog).getByRole("button", { name: /^back$/i }));
-    expectColoredTokenSpan(dialog, "Ancient Power");
+    await user.click(within(dialog).getByRole("button", { name: /^back$/iu }));
+    expect(findColoredTokenSpan(dialog, "Ancient Power")).toBeDefined();
 
     // Close modal
     await user.click(
-      within(dialog).getByRole("button", { name: /close modal/i })
+      within(dialog).getByRole("button", { name: /close modal/iu })
     );
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -138,12 +137,12 @@ describe("Guides Integration Flows", () => {
     renderWithAppProviders(<SuperTrainersPage />);
 
     expect(
-      await screen.findByRole("heading", { name: /super trainers/i })
+      await screen.findByRole("heading", { name: /super trainers/iu })
     ).toBeInTheDocument();
 
     // Red's teams are sorted alphabetically (Blilligon, Metaoyster, Skunkrow)
     const skunkrowTeamBtn = await screen.findByRole("button", {
-      name: /^skunkrow$/i,
+      name: /^skunkrow$/iu,
     });
     await user.click(skunkrowTeamBtn);
 
@@ -159,12 +158,12 @@ describe("Guides Integration Flows", () => {
 
     // Verify colored spans produced by renderColoredText
     await waitFor(() => {
-      expectColoredTokenSpan(dialog, "Sucker Punch");
-      expectColoredTokenSpan(dialog, "Honchkrow");
+      expect(findColoredTokenSpan(dialog, "Sucker Punch")).toBeDefined();
+      expect(findColoredTokenSpan(dialog, "Honchkrow")).toBeDefined();
     });
 
     await user.click(
-      within(dialog).getByRole("button", { name: /close modal/i })
+      within(dialog).getByRole("button", { name: /close modal/iu })
     );
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -176,7 +175,7 @@ describe("Guides Integration Flows", () => {
     renderWithAppProviders(<RaidsPage />);
 
     expect(
-      await screen.findByRole("heading", { name: /raid strategies/i })
+      await screen.findByRole("heading", { name: /raid strategies/iu })
     ).toBeInTheDocument();
 
     const fiveStarRaids = raidsData.filter((r) => r.stars === 5);
@@ -198,22 +197,22 @@ describe("Guides Integration Flows", () => {
       within(dialog).getByRole("heading", { name: "Darkrai", level: 2 })
     ).toBeInTheDocument();
     expect(within(dialog).getByText("5★ Raid")).toBeInTheDocument();
-    expect(within(dialog).getByText(/sacred sword/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/sacred sword/iu)).toBeInTheDocument();
 
     // Switch tabs to inspect mechanics and locations
     await user.click(
-      within(dialog).getByRole("button", { name: /mechanics/i })
+      within(dialog).getByRole("button", { name: /mechanics/iu })
     );
-    expect(within(dialog).getByText(/bad dreams/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/bad dreams/iu)).toBeInTheDocument();
 
     await user.click(
-      within(dialog).getByRole("button", { name: /locations/i })
+      within(dialog).getByRole("button", { name: /locations/iu })
     );
-    expect(within(dialog).getByText(/newmoon island/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/newmoon island/iu)).toBeInTheDocument();
 
     // Close modal
     await user.click(
-      within(dialog).getByRole("button", { name: /close modal/i })
+      within(dialog).getByRole("button", { name: /close modal/iu })
     );
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -231,35 +230,32 @@ describe("Guides Integration Flows", () => {
     renderWithAppProviders(<PickupPage />);
 
     expect(
-      await screen.findByRole("heading", { name: /pickup guide/i })
+      await screen.findByRole("heading", { name: /pickup guide/iu })
     ).toBeInTheDocument();
 
     // Verify all configured regions are rendered
-    const firstRegion = pickupRegions[0];
+    const [firstRegion] = pickupRegions;
     expect(firstRegion).toBeDefined();
-    if (firstRegion) {
-      expect(screen.getByText(firstRegion.name)).toBeInTheDocument();
-      const firstLocation = firstRegion.locations[0];
-      if (firstLocation) {
-        expect(screen.getByText(firstLocation.name)).toBeInTheDocument();
-      }
-    }
+    expect(screen.getByText(firstRegion?.name ?? "")).toBeInTheDocument();
+    const firstLocation = firstRegion?.locations[0];
+    expect(firstLocation).toBeDefined();
+    expect(screen.getByText(firstLocation?.name ?? "")).toBeInTheDocument();
 
     // Open and close the Pickup Pokémon TeamBuildModal
     await user.click(
-      screen.getByRole("button", { name: /show pickup pokémon/i })
+      screen.getByRole("button", { name: /show pickup pokémon/iu })
     );
 
     const dialog = await screen.findByRole("dialog");
     expect(
       within(dialog).getByRole("heading", {
-        name: /pickup pokémon build/i,
+        name: /pickup pokémon build/iu,
         level: 2,
       })
     ).toBeInTheDocument();
 
     await user.click(
-      within(dialog).getByRole("button", { name: /close modal/i })
+      within(dialog).getByRole("button", { name: /close modal/iu })
     );
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -273,31 +269,29 @@ describe("Guides Integration Flows", () => {
     renderWithAppProviders(<TrainerRerunPage />);
 
     expect(
-      await screen.findByRole("heading", { name: /trainer rerun/i })
+      await screen.findByRole("heading", { name: /trainer rerun/iu })
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("heading", { name: /trainer routes/i })
+      screen.getByRole("heading", { name: /trainer routes/iu })
     ).toBeInTheDocument();
 
-    const firstRegion = trainerRerunData.regions[0];
+    const [firstRegion] = trainerRerunData.regions;
     expect(firstRegion).toBeDefined();
-    if (firstRegion) {
-      expect(
-        screen.getByRole("heading", { name: new RegExp(firstRegion.name, "i") })
-      ).toBeInTheDocument();
-      const firstRoute = firstRegion.routes[0];
-      if (firstRoute) {
-        expect(
-          screen.getByRole("heading", { name: firstRoute.name })
-        ).toBeInTheDocument();
-        if (firstRoute.trainers?.[0]) {
-          expect(
-            screen.getAllByText(new RegExp(firstRoute.trainers[0].name, "i"))
-              .length
-          ).toBeGreaterThan(0);
-        }
-      }
-    }
+    expect(
+      screen.getByRole("heading", {
+        name: new RegExp(firstRegion?.name ?? "", "iu"),
+      })
+    ).toBeInTheDocument();
+    const firstRoute = firstRegion?.routes[0];
+    expect(firstRoute).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: firstRoute?.name ?? "" })
+    ).toBeInTheDocument();
+    const firstTrainer = firstRoute?.trainers?.[0];
+    expect(firstTrainer).toBeDefined();
+    expect(
+      screen.getAllByText(new RegExp(firstTrainer?.name ?? "", "iu")).length
+    ).toBeGreaterThan(0);
   });
 });

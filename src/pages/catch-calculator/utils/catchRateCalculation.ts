@@ -14,14 +14,22 @@ export interface CatchProbabilityProps {
 }
 
 export const getNestBallMultiplier = (level: number) => {
-  if (level <= 16) return 4;
+  if (level <= 16) {
+    return 4;
+  }
   return Math.max(1, 4 - (level - 16) * 0.2);
 };
 
 export const getDreamBallMultiplier = (turns: number) => {
-  if (turns >= 3) return 4;
-  if (turns === 2) return 2.5;
-  if (turns === 1) return 1.5;
+  if (turns >= 3) {
+    return 4;
+  }
+  if (turns === 2) {
+    return 2.5;
+  }
+  if (turns === 1) {
+    return 1.5;
+  }
   return 1;
 };
 
@@ -87,11 +95,18 @@ export function calculateCatchRate({
   repeatBallCaptures,
   isNightOrCave,
 }: CatchProbabilityProps): number {
-  if (selectedPokemon?.catchRate == null) return 0;
+  if (
+    selectedPokemon?.catchRate === null ||
+    selectedPokemon?.catchRate === undefined
+  ) {
+    return 0;
+  }
 
   const baseCatchRate = selectedPokemon.catchRate;
 
-  if (Number.isNaN(baseCatchRate)) return 0;
+  if (Number.isNaN(baseCatchRate)) {
+    return 0;
+  }
 
   const maxHp = 100;
   const currentHp = maxHp * (targetHpPercentage / 100);
@@ -111,19 +126,25 @@ export function calculateCatchRate({
     STATUS_CONDITIONS.find((s) => s.name === statusCondition)?.multiplier || 1;
 
   // Master Ball Check
-  if (ballMult === 255) return 100;
+  if (ballMult === 255) {
+    return 100;
+  }
 
   // Formula
   const x =
     (((maxHp * 3 - currentHp * 2) * baseCatchRate * ballMult) / (maxHp * 3)) *
     statusMult;
 
-  if (x > 255) return 100;
-  if (x <= 0) return 0;
+  if (x > 255) {
+    return 100;
+  }
+  if (x <= 0) {
+    return 0;
+  }
 
   // Final Catch Rate logic
-  const y = 65536 / Math.sqrt(Math.sqrt(255 / x));
-  const finalCatchRate = (y / 65536) ** 4 * 100;
+  const y = 65_536 / Math.sqrt(Math.sqrt(255 / x));
+  const finalCatchRate = (y / 65_536) ** 4 * 100;
 
   return Math.min(finalCatchRate, 100);
 }

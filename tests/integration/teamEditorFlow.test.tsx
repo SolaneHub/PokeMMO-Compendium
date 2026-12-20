@@ -38,32 +38,31 @@ const mockTeam: Team = {
   enemyPools: {},
 };
 
-const renderTeamEditorFlow = (teamId: string) => {
-  return renderWithAppProviders(
+const renderTeamEditorFlow = (teamId: string) =>
+  renderWithAppProviders(
     <Routes>
       <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
     </Routes>,
     { route: `/my-teams/${teamId}` }
   );
-};
 
-const renderMyTeamsFlow = () => {
-  return renderWithAppProviders(
+const renderMyTeamsFlow = () =>
+  renderWithAppProviders(
     <Routes>
       <Route path="/my-teams" element={<MyTeamsPage />} />
       <Route path="/my-teams/:id" element={<UserTeamEditorPage />} />
     </Routes>,
     { route: "/my-teams" }
   );
-};
 
 async function readPersistedTeams(): Promise<Team[]> {
   const raw = await readMockTempTeamsFile();
   const parsed: unknown = JSON.parse(raw);
   const validation = z.array(TeamSchema).safeParse(parsed);
-  expect(validation.success).toBe(true);
   if (!validation.success) {
-    throw new Error("Persisted teams JSON failed TeamSchema validation");
+    throw new Error(
+      `Persisted teams JSON failed TeamSchema validation: ${validation.error.message}`
+    );
   }
   return validation.data;
 }
@@ -86,17 +85,17 @@ describe("UserTeamEditorPage Integration Flow", () => {
 
     await waitFor(() => {
       expect(
-        screen.queryByText(/loading team editor\.\.\./i)
+        screen.queryByText(/loading team editor\.\.\./iu)
       ).not.toBeInTheDocument();
     });
 
-    const nameInput = screen.getByLabelText(/team name/i) as HTMLInputElement;
+    const nameInput = screen.getByLabelText(/team name/iu) as HTMLInputElement;
     expect(nameInput.value).toBe("Kanto E4 Speed Clear");
 
     fireEvent.change(nameInput, { target: { value: "Updated Team Name" } });
     expect(nameInput.value).toBe("Updated Team Name");
 
-    const saveBtn = screen.getByRole("button", { name: /save/i });
+    const saveBtn = screen.getByRole("button", { name: /save/iu });
     fireEvent.click(saveBtn);
 
     await waitFor(async () => {
@@ -122,22 +121,22 @@ describe("UserTeamEditorPage Integration Flow", () => {
 
     await waitFor(() => {
       expect(
-        screen.queryByText(/loading team editor\.\.\./i)
+        screen.queryByText(/loading team editor\.\.\./iu)
       ).not.toBeInTheDocument();
     });
 
     // Open Slot 02 (currently empty) from the settings roster grid
-    const slot2Btn = screen.getByRole("button", { name: /slot 02/i });
+    const slot2Btn = screen.getByRole("button", { name: /slot 02/iu });
     fireEvent.click(slot2Btn);
 
-    const nameInput = await screen.findByLabelText(/pokémon name/i);
-    const itemInput = screen.getByLabelText(/held item/i);
-    const natureInput = screen.getByLabelText(/nature/i);
-    const abilityInput = screen.getByLabelText(/ability/i);
-    const evsInput = screen.getByLabelText(/evs/i);
-    const ivsInput = screen.getByLabelText(/ivs/i);
-    const move1Input = screen.getByLabelText(/move 1/i);
-    const move2Input = screen.getByLabelText(/move 2/i);
+    const nameInput = await screen.findByLabelText(/pokémon name/iu);
+    const itemInput = screen.getByLabelText(/held item/iu);
+    const natureInput = screen.getByLabelText(/nature/iu);
+    const abilityInput = screen.getByLabelText(/ability/iu);
+    const evsInput = screen.getByLabelText(/evs/iu);
+    const ivsInput = screen.getByLabelText(/ivs/iu);
+    const move1Input = screen.getByLabelText(/move 1/iu);
+    const move2Input = screen.getByLabelText(/move 2/iu);
 
     fireEvent.change(nameInput, { target: { value: "Charizard" } });
     fireEvent.change(itemInput, { target: { value: "Choice Specs" } });
@@ -150,10 +149,10 @@ describe("UserTeamEditorPage Integration Flow", () => {
     fireEvent.change(move1Input, { target: { value: "Flamethrower" } });
     fireEvent.change(move2Input, { target: { value: "Air Slash" } });
 
-    const applyBtn = screen.getByRole("button", { name: /apply/i });
+    const applyBtn = screen.getByRole("button", { name: /apply/iu });
     fireEvent.click(applyBtn);
 
-    const saveBtn = screen.getByRole("button", { name: /^save$/i });
+    const saveBtn = screen.getByRole("button", { name: /^save$/iu });
     fireEvent.click(saveBtn);
 
     await waitFor(async () => {
@@ -161,7 +160,7 @@ describe("UserTeamEditorPage Integration Flow", () => {
       expect(teams[0]?.members?.[1]?.name).toBe("Charizard");
     });
 
-    const savedTeam = (await readPersistedTeams())[0];
+    const [savedTeam] = await readPersistedTeams();
     expect(savedTeam?.id).toBe("team-1");
     expect(savedTeam?.members?.[0]?.name).toBe("Starmie");
     expect(savedTeam?.members?.[1]).toEqual(
@@ -183,46 +182,46 @@ describe("UserTeamEditorPage Integration Flow", () => {
 
     await waitFor(() => {
       expect(
-        screen.queryByText(/loading team editor\.\.\./i)
+        screen.queryByText(/loading team editor\.\.\./iu)
       ).not.toBeInTheDocument();
     });
 
     // Expand Kanto -> Lorelei in sidebar and add Dewgong as an enemy
     const sidebar = screen.getByRole("complementary");
-    fireEvent.click(within(sidebar).getByText(/^kanto$/i));
-    fireEvent.click(within(sidebar).getByText(/^lorelei$/i));
-    fireEvent.click(within(sidebar).getByText(/\+ add enemy/i));
+    fireEvent.click(within(sidebar).getByText(/^kanto$/iu));
+    fireEvent.click(within(sidebar).getByText(/^lorelei$/iu));
+    fireEvent.click(within(sidebar).getByText(/\+ add enemy/iu));
 
     // Select Dewgong in AddEnemyPokemonModal
-    const dewgongOption = await screen.findByText(/^dewgong$/i);
+    const dewgongOption = await screen.findByText(/^dewgong$/iu);
     fireEvent.click(dewgongOption);
 
     // Create first strategy step
-    const createStepBtn = await screen.findByText(/create first step/i);
+    const createStepBtn = await screen.findByText(/create first step/iu);
     fireEvent.click(createStepBtn);
 
-    const mainInstructions = screen.getByLabelText(/step instructions/i);
+    const mainInstructions = screen.getByLabelText(/step instructions/iu);
     fireEvent.change(mainInstructions, {
       target: { value: "Lead with Starmie and use Thunderbolt." },
     });
 
     // Open Branching section and add a variation with a nested step
-    fireEvent.click(screen.getByText(/branching/i));
-    fireEvent.click(screen.getByText(/\+ add branch/i));
+    fireEvent.click(screen.getByText(/branching/iu));
+    fireEvent.click(screen.getByText(/\+ add branch/iu));
 
-    const logicTypeSelect = screen.getByLabelText(/logic type/i);
+    const logicTypeSelect = screen.getByLabelText(/logic type/iu);
     fireEvent.change(logicTypeSelect, { target: { value: "step" } });
 
-    const triggerNameInput = screen.getByLabelText(/trigger name/i);
+    const triggerNameInput = screen.getByLabelText(/trigger name/iu);
     fireEvent.change(triggerNameInput, {
       target: { value: "If Dewgong uses Protect" },
     });
 
-    fireEvent.click(screen.getByText(/\+ add sub-step/i));
+    fireEvent.click(screen.getByText(/\+ add sub-step/iu));
 
-    const allInstructions = screen.getAllByLabelText(/step instructions/i);
+    const allInstructions = screen.getAllByLabelText(/step instructions/iu);
     expect(allInstructions).toHaveLength(2);
-    const nestedInstructions = allInstructions[1];
+    const [, nestedInstructions] = allInstructions;
     expect(nestedInstructions).toBeDefined();
     if (nestedInstructions) {
       fireEvent.change(nestedInstructions, {
@@ -231,14 +230,14 @@ describe("UserTeamEditorPage Integration Flow", () => {
     }
 
     // Save team
-    fireEvent.click(screen.getByText(/^save$/i));
+    fireEvent.click(screen.getByText(/^save$/iu));
 
     await waitFor(async () => {
       const teams = await readPersistedTeams();
       expect(teams[0]?.enemyPools?.["Lorelei"]).toContain("Dewgong");
     });
 
-    const savedTeam = (await readPersistedTeams())[0];
+    const [savedTeam] = await readPersistedTeams();
     expect(savedTeam?.id).toBe("team-1");
     expect(savedTeam?.enemyPools?.["Lorelei"]).toContain("Dewgong");
 
@@ -283,24 +282,24 @@ describe("MyTeamsPage Integration Flow", () => {
     renderMyTeamsFlow();
 
     expect(
-      await screen.findByRole("heading", { name: /my teams/i })
+      await screen.findByRole("heading", { name: /my teams/iu })
     ).toBeInTheDocument();
     expect(await screen.findByText("Kanto E4 Speed Clear")).toBeInTheDocument();
 
     // Open CreateTeamModal
-    await user.click(screen.getByRole("button", { name: /create new team/i }));
+    await user.click(screen.getByRole("button", { name: /create new team/iu }));
     expect(
-      screen.getByRole("heading", { name: /create new team/i })
+      screen.getByRole("heading", { name: /create new team/iu })
     ).toBeInTheDocument();
 
-    const nameInput = screen.getByLabelText(/team name/i);
-    const submitBtn = screen.getByRole("button", { name: /^create team$/i });
+    const nameInput = screen.getByLabelText(/team name/iu);
+    const submitBtn = screen.getByRole("button", { name: /^create team$/iu });
 
     // Whitespace-only name triggers action validation error
     await user.type(nameInput, "   ");
     await user.click(submitBtn);
     expect(
-      await screen.findByText(/team name is required/i)
+      await screen.findByText(/team name is required/iu)
     ).toBeInTheDocument();
     expect(await readPersistedTeams()).toHaveLength(1);
 
@@ -317,7 +316,7 @@ describe("MyTeamsPage Integration Flow", () => {
 
     // Verify navigation to UserTeamEditorPage for the new team
     const editorNameInput = (await screen.findByLabelText(
-      /team name/i
+      /team name/iu
     )) as HTMLInputElement;
     expect(editorNameInput.value).toBe("Johto Farm Team");
     expect(await listMockTempTeamsDir()).toEqual(["eliteFourTeams.json"]);
@@ -345,16 +344,16 @@ describe("MyTeamsPage Integration Flow", () => {
     await user.click(deleteBtn as HTMLButtonElement);
     const cancelDialog = await screen.findByRole("dialog");
     expect(
-      within(cancelDialog).getByRole("heading", { name: /delete team/i })
+      within(cancelDialog).getByRole("heading", { name: /delete team/iu })
     ).toBeInTheDocument();
     expect(
       within(cancelDialog).getByText(
-        /are you sure you want to delete this team/i
+        /are you sure you want to delete this team/iu
       )
     ).toBeInTheDocument();
 
     await user.click(
-      within(cancelDialog).getByRole("button", { name: /cancel/i })
+      within(cancelDialog).getByRole("button", { name: /cancel/iu })
     );
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -366,7 +365,7 @@ describe("MyTeamsPage Integration Flow", () => {
     await user.click(deleteBtn as HTMLButtonElement);
     const confirmDialog = await screen.findByRole("dialog");
     await user.click(
-      within(confirmDialog).getByRole("button", { name: /^delete$/i })
+      within(confirmDialog).getByRole("button", { name: /^delete$/iu })
     );
 
     await waitFor(() => {
@@ -380,7 +379,7 @@ describe("MyTeamsPage Integration Flow", () => {
       expect(await readPersistedTeams()).toHaveLength(0);
     });
     expect(
-      screen.getByText(/you haven't created any teams yet/i)
+      screen.getByText(/you haven't created any teams yet/iu)
     ).toBeInTheDocument();
   });
 });

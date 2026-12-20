@@ -46,8 +46,8 @@ export const ConfirmationProvider = ({
   const resolveRef = useRef<((value: boolean) => void) | null>(null);
 
   const confirm = useCallback<ConfirmFn>(
-    ({ title, message, confirmText = "Confirm", cancelText = "Cancel" }) => {
-      return new Promise((resolve) => {
+    ({ title, message, confirmText = "Confirm", cancelText = "Cancel" }) =>
+      new Promise((resolve) => {
         if (modalState.isOpen) {
           resolve(false);
           return;
@@ -60,8 +60,7 @@ export const ConfirmationProvider = ({
           confirmText,
           cancelText,
         });
-      });
-    },
+      }),
     [modalState.isOpen]
   );
 
@@ -76,7 +75,7 @@ export const ConfirmationProvider = ({
   return (
     <ConfirmationContext.Provider value={confirm}>
       {children}
-      {modalState.isOpen && (
+      {Boolean(modalState.isOpen) && (
         <ConfirmationModal
           message={modalState.message}
           title={modalState.title}

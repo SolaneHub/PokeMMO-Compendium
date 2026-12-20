@@ -18,8 +18,8 @@ export interface PokemonUIData {
  */
 export const usePokemonUI = (
   pokemon: Pokemon | null | undefined
-): PokemonUIData => {
-  return useMemo(() => {
+): PokemonUIData =>
+  useMemo(() => {
     if (!pokemon) {
       return {
         sprite: null,
@@ -38,4 +38,3 @@ export const usePokemonUI = (
       shadow,
     };
   }, [pokemon]);
-};

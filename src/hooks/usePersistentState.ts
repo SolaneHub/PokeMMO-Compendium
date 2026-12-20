@@ -7,7 +7,9 @@ export function usePersistentState<T>(
   const [state, setState] = useState<T>(() => {
     try {
       const saved = localStorage.getItem(key);
-      if (!saved) return initialValue;
+      if (!saved) {
+        return initialValue;
+      }
       return JSON.parse(saved);
     } catch {
       // Return initialValue if localStorage is unavailable or entry is corrupted

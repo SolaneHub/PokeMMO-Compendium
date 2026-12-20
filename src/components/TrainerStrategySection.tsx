@@ -10,7 +10,7 @@ import {
 } from "@/utils/pokemonColors";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
 
-export interface TrainerStrategySectionProps {
+interface TrainerStrategySectionProps {
   name: string;
   subtitle: string;
   type?: string | undefined;
@@ -58,7 +58,7 @@ const TrainerStrategySection = ({
     <div className="animate-[fade-in_0.4s_ease-out] rounded-2xl border border-white/5 bg-[#1a1b20] p-4 text-white shadow-lg md:p-6">
       <div className="mb-6 flex flex-col items-center gap-4 md:flex-row">
         <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-blue-500 shadow-md md:h-32 md:w-32">
-          {image && (
+          {Boolean(image) && (
             <img
               src={`${import.meta.env.BASE_URL}trainers/${image}`}
               alt={name}
@@ -74,7 +74,7 @@ const TrainerStrategySection = ({
         <div className="text-center md:text-left">
           <h2 className="m-0 text-3xl font-bold"> {name} </h2>
           <p className="m-0 text-lg text-blue-400">{subtitle}</p>
-          {type && (
+          {Boolean(type) && (
             <span
               className="mt-2 inline-block rounded-full px-3 py-1 text-sm font-semibold text-[#1a1b20]"
               style={{ background: backgroundStyle }}

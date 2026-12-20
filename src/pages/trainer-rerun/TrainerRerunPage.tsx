@@ -34,7 +34,7 @@ const TrainerRerunPage = () => {
 
       {requirements.items && requirements.items.length > 0 && (
         <section className="mb-8">
-          {requirements.title && (
+          {Boolean(requirements.title) && (
             <h2 className="mb-3 text-2xl font-bold">{requirements.title}</h2>
           )}
           <ul className="list-disc space-y-2 pl-5">
@@ -42,7 +42,7 @@ const TrainerRerunPage = () => {
               <li
                 key={
                   typeof item === "string"
-                    ? `${index}-${item.substring(0, 10)}`
+                    ? `${index}-${item.slice(0, 10)}`
                     : index
                 }
                 className="leading-relaxed"
@@ -56,7 +56,7 @@ const TrainerRerunPage = () => {
 
       {tips_tricks.items && tips_tricks.items.length > 0 && (
         <section className="mb-8">
-          {tips_tricks.title && (
+          {Boolean(tips_tricks.title) && (
             <h2 className="mb-3 text-2xl font-bold">{tips_tricks.title}</h2>
           )}
           <ul className="list-disc space-y-2 pl-5">
@@ -64,7 +64,7 @@ const TrainerRerunPage = () => {
               <li
                 key={
                   typeof item === "string"
-                    ? `${index}-${item.substring(0, 10)}`
+                    ? `${index}-${item.slice(0, 10)}`
                     : index
                 }
                 className="leading-relaxed"

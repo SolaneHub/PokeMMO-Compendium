@@ -17,7 +17,7 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
   return (
     <div className="animate-fade-in group relative overflow-hidden rounded-2xl border border-white/5 bg-[#1a1b20] p-5 text-left text-white transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:shadow-xl">
       {/* Main Clickable Area (Overlay) */}
-      {onClick && (
+      {Boolean(onClick) && (
         <button
           type="button"
           onClick={onClick}
@@ -47,7 +47,9 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
               size="xs"
               onClick={(e) => {
                 e.stopPropagation();
-                if (team.id) onDelete(team.id);
+                if (team.id) {
+                  onDelete(team.id);
+                }
               }}
               className="text-slate-500 hover:text-red-500"
               icon={Trash2}
@@ -105,7 +107,7 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
             <div
               key={`empty-${team.id}-${slotKey}`}
               className="h-11 w-11 shrink-0 rounded-full border border-dashed border-white/10 bg-white/5 opacity-30"
-            ></div>
+            />
           ))}
         </div>
 

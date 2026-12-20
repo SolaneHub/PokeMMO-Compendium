@@ -35,7 +35,7 @@ const TeamEditorTopBar = ({
       </Button>
     </div>
     <div className="flex items-center gap-3">
-      {saving && (
+      {Boolean(saving) && (
         <span className="animate-pulse text-xs text-slate-500">Saving...</span>
       )}
       <Button onClick={onSave} variant="secondary" size="sm" icon={Save}>

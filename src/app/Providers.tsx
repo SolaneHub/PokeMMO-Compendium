@@ -9,14 +9,12 @@ interface AppProvidersProps {
   children: ReactNode;
 }
 
-export const AppProviders = ({ children }: AppProvidersProps) => {
-  return (
-    <PokedexProvider>
-      <MovesProvider>
-        <ConfirmationProvider>
-          <ToastProvider>{children}</ToastProvider>
-        </ConfirmationProvider>
-      </MovesProvider>
-    </PokedexProvider>
-  );
-};
+export const AppProviders = ({ children }: AppProvidersProps) => (
+  <PokedexProvider>
+    <MovesProvider>
+      <ConfirmationProvider>
+        <ToastProvider>{children}</ToastProvider>
+      </ConfirmationProvider>
+    </MovesProvider>
+  </PokedexProvider>
+);

@@ -252,9 +252,9 @@ describe("localTeamsMiddleware integration", () => {
     const validation = z.array(TeamSchema).safeParse(parsedFromDisk);
 
     expect(validation.success).toBe(true);
-    if (validation.success) {
-      expect(validation.data).toEqual(modifiedTeams);
-    }
+    expect(validation.success ? validation.data : undefined).toEqual(
+      modifiedTeams
+    );
 
     const filesInDir = fs.readdirSync(tempDir);
     expect(filesInDir).toEqual(["eliteFourTeams.json"]);

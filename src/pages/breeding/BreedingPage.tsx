@@ -78,8 +78,8 @@ function BreedingPage() {
             </span>
             <div className="flex gap-2 text-xs text-slate-500">
               <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-white/20"></span>{" "}
-                Select nodes to highlight path
+                <span className="h-2 w-2 rounded-full bg-white/20" /> Select
+                nodes to highlight path
               </span>
             </div>
           </div>

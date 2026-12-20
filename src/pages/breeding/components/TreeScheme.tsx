@@ -126,10 +126,10 @@ function TreeScheme({
             {dataByRow.map((rowItems, rowIndex) => {
               const config = rowConfigs[rowIndex];
               const isLastRow = rowIndex === totalRows - 1;
+              const rowKey = `row-size-${rowItems.length}`;
               return (
                 <div
-                  // biome-ignore lint/suspicious/noArrayIndexKey: breeding tree rows have deterministic positional identity
-                  key={`row-${rowIndex}`}
+                  key={rowKey}
                   className="flex justify-center"
                   style={{ gap: `${config?.rowGap || 0}px` }}
                 >
@@ -146,8 +146,7 @@ function TreeScheme({
                               : "before:absolute before:top-1/2 before:right-0 before:left-0 before:-z-10 before:mx-[calc(var(--node-size)/2)] before:h-px before:bg-white/20 before:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-z-10 after:h-[calc(var(--vertical-gap)+var(--node-size)/2+10px)] after:w-px after:-translate-x-1/2 after:bg-white/20 after:content-['']"
                           } `}
                           style={{ gap: `${config?.pairGap || 0}px` }}
-                          // biome-ignore lint/suspicious/noArrayIndexKey: breeding tree pairs have deterministic positional identity
-                          key={`pair-${rowIndex}-${i}`}
+                          key={`pair-${id1}`}
                         >
                           <div className="relative z-2 flex items-center justify-center">
                             <StatCircle
@@ -160,7 +159,7 @@ function TreeScheme({
                               }
                             />
                           </div>
-                          {next && (
+                          {next ? (
                             <div className="relative z-2 flex items-center justify-center">
                               <StatCircle
                                 ivColors={next}
@@ -172,7 +171,7 @@ function TreeScheme({
                                 }
                               />
                             </div>
-                          )}
+                          ) : null}
                         </div>
                       );
                     }

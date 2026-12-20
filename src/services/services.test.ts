@@ -43,7 +43,9 @@ describe("Services contract edge cases", () => {
   beforeEach(() => {
     fetchSpy.mockReset();
     vi.stubGlobal("fetch", fetchSpy);
-    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {
+      // Suppress expected service warnings in tests
+    });
   });
 
   afterEach(() => {
@@ -74,7 +76,7 @@ describe("Services contract edge cases", () => {
         new Response("Not Found", { status: 404 })
       );
 
-      await expect(getPokemonById(99999)).resolves.toBeNull();
+      await expect(getPokemonById(99_999)).resolves.toBeNull();
     });
 
     it("throws on HTTP 500 for getPokemonById", async () => {

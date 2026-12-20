@@ -54,11 +54,10 @@ export function assertNoRuntimeErrors(
 }
 
 export async function assertNoHorizontalOverflow(page: Page) {
-  const hasOverflow = await page.evaluate(() => {
-    return (
+  const hasOverflow = await page.evaluate(
+    () =>
       document.documentElement.scrollWidth >
       document.documentElement.clientWidth
-    );
-  });
+  );
   expect(hasOverflow).toBe(false);
 }

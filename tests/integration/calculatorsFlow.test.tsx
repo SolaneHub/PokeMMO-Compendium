@@ -9,7 +9,7 @@ import BreedingPage from "@/pages/breeding/BreedingPage";
 import CatchCalculatorPage from "@/pages/catch-calculator/CatchCalculatorPage";
 
 const extractProbability = (): number => {
-  const probText = screen.getByText(/^\d+\.\d+%$/).textContent || "0%";
+  const probText = screen.getByText(/^\d+\.\d+%$/u).textContent || "0%";
   return Number.parseFloat(probText.replace("%", ""));
 };
 
@@ -31,20 +31,22 @@ describe("Calculators Integration Flows", () => {
 
     await waitFor(() => {
       expect(
-        screen.queryByText(/loading pokémon data/i)
+        screen.queryByText(/loading pokémon data/iu)
       ).not.toBeInTheDocument();
     });
 
     expect(
-      screen.getByRole("heading", { name: /catch calculator/i })
+      screen.getByRole("heading", { name: /catch calculator/iu })
     ).toBeInTheDocument();
 
     // 1. Select Pokemon: Lapras (catchRate: 45)
-    const searchInput = screen.getByLabelText(/search pokémon/i);
+    const searchInput = screen.getByLabelText(/search pokémon/iu);
     fireEvent.focus(searchInput);
     fireEvent.change(searchInput, { target: { value: "Lapras" } });
 
-    const laprasOption = await screen.findByRole("button", { name: /lapras/i });
+    const laprasOption = await screen.findByRole("button", {
+      name: /lapras/iu,
+    });
     fireEvent.click(laprasOption);
 
     expect(
@@ -55,11 +57,11 @@ describe("Calculators Integration Flows", () => {
     expect(baseProbability).toBeGreaterThan(0);
 
     // 2. Select Ultra Ball (2x multiplier vs Poké Ball 1x)
-    const ballTrigger = screen.getByRole("button", { name: /poké ball/i });
+    const ballTrigger = screen.getByRole("button", { name: /poké ball/iu });
     fireEvent.click(ballTrigger);
 
     const ultraBallOption = await screen.findByRole("button", {
-      name: /ultra ball/i,
+      name: /ultra ball/iu,
     });
     fireEvent.click(ultraBallOption);
 
@@ -74,7 +76,7 @@ describe("Calculators Integration Flows", () => {
     expect(lowHpProbability).toBeGreaterThan(ultraBallProbability);
 
     // 4. Apply Sleep status condition
-    const sleepButton = screen.getByRole("button", { name: /sleep/i });
+    const sleepButton = screen.getByRole("button", { name: /sleep/iu });
     fireEvent.click(sleepButton);
 
     const sleepProbability = extractProbability();
@@ -85,14 +87,14 @@ describe("Calculators Integration Flows", () => {
     renderWithAppProviders(<BreedingPage />, { route: "/breeding" });
 
     expect(
-      screen.getByRole("heading", { name: /breeding planner/i })
+      screen.getByRole("heading", { name: /breeding planner/iu })
     ).toBeInTheDocument();
 
     // Default is 3 IVs -> 3 stats in legend + 7 tree nodes
     const initialButtonCount = screen.getAllByRole("button").length;
 
     // Select 5 IVs -> tree expands and stat priority gains selectors
-    const fiveIvButton = screen.getByRole("button", { name: /5\s*iv/i });
+    const fiveIvButton = screen.getByRole("button", { name: /5\s*iv/iu });
     fireEvent.click(fiveIvButton);
 
     await waitFor(() => {
@@ -104,11 +106,11 @@ describe("Calculators Integration Flows", () => {
 
     // Toggle Nature Breeding -> adds extra generation of 32 tree nodes
     const natureToggle = screen.getByRole("button", {
-      name: /nature breeding/i,
+      name: /nature breeding/iu,
     });
     fireEvent.click(natureToggle);
 
-    expect(screen.getByText(/include nature in path/i)).toBeInTheDocument();
+    expect(screen.getByText(/include nature in path/iu)).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getAllByRole("button").length).toBe(
         afterFiveIvButtonCount + 32

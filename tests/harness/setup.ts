@@ -27,7 +27,7 @@ function formatConsoleArg(arg: unknown): string {
   }
 }
 
-export function suppressExpectedConsoleError(): void {
+function suppressExpectedConsoleError(): void {
   isSuppressingConsoleError = true;
 }
 
@@ -43,7 +43,7 @@ if (typeof HTMLDialogElement !== "undefined") {
   });
 }
 
-if (typeof window !== "undefined") {
+if (typeof globalThis.window !== "undefined") {
   class MockIntersectionObserver implements IntersectionObserver {
     readonly root: Element | Document | null = null;
     readonly rootMargin: string = "";
@@ -53,9 +53,9 @@ if (typeof window !== "undefined") {
     disconnect = vi.fn();
     takeRecords = vi.fn(() => []);
   }
-  window.IntersectionObserver = MockIntersectionObserver;
+  globalThis.window.IntersectionObserver = MockIntersectionObserver;
   globalThis.IntersectionObserver = MockIntersectionObserver;
-  window.scrollTo = vi.fn();
+  globalThis.window.scrollTo = vi.fn();
 }
 
 beforeEach(() => {
@@ -98,3 +98,5 @@ afterEach(() => {
 
 // Set environment for React act()
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+export { suppressExpectedConsoleError };

@@ -5,7 +5,9 @@ interface RaidMechanicsTabProps {
 }
 
 const RaidMechanicsTab = ({ currentRaid }: RaidMechanicsTabProps) => {
-  if (!currentRaid.mechanics) return <div />;
+  if (!currentRaid.mechanics) {
+    return <div />;
+  }
   return (
     <section className="flex flex-col gap-4 rounded-lg bg-white/5 p-3 text-white">
       <div>
@@ -13,7 +15,7 @@ const RaidMechanicsTab = ({ currentRaid }: RaidMechanicsTabProps) => {
           Boss Info
         </h3>
         <div className="grid grid-cols-2 gap-2.5">
-          {currentRaid.mechanics.ability && (
+          {Boolean(currentRaid.mechanics.ability) && (
             <div className="flex flex-col gap-1 rounded-lg border border-white/5 bg-[#0f1014] p-2.5">
               <strong className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
                 Ability
@@ -21,7 +23,7 @@ const RaidMechanicsTab = ({ currentRaid }: RaidMechanicsTabProps) => {
               <span className="text-sm">{currentRaid.mechanics.ability}</span>
             </div>
           )}
-          {currentRaid.mechanics.heldItem && (
+          {Boolean(currentRaid.mechanics.heldItem) && (
             <div className="flex flex-col gap-1 rounded-lg border border-white/5 bg-[#0f1014] p-2.5">
               <strong className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
                 Item
@@ -29,7 +31,7 @@ const RaidMechanicsTab = ({ currentRaid }: RaidMechanicsTabProps) => {
               <span className="text-sm">{currentRaid.mechanics.heldItem}</span>
             </div>
           )}
-          {currentRaid.mechanics.notes && (
+          {Boolean(currentRaid.mechanics.notes) && (
             <div className="col-span-2 flex flex-col gap-1 rounded-lg border border-white/5 bg-[#0f1014] p-2.5">
               <strong className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
                 Notes
@@ -40,7 +42,7 @@ const RaidMechanicsTab = ({ currentRaid }: RaidMechanicsTabProps) => {
         </div>
       </div>
 
-      {currentRaid.mechanics.thresholds && (
+      {currentRaid.mechanics.thresholds ? (
         <div className="flex flex-col gap-2">
           <h3 className="text-[10px] font-bold tracking-widest text-slate-400 uppercase">
             HP Thresholds
@@ -63,9 +65,9 @@ const RaidMechanicsTab = ({ currentRaid }: RaidMechanicsTabProps) => {
               ))}
           </ul>
         </div>
-      )}
+      ) : null}
 
-      {currentRaid.moves && (
+      {Boolean(currentRaid.moves) && (
         <div className="flex flex-col gap-2">
           <h3 className="text-[10px] font-bold tracking-widest text-slate-400 uppercase">
             Known Moves

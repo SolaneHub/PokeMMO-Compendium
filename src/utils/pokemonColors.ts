@@ -1,8 +1,8 @@
 import type { PokemonType } from "@/types/pokemon";
 
-export type { PokemonType };
+const GRADIENT_COLORS_REGEX = /linear-gradient\(to right, (?<colors>.+)\)/u;
 
-export const typeBackgrounds: Record<PokemonType, string> = {
+const typeBackgrounds: Record<PokemonType, string> = {
   Normal: "linear-gradient(to right, #D8D8D8, #9FA19F)",
   Fighting: "linear-gradient(to right, #FFB162, #FF8000)",
   Flying: "linear-gradient(to right, #BDDFFF, #81B9EF)",
@@ -27,10 +27,10 @@ export const typeBackgrounds: Record<PokemonType, string> = {
 };
 
 const extractGradientColors = (gradientString: string): string[] => {
-  const regex = /linear-gradient\(to right, (.+)\)/;
-  const match = regex.exec(gradientString);
-  if (match?.[1]) {
-    return match[1].split(",").map((color) => color.trim());
+  const match = GRADIENT_COLORS_REGEX.exec(gradientString);
+  const colors = match?.groups?.["colors"];
+  if (colors) {
+    return colors.split(",").map((color) => color.trim());
   }
   if (gradientString && !gradientString.startsWith("linear-gradient")) {
     return [gradientString.trim()];
@@ -38,7 +38,7 @@ const extractGradientColors = (gradientString: string): string[] => {
   return [];
 };
 
-export const getPrimaryColor = (
+const getPrimaryColor = (
   backgroundStyle: string | null | undefined
 ): string => {
   if (!backgroundStyle) {
@@ -47,16 +47,13 @@ export const getPrimaryColor = (
   if (backgroundStyle.startsWith("linear-gradient")) {
     const colors = extractGradientColors(backgroundStyle);
     return colors[0] || "#475569";
-  } else {
-    return backgroundStyle;
   }
+  return backgroundStyle;
 };
 
-export const getDualShadow = (
-  backgroundStyle: string | null | undefined
-): string => {
+const getDualShadow = (backgroundStyle: string | null | undefined): string => {
   if (!backgroundStyle) {
-    return `0 4px 10px #475569aa`;
+    return "0 4px 10px #475569aa";
   }
   if (backgroundStyle.startsWith("linear-gradient")) {
     const colors = extractGradientColors(backgroundStyle);
@@ -72,48 +69,37 @@ export const getDualShadow = (
   } else {
     return `0 4px 10px ${backgroundStyle}aa`;
   }
-  return `0 4px 10px #475569aa`;
+  return "0 4px 10px #475569aa";
 };
 
-export const generateDualTypeGradient = (
-  type1: string,
-  type2: string
-): string => {
+const generateDualTypeGradient = (type1: string, type2: string): string => {
   const t1 = type1 as PokemonType;
   const t2 = type2 as PokemonType;
 
   const gradient1 = typeBackgrounds[t1];
   const gradient2 = typeBackgrounds[t2];
 
-  if (!gradient1 && !gradient2) {
+  if (!(gradient1 || gradient2)) {
     return typeBackgrounds[""];
   }
-
   if (!gradient1) {
     return typeBackgrounds[t2] || typeBackgrounds[""];
   }
-
   if (!gradient2) {
     return typeBackgrounds[t1] || typeBackgrounds[""];
+  }
+
+  if (t1 === "Various" || t2 === "Various") {
+    return typeBackgrounds["Various"];
   }
 
   const colors1 = extractGradientColors(gradient1);
   const colors2 = extractGradientColors(gradient2);
 
-  if (colors1.length === 0 || colors2.length === 0) {
-    return typeBackgrounds[t1] || typeBackgrounds[t2] || typeBackgrounds[""];
-  }
-
-  if (t1 === "Various") {
-    return typeBackgrounds["Various"];
-  }
-  if (t2 === "Various") {
-    return typeBackgrounds["Various"];
-  }
-
   if (colors1.length >= 2 && colors2.length >= 2) {
     return `linear-gradient(to right, ${colors1[1]}, ${colors2[1]})`;
-  } else if (colors1.length >= 1 && colors2.length >= 1) {
+  }
+  if (colors1.length > 0 && colors2.length > 0) {
     return `linear-gradient(to right, ${colors1[0]}, ${colors2[0]})`;
   }
 
@@ -123,8 +109,8 @@ export const generateDualTypeGradient = (
 /**
  * Generates a background style based on Pokemon types.
  */
-export const getPokemonBackgroundStyle = (types: string[]): string => {
-  if (!types || types.length === 0) {
+const getPokemonBackgroundStyle = (types: string[]): string => {
+  if (types.length === 0) {
     return typeBackgrounds[""];
   }
   if (types.length >= 2) {
@@ -137,4 +123,13 @@ export const getPokemonBackgroundStyle = (types: string[]): string => {
     typeBackgrounds["Normal"] ||
     typeBackgrounds[""]
   );
+};
+
+export type { PokemonType } from "@/types/pokemon";
+export {
+  generateDualTypeGradient,
+  getDualShadow,
+  getPokemonBackgroundStyle,
+  getPrimaryColor,
+  typeBackgrounds,
 };

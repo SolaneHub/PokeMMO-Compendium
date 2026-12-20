@@ -4,10 +4,13 @@ import {
   typeBackgrounds,
 } from "@/utils/pokemonColors";
 
-export type MoveLookupEntry = { name: string; type: string };
-export type MovesByNameMap = Map<string, MoveLookupEntry>;
+interface MoveLookupEntry {
+  name: string;
+  type: string;
+}
+type MovesByNameMap = Map<string, MoveLookupEntry>;
 
-export interface ColoredTextToken {
+interface ColoredTextToken {
   text: string;
   gradient?: string;
 }
@@ -26,8 +29,8 @@ const trieCache = new WeakMap<
   WeakMap<MovesByNameMap, TrieNode | null>
 >();
 
-const FEMALE_SIGN_CODE = 0x2640; // ♀
-const MALE_SIGN_CODE = 0x2642; // ♂
+const FEMALE_SIGN_CODE = 0x26_40; // ♀
+const MALE_SIGN_CODE = 0x26_42; // ♂
 
 function isTokenChar(code: number): boolean {
   return (
@@ -40,8 +43,12 @@ function isTokenChar(code: number): boolean {
 }
 
 function toLowerCharCode(code: number): number {
-  if (code >= 65 && code <= 90) return code + 32;
-  if (code < 128) return code;
+  if (code >= 65 && code <= 90) {
+    return code + 32;
+  }
+  if (code < 128) {
+    return code;
+  }
   return String.fromCharCode(code).toLowerCase().charCodeAt(0);
 }
 
@@ -51,7 +58,7 @@ function createTrieNode(): TrieNode {
 
 function insertIntoTrie(root: TrieNode, name: string, gradient: string): void {
   let node = root;
-  for (let i = 0; i < name.length; i++) {
+  for (let i = 0; i < name.length; i += 1) {
     const code = toLowerCharCode(name.charCodeAt(i));
     let child = node.children.get(code);
     if (!child) {
@@ -61,6 +68,37 @@ function insertIntoTrie(root: TrieNode, name: string, gradient: string): void {
     node = child;
   }
   node.gradient = gradient;
+}
+
+function populateColorTrie(
+  root: TrieNode,
+  pokemonColorMap: Record<string, string>,
+  effectiveMovesMap: MovesByNameMap
+): boolean {
+  let hasEntries = false;
+
+  // Insert Pokémon first so moves take priority on name collisions
+  for (const [name, gradient] of Object.entries(pokemonColorMap || {})) {
+    if (name && gradient) {
+      insertIntoTrie(root, name, gradient);
+      hasEntries = true;
+    }
+  }
+
+  for (const move of effectiveMovesMap.values()) {
+    if (move.name) {
+      const moveType = move.type;
+      const gradient =
+        moveType && moveType in typeBackgrounds
+          ? (typeBackgrounds as Record<string, string>)[moveType] ||
+            typeBackgrounds[""]
+          : typeBackgrounds[""];
+      insertIntoTrie(root, move.name, gradient);
+      hasEntries = true;
+    }
+  }
+
+  return hasEntries;
 }
 
 function getColorTrie(
@@ -80,27 +118,11 @@ function getColorTrie(
   }
 
   const root = createTrieNode();
-  let hasEntries = false;
-
-  // Insert Pokémon first so moves take priority on name collisions
-  for (const [name, gradient] of Object.entries(pokemonColorMap || {})) {
-    if (!name || !gradient) continue;
-    insertIntoTrie(root, name, gradient);
-    hasEntries = true;
-  }
-
-  for (const move of effectiveMovesMap.values()) {
-    if (!move?.name) continue;
-    const moveType = move.type;
-    const gradient =
-      moveType && moveType in typeBackgrounds
-        ? (typeBackgrounds as Record<string, string>)[moveType] ||
-          typeBackgrounds[""]
-        : typeBackgrounds[""];
-    insertIntoTrie(root, move.name, gradient);
-    hasEntries = true;
-  }
-
+  const hasEntries = populateColorTrie(
+    root,
+    pokemonColorMap,
+    effectiveMovesMap
+  );
   const result = hasEntries ? root : null;
 
   if (isObject) {
@@ -115,55 +137,87 @@ function getColorTrie(
   return result;
 }
 
-export function initializePokemonColorMap(pokedexData: Pokemon[]) {
+function resolvePokemonColor(types: string[]): string | undefined {
+  if (types.length >= 2) {
+    const [type1, type2] = types;
+    return type1 && type2 ? generateDualTypeGradient(type1, type2) : undefined;
+  }
+  if (types.length === 1) {
+    const [type] = types;
+    return type
+      ? (typeBackgrounds as Record<string, string>)[type] || "#999999"
+      : undefined;
+  }
+  return "#999999";
+}
+
+function initializePokemonColorMap(pokedexData: Pokemon[]) {
   const newPokemonColorMap: Record<string, string> = {};
   if (!pokedexData || pokedexData.length === 0) {
     return newPokemonColorMap;
   }
-  pokedexData.forEach((pokemon) => {
-    const types = pokemon.types || [];
-    if (types.length >= 2) {
-      const type1 = types[0];
-      const type2 = types[1];
-      if (type1 && type2) {
-        newPokemonColorMap[pokemon.name] = generateDualTypeGradient(
-          type1,
-          type2
-        );
-      }
-    } else if (types.length === 1) {
-      const type = types[0];
-      if (type) {
-        newPokemonColorMap[pokemon.name] =
-          (typeBackgrounds as Record<string, string>)[type] || "#999999";
-      }
-    } else {
-      newPokemonColorMap[pokemon.name] = "#999999";
+  for (const pokemon of pokedexData) {
+    const color = resolvePokemonColor(pokemon.types || []);
+    if (color !== undefined) {
+      newPokemonColorMap[pokemon.name] = color;
     }
-  });
+  }
   return newPokemonColorMap;
 }
 
-export const getPokemonGradient = (
+const getPokemonGradient = (
   pokemonName: string,
   pokemonColorMap: Record<string, string>
-): string => {
-  return pokemonColorMap[pokemonName] || typeBackgrounds[""];
-};
+): string => pokemonColorMap[pokemonName] || typeBackgrounds[""];
+
+function findLongestTrieMatch(
+  text: string,
+  startIndex: number,
+  root: TrieNode
+): { end: number; gradient: string } | null {
+  const len = text.length;
+  let node: TrieNode = root;
+  let bestEnd = -1;
+  let bestGradient: string | undefined;
+
+  for (let j = startIndex; j < len; j += 1) {
+    const child = node.children.get(toLowerCharCode(text.charCodeAt(j)));
+    if (!child) {
+      break;
+    }
+    node = child;
+
+    if (node.gradient !== undefined) {
+      const nextIdx = j + 1;
+      if (nextIdx === len || !isTokenChar(text.charCodeAt(nextIdx))) {
+        bestEnd = nextIdx;
+        bestGradient = node.gradient;
+      }
+    }
+  }
+
+  return bestEnd !== -1 && bestGradient !== undefined
+    ? { end: bestEnd, gradient: bestGradient }
+    : null;
+}
 
 /**
  * Tokenizes text into plain and colored segments matching known moves and Pokémon names.
  * Returns `null` when there are no matches (zero-allocation fast path).
  */
-export const tokenizeColoredText = (
+const tokenizeColoredText = (
   text: string,
   pokemonColorMap: Record<string, string>,
   movesByName?: MovesByNameMap
 ): ColoredTextToken[] | null => {
-  if (!text) return null;
+  if (!text) {
+    return null;
+  }
 
   const root = getColorTrie(pokemonColorMap, movesByName);
-  if (!root) return null;
+  if (!root) {
+    return null;
+  }
 
   const len = text.length;
   let tokens: ColoredTextToken[] | null = null;
@@ -171,42 +225,24 @@ export const tokenizeColoredText = (
   let lastPlainStart = 0;
 
   while (i < len) {
-    if (i === 0 || !isTokenChar(text.charCodeAt(i - 1))) {
-      let node: TrieNode = root;
-      let bestEnd = -1;
-      let bestGradient: string | undefined;
-
-      for (let j = i; j < len; j++) {
-        const child = node.children.get(toLowerCharCode(text.charCodeAt(j)));
-        if (!child) break;
-        node = child;
-
-        if (node.gradient !== undefined) {
-          const nextIdx = j + 1;
-          if (nextIdx === len || !isTokenChar(text.charCodeAt(nextIdx))) {
-            bestEnd = nextIdx;
-            bestGradient = node.gradient;
-          }
-        }
+    const isWordStart = i === 0 || !isTokenChar(text.charCodeAt(i - 1));
+    const match = isWordStart ? findLongestTrieMatch(text, i, root) : null;
+    if (match) {
+      tokens ??= [];
+      if (i > lastPlainStart) {
+        tokens.push({ text: text.slice(lastPlainStart, i) });
       }
-
-      if (bestEnd !== -1 && bestGradient !== undefined) {
-        if (!tokens) {
-          tokens = [];
-        }
-        if (i > lastPlainStart) {
-          tokens.push({ text: text.slice(lastPlainStart, i) });
-        }
-        tokens.push({ text: text.slice(i, bestEnd), gradient: bestGradient });
-        i = bestEnd;
-        lastPlainStart = bestEnd;
-        continue;
-      }
+      tokens.push({ text: text.slice(i, match.end), gradient: match.gradient });
+      i = match.end;
+      lastPlainStart = match.end;
+    } else {
+      i += 1;
     }
-    i++;
   }
 
-  if (!tokens) return null;
+  if (!tokens) {
+    return null;
+  }
 
   if (lastPlainStart < len) {
     tokens.push({ text: text.slice(lastPlainStart) });
@@ -214,3 +250,6 @@ export const tokenizeColoredText = (
 
   return tokens;
 };
+
+export type { ColoredTextToken, MoveLookupEntry, MovesByNameMap };
+export { getPokemonGradient, initializePokemonColorMap, tokenizeColoredText };

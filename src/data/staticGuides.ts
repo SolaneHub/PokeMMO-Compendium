@@ -1,8 +1,8 @@
-import rawBossFights from "@/data/bossFights.json";
-import rawPickup from "@/data/pickup.json";
-import rawRaids from "@/data/raids.json";
-import rawSuperTrainers from "@/data/superTrainers.json";
-import rawTrainerRerun from "@/data/trainerRerun.json";
+import rawBossFights from "@/data/bossFights.json" with { type: "json" };
+import rawPickup from "@/data/pickup.json" with { type: "json" };
+import rawRaids from "@/data/raids.json" with { type: "json" };
+import rawSuperTrainers from "@/data/superTrainers.json" with { type: "json" };
+import rawTrainerRerun from "@/data/trainerRerun.json" with { type: "json" };
 import type { BossFight } from "@/types/bossFights";
 import type { PickupRegion } from "@/types/pickup";
 import type { Raid } from "@/types/raids";
@@ -18,7 +18,9 @@ export const pickupRegions: PickupRegion[] = [
 ].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
 export const raidsData: Raid[] = [...(rawRaids as Raid[])].sort((a, b) => {
-  if (a.stars !== b.stars) return a.stars - b.stars;
+  if (a.stars !== b.stars) {
+    return a.stars - b.stars;
+  }
   return a.name.localeCompare(b.name);
 });
 

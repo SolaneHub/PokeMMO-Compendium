@@ -125,14 +125,14 @@ export const calculateDefenses = (
   pokemonTypes: PokemonType[]
 ): Record<string, number> => {
   const defenses: Record<string, number> = {};
-  ALL_TYPES.forEach((attacker) => {
+  for (const attacker of ALL_TYPES) {
     let multiplier = 1;
-    pokemonTypes.forEach((defender) => {
+    for (const defender of pokemonTypes) {
       const attackerChart = TYPE_CHART[attacker];
       const effect = attackerChart?.[defender] ?? 1;
       multiplier *= effect;
-    });
+    }
     defenses[attacker] = multiplier;
-  });
+  }
   return defenses;
 };

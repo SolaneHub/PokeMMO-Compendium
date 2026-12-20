@@ -23,6 +23,75 @@ interface PokemonSummaryProps {
   onSelectPokemon: (pokemon: Pokemon) => void;
 }
 
+const formatPokedexId = (dexId: number) =>
+  dexId > 0 ? `#${String(dexId).padStart(3, "0")}` : "???";
+
+const shouldUseInitialPokemon = (pokemon: Pokemon) =>
+  Boolean(pokemon._isFullData) || pokemon.moves.length > 0;
+
+interface TabPanelParams {
+  activeTab: string;
+  pokemon: Pokemon;
+  allPokemon: Pokemon[];
+  defenses: Record<string, number>;
+  variants: string[];
+  onSelectPokemon: (pokemon: Pokemon) => void;
+}
+
+function renderTabPanel({
+  activeTab,
+  pokemon,
+  allPokemon,
+  defenses,
+  variants,
+  onSelectPokemon,
+}: TabPanelParams) {
+  switch (activeTab) {
+    case "OVERVIEW": {
+      return (
+        <div className="space-y-6">
+          <PokemonOverview pokemon={pokemon} />
+        </div>
+      );
+    }
+    case "STATS": {
+      return <PokemonStats stats={pokemon.baseStats} defenses={defenses} />;
+    }
+    case "MOVES": {
+      return <PokemonMoves moves={pokemon.moves || []} />;
+    }
+    case "LOCATIONS": {
+      return <PokemonLocations locations={pokemon.locations || []} />;
+    }
+    case "EVOLUTIONS": {
+      return (
+        <PokemonEvolutions
+          pokemon={pokemon}
+          allPokemon={allPokemon}
+          onSelectPokemon={onSelectPokemon}
+          variants={variants}
+        />
+      );
+    }
+    default: {
+      return null;
+    }
+  }
+}
+
+function syncModalState(
+  dialog: HTMLDialogElement | null,
+  isOpen: boolean
+): void {
+  if (isOpen) {
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  } else {
+    dialog?.close();
+  }
+}
+
 const PokemonSummary = ({
   pokemon: initialPokemon,
   allPokemon,
@@ -38,21 +107,16 @@ const PokemonSummary = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (initialPokemon) {
-      const dialog = dialogRef.current;
-      if (dialog && !dialog.open) {
-        dialog.showModal();
-      }
-    } else {
-      dialogRef.current?.close();
-    }
+    syncModalState(dialogRef.current, Boolean(initialPokemon));
   }, [initialPokemon]);
 
   useEffect(() => {
     const fetchFullData = async () => {
-      if (!initialPokemon?.id) return;
+      if (!initialPokemon?.id) {
+        return;
+      }
 
-      if (initialPokemon._isFullData || initialPokemon.moves.length > 0) {
+      if (shouldUseInitialPokemon(initialPokemon)) {
         setFullPokemon(initialPokemon);
         return;
       }
@@ -70,7 +134,9 @@ const PokemonSummary = ({
 
   const { sprite } = usePokemonUI(initialPokemon);
 
-  if (!initialPokemon) return null;
+  if (!initialPokemon) {
+    return null;
+  }
 
   const pokemon = fullPokemon || initialPokemon;
   const background = getPokemonBackgroundStyle(pokemon.types || []);
@@ -78,13 +144,6 @@ const PokemonSummary = ({
     (v) => v !== pokemon.name
   );
   const defenses = pokemon.types ? calculateDefenses(pokemon.types) : {};
-
-  const formatPokedexId = (dexId: number) => {
-    if (dexId > 0) {
-      return `#${String(dexId).padStart(3, "0")}`;
-    }
-    return "???";
-  };
 
   const tabs = ["OVERVIEW", "LOCATIONS", "STATS", "EVOLUTIONS", "MOVES"];
 
@@ -202,36 +261,19 @@ const PokemonSummary = ({
             <div className="scrollbar-thin scrollbar-thumb-slate-700 flex-1 p-4 md:overflow-y-auto md:p-6">
               {isFetchingFull && activeTab !== "OVERVIEW" ? (
                 <div className="flex h-40 items-center justify-center text-slate-400">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-700 border-t-blue-500"></div>
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-700 border-t-blue-500" />
                   <p className="ml-3 text-sm">Fetching details...</p>
                 </div>
               ) : (
                 <div className="animate-[fade-in_0.2s_ease-out]">
-                  {activeTab === "OVERVIEW" && (
-                    <div className="space-y-6">
-                      <PokemonOverview pokemon={pokemon} />
-                    </div>
-                  )}
-                  {activeTab === "STATS" && (
-                    <PokemonStats
-                      stats={pokemon.baseStats}
-                      defenses={defenses || null}
-                    />
-                  )}
-                  {activeTab === "MOVES" && (
-                    <PokemonMoves moves={pokemon.moves || []} />
-                  )}
-                  {activeTab === "LOCATIONS" && (
-                    <PokemonLocations locations={pokemon.locations || []} />
-                  )}
-                  {activeTab === "EVOLUTIONS" && (
-                    <PokemonEvolutions
-                      pokemon={pokemon}
-                      allPokemon={allPokemon}
-                      onSelectPokemon={onSelectPokemon}
-                      variants={variants}
-                    />
-                  )}
+                  {renderTabPanel({
+                    activeTab,
+                    pokemon,
+                    allPokemon,
+                    defenses,
+                    variants,
+                    onSelectPokemon,
+                  })}
                 </div>
               )}
             </div>

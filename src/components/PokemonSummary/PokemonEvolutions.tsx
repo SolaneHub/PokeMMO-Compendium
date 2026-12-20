@@ -51,7 +51,7 @@ const EvolutionItem = ({
           alt={target.name}
           className="h-14 w-14 object-contain drop-shadow-md"
         />
-        {isCurrent && (
+        {Boolean(isCurrent) && (
           <div className="absolute -top-1 -right-1 flex h-5 w-5 animate-pulse items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-lg">
             ★
           </div>
@@ -125,7 +125,7 @@ const PokemonEvolutions = ({
       </div>
 
       {/* Alternative Forms */}
-      {variants && variants.length > 0 && (
+      {variants.length > 0 && (
         <div className="flex flex-col gap-2.5">
           <h4 className="border-b border-white/5 pb-1 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
             Alternative Forms
@@ -133,7 +133,9 @@ const PokemonEvolutions = ({
           <div className="scrollbar-hide flex items-center gap-3 overflow-x-auto p-1">
             {variants.map((variantName) => {
               const variantObj = allPokemon.find((p) => p.name === variantName);
-              if (!variantObj) return null;
+              if (!variantObj) {
+                return null;
+              }
               const sprite = getSpriteUrlByName(variantName);
               return (
                 <button

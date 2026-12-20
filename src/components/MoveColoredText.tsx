@@ -33,16 +33,18 @@ const TOKEN_MAP: Record<string, TokenConfig> = {
 
 const TOKEN_PATTERN = new RegExp(
   `(${Object.keys(TOKEN_MAP)
-    .map((k) => k.replaceAll(/[[\]]/g, String.raw`\$&`))
+    .map((k) => k.replaceAll(/[[\]]/gu, String.raw`\$&`))
     .join("|")})`,
-  "g"
+  "gu"
 );
 
 const MoveColoredText = ({ text }: MoveColoredTextProps) => {
   const { pokemonColorMap, isLoading } = usePokedexContext();
   const { movesByName } = useMoves();
 
-  if (!text) return null;
+  if (!text) {
+    return null;
+  }
   if (isLoading) {
     return <span>{text}</span>;
   }
@@ -56,7 +58,7 @@ const MoveColoredText = ({ text }: MoveColoredTextProps) => {
       {parts.map((part) => {
         const occurrence = (partCounts.get(part) ?? 0) + 1;
         partCounts.set(part, occurrence);
-        const key = `${part.substring(0, 10)}-${occurrence}`;
+        const key = `${part.slice(0, 10)}-${occurrence}`;
 
         if (TOKEN_MAP[part]) {
           const { component: Icon, color } = TOKEN_MAP[part];
@@ -67,7 +69,8 @@ const MoveColoredText = ({ text }: MoveColoredTextProps) => {
               className={`mx-1 mb-0.5 inline-block ${color}`}
             />
           );
-        } else if (part) {
+        }
+        if (part) {
           return (
             <span key={key}>
               {renderColoredText(part, pokemonColorMap, movesByName)}

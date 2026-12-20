@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import type { StrategyStep } from "@/types/strategy";
 
 import { SortableStepItem } from "./SortableStepItem";
+import StepForm from "./StepForm";
 
 const createNewStepTemplate = (): StrategyStep => ({
   type: "main",
@@ -30,7 +31,9 @@ const StrategyEditor = ({
 
   const moveItem = (index: number, direction: "up" | "down") => {
     const targetIndex = direction === "up" ? index - 1 : index + 1;
-    if (targetIndex < 0 || targetIndex >= steps.length) return;
+    if (targetIndex < 0 || targetIndex >= steps.length) {
+      return;
+    }
 
     const newSteps = [...steps];
     const [movedStep] = newSteps.splice(index, 1);
@@ -53,7 +56,9 @@ const StrategyEditor = ({
 
   const handleDrop = (targetIndex: number, e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
-    if (draggedIndex === null || draggedIndex === targetIndex) return;
+    if (draggedIndex === null || draggedIndex === targetIndex) {
+      return;
+    }
 
     const newSteps = [...steps];
     const [movedStep] = newSteps.splice(draggedIndex, 1);
@@ -65,7 +70,7 @@ const StrategyEditor = ({
   };
 
   const addStep = () => {
-    onUpdateSteps([...(steps || []), createNewStepTemplate()]);
+    onUpdateSteps([...steps, createNewStepTemplate()]);
   };
 
   if (!selectedEnemyPokemon) {
@@ -98,38 +103,41 @@ const StrategyEditor = ({
       </div>
 
       <div className="flex-1 space-y-4">
-        {steps && steps.length > 0 ? (
+        {steps.length > 0 ? (
           <div className="space-y-4 pb-20">
             {steps.map((step, i) => (
               <SortableStepItem
                 key={step.id}
                 id={step.id}
                 index={i}
-                step={step}
                 isFirst={i === 0}
                 isLast={i === steps.length - 1}
                 onMoveUp={() => moveItem(i, "up")}
                 onMoveDown={() => moveItem(i, "down")}
-                draggable
+                draggable={true}
                 onDragStart={(e) => handleDragStart(i, e)}
                 onDragOver={handleDragOver}
                 onDrop={(e) => handleDrop(i, e)}
-                onChange={(updatedStep) => {
-                  const newSteps = [...steps];
-                  newSteps[i] = updatedStep;
-                  onUpdateSteps(newSteps);
-                }}
                 onRemove={() =>
                   onUpdateSteps(steps.filter((_, idx) => idx !== i))
                 }
-              />
+              >
+                <StepForm
+                  step={step}
+                  onChange={(updatedStep) => {
+                    const newSteps = [...steps];
+                    newSteps[i] = updatedStep;
+                    onUpdateSteps(newSteps);
+                  }}
+                />
+              </SortableStepItem>
             ))}
             {/* Bottom Add Button */}
             <Button
               onClick={addStep}
               variant="ghost"
               size="lg"
-              fullWidth
+              fullWidth={true}
               className="border-dashed border-white/10 py-4 text-slate-500 hover:border-blue-500/30 hover:bg-blue-500/5 hover:text-blue-400"
               icon={Plus}
             >

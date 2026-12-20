@@ -7,11 +7,10 @@ import {
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import EliteFourPage from "@/pages/elite-four/EliteFourPage";
 
-const renderEliteFourFlow = () => {
-  return renderWithAppProviders(<EliteFourPage />, {
+const renderEliteFourFlow = () =>
+  renderWithAppProviders(<EliteFourPage />, {
     route: "/elite-four",
   });
-};
 
 describe("EliteFourPage Integration Flow", () => {
   beforeEach(() => {
@@ -29,28 +28,28 @@ describe("EliteFourPage Integration Flow", () => {
     // 1. Wait for Pokedex and Teams data to load
     await waitFor(() => {
       expect(
-        screen.queryByText(/loading pokedex data/i)
+        screen.queryByText(/loading pokedex data/iu)
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByText(/loading community teams/i)
+        screen.queryByText(/loading community teams/iu)
       ).not.toBeInTheDocument();
     });
 
     // Verify title is rendered
     expect(
-      screen.getByRole("heading", { name: /elite four strategy/i })
+      screen.getByRole("heading", { name: /elite four strategy/iu })
     ).toBeInTheDocument();
 
     // 2. Select Team: "Kanto E4 Speed Clear"
     const teamButton = await screen.findByRole("button", {
-      name: /kanto e4 speed clear/i,
+      name: /kanto e4 speed clear/iu,
     });
     expect(teamButton).toBeInTheDocument();
     fireEvent.click(teamButton);
 
     // 3. Region Selection appears: Click "Kanto" (exact name match to distinguish from team buttons)
     const kantoButton = await screen.findByRole("button", {
-      name: /^kanto$/i,
+      name: /^kanto$/iu,
     });
     expect(kantoButton).toBeInTheDocument();
     fireEvent.click(kantoButton);
@@ -82,50 +81,47 @@ describe("EliteFourPage Integration Flow", () => {
     // Strategy step text from mockApprovedTeams for Dewgong:
     // "Lead with Cloyster. Use Shell Smash on turn 1." (Cloyster and Shell Smash are rendered with MoveColoredText spans)
     expect(
-      await screen.findByText((_content, element) => {
-        return (
+      await screen.findByText(
+        (_content, element) =>
           element?.tagName.toLowerCase() === "p" &&
           (element.textContent?.includes("Lead with Cloyster") ?? false) &&
           (element.textContent?.includes("Shell Smash") ?? false)
-        );
-      })
+      )
     ).toBeInTheDocument();
 
     // Step variation button: "Opponent uses Surf"
     const surfVariationButton = await screen.findByRole("button", {
-      name: /surf/i,
+      name: /surf/iu,
     });
     expect(surfVariationButton).toBeInTheDocument();
 
     // Click variation and assert nested steps
     fireEvent.click(surfVariationButton);
     expect(
-      await screen.findByText((_content, element) => {
-        return (
+      await screen.findByText(
+        (_content, element) =>
           element?.tagName.toLowerCase() === "p" &&
           (element.textContent?.includes("Rock Blast") ?? false) &&
           (element.textContent?.includes("knock out Dewgong") ?? false)
-        );
-      })
+      )
     ).toBeInTheDocument();
 
     // Test Back button in modal (exact name match to distinguish from "Close backdrop")
-    const backButton = screen.getByRole("button", { name: /^back$/i });
+    const backButton = screen.getByRole("button", { name: /^back$/iu });
     expect(backButton).toBeInTheDocument();
     fireEvent.click(backButton);
 
     // Should return to main step
     expect(
-      await screen.findByText((_content, element) => {
-        return (
+      await screen.findByText(
+        (_content, element) =>
           element?.tagName.toLowerCase() === "p" &&
           (element.textContent?.includes("Lead with Cloyster") ?? false)
-        );
-      })
+      )
     ).toBeInTheDocument();
 
     // Close modal
-    const closeButton = screen.getByRole("button", { name: /close modal/i });
+    const closeButton = screen.getByRole("button", { name: /close modal/iu });
     fireEvent.click(closeButton);
 
     await waitFor(() => {

@@ -17,7 +17,9 @@ export const getActiveStrategyFromRaid = (
   raid: Raid | null,
   strategyIndex = 0
 ): RaidStrategy | null => {
-  if (!raid?.teamStrategies?.length) return null;
+  if (!raid?.teamStrategies?.length) {
+    return null;
+  }
   const strategy = raid.teamStrategies[strategyIndex] ?? raid.teamStrategies[0];
   return strategy ?? null;
 };
@@ -30,7 +32,7 @@ export const getFamilyName = (name: string): string => {
     return "Rotom";
   }
   if (name.includes(" (")) {
-    const splitName = name.split(" (")[0];
+    const [splitName] = name.split(" (");
     return splitName ?? name;
   }
   return name;
@@ -43,7 +45,9 @@ export const getPokemonVariants = (
   selectedName: string,
   allPokemon: Pokemon[]
 ): string[] => {
-  if (!allPokemon) return [];
+  if (!allPokemon) {
+    return [];
+  }
   const targetFamily = getFamilyName(selectedName);
   return allPokemon
     .filter((p) => getFamilyName(p.name) === targetFamily)
@@ -55,29 +59,29 @@ export const getPokemonVariants = (
  */
 export const getPokedexMainList = (pokedexData: Pokemon[]): Pokemon[] => {
   const familyGroups = new Map<string, Pokemon[]>();
-  pokedexData.forEach((p) => {
+  for (const p of pokedexData) {
     const family = getFamilyName(p.name);
     if (!familyGroups.has(family)) {
       familyGroups.set(family, []);
     }
     familyGroups.get(family)?.push(p);
-  });
+  }
 
   const mainList: Pokemon[] = [];
   const processedFamilies = new Set<string>();
-  pokedexData.forEach((p) => {
+  for (const p of pokedexData) {
     const family = getFamilyName(p.name);
-    if (processedFamilies.has(family)) return;
-    const variants = familyGroups.get(family);
-    if (!variants || variants.length === 0) return;
-
-    let mainEntry = variants.find((v) => v.name === family);
-    mainEntry ??= variants[0];
-    if (mainEntry) {
-      mainList.push(mainEntry);
-      processedFamilies.add(family);
+    const variants = processedFamilies.has(family)
+      ? undefined
+      : familyGroups.get(family);
+    if (variants && variants.length > 0) {
+      const mainEntry = variants.find((v) => v.name === family) ?? variants[0];
+      if (mainEntry) {
+        mainList.push(mainEntry);
+        processedFamilies.add(family);
+      }
     }
-  });
+  }
   return mainList;
 };
 
@@ -89,7 +93,9 @@ export const filterPokedexByQuery = (
   rawQuery: string
 ): Pokemon[] => {
   const query = rawQuery.trim().toLowerCase();
-  if (!query) return list;
+  if (!query) {
+    return list;
+  }
   return list.filter(
     (pokemon) =>
       pokemon.name.toLowerCase().includes(query) ||

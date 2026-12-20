@@ -9,7 +9,7 @@ interface SidebarSectionProps {
   defaultOpen?: boolean;
 }
 
-export const SidebarSection = ({
+const SidebarSection = ({
   title,
   icon: Icon,
   children,
@@ -25,7 +25,8 @@ export const SidebarSection = ({
         className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-500"
       >
         <div className="flex items-center gap-2">
-          {Icon && <Icon size={14} aria-hidden="true" />} <span>{title}</span>
+          {Icon !== undefined && <Icon size={14} aria-hidden="true" />}{" "}
+          <span>{title}</span>
         </div>
         {isOpen ? (
           <ChevronDown size={14} aria-hidden="true" />
@@ -33,7 +34,9 @@ export const SidebarSection = ({
           <ChevronRight size={14} aria-hidden="true" />
         )}
       </button>
-      {isOpen && <div className="mt-1 space-y-0.5 pl-2">{children}</div>}
+      {Boolean(isOpen) && (
+        <div className="mt-1 space-y-0.5 pl-2">{children}</div>
+      )}
     </div>
   );
 };
@@ -46,7 +49,7 @@ interface SidebarItemProps {
   actions?: ReactNode;
 }
 
-export const SidebarItem = ({
+const SidebarItem = ({
   active,
   onClick,
   children,
@@ -66,7 +69,7 @@ export const SidebarItem = ({
       className="flex flex-1 cursor-pointer items-center gap-3 overflow-hidden rounded-md bg-transparent px-3 py-2 text-left text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       onClick={onClick}
     >
-      {Icon && (
+      {Icon !== undefined && Icon !== null && (
         <Icon
           size={16}
           aria-hidden="true"
@@ -75,10 +78,12 @@ export const SidebarItem = ({
       )}
       <span className="truncate">{children}</span>
     </button>
-    {actions && (
+    {Boolean(actions) && (
       <div className="opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
         {actions}
       </div>
     )}
   </div>
 );
+
+export { SidebarItem, SidebarSection };

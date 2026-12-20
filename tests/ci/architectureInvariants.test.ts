@@ -8,6 +8,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "../..");
 const srcDir = path.join(rootDir, "src");
 
+const TS_FILE_REGEX = /\.(?:ts|tsx)$/u;
+const TEST_FILE_REGEX = /\.test\.(?:ts|tsx)$/u;
+
 function collectSourceFiles(
   dir: string,
   options: { includeTests?: boolean } = {}
@@ -17,11 +20,12 @@ function collectSourceFiles(
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...collectSourceFiles(fullPath, options));
-      continue;
+    } else if (
+      TS_FILE_REGEX.test(entry.name) &&
+      (options.includeTests || !TEST_FILE_REGEX.test(entry.name))
+    ) {
+      results.push(fullPath);
     }
-    if (!/\.(ts|tsx)$/.test(entry.name)) continue;
-    if (!options.includeTests && /\.test\.(ts|tsx)$/.test(entry.name)) continue;
-    results.push(fullPath);
   }
   return results;
 }
@@ -39,14 +43,12 @@ function collectRepoTestFiles(dir: string): string[] {
   ]);
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (ignoredDirs.has(entry.name)) continue;
       const fullPath = path.join(dir, entry.name);
       const rel = path.relative(rootDir, fullPath).replaceAll("\\", "/");
-      if (rel === "tests/e2e") continue;
-      results.push(...collectRepoTestFiles(fullPath));
-      continue;
-    }
-    if (/\.test\.(ts|tsx)$/.test(entry.name)) {
+      if (!ignoredDirs.has(entry.name) && rel !== "tests/e2e") {
+        results.push(...collectRepoTestFiles(fullPath));
+      }
+    } else if (TEST_FILE_REGEX.test(entry.name)) {
       results.push(
         path.relative(rootDir, path.join(dir, entry.name)).replaceAll("\\", "/")
       );
@@ -56,22 +58,22 @@ function collectRepoTestFiles(dir: string): string[] {
 }
 
 const DOMAIN_TEST_PATTERNS = [
-  /^src\/pages\/breeding\/utils\/.*\.test\.ts$/,
-  /^src\/pages\/catch-calculator\/utils\/.*\.test\.ts$/,
-  /^src\/services\/.*\.test\.ts$/,
-  /^src\/types\/.*\.test\.ts$/,
-  /^src\/utils\/.*\.test\.ts$/,
-  /^scripts\/.*\.test\.ts$/,
-  /^tests\/fuzz\/.*\.test\.ts$/,
-  /^tests\/ci\/.*\.test\.ts$/,
+  /^src\/pages\/breeding\/utils\/.*\.test\.ts$/u,
+  /^src\/pages\/catch-calculator\/utils\/.*\.test\.ts$/u,
+  /^src\/services\/.*\.test\.ts$/u,
+  /^src\/types\/.*\.test\.ts$/u,
+  /^src\/utils\/.*\.test\.ts$/u,
+  /^scripts\/.*\.test\.ts$/u,
+  /^tests\/fuzz\/.*\.test\.ts$/u,
+  /^tests\/ci\/.*\.test\.ts$/u,
 ];
 
-const INTEGRATION_TEST_PATTERN = /^tests\/integration\/.*\.test\.(ts|tsx)$/;
+const INTEGRATION_TEST_PATTERN = /^tests\/integration\/.*\.test\.(?:ts|tsx)$/u;
 
 describe("Architectural Invariants", () => {
   it("forbids Firebase imports in src/", () => {
     const violations: string[] = [];
-    const firebaseImport = /from\s+["']firebase(?:\/|["'])/;
+    const firebaseImport = /from\s+["']firebase(?:\/|["'])/u;
 
     for (const file of collectSourceFiles(srcDir)) {
       const content = fs.readFileSync(file, "utf8");
@@ -85,7 +87,7 @@ describe("Architectural Invariants", () => {
 
   it("forbids dangerouslySetInnerHTML in src/", () => {
     const violations: string[] = [];
-    const unsafeHtmlProp = /\bdangerouslySetInnerHTML\s*=/;
+    const unsafeHtmlProp = /\bdangerouslySetInnerHTML\s*=/u;
 
     for (const file of collectSourceFiles(srcDir)) {
       const content = fs.readFileSync(file, "utf8");
@@ -112,19 +114,18 @@ describe("Architectural Invariants", () => {
 
     for (const file of collectSourceFiles(srcDir)) {
       const rel = path.relative(rootDir, file).replaceAll("\\", "/");
-      if (
+      const isAllowedProviderFile =
         rel === "src/app/Providers.tsx" ||
         rel === "src/context/MovesContext.tsx" ||
-        rel === "src/context/PokedexContext.tsx"
-      ) {
-        continue;
-      }
-      const content = fs.readFileSync(file, "utf8");
-      if (
-        content.includes("<MovesProvider") ||
-        content.includes("<PokedexProvider")
-      ) {
-        violations.push(rel);
+        rel === "src/context/PokedexContext.tsx";
+      if (!isAllowedProviderFile) {
+        const content = fs.readFileSync(file, "utf8");
+        if (
+          content.includes("<MovesProvider") ||
+          content.includes("<PokedexProvider")
+        ) {
+          violations.push(rel);
+        }
       }
     }
 
@@ -151,7 +152,7 @@ describe("Architectural Invariants", () => {
     const pkg = JSON.parse(
       fs.readFileSync(path.join(rootDir, "package.json"), "utf8")
     ) as { version: string };
-    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/u);
 
     const changelog = fs.readFileSync(
       path.join(rootDir, "CHANGELOG.md"),
@@ -163,8 +164,8 @@ describe("Architectural Invariants", () => {
   it("ensures README.md has no broken relative links", () => {
     const readme = fs.readFileSync(path.join(rootDir, "README.md"), "utf8");
     const relativeLinks = Array.from(
-      readme.matchAll(/!?\[[^\]]*\]\((\.[^)#]+)\)/g),
-      (m: RegExpMatchArray) => m[1]
+      readme.matchAll(/!?\[[^\]]*\]\((?<target>\.[^)#]+)\)/gu),
+      (m: RegExpMatchArray) => m.groups?.["target"]
     ).filter((target): target is string => Boolean(target));
 
     const broken = relativeLinks.filter(
@@ -178,9 +179,13 @@ describe("Architectural Invariants", () => {
     const violations = collectSourceFiles(srcDir, { includeTests: true })
       .map((file) => path.relative(rootDir, file).replaceAll("\\", "/"))
       .filter((rel) => {
-        if (!/\.test\.(ts|tsx)$/.test(rel)) return false;
-        if (rel.endsWith(".test.tsx")) return true;
-        return /^src\/(context|hooks|app|components)\//.test(rel);
+        if (!TEST_FILE_REGEX.test(rel)) {
+          return false;
+        }
+        if (rel.endsWith(".test.tsx")) {
+          return true;
+        }
+        return /^src\/(?:context|hooks|app|components)\//u.test(rel);
       });
 
     expect(violations).toEqual([]);
@@ -193,7 +198,7 @@ describe("Architectural Invariants", () => {
         pattern.test(rel)
       );
       const inIntegration = INTEGRATION_TEST_PATTERN.test(rel);
-      return !inDomain && !inIntegration;
+      return !(inDomain || inIntegration);
     });
 
     expect(orphans).toEqual([]);
@@ -208,7 +213,7 @@ describe("Architectural Invariants", () => {
       "docs/WORKFLOW.md",
     ];
     const forbiddenPattern =
-      /\b(firebase|firestore|test:emulator|validate:rules)\b/i;
+      /\b(?:firebase|firestore|test:emulator|validate:rules)\b/iu;
     const violations: string[] = [];
 
     for (const relPath of docFiles) {

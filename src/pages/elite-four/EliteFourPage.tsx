@@ -56,10 +56,14 @@ function EliteFourPage() {
   );
 
   const currentTeamBuilds = useMemo(() => {
-    if (!currentTeamData?.members) return [];
+    if (!currentTeamData?.members) {
+      return [];
+    }
     return currentTeamData.members
       .map((m) => {
-        if (!m) return null;
+        if (!m) {
+          return null;
+        }
 
         return {
           name: m.name,
@@ -77,7 +81,9 @@ function EliteFourPage() {
   const filteredEliteFour = getMembersByRegion(selectedRegion);
 
   const pokemonNamesForSelectedTeam = useMemo(() => {
-    if (!selectedMember || !currentTeamData?.enemyPools) return [];
+    if (!(selectedMember && currentTeamData?.enemyPools)) {
+      return [];
+    }
     const memberName = selectedMember;
     const pool = currentTeamData.enemyPools[memberName] || [];
     return [...pool].sort((a, b) => a.localeCompare(b));
@@ -121,7 +127,9 @@ function EliteFourPage() {
     setIsPokemonDetailsVisible(true);
 
     const memberName = selectedMember;
-    if (!memberName) return;
+    if (!memberName) {
+      return;
+    }
 
     let strategy: StrategyStep[] = [];
     if (currentTeamData?.strategies?.[memberName]?.[pokemonName]) {
@@ -186,7 +194,7 @@ function EliteFourPage() {
         />
       )}
 
-      {selectedTeamId && (
+      {Boolean(selectedTeamId) && (
         <RegionSelection
           selectedRegion={selectedRegion}
           onRegionClick={handleRegionClick}
@@ -210,7 +218,7 @@ function EliteFourPage() {
         />
       )}
 
-      {pokemonMap && isTeamBuildVisible && (
+      {Boolean(pokemonMap) && isTeamBuildVisible && (
         <TeamBuildModal
           teamName={currentTeamData?.name || "Team"}
           builds={currentTeamBuilds}
@@ -220,7 +228,7 @@ function EliteFourPage() {
       )}
 
       {/* Strategy Modal */}
-      {isPokemonDetailsVisible && currentPokemonObject && (
+      {isPokemonDetailsVisible && currentPokemonObject ? (
         <StrategyModal
           currentPokemonObject={currentPokemonObject}
           detailsTitleBackground={detailsTitleBackground}
@@ -230,7 +238,7 @@ function EliteFourPage() {
           onBack={navigateBack}
           onStepClick={navigateToStep}
         />
-      )}
+      ) : null}
     </PageLayout>
   );
 }

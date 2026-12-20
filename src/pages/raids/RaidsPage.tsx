@@ -109,14 +109,14 @@ function RaidsPage() {
         </div>
       )}
 
-      {isPokemonDetailsVisible && selectedPokemon && (
+      {isPokemonDetailsVisible && selectedPokemon ? (
         <RaidModal
           raidName={selectedPokemon}
           onClose={closePokemonDetails}
           pokemonMap={pokemonMap}
           currentRaid={raidsMap.get(selectedPokemon) || null}
         />
-      )}
+      ) : null}
     </PageLayout>
   );
 }

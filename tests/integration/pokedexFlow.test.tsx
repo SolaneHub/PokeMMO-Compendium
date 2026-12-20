@@ -25,12 +25,12 @@ describe("PokedexPage Integration Flow", () => {
     // 1. Wait for Pokedex data to load
     await waitFor(() => {
       expect(
-        screen.queryByText(/loading pokémon data/i)
+        screen.queryByText(/loading pokémon data/iu)
       ).not.toBeInTheDocument();
     });
 
     expect(
-      screen.getByRole("heading", { name: /pokédex/i })
+      screen.getByRole("heading", { name: /pokédex/iu })
     ).toBeInTheDocument();
 
     // All 5 mock pokemon should be visible initially
@@ -40,7 +40,7 @@ describe("PokedexPage Integration Flow", () => {
 
     // 2. Live text search
     const searchInput = screen.getByRole("textbox", {
-      name: /search pokémon/i,
+      name: /search pokémon/iu,
     });
     fireEvent.change(searchInput, { target: { value: "Lapras" } });
 
@@ -64,28 +64,28 @@ describe("PokedexPage Integration Flow", () => {
     }
 
     const summaryHeading = await screen.findByRole("heading", {
-      name: /#131\s*lapras/i,
+      name: /#131\s*lapras/iu,
       level: 2,
     });
     expect(summaryHeading).toBeInTheDocument();
 
     // Switch to LOCATIONS tab to verify on-demand fetched location ("Icefall Cave")
-    const locationsTab = screen.getByRole("button", { name: /locations/i });
+    const locationsTab = screen.getByRole("button", { name: /locations/iu });
     fireEvent.click(locationsTab);
-    expect(await screen.findByText(/icefall cave/i)).toBeInTheDocument();
+    expect(await screen.findByText(/icefall cave/iu)).toBeInTheDocument();
 
     // Switch to MOVES tab to verify on-demand fetched moves ("Hydro Pump")
-    const movesTab = screen.getByRole("button", { name: /moves/i });
+    const movesTab = screen.getByRole("button", { name: /moves/iu });
     fireEvent.click(movesTab);
-    expect(await screen.findByText(/hydro pump/i)).toBeInTheDocument();
+    expect(await screen.findByText(/hydro pump/iu)).toBeInTheDocument();
 
     // 4. Close modal
-    const closeButton = screen.getByRole("button", { name: /close summary/i });
+    const closeButton = screen.getByRole("button", { name: /close summary/iu });
     fireEvent.click(closeButton);
 
     await waitFor(() => {
       expect(
-        screen.queryByRole("heading", { name: /#131\s*lapras/i, level: 2 })
+        screen.queryByRole("heading", { name: /#131\s*lapras/iu, level: 2 })
       ).not.toBeInTheDocument();
     });
   });
@@ -96,10 +96,10 @@ describe("PokedexPage Integration Flow", () => {
     renderWithAppProviders(<PokedexPage />, { route: "/pokedex" });
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(/failed to load pokémon data/i);
-    expect(screen.queryByText(/no pokémon found/i)).not.toBeInTheDocument();
+    expect(alert).toHaveTextContent(/failed to load pokémon data/iu);
+    expect(screen.queryByText(/no pokémon found/iu)).not.toBeInTheDocument();
 
-    const retryButton = screen.getByRole("button", { name: /retry/i });
+    const retryButton = screen.getByRole("button", { name: /retry/iu });
     fireEvent.click(retryButton);
 
     await waitFor(() => {

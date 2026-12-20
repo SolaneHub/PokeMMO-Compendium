@@ -6,8 +6,10 @@ import { RouterProvider } from "react-router-dom";
 
 import { router } from "@/app/router";
 
-const rootElement = document.getElementById("root");
-if (!rootElement) throw new Error("Failed to find the root element");
+const rootElement = document.querySelector("#root");
+if (!rootElement) {
+  throw new Error("Failed to find the root element");
+}
 
 createRoot(rootElement).render(
   <StrictMode>

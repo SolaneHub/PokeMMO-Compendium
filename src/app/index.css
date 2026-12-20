@@ -61,10 +61,8 @@
 html,
 body {
   height: 100%;
-  margin: 0;
   padding: 0;
-  background-color: #0f1014;
-  color: #e2e8f0; /* slate-200 (Original Color) */
+  margin: 0;
   font-family:
     ui-sans-serif,
     system-ui,
@@ -82,12 +80,14 @@ body {
     "Noto Color Emoji";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: #e2e8f0; /* slate-200 (Original Color) */
+  background-color: #0f1014;
 }
 
 /* Hide Scrollbar by default */
 * {
-  scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
 *::-webkit-scrollbar {
@@ -96,8 +96,8 @@ body {
 
 /* Specific Scrollbar styling for containers that need it */
 .custom-scrollbar {
-  scrollbar-width: thin;
   scrollbar-color: #3b82f6 #1e293b; /* blue-500 bg-slate-800 */
+  scrollbar-width: thin;
 }
 
 .custom-scrollbar::-webkit-scrollbar {

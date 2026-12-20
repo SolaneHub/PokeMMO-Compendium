@@ -63,7 +63,7 @@ export const routes: RouteObject[] = [
           </p>
           <button
             type="button"
-            onClick={() => window.location.assign(import.meta.env.BASE_URL)}
+            onClick={() => globalThis.location.assign(import.meta.env.BASE_URL)}
             className="rounded bg-red-600 px-4 py-2 font-bold hover:bg-red-700"
           >
             Back to Home
@@ -133,7 +133,7 @@ export const routes: RouteObject[] = [
               ...devRoutes,
               {
                 path: "*",
-                element: <Navigate to="/" replace />,
+                element: <Navigate to="/" replace={true} />,
               },
             ],
           },

@@ -20,7 +20,9 @@ export const removeEnemyFromTeamPool = (
   pokemonName: string
 ): Team | null => {
   const currentPool = team.enemyPools?.[memberName];
-  if (!currentPool) return null;
+  if (!currentPool) {
+    return null;
+  }
   return {
     ...team,
     enemyPools: {
@@ -56,7 +58,7 @@ export const getEnemyStrategies = (
   memberName: string | null,
   enemyName: string | number | null
 ): StrategyStep[] => {
-  if (!team || !memberName || !enemyName || typeof enemyName !== "string") {
+  if (!(team && memberName && enemyName) || typeof enemyName !== "string") {
     return [];
   }
   return team.strategies?.[memberName]?.[enemyName] || [];
@@ -84,7 +86,9 @@ export const calculateRegionCoveragePercent = (
   strategies?: Team["strategies"]
 ): number => {
   const regionMembers = availableMembers.filter((m) => m.region === region);
-  if (regionMembers.length === 0) return 0;
+  if (regionMembers.length === 0) {
+    return 0;
+  }
   const coveredCount = regionMembers.filter(
     (m) => Object.keys(strategies?.[m.name] || {}).length > 0
   ).length;

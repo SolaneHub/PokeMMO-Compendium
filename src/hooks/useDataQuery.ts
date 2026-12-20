@@ -5,12 +5,12 @@ interface CacheEntry<T> {
   timestamp: number;
 }
 
-export interface DataQueryOptions {
+interface DataQueryOptions {
   ttl?: number | undefined;
   enabled?: boolean | undefined;
 }
 
-export interface UseDataQueryResult<T> {
+interface UseDataQueryResult<T> {
   data: T | undefined;
   isLoading: boolean;
   error: Error | null;
@@ -25,7 +25,7 @@ interface QueryState<T> {
   error: Error | null;
 }
 
-export const MAX_CACHE_ENTRIES = 150;
+const MAX_CACHE_ENTRIES = 150;
 
 const cache = new Map<string, CacheEntry<unknown>>();
 const inflight = new Map<string, Promise<unknown>>();
@@ -37,7 +37,9 @@ function setCached(queryKey: string, entry: CacheEntry<unknown>) {
   cache.set(queryKey, entry);
   while (cache.size > MAX_CACHE_ENTRIES) {
     const oldestKey = cache.keys().next().value;
-    if (oldestKey === undefined) break;
+    if (oldestKey === undefined) {
+      break;
+    }
     cache.delete(oldestKey);
   }
 }
@@ -47,7 +49,9 @@ function getCached<T>(
   ttl?: number
 ): CacheEntry<T> | undefined {
   const entry = cache.get(queryKey) as CacheEntry<T> | undefined;
-  if (!entry) return undefined;
+  if (!entry) {
+    return undefined;
+  }
   if (ttl !== undefined && Date.now() - entry.timestamp >= ttl) {
     cache.delete(queryKey);
     return undefined;
@@ -57,16 +61,20 @@ function getCached<T>(
   return entry;
 }
 
-export async function fetchDataQuery<T>(
+function fetchDataQuery<T>(
   queryKey: string,
   queryFn: () => Promise<T>,
   options: { ttl?: number } = {}
 ): Promise<T> {
   const cached = getCached<T>(queryKey, options.ttl);
-  if (cached) return cached.data;
+  if (cached) {
+    return Promise.resolve(cached.data);
+  }
 
   const existing = inflight.get(queryKey) as Promise<T> | undefined;
-  if (existing) return existing;
+  if (existing) {
+    return existing;
+  }
 
   const promise = queryFn()
     .then((result) => {
@@ -81,7 +89,7 @@ export async function fetchDataQuery<T>(
   return promise;
 }
 
-export function clearQueryCache(queryKey?: string) {
+function clearQueryCache(queryKey?: string) {
   if (queryKey) {
     cache.delete(queryKey);
     inflight.delete(queryKey);
@@ -118,7 +126,7 @@ function getDerivedState<T>(
   return { queryKey, enabled, data: undefined, isLoading: true, error: null };
 }
 
-export function useDataQuery<T>(
+function useDataQuery<T>(
   queryKey: string,
   queryFn: () => Promise<T>,
   options: DataQueryOptions = {}
@@ -141,7 +149,8 @@ export function useDataQuery<T>(
 
   const executeFetch = useCallback(
     async (forceFresh = false): Promise<T> => {
-      const requestId = ++requestIdRef.current;
+      requestIdRef.current += 1;
+      const requestId = requestIdRef.current;
 
       if (forceFresh) {
         clearQueryCache(queryKey);
@@ -158,7 +167,7 @@ export function useDataQuery<T>(
         const result = await fetchDataQuery(
           queryKey,
           () => queryFnRef.current(),
-          ttl !== undefined ? { ttl } : {}
+          ttl === undefined ? {} : { ttl }
         );
         if (requestId === requestIdRef.current) {
           setState({
@@ -207,3 +216,6 @@ export function useDataQuery<T>(
     refetch,
   };
 }
+
+export type { DataQueryOptions, UseDataQueryResult };
+export { clearQueryCache, fetchDataQuery, MAX_CACHE_ENTRIES, useDataQuery };
