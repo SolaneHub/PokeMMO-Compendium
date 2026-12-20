@@ -277,4 +277,70 @@ test.describe("Network Error Resilience", () => {
       ],
     });
   });
+
+  test("handles HTTP 500 on /elite-four teams index and member strategy fetches with Retry recovery", async ({
+    page,
+  }) => {
+    attachErrorListeners(page);
+    await stubNetworkError(page, "**/data/teams/index.json", 500);
+
+    await page.goto("./elite-four");
+    await expect(
+      page.getByRole("heading", { name: "Elite Four Strategy" })
+    ).toBeVisible();
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByRole("alert")).toContainText(
+      /Failed to load community strategies/iu
+    );
+    await expect(page.getByText(/Something went wrong/iu)).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+
+    await page.unroute("**/data/teams/index.json");
+    await page.getByRole("button", { name: "Retry" }).click();
+
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Reckless" })).toBeVisible();
+
+    await stubNetworkError(page, "**/data/teams/*/*/*.json", 500);
+
+    await page.getByRole("button", { name: "Reckless" }).click();
+    await expect(
+      page.getByRole("button", { name: "Kanto", exact: true })
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Kanto", exact: true }).click();
+    await expect(page.getByRole("button", { name: /Lorelei/iu })).toBeVisible();
+
+    await page.getByRole("button", { name: /Lorelei/iu }).click();
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByRole("alert")).toContainText(
+      /Failed to load strategies for Lorelei/iu
+    );
+    await expect(page.getByText(/Something went wrong/iu)).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+
+    await page.unroute("**/data/teams/*/*/*.json");
+    await page.getByRole("button", { name: "Retry" }).click();
+
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /Nidoking/iu })
+    ).toBeVisible();
+    await page.getByRole("button", { name: /Nidoking/iu }).click();
+
+    const dialog = page.locator("dialog[open]");
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("heading", { name: "Nidoking" })
+    ).toBeVisible();
+    await expect(dialog.getByText(/Blissey/iu).first()).toBeVisible();
+
+    await expect(page.getByText(/Something went wrong/iu)).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+    assertNoRuntimeErrors(page, {
+      allowConsoleErrors: [
+        /500|Internal Server Error|Failed to load resource.*500/iu,
+      ],
+    });
+  });
 });

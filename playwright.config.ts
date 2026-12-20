@@ -1,4 +1,83 @@
+import { existsSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { defineConfig, devices } from "@playwright/test";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
+function findNewestFile(dirPath: string): {
+  mtimeMs: number;
+  filePath: string;
+} {
+  let newest = { filePath: "", mtimeMs: 0 };
+  if (!existsSync(dirPath)) {
+    return newest;
+  }
+
+  for (const entry of readdirSync(dirPath, { withFileTypes: true })) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      const candidate = findNewestFile(fullPath);
+      if (candidate.mtimeMs > newest.mtimeMs) {
+        newest = candidate;
+      }
+    } else if (entry.isFile()) {
+      const { mtimeMs } = statSync(fullPath);
+      if (mtimeMs > newest.mtimeMs) {
+        newest = { filePath: fullPath, mtimeMs };
+      }
+    }
+  }
+
+  return newest;
+}
+
+function assertFreshDistBuild(): void {
+  const distIndexPath = path.join(projectRoot, "dist", "index.html");
+  if (!existsSync(distIndexPath)) {
+    throw new Error(
+      "Missing dist/index.html. Run `pnpm run build` before `pnpm run test:e2e`, or use `pnpm run test:e2e:local`."
+    );
+  }
+
+  const distMtimeMs = statSync(distIndexPath).mtimeMs;
+  const sourceDirs = [
+    path.join(projectRoot, "src"),
+    path.join(projectRoot, "public", "data"),
+  ];
+  const sourceFiles = [
+    path.join(projectRoot, "index.html"),
+    path.join(projectRoot, "vite.config.ts"),
+  ];
+
+  let newestSource = { filePath: "", mtimeMs: 0 };
+  for (const dir of sourceDirs) {
+    const candidate = findNewestFile(dir);
+    if (candidate.mtimeMs > newestSource.mtimeMs) {
+      newestSource = candidate;
+    }
+  }
+  for (const filePath of sourceFiles) {
+    if (existsSync(filePath)) {
+      const { mtimeMs } = statSync(filePath);
+      if (mtimeMs > newestSource.mtimeMs) {
+        newestSource = { filePath, mtimeMs };
+      }
+    }
+  }
+
+  if (newestSource.mtimeMs > distMtimeMs) {
+    const relativePath = path.relative(projectRoot, newestSource.filePath);
+    throw new Error(
+      `Stale dist build detected: "${relativePath}" is newer than dist/index.html. Run \`pnpm run build\` before \`pnpm run test:e2e\`, or use \`pnpm run test:e2e:local\`.`
+    );
+  }
+}
+
+if (process.env["CI"] !== "true") {
+  assertFreshDistBuild();
+}
 
 const rawBasePath =
   process.env["E2E_BASE_PATH"] || process.env["VITE_BASE_PATH"] || "/";
