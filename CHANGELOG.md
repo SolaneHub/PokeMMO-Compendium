@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-20
+
+### Added
+
+- Fuzz suite `tests/fuzz/teamEditorStateFuzzer.test.ts` covering team editor state mutations and region coverage.
+- Shared `filterPokedexByQuery` helper in `src/utils/pokemonHelpers.ts` supporting case-insensitive name and `dexId`/`id` matching.
+
+### Changed
+
+- Reused `filterPokedexByQuery` in `PokedexPage` and `scripts/benchHotPaths.ts`.
+- Relocated `tests/integration/services.test.ts` to `src/services/services.test.ts` and registered `src/services/**/*.test.ts` in `vite.config.ts`, `vitest.config.domain.ts`, and `tests/ci/architectureInvariants.test.ts`.
+- Added `pnpm run bench:perf` step to `.github/workflows/ci.yml`.
+- Split `.github/workflows/release.yml` into `verify-and-build`, parallel `e2e-matrix` (chromium, firefox, webkit) consuming the `dist-release` artifact, and `publish-release`.
+
+### Removed
+
+- Redundant `src/pages/breeding/utils/breedingTree.test.ts` (edge cases folded into `breedingTree.pbt.test.ts`) and `src/types/pokemon.test.ts`.
+
 ## [0.3.6] - 2026-12-20
 
 ### Added
