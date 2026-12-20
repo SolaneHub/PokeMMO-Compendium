@@ -19,7 +19,8 @@ const ELITE_FOUR_TEAMS_PATH = path.join(
   rootDir,
   "public",
   "data",
-  "eliteFourTeams.json"
+  "teams",
+  "index.json"
 );
 const SRC_DATA_DIR = path.join(rootDir, "src", "data");
 const CONCURRENCY_LIMIT = 12;
@@ -105,7 +106,9 @@ function collectRequiredItemSlugs(): string[] {
   ) as EliteFourTeamEntry[];
   for (const team of eliteFourTeams) {
     for (const member of team.members ?? []) {
-      addItemName(slugs, member.item);
+      if (member) {
+        addItemName(slugs, member.item);
+      }
     }
   }
 

@@ -509,12 +509,34 @@ function benchBreedingAndCatchRate(
   }
 }
 
+function readAllTeamStrategyEntries(): EliteFourTeamEntry[] {
+  const teamsDir = path.join(DATA_DIR, "teams");
+  const entries: EliteFourTeamEntry[] = [];
+  const walkDir = (dir: string): void => {
+    for (const dirent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, dirent.name);
+      if (dirent.isDirectory()) {
+        walkDir(fullPath);
+      } else if (
+        dirent.isFile() &&
+        dirent.name.endsWith(".json") &&
+        fullPath !== path.join(teamsDir, "index.json")
+      ) {
+        const parsed = JSON.parse(
+          fs.readFileSync(fullPath, "utf8")
+        ) as EliteFourTeamEntry;
+        entries.push(parsed);
+      }
+    }
+  };
+  walkDir(teamsDir);
+  return entries;
+}
+
 function main(): void {
   const pokedex = readJsonFile<Pokemon[]>("pokedex-summary.json");
   const moves = readJsonFile<MoveEntry[]>("moves.json");
-  const eliteFourTeams = readJsonFile<EliteFourTeamEntry[]>(
-    "eliteFourTeams.json"
-  );
+  const eliteFourTeams = readAllTeamStrategyEntries();
   const strategyTexts = extractStrategyTexts(
     eliteFourTeams,
     TOKENIZE_SAMPLE_SIZE

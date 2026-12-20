@@ -15,7 +15,10 @@ import { PickupRegionSchema } from "../src/types/pickup";
 import { MoveSchema, PokemonSchema } from "../src/types/pokemon";
 import { RaidSchema } from "../src/types/raids";
 import { SuperTrainerSchema } from "../src/types/superTrainers";
-import { TeamSchema } from "../src/types/teams";
+import {
+  MemberStrategyFileSchema,
+  TeamSummarySchema,
+} from "../src/types/teams";
 import { TrainerRerunDataSchema } from "../src/types/trainerRerun";
 import { eliteFourMembers } from "../src/utils/eliteFourMembers";
 import { FEATURE_CONFIG, type Feature } from "../src/utils/featureConfig";
@@ -25,6 +28,7 @@ import {
   variantIds,
 } from "../src/utils/pokemonImageHelper";
 import { pokemonRegions } from "../src/utils/regionData";
+import { getMemberStrategyRelativePath } from "../src/utils/teamDataPaths";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -490,7 +494,7 @@ function validateMemberMoves(
 
 function validateTeamMembers(
   deps: TeamValidationDeps,
-  team: z.infer<typeof TeamSchema>,
+  team: z.infer<typeof TeamSummarySchema>,
   teamSrc: string
 ): void {
   for (const member of team.members) {
@@ -509,50 +513,97 @@ function validateTeamMembers(
   }
 }
 
-function validateStrategyEnemyRefs(
-  deps: TeamValidationDeps,
-  strategies: Record<string, Record<string, unknown>>,
-  teamSrc: string
-): void {
-  for (const [memberName, enemies] of Object.entries(strategies)) {
-    for (const enemyName of Object.keys(enemies)) {
-      if (!deps.isValidPokemonName(enemyName)) {
-        deps.ctx.addError(
-          teamSrc,
-          `Enemy Pokemon '${enemyName}' in strategies[${memberName}] is missing from pokedex-summary.json and pokemonImageHelper`
-        );
-      }
+interface MemberStrategyValidationParams {
+  deps: TeamValidationDeps;
+  teamId: string;
+  region: string;
+  member: string;
+}
+
+function validateMemberStrategyFile({
+  deps,
+  teamId,
+  region,
+  member,
+}: MemberStrategyValidationParams): void {
+  const relPath = `public/data/${getMemberStrategyRelativePath(teamId, region, member)}`;
+  const fileData = deps.ctx.validateJsonWithSchema(
+    relPath,
+    MemberStrategyFileSchema
+  );
+  if (!fileData) {
+    return;
+  }
+
+  for (const enemyName of fileData.enemyPool) {
+    if (!deps.isValidPokemonName(enemyName)) {
+      deps.ctx.addError(
+        relPath,
+        `Enemy Pokemon '${enemyName}' in enemyPool is missing from pokedex-summary.json and pokemonImageHelper`
+      );
+    }
+  }
+  for (const enemyName of Object.keys(fileData.strategies)) {
+    if (!deps.isValidPokemonName(enemyName)) {
+      deps.ctx.addError(
+        relPath,
+        `Enemy Pokemon '${enemyName}' in strategies is missing from pokedex-summary.json and pokemonImageHelper`
+      );
     }
   }
 }
 
-function validatePoolEnemyRefs(
-  deps: TeamValidationDeps,
-  enemyPools: Record<string, string[]>,
-  teamSrc: string
+function validateOrphanTeamDirs(
+  ctx: ValidatorContext,
+  indexedTeamIds: Set<string>,
+  options?: ValidateGameDataOptions
 ): void {
-  for (const [poolKey, poolNames] of Object.entries(enemyPools)) {
-    for (const enemyName of poolNames) {
-      if (!deps.isValidPokemonName(enemyName)) {
-        deps.ctx.addError(
-          teamSrc,
-          `Enemy Pokemon '${enemyName}' in enemyPools[${poolKey}] is missing from pokedex-summary.json and pokemonImageHelper`
-        );
-      }
+  if (options?.readJsonFile) {
+    return;
+  }
+  const teamsDir = path.join(rootDir, "public", "data", "teams");
+  if (!fs.existsSync(teamsDir)) {
+    return;
+  }
+  for (const entry of fs.readdirSync(teamsDir, { withFileTypes: true })) {
+    if (entry.isDirectory() && !indexedTeamIds.has(entry.name)) {
+      ctx.addError(
+        `public/data/teams/${entry.name}`,
+        `Orphaned team directory '${entry.name}' is not listed in public/data/teams/index.json`
+      );
     }
   }
 }
 
 function validateEliteFourTeamRefs(
   deps: TeamValidationDeps,
-  eliteFourTeams: z.infer<typeof TeamSchema>[]
+  eliteFourTeams: z.infer<typeof TeamSummarySchema>[],
+  options?: ValidateGameDataOptions
 ): void {
+  const seenIds = new Set<string>();
   for (const team of eliteFourTeams) {
-    const teamSrc = `public/data/eliteFourTeams.json[${team.name}]`;
+    const teamSrc = `public/data/teams/index.json[${team.name}]`;
+    if (seenIds.has(team.id)) {
+      deps.ctx.addError(
+        teamSrc,
+        `Duplicate team id '${team.id}' in index.json`
+      );
+    }
+    seenIds.add(team.id);
     validateTeamMembers(deps, team, teamSrc);
-    validateStrategyEnemyRefs(deps, team.strategies ?? {}, teamSrc);
-    validatePoolEnemyRefs(deps, team.enemyPools ?? {}, teamSrc);
+
+    for (const [region, memberNames] of Object.entries(team.coverage ?? {})) {
+      for (const member of memberNames) {
+        validateMemberStrategyFile({
+          deps,
+          teamId: team.id,
+          region,
+          member,
+        });
+      }
+    }
   }
+  validateOrphanTeamDirs(deps.ctx, seenIds, options);
 }
 
 interface NameListValidation {
@@ -735,8 +786,8 @@ function validateGameDataRecords(
   }
 
   const eliteFourTeams = ctx.validateJsonWithSchema(
-    "public/data/eliteFourTeams.json",
-    z.array(TeamSchema)
+    "public/data/teams/index.json",
+    z.array(TeamSummarySchema)
   );
   if (eliteFourTeams && pokedexSummary) {
     validateEliteFourTeamRefs(
@@ -746,7 +797,8 @@ function validateGameDataRecords(
         isValidPokemonName,
         isValidMoveName,
       },
-      eliteFourTeams
+      eliteFourTeams,
+      options
     );
   }
 
