@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-20
+
+### Added
+
+- Shared test glob and regex constants in `tests/harness/testPatterns.ts`, reused by `vite.config.ts`, `vitest.config.domain.ts`, and `architectureInvariants.test.ts`.
+- New fuzz test suites: `tests/fuzz/importPokekingTeamFuzzer.test.ts` and `tests/fuzz/localTeamsMiddlewareFuzzer.test.ts`.
+- Fresh `dist/` build guard in `playwright.config.ts` (skipped when `CI=true`) and `test:e2e:local` script in `package.json`.
+- E2E test covering HTTP 500 retry recovery on `/elite-four` teams index and member strategy fetches, plus expanded PBT and integration coverage across `catchRateCalculation`, `calculatorsFlow`, `eliteFourFlow`, `pokedexFlow`, and `teamEditorFlow`.
+- Architecture invariant forbidding obsolete `eliteFourTeams.json` references in documentation and `scripts/`.
+
+### Changed
+
+- Migrated standalone unit tests out of `src/` into PBT, integration, and fuzz suites; restricted `src/` unit tests to `*.pbt.test.ts` under `breeding/utils` and `catch-calculator/utils`.
+- Updated `test:run` in `package.json` to run `pnpm run test:fast && pnpm run test:integration`.
+- Stabilized `scripts/benchHotPaths.ts` with controlled warmup, multi-run cold/warm passes, and median reporting.
+- Replaced obsolete `eliteFourTeams.json` documentation references in `AGENTS.md` and `ARCHITECTURE.md` with `public/data/teams/` sharded storage paths.
+
 ## [0.4.1] - 2026-12-20
 
 ### Added
