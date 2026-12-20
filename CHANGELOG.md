@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-20
+
+### Changed
+
+- Enabled Biome `preset: "all"`, `project`/`types` domains, and source assist actions (`noDuplicateClasses`, `useSortedPackageJson`, `useSortedProperties`) in `biome.json` with targeted overrides for scripts, tests, `ErrorBoundary`, and contexts.
+- Applied Biome lint and formatting fixes across `package.json`, `scripts/`, `src/`, and `tests/` (120 files).
+
 ## [0.3.7] - 2026-12-20
 
 ### Added
