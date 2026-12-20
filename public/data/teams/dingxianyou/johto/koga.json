@@ -1,0 +1,1282 @@
+{
+  "enemyPool": [
+    "Ariados",
+    "Bisharp",
+    "Crobat",
+    "Ditto",
+    "Electrode",
+    "Ferrothorn",
+    "Floatzel",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Hypno",
+    "Lanturn",
+    "Lapras",
+    "Lucario",
+    "Magmortar",
+    "Muk",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Parasect",
+    "Rhyperior",
+    "Samurott",
+    "Scizor",
+    "Sharpedo",
+    "Skarmory",
+    "Skuntank",
+    "Starmie",
+    "Stunfisk",
+    "Swalot",
+    "Tangrowth",
+    "Tentacruel",
+    "Venomoth",
+    "Weezing"
+  ],
+  "strategies": {
+    "Ariados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Tank Megahorn",
+          "Softboiled until switch"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check if Power Whip hits.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum",
+                          "Drain Punch to KO",
+                          "Wait for Sharpedo",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Gengar or Lapras enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar."
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Super Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn until Magmortar enters",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] X Attack"
+                                ],
+                                "tip": "Use Drain Punch on Magmortar; if Ditto enters, switch to Gengar and KO."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Tank Megahorn",
+                                  "Protect",
+                                  "Yawn until Gengar or Lapras enters",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Poison Jab / Brave Bird",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Psychic until Electrode enters",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Anyone entering on Yawn (Zoroark)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Giga Drain to KO",
+                                  "Sweep until Electrode or Tentacruel enters",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Dark Pulse / Flamethrower (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Giga Drain to KO",
+                          "Sweep until Electrode or Tentacruel enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "If Volcarona flinches, switch back to Chansey, heal up, and repeat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball for the rest of the sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Ariados",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Force switch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum",
+                          "Drain Punch to KO",
+                          "Wait for Sharpedo",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Tangrowth",
+                    "steps": [
+                      {
+                        "actions": [
+                          "See matching branch below"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check if Power Whip hits.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ditto": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Drain Punch on Magmortar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "See matching branch below"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Repeat Yawn until Magmortar enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Use Drain Punch on Magmortar; if Ditto enters, switch to Gengar and KO."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Flamethrower / Dark Pulse (Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Giga Drain to KO",
+                  "Sweep until Electrode or Tentacruel enters",
+                  "Quiver Dance",
+                  "Sweep"
+                ],
+                "tip": "If Volcarona flinches, switch back to Chansey, heal up, and repeat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Keep HP above 50%, otherwise Electrode explodes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Magmortar enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "[ITEM] X Attack"
+        ],
+        "tip": "Use Drain Punch on Magmortar; if Ditto enters, switch to Gengar and KO."
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Repeat Yawn until Magmortar enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Use Drain Punch on Magmortar; if Ditto enters, switch to Gengar and KO."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Samurott",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Gengar or Lapras enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar."
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Shadow Ball for the rest of the sweep."
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Samurott",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Shadow Ball for the rest of the sweep."
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Gengar or Lapras enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball for the rest of the sweep.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crobat crits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Lucario enters",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Magmortar enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "[ITEM] X Attack"
+        ],
+        "tip": "Use Drain Punch on Magmortar; if Ditto enters, switch to Gengar and KO."
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Samurott",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Magmortar enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "[ITEM] X Attack"
+        ],
+        "tip": "Use Drain Punch on Magmortar; if Ditto enters, switch to Gengar and KO."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earth Power / Sludge Wave",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory and Tentacruel."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Flamethrower / Dark Pulse (Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Giga Drain to KO",
+                  "Sweep until Electrode or Tentacruel enters",
+                  "Quiver Dance",
+                  "Sweep"
+                ],
+                "tip": "If Volcarona flinches, switch back to Chansey, heal up, and repeat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tangrowth",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Check if Power Whip hits.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Power Whip hits",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Shadow Ball for the rest of the sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball for the rest of the sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Gengar or Lapras enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Hypno."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check if Power Whip hits.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If a crit KOs Volcarona, switch Poliwrath, switch Politoed (sack for rain), switch Poliwrath, Belly Drum."
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tangrowth",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Check if Power Whip hits Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Power Whip hits",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Drill Peck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory and Tentacruel."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dark Pulse / Flamethrower (Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Giga Drain to KO",
+                  "Sweep until Electrode or Tentacruel enters",
+                  "Quiver Dance",
+                  "Sweep"
+                ],
+                "tip": "If Volcarona flinches, switch back to Chansey, heal up, and repeat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Shadow Ball for the rest of the sweep."
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Toxicroak",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Stunfisk": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Switch in on Scizor",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If a crit KOs Volcarona, switch Poliwrath, switch Politoed (sack for rain), switch Poliwrath, Belly Drum."
+      }
+    ],
+    "Swalot": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Switch in on Scizor",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If a crit KOs Volcarona, switch Poliwrath, switch Politoed (sack for rain), switch Poliwrath, Belly Drum."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Check if Power Whip hits Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Power Whip hits",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Scald",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory and Tentacruel."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Flamethrower / Dark Pulse (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Giga Drain to KO",
+                          "Sweep until Electrode or Tentacruel enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "If Volcarona flinches, switch back to Chansey, heal up, and repeat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Poison Jab",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory and Tentacruel."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Flamethrower / Dark Pulse (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Giga Drain to KO",
+                          "Sweep until Electrode or Tentacruel enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "If Volcarona flinches, switch back to Chansey, heal up, and repeat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venomoth": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Switch in on Scizor",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If a crit KOs Volcarona, switch Poliwrath, switch Politoed (sack for rain), switch Poliwrath, Belly Drum."
+      }
+    ],
+    "Weezing": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Slowbro",
+          "Repeat Yawn until Gengar or Lapras enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar."
+      }
+    ]
+  }
+}

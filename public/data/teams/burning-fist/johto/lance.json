@@ -1,0 +1,1757 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Remember to heal Gliscor as needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn"
+                ],
+                "tip": "Check who Yawn lands on.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "If Lucario wakes up immediately, use [ITEM] X Defense on Volcarona and heal as needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn lands on Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (hard switch)",
+                          "Softboiled",
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Softboiled until Dragonite enters, then Teleport to Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Counter Tyranitar, Counter Metagross, then Teleport -> Slowbro Yawn -> Darmanitan. No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Alternative: Teleport -> Gliscor (Swords Dance, Agility); Earthquake Ampharos, Acrobatics everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait for Ampharos to enter on Yawn. Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Wait for Eelektross to enter on Yawn before Teleporting to Gengar."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Land Yawn on Scizor, then Protect and Yawn again before Teleporting to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb (Choice Band)",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check whether Chansey survived.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chansey survives",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chansey faints",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Earthquake Ampharos; Acrobatics everything else."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Counter Tyranitar, Counter Metagross, then Teleport -> Slowbro Yawn -> Darmanitan. No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Counter Tyranitar, Counter Metagross, then Teleport -> Slowbro Yawn -> Darmanitan. No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check damage taken.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 52% to survive Extreme Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Slack Off",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Slack Off until Electivire locks into an Electric move, then hard switch to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check damage to Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage to Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Gliscor is safe at 50%+ HP. If Chansey faints to a crit, send in Volcarona to [ITEM] Revive Chansey, set Stealth Rock, then Teleport to Gliscor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage to Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Wait for Scizor to enter on Yawn. Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait for Eelektross to enter on Yawn, sacrifice with Teleport, then Gengar (skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Watch out for Lucario's Vacuum Wave.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Slack Off",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Slack Off until Electivire enters, then switch to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check Lance's response.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Infernape on Teleport",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Slack Off",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check damage taken.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 52% to survive Extreme Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Slowbro takes Bug Bite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras / Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep with Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check damage taken.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage (Choice locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Keep Gliscor HP above 45% and heal as needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Wait for Scizor to enter on Yawn. Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Speedrun gamble for 2 sleep turns.",
+                "warning": "If Lucario wakes up immediately, use [ITEM] X Defense and [ITEM] Full Restore on Volcarona.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line (Lucario)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Check who switches in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Aerodactyl (Counter into Dragonite)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Counter",
+                                  "Teleport",
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Slack Off",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Slack Off until Electivire locks in, then switch to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Wait for Scizor to enter on Yawn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check which move hits Chansey to identify Feraligatr's set.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall on Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch hits Slowbro",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Gliscor (hard switch)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Land Yawn on Electivire before hard switching to Gliscor."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yawn lands on Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep with Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Superpower on Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar"
+                        ],
+                        "tip": "Check for unexpected outcomes.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Feraligatr stays in and KOs Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Wait for Ampharos to enter on Yawn."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Gengar misses KO roll on Hydreigon and faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Protect",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Wait for Ampharos to enter on Yawn."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Feraligatr switches to Waterfall on Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "Check who switches in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Gliscor is safe at 50%+ HP.",
+                "warning": "Source mentions Sitrus Berry ('吃文柚果'), but Burning Fist's Gliscor holds Flying Gem — heal manually if needed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite or [STAY] Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait for Scizor to enter on Yawn. Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Alternative: Teleport -> Gliscor (Swords Dance, Agility); Earthquake Ampharos, Acrobatics everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Alternative: Slowbro Yawn -> Teleport -> Gliscor (Swords Dance, Agility); Earthquake Ampharos, Acrobatics everything else."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "tip": "Speedrun option: force Stealth Rock (Infernape deals ~77% to Chansey). If Chansey faints, send in Gengar to [ITEM] Revive Chansey and set Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check Lance's response.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Cross Chop ([STAY])",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "If Infernape switches in when you go Gliscor, pivot to Slowbro -> Slack Off -> Gliscor (Swords Dance, Agility)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Infernape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Slack Off",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Land Yawn on Electivire until it locks in, then go Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Gliscor is safe at 50%+ HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Return",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait for Scizor to enter on Yawn. Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Tank Superpower on the Teleport. Keep Volcarona HP above 52% to survive Extreme Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Counter Tyranitar, Counter Metagross, then Teleport -> Slowbro Yawn -> Darmanitan. No priority threats.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Save items (untested)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Slack Off",
+                          "[SWITCH] Gliscor (hard switch)",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Stall until Ampharos locks in, then hard switch to Gliscor.",
+                        "warning": "Untested ('测省药打法')."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait for Dragonite to enter on Yawn before Teleporting to Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Safe alternative: Teleport -> Gliscor (Swords Dance, Agility); Earthquake Ampharos, Acrobatics everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (Life Orb)",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check whether Chansey got Stealth Rock up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock is up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Full Restore",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Lucario switches out, sweep to Aerodactyl and set up Gliscor (2x Swords Dance, Agility)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock not up yet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[ITEM] Revive",
+                          "Teleport",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Revive Chansey with Slowbro, Teleport back to Chansey for Stealth Rock, then Gengar. If Lucario switches out, sweep to Aerodactyl and set up Gliscor (2x Swords Dance, Agility)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Protect",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Wait for Electivire to lock in before switching to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "tip": "Check Metagross's item and damage to Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metal Coat (~50% damage to Chansey)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Wait for Scizor to enter on Yawn. Skip Encore. Watch out for Haxorus."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other item (31–37% damage to Chansey)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sacrifice Slowbro on Teleport, then Gengar (skip Encore)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other switch-in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep with Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Sweep with Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Counter Tyranitar, Counter Metagross, then Teleport -> Slowbro Yawn -> Darmanitan. No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Take the hit and check damage.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "~60% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check who switches in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus / Scizor / Feraligatr / Kangaskhan",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Safe line: repeat Yawn-Protect-Yawn until Scizor enters, then Teleport to Gengar ([ITEM] X Sp. Atk, skip Encore).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn lands on Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Wait for Scizor to enter on Yawn. Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yawn lands on Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Sweep with Volcarona."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "~90% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Keep Volcarona HP above 51% to survive Extreme Speed."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Chansey faints to a crit",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan",
+                  "[ITEM] Revive",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Wait for Electivire to enter on Yawn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defense",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor on Softboiled",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "tip": "Check damage to Chansey. If Steelix stays in on Softboiled, use Counter.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "~90% damage to Chansey (Choice locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "~60% damage to Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep with Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "Check who switches in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch / Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Counter KO brings in Metagross. No priority threats; if Chansey faints, just switch straight to Slowbro and Yawn."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

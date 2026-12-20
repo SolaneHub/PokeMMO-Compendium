@@ -1,0 +1,2686 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Blaziken",
+    "Bouffalant",
+    "Bronzong",
+    "Cacturne",
+    "Camerupt",
+    "Charizard",
+    "Conkeldurr",
+    "Dragonite",
+    "Drifblim",
+    "Entei",
+    "Flareon",
+    "Haxorus",
+    "Heat Rotom",
+    "Houndoom",
+    "Infernape",
+    "Lopunny",
+    "Lucario",
+    "Ludicolo",
+    "Magmortar",
+    "Maractus",
+    "Medicham",
+    "Ninetales",
+    "Rapidash",
+    "Salamence",
+    "Steelix",
+    "Typhlosion"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "tip": "Stealth Rock baits Blaziken. Choose your preferred line.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Option 1",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Softboiled to tank Close Combat. Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Option 2",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Skip Encore. Sweep until Bronzong enters. If Arcanine stays in, you can go straight to 2x Nasty Plot (skip Encore)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blaziken": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Skip Encore.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Dragonite traps Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Sweep until Bronzong enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor with Recover; Yawn until Cacturne / Maractus enters. Flamethrower Steelix; Psychic the rest."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Softboiled to stall Close Combat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters, then switch Salamence."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape enters",
+            "steps": [
+              {
+                "tip": "Choose your preferred line.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Softboiled to tank Close Combat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Cacturne / Maractus enters. If it stays in, Protect then Yawn again."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "tip": "Choose your preferred line.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Item-saving line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters, then switch Salamence."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Softboiled to stall Close Combat.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Flare Blitz KOs Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Softboiled baits Infernape; tank Close Combat before switching Gengar."
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Camerupt stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Camerupt enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Salamence",
+                          "Attack"
+                        ],
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne / Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor with Recover; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lopunny enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne / Maractus enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne / Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Steelix.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Charizard enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "KO Charizard until Entei enters; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Conkeldurr. If it stays in, attack.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Ludicolo enters. Flamethrower Ludicolo; Psychic Salamence, Magmortar, Rapidash, and Conkeldurr.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rapidash enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Psychic",
+                          "Attack",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "KO Rapidash and sweep until enemy Salamence enters, then use X Sp. Atk. If Magmortar enters before Salamence, also use X Sp. Atk."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ludicolo enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Dragonite to switch out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne / Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Magmortar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Bouffalant and follow the Bouffalant line. If Cacturne / Maractus enters, keep using Softboiled to wait for Bouffalant.",
+                "warning": "Do not set up Light Screen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Sweep until Bronzong enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "Softboiled",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Infernape to enter; stall Close Combat with Softboiled."
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lopunny enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne / Maractus enters. Giga Drain Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne / Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magmortar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Quagsire enters on Steelix; Yawn until Cacturne / Maractus enters. Giga Drain Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Bronzong traps Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "First Softboiled baits Haxorus; second stalls Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Softboiled to stall Close Combat."
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Softboiled",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "First Softboiled baits Infernape; second stalls Close Combat. Shadow Ball Bronzong, Heat Rotom, and Cacturne / Maractus; Thunderbolt the rest."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Medicham. Skip Encore."
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Softboiled to tank Close Combat."
+      }
+    ],
+    "Lopunny": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Yawn until Cacturne / Maractus enters. Giga Drain to KO Steelix.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Charizard enters",
+            "steps": [
+              {
+                "actions": [
+                  "Psychic",
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Psychic KOs Charizard until Entei enters; Volcarona enters on Cacturne / Maractus.",
+                "warning": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Volcarona enters on Cacturne / Maractus."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Charm baits Haxorus; Softboiled to tank Close Combat."
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore. Shadow Ball Bronzong and Ludicolo; Thunderbolt the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "If it stays in, go to 3x Nasty Plot + X Speed.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Yawn until Ludicolo enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rapidash enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Psychic",
+                                  "Attack",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "KO Rapidash and sweep until enemy Salamence enters, then use X Sp. Atk. If Magmortar enters before Salamence, also use X Sp. Atk."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Enemy Salamence enters directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep after X Sp. Atk."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ludicolo enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "2HKO on Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Enemy Salamence enters during Nasty Plot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball"
+                        ],
+                        "tip": "KO Salamence with Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne / Maractus enters. Flamethrower Steelix; Psychic the rest.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Charizard enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "KO Charizard until Entei enters; Volcarona enters on Cacturne / Maractus.",
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Volcarona enters on Cacturne / Maractus.",
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "If it stays in, attack.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Ludicolo enters. Salamence 2HKOs Steelix and Earthquakes Rapidash; Volcarona may bait Rapidash.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Salamence line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Volcarona line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ludicolo enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape enters",
+            "steps": [
+              {
+                "tip": "Choose your preferred line.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Softboiled to stall Close Combat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Cacturne / Maractus enters. If it stays in, Protect then Yawn again. Flamethrower Cacturne / Maractus and Bronzong; Psychic the rest."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Softboiled to tank Close Combat. Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor with Recover; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Check Medicham's item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Attack"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Typhlosion or Steelix enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Softboiled baits Cacturne / Maractus. If Steelix stays in, switch Quagsire and Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Move missed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire"
+                        ],
+                        "tip": "Check Medicham's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ice Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "Attack"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Typhlosion or Steelix enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Softboiled baits Cacturne / Maractus."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Attack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Attack until Bronzong enters. If Ludicolo enters instead, see below.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ludicolo enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Softboiled to stall Close Combat. Shadow Ball Haxorus and Bronzong; Thunderbolt the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Camerupt to switch out.",
+                "warning": "Do not set up Light Screen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne / Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Check its move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Magmortar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Quagsire",
+                                  "Recover",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Recover",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Quagsire",
+                                          "Recover",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Cacturne / Maractus enters."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Recover",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Sweep until Bronzong enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne / Maractus enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in and uses Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Magmortar to switch out."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Maractus": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switch Gengar into Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep directly after 1x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Endeavor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Softboiled baits Lopunny, Medicham, or Magmortar.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lopunny enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Maractus enters. Giga Drain can be used on Lopunny."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Medicham enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Attack"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Typhlosion or Steelix enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Softboiled baits Maractus. Against Steelix, you can switch Quagsire and Yawn until Maractus enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Sweep until Bronzong enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Yawn until Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite; Yawn until Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Sweep until Bronzong enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Softboiled baits Bouffalant; follow the Bouffalant line. If Maractus enters, follow the Drain Punch branch.",
+                "warning": "Do not set up Light Screen."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Attack"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Typhlosion or Steelix enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Stealth Rock baits Cacturne / Maractus. If Steelix stays in, switch Quagsire and Yawn until Cacturne / Maractus enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Magmortar enters after 1x Dragon Dance, sweep directly.",
+                "warning": "Raw note for Houndoom: '黑狗71' (exact move/roll notation unclear)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ludicolo enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Ludicolo enters, ignore and continue.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Magmortar enters after 1x Dragon Dance, sweep directly. Close Combat Bronzong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Medicham. Skip Encore."
+      }
+    ],
+    "Rapidash": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Conkeldurr.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Ludicolo enters. Flamethrower Ludicolo.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rapidash enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Sweep until enemy Salamence enters, then use X Sp. Atk and continue. If Magmortar enters before Salamence, also use X Sp. Atk."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ludicolo enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Flamethrower Ludicolo."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "tip": "Check Salamence's ability.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Attack"
+                ],
+                "tip": "Stealth Rock baits Medicham.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion or Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Softboiled baits Cacturne / Maractus. If Steelix stays in, switch Quagsire and Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Softboiled to stall Close Combat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Sweep until Steelix enters; Yawn until Ludicolo enters. If Ludicolo enters first, see below.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Ludicolo enters first",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "2HKO on Steelix."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Rapidash enters during Volcarona setup",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep until enemy Salamence enters, then use X Sp. Atk. If Magmortar enters before Salamence, also use X Sp. Atk and sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Steelix stays in, use Softboiled to wait for it to switch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite and tanks Draco Meteor; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ludicolo enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Salamence (enemy) enters, ignore and keep sweeping.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Burned and enemy Salamence enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "Earthquake",
+                                  "[ITEM] Full Restore"
+                                ],
+                                "tip": "KO until Steelix enters, Earthquake and use Full Restore, then continue sweeping."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Ludicolo enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rapidash enters during setup",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep until enemy Salamence enters, then use X Sp. Atk and keep sweeping."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Enemy Salamence enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "tip": "Keep sweeping to see who enters first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Ludicolo enters.",
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Volcarona line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Salamence line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ludicolo enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Sweep until Steelix enters; Yawn until Magmortar enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lopunny enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne / Maractus enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Force Bouffalant out and follow the Bouffalant line.",
+                "warning": "Do not set up Light Screen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne / Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "Check its move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Magmortar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Quagsire enters on Dragonite; Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "KO Steelix until Dragonite enters; Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switch Gengar into Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Claw"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "KO until Steelix enters; Yawn until Cacturne / Maractus enters."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Recover",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "KO Steelix until Dragonite enters; Recover to tank Draco Meteor; Yawn until Cacturne / Maractus enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Charizard enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "KO Charizard until Entei enters; Yawn until Cacturne / Maractus enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magmortar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne / Maractus enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Charizard enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Attack until Entei enters; Yawn until Cacturne / Maractus enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Attack"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion or Steelix enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Softboiled baits Cacturne / Maractus. If Steelix stays in, switch Quagsire and Yawn until Cacturne / Maractus enters.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Softboiled baits Magmortar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Keep using Softboiled to wait for Cacturne / Maractus."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Attack",
+          "[SWITCH] Chansey",
+          "Softboiled",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Medicham; attack until Typhlosion or Steelix enters; Softboiled baits Cacturne / Maractus. If Steelix stays in, switch Quagsire and Yawn until Cacturne / Maractus enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Softboiled baits Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Light Screen baits Cacturne / Maractus. If Magmortar stays in, use Softboiled."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

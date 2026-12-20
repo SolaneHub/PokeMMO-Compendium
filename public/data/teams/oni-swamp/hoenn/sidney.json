@@ -1,0 +1,1999 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Aggron",
+    "Cacturne",
+    "Crawdaunt",
+    "Darmanitan",
+    "Electivire",
+    "Excadrill",
+    "Garchomp",
+    "Golurk",
+    "Gyarados",
+    "Hariyama",
+    "Huntail",
+    "Luxray",
+    "Magnezone",
+    "Mandibuzz",
+    "Metagross",
+    "Mienshao",
+    "Mightyena",
+    "Sableye",
+    "Salamence",
+    "Scizor",
+    "Scolipede",
+    "Scrafty",
+    "Sharpedo",
+    "Shiftry",
+    "Spiritomb",
+    "Tentacruel",
+    "Toxicroak"
+  ],
+  "strategies": {
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Quagsire in on Garchomp and Yawn until Gyarados enters. KO Gyarados with Dragon Claw, then Earthquake the rest.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Quagsire into Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Earthquake",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Wait for Salamence after Earthquake, then Softboiled until Absol enters and Yawn until Shiftry enters. Do not Charm or Softboiled early. If Salamence enters on Yawn, Protect then Yawn again."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Skip Encore.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to another Pokemon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Cacturne enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for a Fighting-type to enter before switching to Gengar."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Absol to enter before switching to Gengar."
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "tip": "Check Chansey's remaining HP.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey around 50% HP",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Wait for Absol after Stealth Rock, then Yawn until Shiftry enters. Alternative: Salamence with 1x Dragon Dance. If Salamence enters on Yawn, Protect then Yawn again."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey around 30% HP",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Shiftry enters. If Salamence enters on Yawn, Protect then Yawn again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Salamence ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Switch Quagsire in on Hariyama and Yawn until Shiftry enters. Giga Drain to KO Absol.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Switch Quagsire in on Hariyama and Yawn until Shiftry enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Save items",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Flamethrower",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Scizor to bring out Salamence. Pivot through Chansey, bring Volcarona in on Absol, then switch to Scrafty."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat on Scizor and Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Check Gyarados ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait for a Fighting-type to enter before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "tip": "Stall with Softboiled until Gyarados switches out."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Check the next switch-in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Gyarados enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mightyena",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check Magnezone item"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Air Balloon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Attack until Gyarados enters",
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "No Air Balloon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Gyarados enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep until Magnezone enters",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Gyarados enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Darmanitan",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Wait for Excadrill after Encore, then Yawn until Gyarados enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Earthquake",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Wait for Salamence after Earthquake, then Softboiled until Absol enters and Yawn until Shiftry enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ],
+        "tip": "Use Encore to keep Toxicroak locked."
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Attack until Excadrill enters"
+        ],
+        "tip": "Wait for Mienshao before switching to Gengar.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Wait for Absol before switching to Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Scizor and Luxray."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Save items",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Scizor",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "KO Scizor to bring out Salamence, pivot through Chansey, bring Volcarona in on Absol, then switch to Scrafty. Use Close Combat on Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Switch Volcarona in on Absol. Use Close Combat on Scizor and Luxray."
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Fang (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait for Absol to enter before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Quagsire in on Garchomp and Yawn until Gyarados enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Gyarados enters. Alternative: Volcarona with 3x Quiver Dance. If it stays in, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Gyarados enters. Alternative: Salamence with 1x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Shiftry enters. Alternative: Salamence with 1x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Shiftry enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack to check next switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "KO Garchomp"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Wait for Absol after Stealth Rock, then Yawn until Gyarados enters."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Metagross",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Wait for a Fighting-type after Stealth Rock."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Sharpedo",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Gyarados enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Magnezone (Air Balloon)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "tip": "Wait for Darmanitan after Stealth Rock and skip Encore. Alternatives: Salamence 2x Dragon Dance or Volcarona 3x Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Did not KO (raw note: 71)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Finish KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Darmanitan",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Cacturne enters. Use Flame Charge on Magnezone."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot"
+                                        ],
+                                        "tip": "Wait for Darmanitan and skip Encore."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ],
+                            "warning": "Raw label notes '没死（71）' — unclear exact HP threshold."
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Toxicroak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Huntail",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Wait for a Fighting-type after Stealth Rock."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Spiritomb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Garchomp"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Wait for Absol after Stealth Rock, then check if it stays or switches.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY] Absol",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Gyarados enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Wait for a Fighting-type after Stealth Rock."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Sharpedo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Gyarados enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Gyarados enters."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY] Sharpedo",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Alternative: switch Quagsire in, Yawn until Gyarados enters, then Salamence 1x Dragon Dance."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Huntail",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Wait for Luxray or Absol after Stealth Rock. If Huntail stays in, switch Quagsire in, Yawn until Gyarados enters, then switch back to Chansey and Softboiled for Luxray or Absol."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "tip": "If Excadrill stays in, use Softboiled.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Choose line"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Safe line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Sweep until Excadrill enters",
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Quagsire",
+                                          "Encore",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz. If Excadrill stays in, KO it with Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Speedrun line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mienshao",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Attack until Excadrill enters"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Safe line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Quagsire",
+                                          "Encore",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz. If Excadrill stays in, KO it with Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Speedrun line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[ITEM] Full Restore",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Wait for Absol before switching to Volcarona."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill (No Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Scolipede",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Crawdaunt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Luxray",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Gyarados enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[STAY] Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Gyarados enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Magnezone (No Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Wait for Absol after Stealth Rock, then Yawn until Gyarados enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Magnezone (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Wait for Darmanitan after Stealth Rock and skip Encore. Alternatives: Salamence 2x Dragon Dance or Volcarona 3x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Spiritomb / Mightyena",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Wait for Absol or Toxicroak after Stealth Rock. If it stays in, stall with Softboiled until it switches out."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Shiftry enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat on Scizor and Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Giga Drain to KO Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "tip": "Reset and lure the next switch-in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Giga Drain to KO Luxray."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled"
+                                ],
+                                "tip": "See what enters next."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Luxray and Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Save items",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Flamethrower",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "KO Scizor to bring out Salamence, pivot through Chansey, bring Volcarona in on Absol, then switch to Scrafty. Use Close Combat on Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Check Luxray ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Switch Volcarona in on Absol. Use Close Combat on Scizor and Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x [ITEM] X Defense"
+                        ],
+                        "tip": "If Flame Body burns it, you can skip X Defense. Giga Drain Luxray and heal whenever HP gets low."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Switch Quagsire in on Excadrill and Yawn until Gyarados enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gengar into Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Gyarados enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gengar into Crawdaunt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Wait for Darmanitan after Stealth Rock and skip Encore.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Stealth Rock brings out Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Wait for Darmanitan before switching to Gengar and skip Encore. Alternatives: Volcarona 3x Quiver Dance or Salamence 2x Dragon Dance."
+      }
+    ],
+    "Mightyena": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Absol before switching to Gengar."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Attack until Excadrill enters"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Wait for Absol before switching to Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz. If Excadrill stays in, KO it with Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Attack until Excadrill enters",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "tip": "Wait for Absol after Stealth Rock, then choose your line.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Giga Drain to KO Absol."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Excadrill enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz. If Excadrill stays in, KO it with Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Huntail": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "KO Mienshao for Excadrill"
+                ],
+                "tip": "Giga Drain to KO Absol.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Wait for Absol before switching to Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz. If Excadrill stays in, KO it with Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other switch-in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check Excadrill item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Wait for a Fighting-type after Stealth Rock, switch Quagsire in on Excadrill, then Yawn until Gyarados enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Attack until Excadrill enters"
+                ],
+                "tip": "Wait for Mienshao after Stealth Rock. If Excadrill stays in, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Encore Excadrill's Earthquake. Switch Volcarona in on Mandibuzz. If Excadrill stays in, KO it with Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Wait for Absol before switching to Volcarona."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Scolipede": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Scolipede stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Quagsire in on Excadrill and Yawn until Gyarados enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Wait for Absol after Stealth Rock, then Yawn until Gyarados enters."
+      }
+    ]
+  }
+}

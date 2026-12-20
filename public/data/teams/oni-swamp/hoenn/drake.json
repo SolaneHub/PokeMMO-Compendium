@@ -1,0 +1,2164 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Altaria",
+    "Ampharos",
+    "Eelektross",
+    "Empoleon",
+    "Feraligatr",
+    "Floatzel",
+    "Flygon",
+    "Gallade",
+    "Haxorus",
+    "Kingdra",
+    "Krookodile",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Nidoking",
+    "Regirock",
+    "Salamence",
+    "Sceptile",
+    "Seviper",
+    "Torkoal"
+  ],
+  "strategies": {
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Metagross enters",
+                  "[SWITCH] Salamence",
+                  "Flame Charge",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence is still alive and enters on Yawn, Protect then Yawn again."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Speedrun option: 2x Nasty Plot + X Speed with Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar into Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Wait for Eelektross or Regirock with Chansey. Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross / Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Speedrun option: 2x Nasty Plot + X Speed with Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar into Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Wait for Eelektross or Regirock with Chansey. Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Thunderbolt Salamence, Lucario, and Lapras; Shadow Ball the rest."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Sweep until Altaria enters",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Total +4 SpA (2x Nasty Plot). Thunderbolt Salamence and Lucario; Shadow Ball the rest."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Check who enters next. Speedrun option: stay in at +2 and sweep (risks Stone Edge crit KOing Gengar).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Wait for Lucario and skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Salamence enters, Protect, then Yawn until Lapras enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Salamence enters, Protect, then Yawn until Lapras enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Flamethrower brings out Flygon. Yawn until Seviper enters. If it stays in, Protect then Yawn again; heal if HP gets low.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona crit-KO'd by Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Do not Protect on Metagross; Yawn until Seviper enters. Heal if HP gets low."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Flamethrower brings out Flygon. Yawn until Seviper enters; heal if HP gets low."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Altaria enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait for Lucario after Stealth Rock. Total +4 SpA (2x Nasty Plot)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Wait for Lucario after Stealth Rock. Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick misses; Lapras enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Sweep until Gallade enters",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock brings out Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock brings out Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Wait for Gallade before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Metagross enters",
+                  "[SWITCH] Salamence",
+                  "Flame Charge",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Flamethrower brings out Flygon. Yawn until Seviper enters. If it stays in, Protect then Yawn again; heal if HP gets low.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona faints",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "Let Quagsire faint",
+                          "[ITEM] Revive",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Seviper enters, then let Quagsire faint to revive Volcarona."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Sceptile enters. Keep Volcarona above 75% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Altaria enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Total +4 SpA (2x Nasty Plot)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross / Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence / Lapras / Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence is still alive and enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Speedrun option: 2x Nasty Plot + X Speed with Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar into Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Wait for Eelektross or Regirock with Chansey. Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "Yawn until Salamence enters, then switch to Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY] Regirock",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack until Metagross enters",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack until Metagross enters",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance",
+                                  "Sweep until Regirock enters"
+                                ],
+                                "tip": "Bring Quagsire in on Regirock and Yawn until Nidoking enters. Choose line at Regirock.",
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Gamble line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Keep sweeping"
+                                        ],
+                                        "tip": "Very small chance to fail to OHKO Regirock (damage roll)."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Safe line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Metagross",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Eelektross enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Lapras",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Sweep until Metagross enters",
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Eelektross enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance",
+                                  "Sweep until Regirock enters"
+                                ],
+                                "tip": "Yawn until Salamence enters, Protect, then Yawn until Nidoking enters. Choose line at Regirock.",
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Gamble line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Keep sweeping"
+                                        ],
+                                        "tip": "Very small chance to fail to OHKO Regirock (damage roll)."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Safe line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Metagross",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Salamence enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ],
+                                                "tip": "Needs testing: check whether Salamence or Metagross enters first."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Lapras",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Sweep until Metagross enters",
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Salamence enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ],
+                                                "tip": "Needs testing: check whether Salamence or Metagross enters first."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance",
+                          "Sweep until Regirock enters"
+                        ],
+                        "tip": "Yawn until Nidoking enters. If Salamence is still alive and enters on Yawn, Protect then Yawn again. Choose line at Regirock.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Gamble line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Keep sweeping"
+                                ],
+                                "tip": "Very small chance to fail to OHKO Regirock (damage roll)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Metagross",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Check if Salamence fainted"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Salamence fainted",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Eelektross enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Salamence alive",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Salamence enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ],
+                                                "tip": "Needs testing: check whether Salamence or Metagross enters first."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lapras",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Check if Salamence fainted"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Salamence alive",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Sweep until Metagross enters",
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Salamence enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ],
+                                                "tip": "Needs testing: check whether Metagross or Salamence enters first."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Salamence fainted",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Sweep until Metagross enters",
+                                                  "[SWITCH] Salamence",
+                                                  "[ITEM] X Attack",
+                                                  "Sweep until Eelektross enters",
+                                                  "Dragon Dance",
+                                                  "Sweep"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ],
+        "tip": "Wait for Gallade before switching to Gengar."
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Salamence ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Flamethrower",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Flamethrower brings out Flygon. Yawn until Seviper enters. If it stays in, Protect then Yawn again; heal if HP gets low.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Salamence traps/attacks Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "Sweep until Altaria enters",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Total +4 SpA (2x Nasty Plot)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "If Haxorus stays in, use 2x Nasty Plot + X Speed.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras / Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Skip Encore."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Haxorus",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled"
+                                ],
+                                "tip": "Bring Chansey in on Salamence.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Skip Encore."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Haxorus",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other switch-in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence is still alive and enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Yawn until Sceptile enters. Keep Volcarona above 75% HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY] Regirock",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep until Metagross enters",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Speedrun option: 2x Nasty Plot + X Speed with Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep until Metagross enters",
+                                  "[SWITCH] Salamence",
+                                  "Flame Charge",
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Flame Charge",
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Draco Meteor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "tip": "Wait for Salamence to switch out."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Yawn until Sceptile enters. Keep Volcarona above 75% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ],
+        "tip": "Wait for Gallade before switching to Gengar."
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Sceptile enters. Keep Volcarona above 75% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Sweep until Altaria enters",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Total +4 SpA (2x Nasty Plot)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Check who enters next. Speedrun option: stay in at +2 and sweep (risks Stone Edge crit KOing Gengar).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Salamence enters, Protect, then Yawn until Lapras enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Wait for Lucario and skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Yawn until Salamence enters, lure Lucario with Chansey, then skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Take Close Combat with Chansey before switching to Gengar."
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Attack",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Wait for Gallade, then attack to bring out Krookodile.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Locked into Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "Encore",
+                  "Sweep"
+                ],
+                "tip": "Speedrun option: 3x Nasty Plot + X Speed.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other switch-in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Wait for Haxorus and take Close Combat with Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Lucario enters",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Locked into Stone Edge",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gengar into Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Take Close Combat with Chansey before switching to Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Sweep until Altaria enters",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Lucario after Stealth Rock. Total +4 SpA (2x Nasty Plot)."
+      }
+    ],
+    "Regirock": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Regirock / [SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Speedrun option: 2x Nasty Plot + X Speed with Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge until Regirock enters, then Yawn until Nidoking enters. If Salamence enters on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar into Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "Flame Charge",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Wait for Eelektross or Regirock with Chansey. Flame Charge until Regirock enters, then Yawn until Nidoking enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torkoal": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Torkoal",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Wait for Gallade and skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Needs testing.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Tropius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seviper": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Attack",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Attack to bring out Krookodile.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Flamethrower brings out Flygon. Yawn until Seviper enters. If it stays in, Protect then Yawn again; heal if HP gets low."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Attack",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Attack to bring out Krookodile.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Sceptile enters. Keep Volcarona above 75% HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Switch Quagsire in on Feraligatr and Yawn until Sceptile enters. Keep Volcarona above 75% HP."
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Flamethrower",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Wait for Metagross after Stealth Rock. Flamethrower brings out Flygon; Yawn until Seviper enters. If it stays in, Protect then Yawn again; heal if HP gets low."
+      }
+    ]
+  }
+}

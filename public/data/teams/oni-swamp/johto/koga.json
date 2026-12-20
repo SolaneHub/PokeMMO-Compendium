@@ -1,0 +1,1531 @@
+{
+  "enemyPool": [
+    "Arbok",
+    "Ariados",
+    "Bisharp",
+    "Crobat",
+    "Ditto",
+    "Electrode",
+    "Ferrothorn",
+    "Floatzel",
+    "Flygon",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Hypno",
+    "Lanturn",
+    "Lapras",
+    "Lucario",
+    "Magmortar",
+    "Muk",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Parasect",
+    "Rhyperior",
+    "Samurott",
+    "Scizor",
+    "Sharpedo",
+    "Skarmory",
+    "Skuntank",
+    "Starmie",
+    "Stunfisk",
+    "Swalot",
+    "Tangrowth",
+    "Tentacruel",
+    "Venomoth",
+    "Weezing"
+  ],
+  "strategies": {
+    "Ariados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tangrowth",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ],
+        "tip": "If Rhyperior switches in, switch to Quagsire and Yawn until Tangrowth enters, then Volcarona 2x Quiver Dance. If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Megahorn misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Tangrowth enters"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stealth Rock brings out Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Tangrowth enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Quagsire",
+          "Yawn until Lapras enters",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ],
+        "tip": "If Super Fang misses and Crobat stays in, keep using Yawn without Protect.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lapras enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "If Yawn hits Gengar, Protect safely and Recover until Lapras enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Yawn hits Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Recover until Lapras enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Lapras enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "If Super Fang misses, keep using Yawn without Protect.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Quagsire faces Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn until Lapras enters",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yawn hits Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Recover until Lapras enters",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Volcarona on Ferrothorn",
+                          "1x Quiver Dance",
+                          "[ITEM] Heal Powder",
+                          "Sweep until Ditto enters",
+                          "Trade hits with Ditto",
+                          "[SWITCH] Salamence (clean up)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line (Ditto team)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona on Ferrothorn",
+                                  "1x Quiver Dance",
+                                  "Sweep until Ditto enters",
+                                  "1x Quiver Dance",
+                                  "[ITEM] Full Restore / Energy Root",
+                                  "Flamethrower"
+                                ],
+                                "tip": "+1 Psychic is a roll on Magmortar; +2 Flamethrower is a roll on Ditto."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Brave Bird / Poison Fang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "tip": "Check Stealth Rock chip on Nidoqueen to distinguish Zoroark from the real Nidoqueen.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Stealth Rock chip (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch to KO Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Light Stealth Rock chip (Nidoqueen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Use Flame Charge to KO Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Flamethrower / Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "Giga Drain to KO until Electrode enters",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Keep Volcarona above 50% HP or Electrode will use Explosion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Needs testing; KO with Earthquake."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Forretress",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Gengar (absorb Explosion into Rhyperior)",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Encore Earthquake",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire on Skuntank",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Watch HP for backline Lucario's Extreme Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If burned, can go up to 3x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Tangrowth enters",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ditto": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Gengar",
+          "[SWITCH] Volcarona on Ferrothorn",
+          "1x Quiver Dance",
+          "[ITEM] Heal Powder",
+          "Sweep until Ditto enters",
+          "Trade hits with Ditto",
+          "[SWITCH] Salamence (clean up)"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona on Ferrothorn",
+                  "1x Quiver Dance",
+                  "Sweep until Ditto enters",
+                  "1x Quiver Dance",
+                  "[ITEM] Full Restore / Energy Root",
+                  "Flamethrower"
+                ],
+                "tip": "+1 Psychic is a roll on Magmortar; +2 Flamethrower is a roll on Ditto."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Nidoqueen enters"
+                ],
+                "tip": "Check Stealth Rock chip to identify Zoroark vs Nidoqueen.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Stealth Rock chip (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch to KO Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Light Stealth Rock chip (Nidoqueen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Use Flame Charge to KO Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "Giga Drain until Electrode enters",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Keep Volcarona above 50% HP or Electrode will explode. If Skarmory enters, KO it to bring out Tentacruel, then 2x Quiver Dance.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Flinched by Dark Pulse",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Finish Quiver Dance",
+                          "[ITEM] Full Restore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled until Crobat enters",
+          "[SWITCH] Gengar",
+          "[SWITCH] Volcarona on Ferrothorn",
+          "1x Quiver Dance",
+          "[ITEM] Heal Powder",
+          "Sweep until Ditto enters",
+          "Trade hits with Ditto",
+          "[SWITCH] Salamence (clean up)"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona on Ferrothorn",
+                  "1x Quiver Dance",
+                  "Sweep until Ditto enters",
+                  "1x Quiver Dance",
+                  "[ITEM] Full Restore / Energy Root",
+                  "Flamethrower"
+                ],
+                "tip": "+1 Psychic is a roll on Magmortar; +2 Flamethrower is a roll on Ditto."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona on Ferrothorn",
+                  "1x Quiver Dance",
+                  "[ITEM] Heal Powder",
+                  "Sweep until Ditto enters",
+                  "Trade hits with Ditto",
+                  "[SWITCH] Salamence (clean up)"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona on Ferrothorn",
+                          "1x Quiver Dance",
+                          "Sweep until Ditto enters",
+                          "1x Quiver Dance",
+                          "[ITEM] Full Restore / Energy Root",
+                          "Flamethrower"
+                        ],
+                        "tip": "+1 Psychic is a roll on Magmortar; +2 Flamethrower is a roll on Ditto."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Samurott",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Needs testing; KO with Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Forretress",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Gengar (absorb Explosion into Rhyperior)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Quagsire",
+          "Yawn until Lapras enters",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ],
+        "tip": "If Super Fang misses and Crobat stays in, Yawn again.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Yawn hits Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Recover until Lapras enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire on Skuntank",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Flamethrower Skuntank and Lucario, Giga Drain Lanturn, Psychic Crobat, Gliscor, and Parasect."
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Samurott",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "KO with Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Forretress",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Gengar (absorb Explosion into Rhyperior)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire on Skuntank",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Flamethrower Skuntank and Lucario, Giga Drain Lanturn, Psychic Gliscor, Crobat, and Parasect."
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Quagsire",
+          "Yawn until Lapras enters",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ],
+        "tip": "If Super Fang misses and Crobat stays in, keep using Yawn without Protect.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Yawn hits Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Recover until Lapras enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire on Skuntank",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Gengar",
+          "[SWITCH] Volcarona on Ferrothorn",
+          "1x Quiver Dance",
+          "[ITEM] Heal Powder",
+          "Sweep until Ditto enters",
+          "Trade hits with Ditto",
+          "[SWITCH] Salamence (clean up)"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona on Ferrothorn",
+                  "1x Quiver Dance",
+                  "Sweep until Ditto enters",
+                  "1x Quiver Dance",
+                  "[ITEM] Full Restore / Energy Root",
+                  "Flamethrower"
+                ],
+                "tip": "+1 Psychic is a roll on Magmortar; +2 Flamethrower is a roll on Ditto."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Samurott",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Needs testing; KO with Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Forretress",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Gengar (absorb Explosion into Rhyperior)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Gengar",
+          "[SWITCH] Volcarona on Ferrothorn",
+          "1x Quiver Dance",
+          "[ITEM] Heal Powder",
+          "Sweep until Ditto enters",
+          "Trade hits with Ditto",
+          "[SWITCH] Salamence (clean up)"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona on Ferrothorn",
+                  "1x Quiver Dance",
+                  "Sweep until Ditto enters",
+                  "1x Quiver Dance",
+                  "[ITEM] Full Restore / Energy Root",
+                  "Flamethrower"
+                ],
+                "tip": "+1 Psychic is a roll on Magmortar; +2 Flamethrower is a roll on Ditto."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Softboiled",
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earth Power / Sludge Wave",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Encore Earth Power (moving second)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Flame Charge to KO Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Use Flame Charge to KO Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dark Pulse (Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "Giga Drain until Electrode enters",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Keep Volcarona above 50% HP or Electrode explodes. If Skarmory enters, KO it for Electrode or Tentacruel, then 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tangrowth",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Tangrowth enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire on Skuntank",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Watch HP for backline Lucario's Extreme Speed.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire on Skuntank",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lapras enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "If Super Fang misses, Yawn again without Protect.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Recover until Lapras enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "KO with Earthquake."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Tangrowth enters",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Needs testing; KO with Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Forretress",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Gengar (absorb Explosion into Rhyperior)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tangrowth",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Tangrowth enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Drill Peck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Nidoqueen enters"
+                ],
+                "tip": "Check Stealth Rock chip to identify Zoroark vs Nidoqueen.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Stealth Rock chip (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch to KO Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Light Stealth Rock chip (Nidoqueen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Use Flame Charge to KO Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dark Pulse / Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "Giga Drain until Electrode enters",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Keep sweeping if Skarmory enters; stay above 50% HP or Electrode explodes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire on Skuntank",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Toxicroak",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ]
+      }
+    ],
+    "Stunfisk": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona on Scizor",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Swalot": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona on Scizor",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If burned, can go up to 3x Quiver Dance. Use [ITEM] Full Restore if crit."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Tangrowth enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Quagsire is frozen, switch straight to Volcarona on Tangrowth for 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Nidoqueen enters"
+                ],
+                "tip": "Check Stealth Rock chip to identify Zoroark vs Nidoqueen.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Stealth Rock chip (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch on Skarmory; Close Combat has a small roll to OHKO."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Light Stealth Rock chip (Nidoqueen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Use Flame Charge to KO Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "Giga Drain until Electrode enters",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Keep Volcarona above 50% HP or Electrode explodes."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Nidoqueen enters"
+                ],
+                "tip": "Check Stealth Rock chip to identify Zoroark vs Nidoqueen.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Stealth Rock chip (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat on Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Light Stealth Rock chip (Nidoqueen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Use Flame Charge to KO Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stealth Rock brings out Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venomoth": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona on Scizor",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Weezing": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Crobat",
+          "[SWITCH] Quagsire",
+          "Yawn until Lapras enters",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ],
+        "tip": "If Super Fang misses and Crobat stays in, keep using Yawn without Protect.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Yawn hits Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Recover until Lapras enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

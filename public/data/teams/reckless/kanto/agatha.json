@@ -1,0 +1,1077 @@
+{
+  "enemyPool": [
+    "Alakazam",
+    "Arbok",
+    "Crobat",
+    "Fan Rotom",
+    "Frost Rotom",
+    "Gengar",
+    "Golduck",
+    "Gyarados",
+    "Heat Rotom",
+    "Houndoom",
+    "Hydreigon",
+    "Krookodile",
+    "Lucario",
+    "Mandibuzz",
+    "Marowak",
+    "Muk",
+    "Seismitoad",
+    "Shiftry",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Speed",
+                  "Belly Drum"
+                ],
+                "warning": "Earthquake: Gengar",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Blissey",
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "3x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Will-O-Wisp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Staying",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Flamethrower: Gengar"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Frost Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Excadrill",
+          "2x Swords Dance",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Iron Head: Gengar"
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Trick",
+          "[SWITCH] Chandelure",
+          "4x Calm Mind",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Flamethrower: Gengar",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gyarados",
+                  "[SWITCH] Poliwrath",
+                  "[SWITCH] Blissey",
+                  "Stealth Rock",
+                  "[SWITCH] Excadrill",
+                  "3x Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Iron Head: Gengar; If Iron Head is disabled against Gyarados, [SWITCH] switch to Poliwrath, use Belly Drum, give X Speed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey",
+                  "Trick",
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Wash Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey",
+                  "Softboiled",
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "Trick",
+          "[SWITCH] Chandelure",
+          "4x Calm Mind",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Flamethrower: Gengar"
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "5x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "5x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Shadow Ball: Gengar"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Shadow Ball: Gengar"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "[SWITCH] Blissey",
+          "[SWITCH] Metagross",
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "Calm Mind",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "[SWITCH] Blissey",
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario or Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "5x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Marowak": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Bonemerang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Iron Head: Gengar"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Iron Head: Gengar"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "[SWITCH] Blissey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Trick",
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Iron Head: Gengar"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Shadow Ball",
+            "steps": [
+              {
+                "actions": [
+                  "Trick"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Focus Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Metagross",
+                          "Trick"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Marowak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Excadrill",
+                                  "2x Swords Dance",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Iron Head: Gengar"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Muk",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "4x Calm Mind",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lucario or Toxicroak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "5x Calm Mind",
+                                  "give 2x Calm Mind"
+                                ],
+                                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Metagross",
+                          "Stealth Rock",
+                          "[SWITCH] Chandelure",
+                          "Calm Mind",
+                          "[ITEM] 2x X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Excadrill",
+                          "Stealth Rock",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "5x Calm Mind",
+                          "[ITEM] 2x X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Marowak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Excadrill",
+                          "2x Swords Dance",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Iron Head: Gengar; If Iron Head is disabled against Frost Rotom, [SWITCH] switch to Poliwrath, use Belly Drum, give X Speed"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Muk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Excadrill",
+                          "Stealth Rock",
+                          "3x Swords Dance",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Iron Head: Gengar; If Iron Head is disabled against Gyarados, [SWITCH] switch to Poliwrath, use Belly Drum, give X Speed"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Toxicroak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "5x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Metagross",
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Shadow Ball: Gengar"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Check Ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "👁 Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Trick",
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Blissey",
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "👁 Moxie",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Earthquake: Gengar"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Thunder Punch",
+          "[SWITCH] Excadrill"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyarados Alive",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Blissey",
+          "Trick",
+          "[SWITCH] Excadrill",
+          "Stealth Rock",
+          "3x Swords Dance",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Iron Head: Gengar; If Iron Head is disabled against Gyarados, [SWITCH] switch to Poliwrath, use Belly Drum, give X Speed"
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ITEM] Expert Belt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ITEM] Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey",
+                  "[SWITCH] 2nd Metagross",
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Shadow Ball: Gengar"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "Calm Mind",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Shadow Ball: Gengar"
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Staying",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey",
+                  "Trick",
+                  "[SWITCH] Excadrill",
+                  "check Damage Move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Bonemerang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Swords Dance",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Iron Head: Gengar"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Double Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "4x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Marowak or Any Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Iron Head: Gengar"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey",
+                  "Trick",
+                  "[SWITCH] Excadrill",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Iron Head: Gengar"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Blissey",
+          "Trick",
+          "[SWITCH] Excadrill",
+          "2x Swords Dance",
+          "[ITEM] X Speed"
+        ],
+        "warning": "If Iron Head is disabled, [SWITCH] switch to Chandelure, use 5x Calm Mind, give X Speed",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arbok",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Metagross",
+                  "Trick",
+                  "[SWITCH] Excadrill",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "If Iron Head is disabled, [SWITCH] switch to Chandelure, use 5x Calm Mind, give X Speed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "4x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "check Held Item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ITEM] Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Excadrill",
+                          "3x Swords Dance",
+                          "Stealth Rock",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mandibuzz",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Blissey",
+                                  "Trick",
+                                  "switching to Lucario",
+                                  "[SWITCH] Chandelure",
+                                  "5x Calm Mind",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ITEM] Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Excadrill",
+                          "Stealth Rock",
+                          "2x Swords Dance",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Fan Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Blissey",
+          "Trick",
+          "[SWITCH] Chandelure",
+          "5x Calm Mind",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "Trick",
+          "[SWITCH] Chandelure",
+          "5x Calm Mind",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Staying",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Blissey",
+                  "Trick",
+                  "[SWITCH] Chandelure",
+                  "5x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Gengar before Houndoom: Flamethrower, otherwise Shadow Ball; Houndoom : Shadow Ball"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Staying",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Swords Dance",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Switching",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Blissey",
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "4x Calm Mind",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Blissey",
+                          "Trick",
+                          "[SWITCH] Chandelure",
+                          "3x Calm Mind",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

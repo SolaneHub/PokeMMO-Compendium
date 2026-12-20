@@ -1,0 +1,1381 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget option: 3x Nasty Plot and X Speed instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Flygon enters",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Metagross enters",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn until Eelektross enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Switch in on Dragonite",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "Keep HP above 51%.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tyranitar",
+          "[SWITCH] Poliwrath",
+          "Drain Punch to KO",
+          "[SWITCH] Chansey",
+          "Softboiled until Metagross enters",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Ampharos."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport or sack Politoed",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check damage.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "Keep HP above 51%.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Metagross enters",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport or sack Politoed",
+          "[SWITCH] Gengar",
+          "Nasty Plot until Dragonite enters",
+          "Sweep"
+        ],
+        "tip": "Use Shadow Ball for the rest of the sweep."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Electivire enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "tip": "Check move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[ATTACK] Superpower",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn until Ampharos enters",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Poliwrath",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn until Ampharos enters",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check damage.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "Keep HP above 51%.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Scizor enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget option: 3x Nasty Plot and X Speed instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Electivire enters",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget option: 3x Nasty Plot and X Speed instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Flygon enters",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn until Eelektross enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Sweep"
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Shadow Ball (sack)",
+          "[SWITCH] Slowbro",
+          "Yawn until Scizor enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Switch in on Dragonite",
+          "Stealth Rock until Infernape enters",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "Keep HP above 51%.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Metagross enters",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Flygon enters",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Keep HP healthy; Lv. 71 Lucario carries priority."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Lucario and Ampharos; if Arcanine stays in, keep using Yawn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch to keep HP up."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until target enters (raw typo: 特攻)",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "warning": "Raw typo: \"特攻\" (X Sp. Atk) likely meant a specific enemy teammate to Yawn out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Metagross enters",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro faces Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Grass Knot / [SWITCH] Ampharos",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite / Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Use Shadow Ball for the rest of the sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check damage.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "90% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "Keep HP above 51%.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "60% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "warning": "Untested (raw: 测): switch Politoed; if Feraligatr enters, let Politoed faint, then switch Poliwrath and Belly Drum."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Crit KOs Chansey before Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Infernape",
+          "[SWITCH] Slowbro",
+          "Yawn until Electivire enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Scizor enters",
+                  "Teleport"
+                ],
+                "tip": "Check damage.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "Keep HP above 51%.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "EQ crits during Softboiled; Teleport into Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Scizor enters",
+                          "Protect",
+                          "Yawn Kingdra",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Raw joke: if your luck is that bad, stop rerunning."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget option: 3x Nasty Plot and X Speed instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Flygon enters",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Poliwrath",
+          "Drain Punch to KO",
+          "[SWITCH] Chansey",
+          "Softboiled until Metagross enters",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use [ITEM] Full Restore if Chansey is low on HP. Use Drain Punch on Ampharos."
+      }
+    ]
+  }
+}

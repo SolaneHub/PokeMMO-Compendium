@@ -1,0 +1,1523 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Altaria",
+    "Arcanine",
+    "Bastiodon",
+    "Braviary",
+    "Bronzong",
+    "Chandelure",
+    "Clefable",
+    "Eelektross",
+    "Excadrill",
+    "Garchomp",
+    "Gastrodon",
+    "Glaceon",
+    "Heracross",
+    "Jellicent",
+    "Lapras",
+    "Lickilicky",
+    "Lucario",
+    "Metagross",
+    "Milotic",
+    "Mismagius",
+    "Nidoqueen",
+    "Rayquaza",
+    "Roserade",
+    "Serperior",
+    "Spiritomb",
+    "Togekiss",
+    "Tyranitar",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Charm until Garchomp enters. Keep using Yawn until Glaceon / Roserade enters. Waterfall Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Keep using Yawn until Glaceon / Roserade enters. Waterfall Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "Softboiled",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Wait for Garchomp with Softboiled. Waterfall Bronzong."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn baits Jellicent."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Jellicent",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Switch Volcarona in against Serperior. Keep HP above 29%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bastiodon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Keep using Yawn.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Serperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Keep HP above 29%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Jellicent",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Switch Volcarona in against Serperior. Keep HP above 29%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Serperior",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Keep HP above 29%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Jellicent",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Switch Volcarona in against Serperior. Keep HP above 29%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Bronzong stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)"
+                ],
+                "tip": "Check for Life Orb.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Focus Blast Clefable.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Shadow Ball",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Let Gengar faint with Shadow Ball, then set up Poliwrath."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Shadow Ball",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Waterfall Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn baits Chandelure."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore. Focus Blast Clefable.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Softboiled baits Heracross. Skip Encore. Focus Blast Clefable.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "[SWITCH] Politoed (sack)"
+        ],
+        "warning": "Raw note switches to Politoed and then describes using Drain Punch to KO Excadrill; Politoed does not learn Drain Punch, so send Poliwrath in after Politoed.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Drain Punch KO baits Jellicent; Softboiled on Chansey baits Heracross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Close Combat"
+                ],
+                "tip": "Let Politoed faint.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Has Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb + Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage taken"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "32 - 39% (CT 49 - 59%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Wait for Heracross with Softboiled."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "40 - 48% (CT 60 - 71%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Waterfall Metagross."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "tip": "Switch Poliwrath in against Heracross and click Belly Drum. Skip Encore on Gengar.",
+                                "warning": "Raw line instructs Poliwrath to take a Close Combat after Belly Drum (likely sacking it to bring Gengar in safely); verify this interaction before relying on it."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Aerodactyl",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Keep using Yawn until Glaceon / Roserade enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb + Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "If Garchomp stays in, keep using Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoqueen / Lucario / Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Waterfall Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Jellicent",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Switch Volcarona in against Serperior. Keep HP above 29%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Keep HP above 29%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)"
+                ],
+                "tip": "Check for Life Orb.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Focus Blast Clefable.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check for Life Orb.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn baits Chandelure."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Keep using Yawn until Chandelure enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn baits Chandelure."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Glaceon": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Keep using Yawn until Glaceon / Roserade enters. Waterfall Metagross."
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "tip": "Check for Life Orb.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore. Focus Blast Clefable.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jellicent": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Water Spout",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Keep HP above 29%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Chansey",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "If Lapras stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check for Life Orb"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Sweep with Shadow Ball."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lickilicky": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Body Slam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn baits Chandelure. Waterfall Bronzong.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp after Yawn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn baits Chandelure."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn baits Chandelure. Waterfall Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Sweep with Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Sweep with Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Keep using Yawn until Glaceon / Roserade enters. Waterfall Metagross."
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore. Focus Blast Clefable.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Keep using Yawn until Glaceon / Roserade enters. Waterfall Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot"
+        ],
+        "tip": "Lucario enters after Softboiled."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Waterfall Bronzong."
+      }
+    ],
+    "Rayquaza": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport"
+        ],
+        "tip": "Check Rayquaza's move.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Extreme Speed move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)"
+                ],
+                "tip": "Check Rayquaza's move while Politoed faints.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Extreme Speed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Claw",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Sweep until Garchomp enters, then use X Attack to finish."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Extreme Speed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Sweep with Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Charm until Garchomp / Aerodactyl enters (if Roserade stays in, Softboiled to force it out, then Charm again). Keep using Yawn until Glaceon / Roserade enters. Waterfall Metagross."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Bastiodon is a 2HKO roll. Sweep until Arcanine enters; heal to stay above 29% HP."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Heracross enters after Softboiled."
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Garchomp enters after Stealth Rock; Yawn baits Chandelure. Waterfall Bronzong."
+      }
+    ]
+  }
+}

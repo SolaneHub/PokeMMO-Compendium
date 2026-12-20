@@ -1,0 +1,1995 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Breloom",
+    "Carracosta",
+    "Conkeldurr",
+    "Crawdaunt",
+    "Dusknoir",
+    "Electivire",
+    "Gliscor",
+    "Golurk",
+    "Gyarados",
+    "Haxorus",
+    "Krookodile",
+    "Lucario",
+    "Luxray",
+    "Machamp",
+    "Magnezone",
+    "Medicham",
+    "Metagross",
+    "Mienshao",
+    "Salamence",
+    "Sawk",
+    "Seismitoad",
+    "Skarmory",
+    "Throh",
+    "Toxicroak",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "[SWITCH] Poliwrath",
+          "Drain Punch (KO)"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seismitoad / Skarmory",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (to bring in Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "If hit by a crit, check Seismitoad's notes."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Follow the Seismitoad / Skarmory line above."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "If Poliwrath is low on HP, heal it to full.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Breloom": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "KO Breloom"
+        ],
+        "warning": "Check your Exp. Amplifier. If something unexpected happens, check Breloom's notes.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (to bring in Conkeldurr)",
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Magnezone)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (to bring in Conkeldurr)",
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Magnezone)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Conkeldurr switches in during +2 Nasty Plot",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Magnezone)",
+                  "Protect",
+                  "Yawn (to bring in Breloom)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Carracosta": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Conkeldurr switches in, switch to Chansey, then switch back to Gengar and set up to +4 Sp. Atk."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat + Flame Orb",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "KO Conkeldurr"
+                ],
+                "tip": "Check who comes out next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (to bring in Haxorus)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Shadow Ball everything. You can also just sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sawk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (to bring in Krookodile)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball everything."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat + Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot"
+                ],
+                "tip": "Shadow Ball everything."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch + Flame Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Seismitoad)",
+                  "Charm"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm (until Aggron switches in)",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Volcarona (vs Seismitoad)",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "warning": "If hit by a crit, check Seismitoad's notes."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dusknoir",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (vs Aggron, let Politoed faint)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aggron",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock (to bring in Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch + Non-Flame Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball"
+                ],
+                "tip": "Check for Leftovers.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Encore",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "tip": "Check for Life Orb.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in / Electivire",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Drain Punch Electivire or Crawdaunt."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Protect",
+                                          "Yawn",
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crawdaunt",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Charm (until Breloom switches in)",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Accuracy"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Conkeldurr switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Slowbro",
+                                                  "Yawn",
+                                                  "[SWITCH] Politoed (sack)",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Breloom",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Protect",
+                                          "Yawn (to bring in Magnezone)",
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (wait for Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Accuracy"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check for Intimidate"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Intimidate",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock (to bring in Breloom)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Intimidate",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (to bring in a Fighting-type)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Electivire)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "2x Nasty Plot",
+                  "Shadow Ball"
+                ],
+                "tip": "Watch the opponent's switch-in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hits down to \"71\" (raw: 点到71)",
+                    "warning": "Raw shorthand '点到71' is ambiguous (likely an HP threshold or typo for a Marshal threat); use X Speed to sweep once triggered.",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep sweeping"
+                        ],
+                        "tip": "Gengar survives unless Mienshao crits.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn (to bring in Salamence)",
+                                  "Teleport",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor / Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep sweeping until Magnezone",
+                          "[SWITCH] Chansey",
+                          "Softboiled (bait a Fighting-type)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (vs Aggron, let Politoed faint)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad / Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (to bring in Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Softboiled (take Acrobatics)",
+          "[SWITCH] Slowbro (vs a Fighting-type)",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Check for crit"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Normal (no crit)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "tip": "If Drain Punch, switch to Gengar and set up to +4 Sp. Atk. If Earthquake, switch to Slowbro, Yawn to bring out Lucario, sack Politoed, switch to Poliwrath, and use Belly Drum."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Shadow Ball everything."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Magnezone)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Drain Punch Tyranitar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball everything. If Gyarados switches in, switch to Chansey to re-bait."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr (Non-Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Magnezone)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "KO Haxorus (to bring in Lucario or Skarmory)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (to bring in Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Shadow Ball everything."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "KO Conkeldurr (to bring in Skarmory)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (to bring in Haxorus)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Shadow Ball everything."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Shadow Ball (KO Krookodile to bring in Sawk or Luxray)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (to bring in Conkeldurr)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Gyarados switches in, switch to Chansey to re-bait.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Conkeldurr switches in, switch to Chansey, then switch back to Gengar and set up to +4 Sp. Atk."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock (to bring in Conkeldurr)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball everything. If Gyarados switches in, switch to Chansey to re-bait.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Drain Punch Electivire.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak / Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Magnezone)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crawdaunt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Check Attack boost"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No boost",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Electivire)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "+1 Attack",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "KO Metagross (to bring in Salamence)",
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Electivire)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check Conkeldurr's item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball everything. If Gyarados switches in, switch to Chansey to re-bait."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Shadow Ball everything."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn (to bring in Crawdaunt)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crawdaunt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Salamence's ability"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4 Sp. Atk)"
+                        ],
+                        "tip": "Shadow Ball everything."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep up to Metagross",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Waterfall Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Medicham",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crawdaunt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sawk": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Conkeldurr)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball everything. If Gyarados switches in, switch to Chansey to re-bait.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "[SWITCH] Poliwrath"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Drain Punch (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad / Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (to bring in Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "If it stays in, use Softboiled.",
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey (vs Seismitoad)",
+                          "Stealth Rock (to bring in Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "tip": "If Poliwrath is low on HP, heal it when you get an opening.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Volcarona (vs Seismitoad)",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "warning": "If hit by a crit, check Seismitoad's notes."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Skarmory stays in, use Softboiled. Do not Charm.",
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Check Conkeldurr's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Shadow Ball everything."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Shadow Ball everything.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Conkeldurr catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad / Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (to bring in Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If hit by a crit, check Seismitoad's notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Throh": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "If hit by a crit, check Seismitoad's notes."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm (until Aggron switches in)",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow the Conkeldurr Drain Punch + Flame Orb line above"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (vs Aggron, let Politoed faint)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Ice Punch Toxicroak.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Gamble line (fast)",
+            "warning": "Risky line: if the gamble fails, forfeit and switch regions.",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

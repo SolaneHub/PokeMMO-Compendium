@@ -1,0 +1,1676 @@
+{
+  "enemyPool": [
+    "Accelgor",
+    "Archeops",
+    "Bouffalant",
+    "Braviary",
+    "Chandelure",
+    "Conkeldurr",
+    "Dragonite",
+    "Druddigon",
+    "Escavalier",
+    "Excadrill",
+    "Feraligatr",
+    "Floatzel",
+    "Gigalith",
+    "Krookodile",
+    "Latias",
+    "Latios",
+    "Lucario",
+    "Manectric",
+    "Reuniclus",
+    "Samurott",
+    "Sandslash",
+    "Seismitoad",
+    "Vanilluxe",
+    "Vaporeon",
+    "Volcarona"
+  ],
+  "strategies": {
+    "Archeops": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (hard switch)",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "Use Body Slam on Archeops and Earthquake on Druddigon.",
+        "warning": "If Slowbro takes a crit Acrobatics, use Full Restore."
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "Use Earthquake on Chandelure and Excadrill, and Body Slam on Latios."
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore.",
+                "warning": "If Gengar is KO'd by a crit, switch to Volcarona and use Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defense",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Use Earthquake on Chandelure and Excadrill, and Body Slam on Latios."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until a back-row Pokémon enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Use Earthquake on Chandelure and Excadrill, and Body Slam on Latios."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Excadrill [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (hard switch)",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Volcarona",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Lucario (item-saving line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Krookodile enters)",
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If Lucario stays in, KO it; when Krookodile enters, switch to Gliscor and use Swords Dance + Agility."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Lucario (Speedrun line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (on Close Combat)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Use X Speed first. Use Shadow Ball to KO Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (hard switch)",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check ability",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake [Life Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority moves. Use Earthquake to KO Excadrill and Body Slam on everything else."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake [Non-Life Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn hits Chandelure",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Earthquake on Chandelure and Excadrill, and Body Slam on Latios."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yawn hits Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn (until Volcarona enters)",
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Escavalier",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Speedrun line",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Safe line: switch to Slowbro, Yawn, Teleport, switch to Volcarona, and use Quiver Dance."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Archeops",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (check who enters)"
+                ],
+                "tip": "Samurott has a small chance to use Aqua Jet. If Volcarona's HP is low against Lucario, use Full Restore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Volcarona (Chesto Berry)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Opening Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Use X Speed first. Use Shadow Ball to KO Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for lock-in (Fighting move)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore when facing Lucario."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Alternative: switch to Gliscor and use Swords Dance + Agility."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gigalith": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake / Rock Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check if Chansey's HP is between 200 and 460"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "HP is between 200 and 460",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (tank Explosion)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Slowbro takes Explosion",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check who enters"
+                                ],
+                                "warning": "Explosion crit deals ~85% to Slowbro. Without a crit, Seismitoad usually locks into Earth Power.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Seismitoad",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "If Slowbro was not crit, check Seismitoad's move"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Earth Power",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gliscor (hard switch)",
+                                                  "2x Swords Dance",
+                                                  "Agility"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Grass Knot",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Skip Encore."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Hidden Power Ice",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Volcarona",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey (tank Bug Buzz)",
+                                          "Softboiled (until Excadrill enters)",
+                                          "[SWITCH] Gliscor (hard switch)",
+                                          "Swords Dance",
+                                          "Agility"
+                                        ],
+                                        "tip": "Use Flying Gem Acrobatics on Excadrill."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "HP is above 460",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock (once more to manage HP)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Slowbro misses Explosion",
+            "steps": [
+              {
+                "actions": [
+                  "Check Slowbro's HP"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro HP below 63%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect (tank Explosion, check who enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Seismitoad",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Wait for lock-in (Ground move)",
+                                  "[SWITCH] Gliscor (hard switch)",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (tank Bug Buzz)",
+                                  "Softboiled (until Excadrill enters)",
+                                  "[SWITCH] Gliscor (hard switch)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Use Flying Gem Acrobatics on Excadrill."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro HP above 63%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect (tank Explosion, check who enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Seismitoad",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Wait for lock-in (Ground move)",
+                                  "[SWITCH] Gliscor (hard switch)",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (tank Bug Buzz)",
+                                  "Softboiled (until Excadrill enters)",
+                                  "[SWITCH] Gliscor (hard switch)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Use Flying Gem Acrobatics on Excadrill."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latias": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Latias stays in, Teleport to Slowbro and use Yawn.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Must use Teleport. Use Earthquake on Chandelure and Excadrill, and Body Slam on Latios."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Latias [STAY] (Teleport -> Slowbro Yawn)",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn (until Chandelure enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latios": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Use Earthquake to KO Excadrill and Body Slam on everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psyshock [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier enters on Teleport",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (vs Escavalier)",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Teleport",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile enters on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario enters on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Use X Speed first. If Lucario is locked/baited on Close Combat, it may stay in against Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (Lucario drops to yellow HP)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore (wait for Lucario to KO itself or switch)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Braviary enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Alternative: use X Sp. Atk directly; if Lucario crits and KOs Gengar, switch to Volcarona and use Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (Lucario stays at green HP)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk (check who enters)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack (let Gengar faint)",
+                          "[SWITCH] Gliscor",
+                          "Agility",
+                          "Swords Dance"
+                        ],
+                        "tip": "Use Agility first."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Latias",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Manectric": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Speedrun line",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Speedrun line first. If Volcarona switches in, it is not a threat—KO with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpected crit KOs Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Lucario enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Sandslash stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Use Thunderbolt on Volcarona and Lucario.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected crit KOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Let Gengar faint to Earthquake",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Speedrun line: switch to poisoned Gliscor and use Swords Dance + Agility. Excadrill's Iron Head deals ~47.5%.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Vanilluxe anyway",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Hidden Power Fighting on Lucario.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Vaporeon catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario crits Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "Against Team 3: use Earthquake on Chandelure and Excadrill, and Body Slam on Latias.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "No priority moves. Use Earthquake to KO Excadrill and Body Slam on everything else."
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Use Earthquake to KO Excadrill and Body Slam on everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Vaporeon switches back in, use X Sp. Atk and KO with Thunderbolt."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore.",
+                "warning": "If Gengar is KO'd by a crit, switch to Volcarona and use Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Archeops",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk (check Lucario's HP)"
+                        ],
+                        "tip": "Skip Encore.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yellow HP",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep with Gengar"
+                                ],
+                                "warning": "If Gengar is KO'd by a crit, switch to Volcarona and use Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Green HP",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check what happens"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Switches to Volcarona",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Tank hit",
+                                          "[ITEM] X Speed",
+                                          "[ITEM] Full Restore (when Samurott enters)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "Volcarona KOs Gengar",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Slowbro",
+                                                  "Yawn",
+                                                  "Teleport",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "Samurott Aqua Jet deals over half",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[ITEM] Full Restore",
+                                                  "Let Gengar faint if still over half",
+                                                  "[SWITCH] Slowbro",
+                                                  "Yawn",
+                                                  "Teleport",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario KOs Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Use X Speed first. Use Shadow Ball to KO Volcarona."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro (check if Excadrill has Life Orb)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority moves. Use Earthquake to KO Excadrill and Body Slam on everything else."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Earthquake on Chandelure and Excadrill, and Body Slam on Latios."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Archeops",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Body Slam on Archeops and Earthquake on Druddigon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fiery Dance [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Use Earthquake on Chandelure and Excadrill, and Body Slam on Latias."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: use only X Sp. Atk and risk no crit KO."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fiery Dance [Leftovers]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

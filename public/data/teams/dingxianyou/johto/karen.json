@@ -1,0 +1,2224 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Blastoise",
+    "Electrode",
+    "Excadrill",
+    "Feraligatr",
+    "Flareon",
+    "Gallade",
+    "Garchomp",
+    "Gengar",
+    "Gyarados",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Leafeon",
+    "Lucario",
+    "Luxray",
+    "Mismagius",
+    "Primeape",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Salamence",
+    "Slowbro",
+    "Tyranitar",
+    "Umbreon",
+    "Victreebel",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "warning": "Use Giga Drain on Absol; heal if HP drops dangerously low."
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Absol",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Use Giga Drain on Absol; Houndoom entering is not a threat."
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "If Slowbro is paralyzed and cannot Yawn, switch back to Chansey, heal up, and repeat."
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check held item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock",
+                  "Softboiled if it stays in",
+                  "Wait for Tyranitar",
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Victreebel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Cure poison if inflicted; use Psychic on Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Drain Punch to KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock"
+                ],
+                "tip": "Use Softboiled if it stays in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore. Use Shadow Ball for the rest. Budget option: Volcarona 2x Quiver Dance.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar faces Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "[SWITCH] Chansey",
+                                  "Charm",
+                                  "Re-bait switch"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Under 36% damage (54% crit)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Over 39% damage (59% crit)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Cure burn if inflicted."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "If a crit KOs Poliwrath (raw: 火爆), switch Gengar, 3x Nasty Plot, X Speed."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Cure burn if inflicted."
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Absol",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Use Giga Drain on Absol."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until switch"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Gyarados; ignore Houndoom if it switches in."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Victreebel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Cure poison if inflicted; use Psychic on Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Drain Punch to KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Tyranitar enters",
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "tip": "Follow the Tyranitar branch."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn until Houndoom enters",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Cure burn if inflicted."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item"
+                ],
+                "tip": "Use Softboiled if Fire Blast misses.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] X Attack",
+                                  "Sweep"
+                                ],
+                                "tip": "Switch Politoed in on Feraligatr, wait to faint, then switch Poliwrath, use X Attack, and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Leafeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack for rain)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until switch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Gyarados; ignore Houndoom if it switches in."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Victreebel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Cure poison if inflicted; use Psychic on Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Drain Punch to KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Tyranitar enters",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use Psychic on Gyarados; ignore Houndoom if it switches in."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Victreebel",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Slowbro"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ],
+                                        "tip": "Cure poison if inflicted; use Psychic on Gyarados."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Gyarados",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ],
+                                        "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Keep using Drain Punch to KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Sweep until Houndoom enters",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Sweep until Houndoom enters",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled until Primeape enters",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Boost to +6 Sp. Atk (Nasty Plot)"
+                        ],
+                        "tip": "Use Shadow Ball for the rest of the sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Repeat Yawn (see Lucario Salamence branch)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rapidash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Repeat Yawn"
+                ],
+                "tip": "Wait for it to switch out.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Spiritomb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Spiritomb waking up is not a threat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Budget option: Volcarona 2x Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock until Fighting-type enters",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack for rain)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Giga Drain",
+                          "[SWITCH] Chansey",
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack for rain)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Politoed faces Houndoom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Wait to faint",
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] X Attack",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Politoed faces Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait to faint",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Sweep until Houndoom enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mismagius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Sweep until Houndoom enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Primeape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon enters after Encore",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Use Giga Drain on Absol; a max-roll Pursuit crit deals 50%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Use Softboiled if it stays in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn until Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Absol",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "warning": "Use Giga Drain on Absol; a max-roll Pursuit crit deals 50%.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Houndoom enters after 1x Quiver Dance",
+            "steps": [
+              {
+                "actions": [
+                  "Quiver Dance",
+                  "Sweep at +2 total"
+                ],
+                "tip": "Use Psychic on Gengar, Giga Drain on Houndoom, and Giga Drain on Absol."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Tyranitar enters",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch to KO"
+                        ],
+                        "tip": "Follow the Tyranitar branch."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Sweep until Houndoom enters",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Sweep until Houndoom enters",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Victreebel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "tip": "Raw note: \"最死冯\" (likely a contributor tag).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Cure poison if inflicted; use Psychic on Gyarados.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Slowbro KO'd by 2x Leaf Blade",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[ITEM] X Defense",
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Drain Punch to KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Poliwrath",
+          "Drain Punch to KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Victreebel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check if Cursed Body disables Leaf Blade"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "No (not disabled)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Cure poison if inflicted; use Psychic on Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yes (Leaf Blade disabled)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Switch in on Houndoom",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "warning": "Untested (raw: 测)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Keep using Drain Punch to KO"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it uses Foul Play and stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Politoed faces Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait to faint",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Victreebel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Use Softboiled if it stays in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Tyranitar enters",
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "tip": "Follow the Tyranitar branch."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Victreebel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Cure poison if inflicted; use Psychic on Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Ignore Houndoom if it switches in; use Psychic on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Drain Punch to KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Sweep until Houndoom enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mismagius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Sweep until Houndoom enters",
+                          "Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack for rain)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Weavile": [
+      {
+        "actions": [
+          "Softboiled",
+          "Tank Ice move",
+          "Stealth Rock until Excadrill enters",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Sweep until Houndoom enters",
+                  "Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Sweep until Houndoom enters",
+                  "Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

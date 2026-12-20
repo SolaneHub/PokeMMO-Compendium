@@ -1,0 +1,1625 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Blissey",
+    "Bronzong",
+    "Cinccino",
+    "Emolga",
+    "Empoleon",
+    "Entei",
+    "Gallade",
+    "Gothitelle",
+    "Houndoom",
+    "Jolteon",
+    "Leafeon",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Musharna",
+    "Nidoqueen",
+    "Raichu",
+    "Reuniclus",
+    "Serperior",
+    "Sigilyph",
+    "Slowking",
+    "Snorlax",
+    "Staraptor",
+    "Togekiss",
+    "Umbreon",
+    "Vaporeon"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Togekiss.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scrafty switches into Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Nidoqueen enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "tip": "If Quagsire aligns against Leafeon, switch to Salamence for 4x Dragon Dance (heal HP as needed), then 1x Dragon Dance if Entei switches in, and Yawn with Quagsire once Metagross enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "Encore",
+                          "Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw remark lists '🔥巨金' (Flame Charge Metagross) on this Scrafty line, even though Scrafty has no Fire move (likely carried over from the Salamence branch)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw remark lists '火巨金' (Flame Charge Metagross) on this Scrafty line, even though Scrafty has no Fire move (likely carried over from the Salamence branch)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw remark lists '火巨金' (Flame Charge Metagross) on this Scrafty line, even though Scrafty has no Fire move (likely carried over from the Salamence branch)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw remark lists '火巨金' (Flame Charge Metagross) on this Scrafty line, even though Scrafty has no Fire move (likely carried over from the Salamence branch)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Softboiled (until Mienshao enters)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty (vs Umbreon)",
+          "2x Dragon Dance",
+          "[ITEM] Heal Powder",
+          "Sweep (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "warning": "Marked '测' (untested) in the raw guide."
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock (until Absol enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat Togekiss.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scrafty switches into Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Nidoqueen enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Milotic)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong and Metagross."
+      }
+    ],
+    "Cinccino": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Mienshao enters)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty (vs Snorlax)",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Emolga": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance"
+                        ],
+                        "tip": "Flame Charge Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance"
+                        ],
+                        "tip": "Flame Charge Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance"
+                        ],
+                        "tip": "Flame Charge Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross (no Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Milotic)",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Bronzong and Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "tip": "If Quagsire aligns against Leafeon, switch to Salamence for 4x Dragon Dance (1x if Entei enters), attack until Metagross enters, then switch back to Quagsire and use Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "Encore",
+                          "Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled",
+                  "Charm (until Leafeon enters)",
+                  "Softboiled (until Alakazam enters)"
+                ],
+                "tip": "Follow the Alakazam branch above once it enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump or Surf",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Leafeon enters)",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If Empoleon stays in using Ice Beam, pivot Quagsire into Leafeon for 4x Dragon Dance (1x if Entei enters), then switch to Quagsire and Yawn once Metagross enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Quagsire switches into Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leafeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Speed",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in using Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona's HP above 60%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Quagsire aligns against Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow the Metagross switch-in branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw remark lists '火巨金' (Flame Charge Metagross) on this Scrafty line, even though Scrafty has no Fire move (likely carried over from the Salamence branch)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "Encore",
+                          "Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Mienshao enters)",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance",
+                  "[ITEM] Heal Powder",
+                  "Sweep (until Metagross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Entei stays in, switch to Quagsire and use Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (wait for Alakazam)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leafeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Alakazam sleeps)",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "Encore",
+                          "Nasty Plot",
+                          "Sweep"
+                        ],
+                        "tip": "If Quagsire faces Leafeon instead, switch to Salamence for 3x Dragon Dance (1x if Entei enters), attack until Metagross, and Flame Charge Metagross.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn forces Leafeon in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gothitelle": [
+      {
+        "actions": [
+          "Softboiled (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Umbreon)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Metagross and Milotic."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Milotic)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong and Metagross."
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (vs Mienshao)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Vaporeon."
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "tip": "Be sure to get Stealth Rock up.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Quagsire aligns against Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance"
+                        ],
+                        "tip": "Watch HP and heal as needed. Watch for Extreme Speed from Entei in the back. Flame Charge Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "tip": "If Quagsire faces Leafeon, switch to Salamence for 4x Dragon Dance (1x if Entei enters), attack until Metagross enters, then switch to Quagsire and Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Speed",
+                          "Encore",
+                          "Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Empoleon enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Quagsire aligns against Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance"
+                        ],
+                        "tip": "Watch HP and heal as needed. Watch for Extreme Speed from Entei in the back. Flame Charge Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Check Metagross's held item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (wait for switch-out)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leafeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Salamence",
+                                  "4x Dragon Dance"
+                                ],
+                                "tip": "Flame Charge Metagross."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Speed",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "tip": "If Metagross boosts Attack and stays in, Encore Earthquake, then switch to Salamence and use Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leafeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Empoleon enters)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Jolteon enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hammer Arm (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon or Milotic)",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Bronzong, Metagross, Umbreon, and Milotic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hammer Arm (not Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty (vs Snorlax)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If unlucky, use [ITEM] X Speed after 2x Nasty Plot.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Houndoom switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (re-lure)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Sneak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn (until Serperior enters)",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Attack"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Jolteon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until Staraptor enters)",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "[ITEM] Heal Powder",
+                                  "Sweep (until Metagross enters)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Blissey)",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal Powder"
+                        ],
+                        "tip": "Close Combat Togekiss."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Attack"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "[ITEM] Heal Powder",
+                  "Sweep (until Metagross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Umbreon or Milotic)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong, Metagross, Umbreon, and Milotic. Against Umbreon, use 2x Dragon Dance, [ITEM] Full Heal, then 1x Dragon Dance."
+      }
+    ],
+    "Musharna": [
+      {
+        "actions": [
+          "Softboiled (until Mienshao enters)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty (vs Umbreon)",
+          "2x Dragon Dance",
+          "[ITEM] Heal Powder",
+          "Sweep (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Blissey)",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Togekiss.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches into Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Nidoqueen enters)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross and Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock (until Mienshao enters)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Quagsire (vs Snorlax)",
+          "Yawn (until Raichu or Sigilyph enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (vs Mienshao)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock (until Metagross enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Milotic)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong and Metagross."
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock (until Mienshao enters)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Quagsire (vs Snorlax)",
+          "Yawn (until Sigilyph enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Item-saving line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (vs Snorlax)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowking": [
+      {
+        "actions": [
+          "Stealth Rock (until Absol enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat Togekiss.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Nidoqueen enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Snorlax": [
+      {
+        "actions": [
+          "Stealth Rock (until Mienshao enters)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Quagsire (vs Snorlax)",
+          "Yawn (until Raichu or Sigilyph enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Check Staraptor's ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)",
+                  "Sweep (until Umbreon enters)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross and Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock (until Absol enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat Togekiss.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scrafty switches into Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Nidoqueen enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance",
+                  "[ITEM] Heal Powder",
+                  "Sweep (until Metagross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "warning": "Marked '测' (untested) in the raw guide."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross and Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (vs Mienshao)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Vaporeon."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1394 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Alakazam",
+    "Arcanine",
+    "Blastoise",
+    "Charizard",
+    "Electivire",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Golem",
+    "Gyarados",
+    "Jolteon",
+    "Kingdra",
+    "Leafeon",
+    "Machamp",
+    "Magnezone",
+    "Nidoking",
+    "Ninetales",
+    "Pidgeot",
+    "Politoed",
+    "Poliwrath",
+    "Rhyperior",
+    "Sandslash",
+    "Scizor",
+    "Skarmory",
+    "Tyranitar",
+    "Umbreon",
+    "Vaporeon",
+    "Venusaur"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Thunderbolt Blastoise.",
+        "warning": "If Gengar dies to a crit from Skarmory, switch to Slowbro -> Yawn -> Teleport -> Volcarona -> Quiver Dance."
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona (vs Umbreon)",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Item-saving line. Speedrun alternative: Teleport (or hard switch with non-Regenerator Slowbro) -> Slowbro Yawn -> Teleport -> Darmanitan Belly Drum (no priority moves)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (hard switch)",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Blastoise."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "After baiting Close Combat, Thunderbolt Arcanine and Blastoise."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Against Team #8 (Acrobatics-confirmed), hard switch to Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against Scizor. Item-saving option: sweep up to Scizor, then switch to Volcarona and Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "[SWITCH] Machamp (Regenerator Slowbro — untested)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "warning": "Marked as a Regenerator Slowbro test line on Pokeking."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Blastoise.",
+                "warning": "Unexpected: if Arcanine switches in against Gengar (+2 SpA), KO it. Against a self-locked Ground move from Nidoking/Nidoqueen, switch to Gliscor, 2x Swords Dance, Agility."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY] Espeon",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defense",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "[SWITCH] Poliwrath (Speedrun route)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Flareon enters last — trade hits and sack Darmanitan, then finish with Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Superpower crits and KOs Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] Revive (Chansey)",
+                  "Sack Gengar",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Then follow the Superpower line above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Golem stays in, switch to Slowbro and use Yawn.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] / [SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn (until Vaporeon enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "[STAY] / [SWITCH] Machamp (Regenerator Slowbro)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against priority moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Counter",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn (until Alakazam enters)",
+          "Protect (force switch)",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Sp. Atk",
+          "Quiver Dance"
+        ],
+        "tip": "Safe line.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Counter",
+                  "[ATTACK] KO",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "warning": "Risk of immediate wake-up and crit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Hard switch instead of Teleport if not using Regenerator Slowbro."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Fire Punch Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp (non-Regenerator Slowbro)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "[SWITCH] Machamp (Regenerator Slowbro)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Sweep up to Scizor and trade hits; if Darmanitan faints, send in Volcarona and Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (hard switch)",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Blastoise, Shadow Ball Arcanine."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Arcanine and Blastoise."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other switch-in (e.g. Vaporeon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "On [SWITCH] Machamp: [SWITCH] Slowbro (hard switch)",
+                  "Yawn (until Vaporeon enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Regenerator Slowbro note",
+            "steps": [
+              {
+                "actions": [
+                  "Same line — use Teleport instead of hard switching"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Check Magnezone's item",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon (Focus Sash Alakazam team)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "Softboiled"
+                ],
+                "warning": "Alternatively, Teleport straight to Slowbro and Yawn (10% paralysis risk).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Heal as needed. Safe line: loop Yawn -> Protect -> Yawn until Alakazam is forced out by Protect."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Sandslash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn (until Magnezone enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Safe line: loop Yawn -> Protect -> Yawn until Alakazam is forced out by Protect."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Magnezone enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Safe line: loop Yawn -> Protect -> Yawn until Alakazam is forced out by Protect."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "On [SWITCH] Poliwrath: Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Blastoise, Shadow Ball Arcanine."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Arcanine and Blastoise."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Team #9: if Fire Blast misses, Leafeon enters on Teleport.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn (on Ninetales)",
+                          "Protect",
+                          "Yawn (until Exeggutor enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "2x Quiver Dance is faster.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Must use 2x Quiver Dance to outspeed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Shadow Ball Ninetales, Thunderbolt Vaporeon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Pidgeot": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. With Own Tempo Slowbro, you can hard switch to Slowbro."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Politoed": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn (until Jolteon enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "warning": "If Yawn hits Politoed and it stays in, use Yawn again."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Speedrun alternative (Teleport -> Volcarona 2x Quiver Dance) has crit risk."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Life Orb — Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "If crit by Magnezone, switch to Volcarona and use 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Focus Sash Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Life Orb — Chansey faints before Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[ITEM] Revive (Chansey)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "No Life Orb — Chansey faints before Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[ITEM] Revive (Chansey)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "On [SWITCH] Poliwrath: Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Pokeking original note says `冰钢鸟` (\"Ice Skarmory\") — verify move against Burning Fist roster (Thunderbolt / Fire moves)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Rhyperior stays in, Teleport to Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Magnezone enters)",
+                  "Teleport (sack Slowbro)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Sweep after Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Magnezone enters)",
+                  "Sack Slowbro",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Sweep after Quiver Dance.",
+                "warning": "Marked as untested on Pokeking."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Sack Slowbro",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "warning": "Marked as untested on Pokeking."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Tank the hit. Speedrun alternative: Volcarona X Sp. Atk then Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Machamp enters on Teleport",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Same line with Regenerator Slowbro. Use Full Restore against priority moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Skarmory stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Blastoise.",
+                "warning": "Unexpected: if Arcanine switches in on Electivire's slot, KO it; against a self-locked Ground move from Nidoking/Nidoqueen, switch to Gliscor, 2x Swords Dance, Agility."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Fire Punch Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt Arcanine and Blastoise."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic Venusaur."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No recoil and no priority moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "[SWITCH] Machamp (Regenerator Slowbro)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use Full Restore against priority moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venusaur": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Gyarados enters)",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Heal as needed. If another Pokémon enters, Teleport to Slowbro and loop Yawn -> Protect -> Yawn; against Alakazam, Protect -> Yawn -> Teleport -> Darmanitan Belly Drum."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Poliwrath)",
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Poliwrath is at full HP, re-apply Encore after Gengar finishes +2 SpA / +2 Spe setup."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

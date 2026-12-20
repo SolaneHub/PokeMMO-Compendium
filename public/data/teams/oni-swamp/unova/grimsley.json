@@ -1,0 +1,1273 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Bisharp",
+    "Chandelure",
+    "Crobat",
+    "Drapion",
+    "Espeon",
+    "Garchomp",
+    "Gliscor",
+    "Gyarados",
+    "Haxorus",
+    "Honchkrow",
+    "Houndoom",
+    "Kingdra",
+    "Krookodile",
+    "Liepard",
+    "Luxray",
+    "Mismagius",
+    "Roserade",
+    "Salamence",
+    "Samurott",
+    "Scrafty",
+    "Serperior",
+    "Sharpedo",
+    "Spiritomb",
+    "Staraptor",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Check Bisharp's held item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Samurott enters)",
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Serperior enters)",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain and Flamethrower to KO Serperior. If Tyranitar enters before Samurott, keep HP above 71%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Bisharp stays in, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Recover (until Roserade enters)",
+                          "[SWITCH] Volcarona",
+                          "4x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (stall Close Combat)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Recover"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore (Earthquake)",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "If Encore forces Espeon or Chandelure in, still use Dragon Dance with Salamence."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chandelure",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence"
+                                ],
+                                "tip": "Check Chandelure's held item.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (until Staraptor enters)",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep (until Spiritomb enters)",
+                                          "[SWITCH] Scrafty",
+                                          "Dragon Dance",
+                                          "Attack"
+                                        ],
+                                        "tip": "If Spiritomb enters early, set up 3x Dragon Dance and sweep."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Not Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Espeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (stall Close Combat)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep until Krookodile enters)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Krookodile locks into Crunch, switch to Scrafty and use 2x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Staraptor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty (vs Bisharp)",
+                          "Drain Punch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crobat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Charm (take Super Fang)",
+                                  "Softboiled (until Haxorus enters)",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Do not use Softboiled if Super Fang misses."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty switches into Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Recover"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (Earthquake)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Encore forces Espeon or Chandelure in, still use Dragon Dance with Salamence."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "Check Chandelure's held item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until Staraptor enters)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot (skip Encore)",
+                                  "Sweep (until Spiritomb enters)",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Attack"
+                                ],
+                                "tip": "If Spiritomb enters early, set up 3x Dragon Dance and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Not Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Espeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Serperior enters)",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain and Flamethrower to KO Serperior. If Tyranitar enters before Samurott, keep HP above 71%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Thunderbolt (until Krookodile enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Krookodile locks into Crunch, switch to Scrafty and use 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stall Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Bisharp)",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm (take Super Fang)",
+                          "Softboiled (until Haxorus enters)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Do not use Softboiled if Super Fang misses."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Haxorus enters)",
+          "[SWITCH] Quagsire",
+          "Recover (until Chandelure enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "If Super Fang misses, keep using Charm until it lands."
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "tip": "If Espeon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore (Earthquake)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Encore forces Chandelure or Espeon in, still use Dragon Dance with Salamence.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore forces Gyarados in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Salamence",
+                          "Dragon Claw (until Liepard enters)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Bisharp)",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm (take Super Fang)",
+                          "Softboiled (until Haxorus enters)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Do not use Softboiled if Super Fang misses."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Recover (until Chandelure enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "In yellow HP, Protect once for Leftovers recovery before using Recover."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Recover"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (Earthquake)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Encore forces Espeon or Chandelure in, still use Dragon Dance with Salamence."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "Check Chandelure's held item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until Staraptor enters)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot (skip Encore)",
+                                  "Sweep (until Spiritomb enters)",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Attack"
+                                ],
+                                "tip": "If Spiritomb enters early, set up 3x Dragon Dance and continue sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Not Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Espeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Recover (until Roserade enters)",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock (until Garchomp enters)",
+          "[SWITCH] Salamence",
+          "[SWITCH] Quagsire",
+          "Encore (Earthquake)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "If Encore forces Chandelure in, still use Dragon Dance with Salamence.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Encore forces Espeon in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Untested alternative raw note: switch to Gengar, Encore, switch to Quagsire vs Scrafty, Yawn until Chandelure enters, then switch to Salamence and use Dragon Dance."
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Recover (until Chandelure enters)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Honchkrow enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Thunderbolt (until Krookodile enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "If Krookodile locks into Crunch, switch to Scrafty and use 2x Dragon Dance.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Krookodile enters directly after Recover and Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock (until Samurott enters)",
+          "[SWITCH] Quagsire",
+          "Recover (until Roserade enters)",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock (until Honchkrow enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack (until Krookodile enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Krookodile locks into Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock (until Honchkrow enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Thunderbolt (until Krookodile enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "If Krookodile locks into Crunch, switch to Scrafty and use 2x Dragon Dance."
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock (until Garchomp enters)",
+          "[SWITCH] Salamence",
+          "[SWITCH] Quagsire",
+          "Encore (Earthquake)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "warning": "Unverified raw note: '沼王是否稳定逼退地龙 待反馈' (awaiting feedback on whether Quagsire reliably forces Garchomp out).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Encore forces Chandelure or Espeon in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "New line (untested)",
+            "warning": "Marked '待测' (untested) in the raw guide.",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Garchomp enters)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled (until Absol enters)",
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "Sweep (until Bisharp enters)",
+                          "Nasty Plot (wait until Bisharp stops using Sucker Punch)",
+                          "Encore",
+                          "Attack"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Recover (until Samurott enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Defense drops, use [ITEM] X Defense and then Recover."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Bisharp enters)",
+                          "[SWITCH] Quagsire",
+                          "Recover (until Samurott enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Roserade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "5x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "4x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain and Flamethrower to KO Serperior. If Tyranitar enters before Samurott, keep HP above 71%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stall Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Stealth Rock (until Samurott enters)",
+          "[SWITCH] Quagsire",
+          "Recover (until Roserade enters)",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Absol enters)",
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Charm hits Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Samurott enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Serperior enters)",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain and Flamethrower to KO Serperior. If Tyranitar enters before Samurott, keep HP above 71%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Attack (until Bisharp enters)",
+                  "[SWITCH] Scrafty",
+                  "Drain Punch (KO until Absol enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar switches into Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack (until Bisharp enters)",
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Mismagius enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Quagsire (vs Bisharp)",
+          "Yawn (until Chandelure enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock (until Samurott enters)",
+          "[SWITCH] Quagsire",
+          "Yawn (until Serperior enters)"
+        ],
+        "tip": "Use Giga Drain and Flamethrower to KO Serperior. If Tyranitar enters before Samurott, keep HP above 71%.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "No-item line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "X Sp. Atk line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Spiritomb stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack (until Krookodile enters)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Krookodile locks into Crunch, switch to Scrafty and use 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Yawn (until Serperior enters)",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ],
+        "tip": "Use Giga Drain and Flamethrower to KO Serperior. If Tyranitar enters before Samurott, keep HP above 71%."
+      }
+    ]
+  }
+}

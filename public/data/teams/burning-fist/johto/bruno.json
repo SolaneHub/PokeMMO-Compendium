@@ -1,0 +1,1879 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Blastoise",
+    "Blaziken",
+    "Darmanitan",
+    "Eelektross",
+    "Electivire",
+    "Gliscor",
+    "Golem",
+    "Heracross",
+    "Hitmonchan",
+    "Hitmonlee",
+    "Hitmontop",
+    "Kangaskhan",
+    "Krookodile",
+    "Lucario",
+    "Luxray",
+    "Machamp",
+    "Metagross",
+    "Muk",
+    "Poliwrath",
+    "Salamence",
+    "Seismitoad",
+    "Slowbro",
+    "Staraptor",
+    "Steelix",
+    "Torterra"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "tip": "KO Aggron with Counter. If Chansey faints, KO with Gliscor, then Slowbro Yawn -> Teleport -> Gengar ([ITEM] X Sp. Atk).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait for Machamp to enter; if it stays in, use a second [ITEM] X Sp. Atk. Machamp is a damage roll with no real threat; Thunderbolt Aggron, Shadow Ball Hitmontop."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Land Yawn until Metagross enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Wait for Eelektross to enter on Yawn. No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "tip": "Check who switches in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority threats."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn lands on Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "tip": "Check Eelektross's item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "No priority or recoil threats."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blaziken": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "No priority or recoil threats."
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Sp. Atk",
+          "Quiver Dance"
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Bug Buzz Metagross and Torterra; Psychic Machamp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Bait Close Combat with Teleport.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Reset the bait with Chansey."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "No threat; finish boosting to +4 SpA."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport"
+                ],
+                "tip": "Land Yawn on Eelektross, then Teleport and check the move used on Slowbro.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt hits Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority threats."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunder Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Machamp is a damage roll with no real threat; Thunderbolt Aggron, Shadow Ball Hitmontop."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golem",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Sweep until Muk enters, then use a second [ITEM] X Sp. Atk and check Muk's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Finish sweeping with Gengar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "tip": "KO Gliscor with Counter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Bait Close Combat with Teleport."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (hard switch)",
+                  "[ITEM] 2x X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Earthquake",
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Hit Golem once with Earthquake, then switch Gengar into Explosion and check who enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Muk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona"
+                        ],
+                        "tip": "Check Muk's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ice Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Sneak (Choice locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "If Muk gets burned, use Volcarona ([ITEM] X Sp. Atk, Quiver Dance) and heal."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Muk",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Meteor Mash raises Attack and [STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Slack Off",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Stall with Protect and Slack Off until Muk enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Yawn brings in Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If paralyzed, use [ITEM] Full Heal. Heracross does not change moves even when Chansey is in red HP.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Chansey faints to a crit",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan",
+                  "[ITEM] Revive",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Sacrifice Darmanitan while reviving Chansey, then send Chansey back in to set Stealth Rock."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmonchan": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Gengar",
+          "[ITEM] 2x X Sp. Atk"
+        ],
+        "tip": "Bait Close Combat with Teleport.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Save items (Slowbro line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Land Yawn until Metagross enters, then hard switch to Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmonlee": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey faces Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Set Stealth Rock as Hitmonlee switches back in, then Teleport to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Salamence stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Softboiled until Machamp enters, then switch to Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmontop": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Machamp is a damage roll with no real threat; Thunderbolt Aggron, Shadow Ball Hitmontop."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If paralyzed, use [ITEM] Full Heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Volcarona is preferred (alternative: [SWITCH] Gliscor, Swords Dance, Agility). Volcarona is safe at 45%+ HP; hit Lucario twice and Flamethrower Metagross."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor / Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Speedrun: prioritize Gliscor. Alternative: Volcarona (2x Quiver Dance)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "Check who switches in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Wait for Staraptor or Krookodile to enter before switching to Gliscor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Staraptor / Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If Luxray stays in, use a second [ITEM] X Sp. Atk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Backup switch-in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch (non-Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Torterra",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Softboiled until Darmanitan enters, then Teleport to Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Take a hit while setting Stealth Rock. Sweep until Muk enters, then use a second [ITEM] X Sp. Atk and check Muk's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Sneak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Finish sweeping with Gengar"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "If facing priority, use [ITEM] Full Restore on Darmanitan."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dynamic Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball"
+                ],
+                "tip": "All four matchups can use Regenerator Slowbro.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hits Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro"
+                        ],
+                        "tip": "Check Metagross's item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "No priority threats."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Leftovers Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball"
+                        ],
+                        "tip": "Check Machamp's item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Yawn lands on Eelektross (non-Life Orb)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Darmanitan",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use [ITEM] Full Restore on Darmanitan when facing Hitmonchan. No recoil threats."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Yawn lands on non-Life Orb Salamence or Life Orb Eelektross",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Darmanitan",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "No priority or recoil threats; sweep through."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Yawn lands on Life Orb Salamence",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "[ITEM] X Sp. Atk"
+                                        ],
+                                        "tip": "Switch to Gengar when a Fighting-type enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Machamp is a damage roll with no real threat; Thunderbolt Aggron, Shadow Ball Hitmontop."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hits Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hits Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] KO Salamence",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Set up Gliscor on Choice-locked Aggron."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Wait for Machamp to enter after Stealth Rock, then Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Kangaskhan",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Encore Heracross and wait for Steelix to switch in. Speedrun option: use [ITEM] X Sp. Atk on Gengar against Heracross (Shadow Ball Heracross; if paralyzed, use [ITEM] Full Heal)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Set up on Choice-locked Fighting move. Lucario is no threat; prioritize Gliscor (alternative: Volcarona, 2x Quiver Dance)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Speedrun gamble: use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "~10 turns."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor / Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Or without Stealth Rock, prioritize Volcarona (2x Quiver Dance)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Sweep until Muk enters, then use a second [ITEM] X Sp. Atk and check Muk's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Finish sweeping",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "If Fire Punch crits, go Gliscor (Swords Dance, Agility). If Ice Punch crits, go Volcarona (2x Quiver Dance). If frozen or burned, use [ITEM] Full Heal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Bait Close Combat with Teleport."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check Machamp's item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Switch Gliscor in against Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Has priority",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Full Restore"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No priority",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor faces Metagross on switch-in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Follow the Metagross branch from here."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Sweep until Muk enters, then use a second [ITEM] X Sp. Atk and check Muk's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Finish sweeping with Gengar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golem",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "warning": "Watch out for Shadow Sneak."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Thunderbolt until Krookodile enters, then switch to Gliscor. If Machamp stays in, use [ITEM] X Sp. Atk and [ITEM] X Speed on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor / Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Safe. Alternative: Volcarona (2x Quiver Dance)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [],
+        "tip": "Check Salamence's ability to decide whether to set Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "tip": "Check who faces Slowbro.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn"
+                        ],
+                        "tip": "Check who Yawn lands on.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn lands on Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "No priority threats."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yawn lands on Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use [ITEM] Full Restore on Darmanitan if facing priority."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Yawn lands on Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Blaziken",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority threats."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate (Moxie)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Salamence stays in, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hitmonlee",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Sweep until Muk enters, then use a second [ITEM] X Sp. Atk and check Muk's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Sneak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Choice-locked Ice Punch / Fire Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Finish sweeping with Gengar"
+                                ],
+                                "warning": "If Gengar faints unexpectedly, check which move Muk is locked into and recover with Gliscor or Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Slowbro stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hitmonlee",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If High Jump Kick misses, Teleport -> Slowbro Yawn -> Teleport -> Gengar ([ITEM] X Sp. Atk, skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Machamp is a damage roll with no real threat; Thunderbolt Aggron, Shadow Ball Hitmontop."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Hidden Power Fighting Kangaskhan twice. If paralyzed, use [ITEM] Full Heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Slack Off",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Stall until Steelix locks into a Ground move, then hard switch to Gliscor. Flying Gem Acrobatics sweeps easily."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario or [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Outspeeds at +2 Speed; Flamethrower Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Alternative: Gliscor (Swords Dance, Agility; use [ITEM] Full Restore for safety)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Yawn lands on Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Set up on Choice-locked Ground move."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn"
+                ],
+                "tip": "Wait for Heracross to enter, then follow the Heracross branch above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hitmonlee",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Hitmonlee drops Chansey to yellow HP — must Teleport. If High Jump Kick misses, Slowbro Yawn -> Teleport -> Gengar ([ITEM] X Sp. Atk, skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. If paralyzed, use [ITEM] Full Heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If paralyzed, use [ITEM] Full Heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torterra": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1917 @@
+{
+  "enemyPool": [
+    "Beautifly",
+    "Crawdaunt",
+    "Crustle",
+    "Drapion",
+    "Durant",
+    "Dustox",
+    "Escavalier",
+    "Ferrothorn",
+    "Flygon",
+    "Forretress",
+    "Gastrodon",
+    "Gliscor",
+    "Heracross",
+    "Kabutops",
+    "Kingler",
+    "Octillery",
+    "Omastar",
+    "Sceptile",
+    "Scizor",
+    "Scyther",
+    "Skuntank",
+    "Steelix",
+    "Tyranitar",
+    "Vespiquen",
+    "Volcarona",
+    "Yanmega"
+  ],
+  "strategies": {
+    "Beautifly": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Stealth Rock baits Scizor. Choose your preferred line.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Beautifly enters."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Item-saving line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Attack with Volcarona until Flygon enters; Softboiled on Chansey until Kingler enters; Yawn until Beautifly enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Durant. Skip Encore. Shadow Ball Gliscor and Vespiquen; Thunderbolt the rest."
+      }
+    ],
+    "Crustle": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Skuntank; Encore baits Forretress; Yawn until Octillery enters."
+      }
+    ],
+    "Drapion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Tank Megahorn after the first Charm; Charm again until Scizor enters. Switch Salamence in on Flygon.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch Volcarona into Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Omastar enters. Flame Charge to KO Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Check Scizor's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "tip": "Choose your preferred line.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Beautifly enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Item-saving line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Attack",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Attack with Volcarona until Flygon enters; Softboiled on Chansey until Kingler enters; Yawn until Beautifly enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Softboiled until Flygon enters; Gengar baits Drapion. Use Close Combat to KO."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat on Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kingler enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Thunderbolt Drapion and Durant; Shadow Ball Vespiquen and Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Quagsire enters on Forretress; Yawn until Octillery enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crunch (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Flame Charge to KO Ferrothorn.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Yanmega enters while Salamence uses X Attack",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Light Screen",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Flygon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Volcarona enters on Ferrothorn."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Kabutops enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Octillery enters. If Ferrothorn does not Protect, Yawn again."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Octillery enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Yanmega enters, use Flame Charge to KO Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switch Quagsire into Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poison Jab (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "Softboiled until Flygon enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat on Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Skip Encore on the first Gengar turn; if Attack baits Heracross, keep attacking to KO it. Stealth Rock baits the Fighting-type."
+      }
+    ],
+    "Dustox": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Nasty Plot baits Drapion.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Switch Gengar into Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Nasty Plot baits Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stealth Rock baits Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Encore baits Drapion."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Charm",
+          "Charm",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Tank Megahorn after Charm; Charm again until Scyther enters. If Escavalier stays in after Stealth Rock and Charm, Softboiled then Charm until Scyther enters. Switch Salamence in on Flygon.",
+        "warning": "Do not use Softboiled to wait for Flygon.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switch Volcarona into Drapion",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Omastar enters. Flame Charge to KO Escavalier."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyro Ball or Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Softboiled until Tyranitar enters; Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep after 1x Dragon Dance; Earthquake Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed or Toxic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona enters on Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "First Yawn hits Yanmega; Protect, then Yawn until Octillery enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat on Drapion."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switch Gengar into Skuntank",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Octillery enters. If it stays in, Protect then Yawn again."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Quagsire enters on Forretress; Yawn until Octillery enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Check Scizor's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "tip": "Choose your preferred line.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Item-saving line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Attack",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Attack until Flygon enters; Softboiled until Kingler enters; Yawn until Beautifly enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Beautifly enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Softboiled until Flygon enters; Gengar baits Drapion. Use Close Combat on Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Tank Megahorn after the first Charm; Charm again until Scizor enters. Switch Salamence in on Flygon.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch Volcarona into Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Omastar enters. Flame Charge to KO Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Skuntank; Yawn until Octillery enters. Dragon Claw Octillery and Kingler."
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona and Ferrothorn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Charm hits Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Softboiled",
+                          "Charm",
+                          "Softboiled"
+                        ],
+                        "tip": "Softboiled to wait for Scizor, tank Acrobatics, then Charm and Softboiled to see who enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Kabutops enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Flygon enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Flygon enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Gengar baits Drapion. Use Close Combat on Drapion."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch Salamence into Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Gengar baits Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Tank Megahorn after Charm; Charm again until Scyther enters. Switch Salamence in on Flygon.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch Volcarona into Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Omastar enters. Flame Charge to KO Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Gengar baits Drapion. Use Close Combat on Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Softboiled until Flygon enters; Gengar baits Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ferrothorn enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "tip": "Wait for Tyranitar to enter.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Durant. Skip Encore on Gengar. Shadow Ball Gliscor and Crawdaunt; Thunderbolt the rest."
+      }
+    ],
+    "Kabutops": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flygon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Octillery enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Yanmega enters, use Flame Charge to KO Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yanmega enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "warning": "Back row has priority! Do not KO with Close Combat!"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingler": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crabhammer",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Beautifly enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Octillery": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore locks Energy Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore baits Ferrothorn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Encore locks Power Whip."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Quagsire enters on Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Quagsire enters on Forretress; Yawn until Octillery enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yanmega enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Octillery enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Omastar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Tank Megahorn after Charm; Charm again until Scizor enters. Switch Salamence in on Flygon.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch Volcarona into Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Omastar enters. Flame Charge to KO Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kingler enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters. Flamethrower Sceptile and Steelix; Giga Drain Kingler and Omastar; Psychic Vespiquen."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Softboiled baits Kingler; Yawn until Sceptile enters."
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Stealth Rock baits Flygon; Gengar baits Drapion. If it stays in, Charm and Softboiled. Use Close Combat on Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "tip": "Choose your preferred line.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Beautifly enters. Dragon Claw Beautifly and Flygon; Earthquake the rest."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Item-saving line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Attack until Flygon enters; Softboiled until Kingler enters; Yawn until Beautifly enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scyther": [
+      {
+        "actions": [
+          "Charm",
+          "Charm",
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Second Charm hits Escavalier; Stealth Rock baits Flygon.",
+        "warning": "Do not use Softboiled to wait for Flygon.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stealth Rock baits Drapion",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Omastar enters. Flame Charge to KO Escavalier."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Takes Megahorn while setting Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Omastar enters. If it does not switch out, Yawn directly without using Protect."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check whether it crits or poisons. Switch to Gengar; if afflicted by a curse, switch directly to Quagsire and Yawn.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No crit or poison",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Quagsire enters on Forretress; Yawn until Octillery enters. Dragon Claw Octillery and Kingler."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crit or poison",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Wait for Explosion.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Forretress enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Octillery enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Octillery enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Kingler; Yawn until Sceptile enters."
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "tip": "Choose your preferred line.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Beautifly enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Item-saving line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Attack with Volcarona until Flygon enters; Softboiled on Chansey until Kingler enters; Yawn until Beautifly enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep after 1x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vespiquen": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Kingler; Yawn until Sceptile enters. Flamethrower Steelix and Drapion; Giga Drain Escavalier; Psychic the rest."
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Yawn until Ferrothorn enters. Flame Charge to KO Ferrothorn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ],
+                        "tip": "Sweep after 1x Dragon Dance; Earthquake Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ferrothorn enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "tip": "Wait for Tyranitar to enter.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Ferrothorn enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Yanmega": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona enters on Ferrothorn. Flamethrower Drapion; Giga Drain Octillery; Psychic the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Flamethrower Drapion; Giga Drain Octillery; Psychic the rest."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yanmega enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Flame Charge to KO Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Octillery enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Yanmega enters during setup, keep sweeping; Flamethrower to KO Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

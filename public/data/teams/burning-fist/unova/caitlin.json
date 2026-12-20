@@ -1,0 +1,1627 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Blissey",
+    "Bronzong",
+    "Cinccino",
+    "Emolga",
+    "Empoleon",
+    "Entei",
+    "Gothitelle",
+    "Houndoom",
+    "Jolteon",
+    "Leafeon",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Musharna",
+    "Nidoqueen",
+    "Raichu",
+    "Reuniclus",
+    "Serperior",
+    "Sigilyph",
+    "Slowking",
+    "Snorlax",
+    "Staraptor",
+    "Togekiss",
+    "Umbreon",
+    "Vaporeon"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (vs Nidoqueen)",
+                  "Quiver Dance",
+                  "2x Quiver Dance (when Blissey enters)"
+                ],
+                "warning": "If Volcarona misses the Nidoqueen matchup, ignore it and keep Quiver Dancing until Blissey enters."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Nidoqueen [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Quiver Dance",
+                  "[ATTACK] KO Nidoqueen"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Musharna enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Requires poisoned Gliscor (Poison Heal). Watch HP and heal. Use Acrobatics on Umbreon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Absol)",
+          "[SWITCH] Volcarona (vs Nidoqueen)",
+          "Quiver Dance",
+          "2x Quiver Dance (when Blissey enters)"
+        ],
+        "warning": "If Volcarona misses the Nidoqueen matchup, ignore it and keep Quiver Dancing until Blissey enters."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona (hard switch)",
+                          "2x Quiver Dance"
+                        ],
+                        "warning": "Aqua Tail crit deals ~82.5%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong / Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (re-lure Metagross)",
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk (to +4 SpA total)"
+                        ],
+                        "tip": "Serperior is not a threat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cinccino": [
+      {
+        "actions": [
+          "[ITEM] X Defense",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor (vs Snorlax)",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Gliscor must be poisoned (Poison Heal)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emolga": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Emolga stays in, use Counter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Thunderbolt (until Milotic enters)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona (hard switch)",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Metagross stays in, use X Sp. Atk to reach +4 SpA total on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross enters)",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Empoleon enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. If Slowbro's HP is low, Empoleon may use Surf—Teleport safely."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon / Entei",
+            "steps": [
+              {
+                "actions": [
+                  "Counter (until another Pokémon enters)"
+                ],
+                "tip": "Follow the branch for whichever Pokémon switches in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Leafeon enters)",
+                  "Counter",
+                  "[ATTACK] KO (Alakazam enters)",
+                  "3x Softboiled",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (until Alakazam enters)",
+                  "Protect",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Do not hard-switch to Gengar if Slowbro's HP is low—use Teleport instead."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Surf / Hydro Pump / Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Softboiled (check set)"
+        ],
+        "tip": "If Entei stays in after Stealth Rock, use Softboiled twice, then Teleport to Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Counter (until Mienshao enters)",
+                  "[SWITCH] Gengar",
+                  "[ATTACK] KO (until Umbreon enters)",
+                  "[SWITCH] Chansey",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Musharna enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) handles this easily. Use Flying Gem Acrobatics on Musharna and Acrobatics on Umbreon. If Musharna confuses Gliscor, stall with Swords Dance or Agility until confusion clears."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross enters)",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "If Slowbro's HP is low, Empoleon may use Surf—Teleport safely."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross enters)",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Alakazam enters)",
+                          "Protect",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gothitelle": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona (vs Umbreon)",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Serperior enters)",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "3x Softboiled",
+                  "Counter (KO)",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Alakazam enters)",
+                  "Protect",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Check held item",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hammer Arm",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check held item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Non-Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Gliscor (vs Snorlax)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Use Flying Gem Acrobatics on Snorlax.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Unexpected raw Scrafty note (vs Cinccino)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "See warning—leftover from a different team"
+                                        ],
+                                        "warning": "Raw Pokeking entry says \"切混混对老鼠 吸取点杀出巨金，嘟嘟喷出卡比，混混2\" (Scrafty Drain Punch, then Doduo/Belly Drum note), which does not match Burning Fist's roster."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Thunderbolt (once)"
+                                ],
+                                "warning": "If Hammer Arm crits, use Full Restore first.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Sp. Atk (to +4 SpA total)"
+                                        ],
+                                        "tip": "Serperior is not a threat."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Heal as needed; keep Volcarona at 60+ HP."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Milotic",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "[SWITCH] Volcarona (vs Serperior)",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Bronzong",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (re-lure Metagross)",
+                                          "[SWITCH] Gengar",
+                                          "[ITEM] 2x X Sp. Atk"
+                                        ],
+                                        "tip": "Serperior is not a threat."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Jolteon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (wait for Mienshao)",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Grass Knot",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor (hard switch, if poisoned)",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Blissey)",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross or Gallade enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Heal to keep HP at 73+ (no need to heal if Empoleon is asleep).",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk (to +4 SpA total)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash [Life Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Jolteon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until Mienshao enters)",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Skip Encore.",
+                                "warning": "If Chansey unexpectedly lures Staraptor, switch to Gengar and use X Sp. Atk + X Speed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Metagross gets Atk boost [STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (until Jolteon enters)",
+                                  "Protect",
+                                  "Yawn"
+                                ],
+                                "tip": "Follow the Jolteon branch above. Watch for Jolteon using Volt Switch on Slowbro."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Alakazam enters)",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Alakazam enters)",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Watch Slowbro's HP—if too low, Empoleon may lock into Surf."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Alakazam during Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Empoleon enters)",
+                          "[SWITCH] Gengar (hard switch)",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. If Slowbro's HP is low, Empoleon may use Surf—Teleport safely."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon enters on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross enters)",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei enters on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross enters)",
+                          "Protect",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt (KO until Umbreon or Metagross enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "If Umbreon enters early, switch Chansey -> Gengar -> Slowbro, then Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Musharna",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor (hard switch)",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "If Musharna confuses Gliscor, stall with Swords Dance or Agility until confusion clears."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon stays in vs Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (until Musharna enters)",
+                          "[SWITCH] Gliscor (hard switch)",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "If Musharna confuses Gliscor, stall with Swords Dance or Agility until confusion clears."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick outspeeds Gengar (confirmed team)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] KO (until Jolteon enters)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Staraptor enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Reuniclus enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Mienshao enters)",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor (vs Snorlax)",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) handles this easily. Use Flying Gem Acrobatics on Snorlax."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (check who enters)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Serperior enters)",
+                          "[SWITCH] Volcarona (hard switch)",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Heal as needed; Gengar is safe at 56+ HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Can dance 2+ times; heal as needed to keep Volcarona at 60+ HP.",
+                        "warning": "If Staraptor switches in unexpectedly, switch to Gengar to absorb Final Gambit, Encore, then follow the Umbreon line above."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk (to +4 SpA total)"
+                ],
+                "tip": "If it switches out, follow the branch above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Musharna": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Musharna enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) handles this easily. If confused, use setup moves to stall until confusion clears."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro (vs Umbreon)",
+                  "Yawn",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona (vs Nidoqueen)",
+                  "Quiver Dance",
+                  "2x Quiver Dance (when Blissey enters)"
+                ],
+                "warning": "If Volcarona misses the Nidoqueen matchup, ignore it and keep Quiver Dancing until Blissey enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro (vs Umbreon)",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Umbreon enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Must use 2x Quiver Dance to outspeed. Keep Volcarona at 60+ HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor (vs Snorlax)",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Gliscor must be poisoned (Poison Heal). Use Flying Gem Acrobatics on Snorlax."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Flying Gem Acrobatics flexibly. Heal if hit by a crit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk (to +4 SpA total)"
+                        ],
+                        "tip": "Serperior is not a threat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona (hard switch)",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Gengar is safe at 56+ HP; otherwise heal."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (re-lure Metagross)",
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor (vs Snorlax)",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) handles this easily."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona (vs Nidoqueen)",
+                  "Quiver Dance",
+                  "2x Quiver Dance (when Blissey enters)"
+                ],
+                "warning": "If Volcarona misses the Nidoqueen matchup, ignore it and keep Quiver Dancing until Blissey enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Snorlax": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor (vs Snorlax)",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Gliscor must be poisoned (Poison Heal). Use Flying Gem Acrobatics on Snorlax."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Volcarona (vs Mienshao)",
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Heal if hit by a crit. Use Flying Gem Acrobatics flexibly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor (if poisoned)",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (vs Nidoqueen)",
+                  "Quiver Dance",
+                  "2x Quiver Dance (when Blissey enters)"
+                ],
+                "warning": "If Volcarona misses the Nidoqueen matchup, use Quiver Dance, KO, keep dancing when Blissey enters, and heal as needed."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Nidoqueen [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Quiver Dance",
+                  "[ATTACK] KO Nidoqueen"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Umbreon enters)",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Umbreon is burned, you can use 4x Quiver Dance. Keep HP at 60+.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected Yawn on Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Watch HP; Gliscor must be poisoned (Poison Heal).",
+                "warning": "If Umbreon unexpectedly stays in, use Protect then Yawn again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

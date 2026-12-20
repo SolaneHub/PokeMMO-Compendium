@@ -1,0 +1,1653 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Blissey",
+    "Bronzong",
+    "Cinccino",
+    "Emolga",
+    "Empoleon",
+    "Entei",
+    "Gothitelle",
+    "Houndoom",
+    "Jolteon",
+    "Leafeon",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Musharna",
+    "Nidoqueen",
+    "Raichu",
+    "Reuniclus",
+    "Serperior",
+    "Sigilyph",
+    "Slowking",
+    "Snorlax",
+    "Staraptor",
+    "Togekiss",
+    "Umbreon",
+    "Vaporeon"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Nidoqueen)",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Check how Nidoqueen reacts.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Psychic (KO Nidoqueen to bring in Blissey)",
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "You can Softboiled to full HP before Teleporting. Drain Punch Alakazam."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Mienshao)",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Drain Punch Mienshao; Waterfall Musharna or Metagross."
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Absol)",
+          "[SWITCH] Volcarona (vs Nidoqueen)",
+          "Quiver Dance"
+        ],
+        "tip": "Check how Nidoqueen reacts.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Psychic (KO Nidoqueen to bring in Blissey)",
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (to +6 Sp. Atk)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong / Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cinccino": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock (to bring in Mienshao)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "If Chansey runs low on HP, use [ITEM] Full Restore."
+      }
+    ],
+    "Emolga": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Emolga stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "Check Metagross's item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot (to +4 Sp. Atk)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong / Milotic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Waterfall Bronzong."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (force out Entei or Alakazam)"
+                ],
+                "tip": "If Leafeon stays in, Teleport into Volcarona and use 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Keep using Yawn (to force it out)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (to force it out)"
+                ],
+                "warning": "Raw says '看下面' (see below) with no attached follow-up branch; refer to Entei or Alakazam lines."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (vs Mienshao)",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Drain Punch Mienshao; Waterfall Musharna or Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Charm",
+                          "Softboiled (to force it out)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gothitelle": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Volcarona (vs Metagross)",
+          "KO Metagross (to bring in Staraptor)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Skip Encore. If Milotic switches in, switch to Chansey to re-bait."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (to +6 Sp. Atk)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong / Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Mienshao)",
+          "Yawn (to bring in Jolteon)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Waterfall Reuniclus."
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "tip": "If Leafeon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Entei / Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Check Metagross's item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (wait for switch)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Entei / Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hammer Arm",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Metagross's item"
+                        ],
+                        "tip": "If Hammer Arm misses, switch to Volcarona and KO Metagross.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "KO Metagross"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Milotic / Houndoom",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Waterfall Bronzong."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey (bait Staraptor)",
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "Giga Drain + Flamethrower Umbreon.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Staraptor",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "3x Quiver Dance"
+                                                ],
+                                                "tip": "Giga Drain + Flamethrower Umbreon."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Metagross",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "KO Metagross (to bring in Staraptor)",
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Accuracy"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Milotic switches in",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Chansey (bait Staraptor)",
+                                                          "[SWITCH] Volcarona",
+                                                          "3x Quiver Dance"
+                                                        ],
+                                                        "tip": "Giga Drain + Flamethrower Umbreon."
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Staraptor",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Accuracy"
+                                        ],
+                                        "tip": "Skip Encore.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Milotic switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey (bait Staraptor)",
+                                                  "[SWITCH] Volcarona",
+                                                  "3x Quiver Dance"
+                                                ],
+                                                "tip": "Giga Drain + Flamethrower Umbreon."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Attack boost"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "+1 Attack",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Waterfall Reuniclus."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No boost",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn (to bring in Jolteon)",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Waterfall Reuniclus."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "+1 Attack while switching to Slowbro",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "KO Mienshao"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Jolteon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (wait for Staraptor)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Waterfall Reuniclus."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon / Entei",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Keep using Yawn (until Musharna switches in)",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Waterfall Musharna. Check who comes out second.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Entei",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] Full Restore",
+                                          "Sweep"
+                                        ],
+                                        "tip": "Drain Punch Umbreon; Waterfall Metagross."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Other Pokémon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Use Drain Punch whenever possible"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Roserade (raw: 雷朵)",
+                    "warning": "Raw says 雷朵 (Roserade), which is not in Caitlin's current pool; verify against Houndoom or Absol if Sucker Punch appears.",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If Encore locks Sucker Punch, sack Politoed, switch to Poliwrath, and use Belly Drum."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Nidoqueen)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Check how Nidoqueen reacts.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Psychic (KO Nidoqueen to bring in Blissey)",
+                                  "[ITEM] X Sp. Atk",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Blissey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "Check who moves first.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gengar moves first with Encore",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot (wait for it to faint from recoil)"
+                ],
+                "tip": "Check who comes out next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Raichu",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn (to force it out)",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Cinccino",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled (use Full Restore if below 30% HP)",
+                                  "Stealth Rock (to bring in Metagross)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Musharna)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Drain Punch Umbreon; Waterfall Musharna or Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross / Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Musharna)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Drain Punch Umbreon; Waterfall Metagross or Musharna."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao moves first with Hi Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Keep using Yawn (until Jolteon switches in)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Reuniclus.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Hi Jump Kick misses on the Slowbro switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (bait Staraptor)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "KO Staraptor with Focus Blast; if it misses, keep using Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switches to Vaporeon after Encore",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Jolteon)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Reuniclus."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Metagross)",
+          "[SWITCH] Volcarona",
+          "KO Metagross"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Milotic switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (bait Staraptor)",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain + Flamethrower to KO Umbreon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic / Houndoom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Musharna": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Mienshao)",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Drain Punch Mienshao; Waterfall Musharna or Metagross."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Nidoqueen)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Check how Nidoqueen reacts.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Psychic (KO Nidoqueen to bring in Blissey)",
+                          "2x Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Blissey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "KO Metagross (to bring in Staraptor)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Milotic switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (bait Staraptor)",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain + Flamethrower Umbreon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Mienshao)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Mienshao)",
+          "Yawn (to bring in Jolteon)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Waterfall Reuniclus."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (to +6 Sp. Atk)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic / Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Mienshao)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Slowking": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Absol)",
+          "Yawn (to bring in Nidoqueen)",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Psychic (KO Nidoqueen to bring in Blissey)",
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Snorlax": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Mienshao)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Check Staraptor's ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Staraptor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Jolteon)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Waterfall Reuniclus."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Absol)",
+          "[SWITCH] Volcarona (vs Nidoqueen)",
+          "Quiver Dance"
+        ],
+        "tip": "Check how Nidoqueen reacts.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Psychic (KO Nidoqueen to bring in Blissey)",
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Nidoqueen)",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Staraptor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "KO Metagross (to bring in Staraptor)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Milotic switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (bait Staraptor)",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Giga Drain + Flamethrower Umbreon."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Drain Punch Mienshao; Waterfall Musharna or Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Mienshao)",
+          "Yawn (to bring in Jolteon)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Waterfall Reuniclus."
+      }
+    ]
+  }
+}

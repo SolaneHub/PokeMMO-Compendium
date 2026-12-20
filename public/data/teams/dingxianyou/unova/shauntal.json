@@ -1,0 +1,2331 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Banette",
+    "Bisharp",
+    "Bronzong",
+    "Chandelure",
+    "Cofagrigus",
+    "Dragonite",
+    "Drifblim",
+    "Eelektross",
+    "Froslass",
+    "Gengar",
+    "Golurk",
+    "Hydreigon",
+    "Jellicent",
+    "Jolteon",
+    "Liepard",
+    "Lucario",
+    "Luxray",
+    "Milotic",
+    "Mismagius",
+    "Persian",
+    "Purugly",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Hydreigon)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (to bring in a Fighting-type)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball everything. If Bronzong switches in, sack Politoed, switch to Poliwrath, and use Belly Drum.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball everything. Do not use Softboiled.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check Bisharp's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Low Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (to full HP)",
+                          "Teleport"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Keeps using Low Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "If Volcarona burns it with Flame Body, you can use 3x Quiver Dance. Giga Drain slot-2 Zoroark; Psychic or Focus-coverage note: raw says '念真鬼灯' (Psychic Chandelure, check move).",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite switches in after +1 Quiver Dance",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Sp. Atk",
+                                          "Sweep"
+                                        ],
+                                        "tip": "Giga Drain Froslass."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Uses Iron Head",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Iron Head",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "[SWITCH] Politoed (vs Chandelure)",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Psychic Gengar. Raw writes 青蛙 (Poliwrath/Politoed pivot into Chandelure to set rain or take the hit before Volcarona)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chandelure",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn (to bring in Gengar)",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Psychic Gengar; Flamethrower Chandelure."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball everything.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in with Focus Blast (Zoroark illusion)",
+            "warning": "Raw contains two empty placeholder sub-branches for whether Sp. Def dropped.",
+            "steps": [
+              {
+                "actions": [
+                  "Check whether Sp. Def dropped"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Psychic Gengar; Flamethrower Chandelure."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Focus Blast Purugly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "U-turn gets Disabled (Cursed Body)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch (KO)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Milotic switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (to bait Golurk)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball everything."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Check Dragonite's team slot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "4th slot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Watch the opponent's reaction.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "KO Dragonite"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bronzong",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[ITEM] X Sp. Atk",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Giga Drain lead Zoroark."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Froslass",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (to bait Eelektross)",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Keep Volcarona above 44.6% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other slot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Softboiled (to bring in Eelektross)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro (vs Dragonite)",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Drain Punch Bisharp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Eelektross)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic Gengar; Flamethrower Chandelure."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Psychic Gengar; Flamethrower Chandelure."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Eelektross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Psychic Gengar; Flamethrower Chandelure.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Shadow Ball (KO Golurk to bring in Milotic)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (to bring in Hydreigon)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Focus Blast Purugly. If U-turn gets Disabled (Cursed Body), Encore, switch to Poliwrath, and Drain Punch to KO.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Golurk)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Focus Blast Purugly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "U-turn gets Disabled (Cursed Body)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch (KO)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Absol)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jellicent": [
+      {
+        "actions": [
+          "Misplaced Morimoto (森源) subtree stored under Shauntal's Jellicent"
+        ],
+        "warning": "Wrong-trainer leftover in raw Pokeking data: this tree describes Morimoto (森源【0.o】), not Shauntal's Jellicent.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Simipour / Exeggutor / Shuckle",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Machamp)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Focus Blast stays in, set up Gengar to +4 Sp. Atk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Simisage / Flareon / Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Simisear / Swoobat",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Tauros)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore. If Primeape comes out, set up Gengar to +4 Sp. Atk with X Accuracy (skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mew / Dragonite / Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Machamp)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Raw writes 梦幻 (Mew); Kangaskhan comes out last so use Focus Blast on it."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Zebstrika / Liepard",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Machamp)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check Machamp's item and move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb + Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Gengar)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Gengar.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Liepard crits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (bait Machamp)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb + Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb + Dynamic Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Kangaskhan comes out last so use Focus Blast on it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dugtrio",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (take Earthquake)",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Check Machamp's move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Drain Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dynamic Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Primeape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kangaskhan",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Machamp)",
+                  "Check Machamp's item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Gengar)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Primeape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tauros",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tauros",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Vaporeon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tauros",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Primeape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Eelektross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "Psychic Gengar; Flamethrower Chandelure.",
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Check Chansey's HP"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Low HP",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport (sack Chansey)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chansey fainted",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch Froslass; Waterfall Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Focus Blast Purugly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "U-turn gets Disabled (Cursed Body)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch (KO)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "KO Luxray (to bring in Hydreigon)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (to bring in Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Focus Blast Purugly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "U-turn gets Disabled (Cursed Body)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch (KO)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Toxicroak)",
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "Check your Exp. Amplifier."
+      }
+    ],
+    "Persian": [
+      {
+        "actions": [
+          "Misplaced Cynthia (竹兰) subtree stored under Shauntal's Persian"
+        ],
+        "warning": "Wrong-trainer leftover in raw Pokeking data: this tree describes Cynthia (【♥竹兰♥】), not Shauntal's Persian.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb + Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb + Earthquake / Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "Check Lucario's item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon / Gastrodon / Glaceon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ],
+                        "warning": "Report feedback if this is a roll to OHKO Empoleon.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Fallback line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Braviary",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Shadow Ball everything."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ],
+                        "warning": "Report feedback if this is a roll to OHKO Empoleon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (if it stays in)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Yawn brings out Roserade, switch to Volcarona and use 3x Quiver Dance. If Yawn brings out Eelektross, use Protect then Yawn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Roserade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Spiritomb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Braviary",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "Check Lucario's item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Lucario's item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Shadow Ball everything."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Braviary",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Lucario)",
+                  "Teleport",
+                  "Check Lucario's item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lickilicky",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Togekiss",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (to bring in Lucario)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Altaria",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (to bring in Lucario)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Shadow Ball everything."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Purugly": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Focus Blast Purugly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "U-turn gets Disabled (Cursed Body)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch (KO)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey (vs Chandelure)",
+          "Stealth Rock (to bring in Toxicroak)",
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "warning": "Check your Exp. Amplifier. Do NOT use Waterfall on Toxicroak (Dry Skin)!"
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Check your Exp. Amplifier.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "[SWITCH] Politoed (vs Chandelure)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Psychic Gengar. Raw writes 青蛙 (Poliwrath/Politoed pivot into Chandelure to set rain or take the hit before Volcarona)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn (to bring in Gengar)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Psychic Gengar; Flamethrower Chandelure."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

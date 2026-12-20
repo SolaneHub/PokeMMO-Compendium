@@ -1,0 +1,1680 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Blaziken",
+    "Bouffalant",
+    "Bronzong",
+    "Cacturne",
+    "Camerupt",
+    "Charizard",
+    "Conkeldurr",
+    "Dragonite",
+    "Drifblim",
+    "Entei",
+    "Flareon",
+    "Haxorus",
+    "Heat Rotom",
+    "Houndoom",
+    "Infernape",
+    "Lopunny",
+    "Lucario",
+    "Ludicolo",
+    "Magmortar",
+    "Maractus",
+    "Medicham",
+    "Ninetales",
+    "Rapidash",
+    "Salamence",
+    "Steelix",
+    "Typhlosion"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey faces Maractus / Cacturne / Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check who enters after Stealth Rock.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Blaziken",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "Stall Close Combat before switching in Gengar. Skip Encore. If Blaziken switches out: Slowbro → Volcarona vs Cacturne / Maractus, 2x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Switch Volcarona in against Cacturne / Maractus."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blaziken": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Uses Speed Boost / stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Skip Encore and sweep. If Blaziken switches out at +2 Sp. Atk: Slowbro → Volcarona vs Cacturne / Maractus, 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance"
+        ],
+        "tip": "Switch Slowbro in against Magmortar and wait until it locks itself into an Electric move, then switch to Gliscor. Earthquake Magmortar."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Switch Volcarona in against Cacturne / Maractus. Raw source marks this as needing testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Risky Speedrun line. If Bronzong enters at +2 Sp. Atk, hard switch Volcarona into Bronzong: [ITEM] X Sp. Atk, 2x Quiver Dance."
+              },
+              {
+                "actions": [
+                  "Counter"
+                ],
+                "tip": "Safe line vs Infernape.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Counter KOs Infernape (Cacturne / Maractus enters)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Option: speedrun line then Teleport out."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey dies to a crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "When Bronzong KOs Gengar, switch Volcarona in and set up X Sp. Atk first, then 2x Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Stall Close Combat first. Skip Encore. If Blaziken switches out: Slowbro → Volcarona vs Cacturne / Maractus, 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar is KO'd by Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Option: speedrun line, then X Sp. Atk and 2x Quiver Dance."
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bouffalant stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance"
+                        ],
+                        "tip": "Switch Slowbro in against Magmortar and wait until it locks itself into an Electric move, then switch to Gliscor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Camerupt comes back in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance"
+                        ],
+                        "tip": "Wait for Magmortar to lock itself into an Electric move, then switch to Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY] after Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Maractus / Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore. Baits in Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Stall Life Orb turns with Teleport. Speedrun line; skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Switch Gengar in even if Conkeldurr uses Mach Punch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "On Ludicolo switch-in, tank a hit and use a second X Sp. Atk (+4 SpA total) to sweep. Ignore burns and keep sweeping.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball / Hidden Power Fighting",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Trade hits and sack Gengar, then set up Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Dragonite stays in with Fire Punch, Softboiled to force Bouffalant in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance"
+                ],
+                "tip": "Double switch Gengar → Slowbro into Magmortar. Wait for it to lock into an Electric move, then switch to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Skip Encore. If Blaziken switches out: Slowbro → Volcarona vs Cacturne / Maractus, 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Cacturne / Maractus",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Earthquake note in source references Magmortar (likely from the Gliscor branch)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Switch Volcarona in against Cacturne / Maractus."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Camerupt",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "2x Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "If Bronzong enters at +2 Sp. Atk, hard switch Volcarona into Bronzong: [ITEM] X Sp. Atk, 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Switch Gengar in against Maractus / Cacturne. Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Reach +4 Sp. Atk total."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switched out",
+            "steps": [
+              {
+                "actions": [
+                  "Trade hits with Gengar"
+                ],
+                "tip": "If Gengar survives, sweep. If Gengar faints: Volcarona, [ITEM] X Sp. Atk, Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape (Speedrun line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "If Bronzong enters at +2 Sp. Atk, hard switch Volcarona into Bronzong: [ITEM] X Sp. Atk, 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line vs Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Cacturne / Maractus enters after Counter KOs Infernape.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey dies to a crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "When Bronzong KOs Gengar, switch Volcarona in: [ITEM] X Sp. Atk, 3x Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham (Choice Scarf)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "tip": "Set up at least 2x Quiver Dance. Fastest Speedrun option: open Gengar ([ITEM] X Sp. Atk, Speedrun line); if Gengar faints, Volcarona vs Bronzong ([ITEM] X Sp. Atk, 2x Quiver Dance).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Counter KOs Infernape (Cacturne / Maractus enters)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (hard switch)",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Heal as needed. Option: speedrun line and Teleport out."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Chansey fainted",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "When Bronzong KOs Gengar, switch Volcarona in: [ITEM] X Sp. Atk, 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lopunny": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Stall Close Combat before switching Gengar in."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "When Ludicolo switches in, tank a hit and use a second X Sp. Atk (+4 SpA total) to sweep.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack to sack Gengar",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Magmortar stays in with Fire Blast, Softboiled (likely Team 4).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Risky Speedrun gamble. If Bronzong enters at +2 Sp. Atk, hard switch Volcarona into Bronzong: [ITEM] X Sp. Atk, 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Stall Close Combat first. Skip Encore. If Blaziken switches out: Slowbro → Volcarona vs Cacturne / Maractus, 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check Medicham's item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Sweep with Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Choice Scarf (no Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "High Jump Kick misses (cannot confirm team)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Choice Scarf Medicham outspeeds Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use a second X Sp. Atk (+4 SpA total) and sweep. Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Life Orb Medicham KOs Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Full Restore when facing Medicham."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance"
+                ],
+                "tip": "Switch Slowbro in against Magmortar and wait until it locks itself into an Electric move, then switch to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If it switches randomly: Slowbro Yawn → Teleport → Gengar, [ITEM] X Sp. Atk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Stall Close Combat first.",
+                "warning": "Unexpected: if Bronzong KOs Gengar, switch to Volcarona and 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Switch Volcarona in against Cacturne / Maractus. Raw source marks this as needing testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "When Ludicolo enters, tank a hit and use a second X Sp. Atk (+4 SpA total) to sweep.",
+                "warning": "Unexpected: if Salamence enters early, KO it with Gengar; Steelix enters next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits to sack Gengar",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Maractus / Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team 8",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ],
+                        "warning": "Untested in raw source."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team 5",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Camerupt",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance"
+                ],
+                "tip": "Bouffalant enters after Counter KOs Camerupt. Switch Slowbro into Magmortar and wait for it to lock into an Electric move, then switch to Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Maractus": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check Maractus's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Fast/item-using line. Item-saving option: switch Gengar in vs Bouffalant, wait for it to lock into Ground move, then Gliscor: 2x Swords Dance, Agility."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switched during Teleport (Medicham / Lopunny)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Gengar (hard switch)",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Stall Close Combat first. Skip Encore. If Blaziken switches out: Slowbro → Volcarona vs Cacturne / Maractus, 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance"
+                ],
+                "tip": "Double switch Gengar → Slowbro into Magmortar. Wait for it to lock into an Electric move, then switch to Gliscor. Earthquake Magmortar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Switch Volcarona in against Cacturne / Maractus."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Camerupt",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Yawn hits Maractus / Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Maractus / Cacturne stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switched to a Fighting-type",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Medicham enters after Stealth Rock. Check its HP.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Medicham at full HP",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Medicham below full HP",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Wait for Medicham to faint from recoil, then sweep Bronzong. Heal Gengar on Ludicolo or set up Volcarona 2x Quiver Dance.",
+                        "warning": "Unexpected: if another Pokémon enters before Bronzong, KO it with Gengar. If Gengar faints, Volcarona vs Bronzong: [ITEM] X Sp. Atk, Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Medicham stays in vs Slowbro",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rapidash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "When Ludicolo enters, tank a hit and use a second X Sp. Atk (+4 SpA total) to sweep.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hidden Power Fighting"
+                        ],
+                        "tip": "Breaks Sturdy, then sack Gengar.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar wins the trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep with Gengar"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gengar loses the trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Salamence stays in, Counter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Check who enters.",
+                "warning": "Unexpected: if Salamence enters early at +2 Sp. Atk, KO it with Gengar; Steelix enters next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ludicolo",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Tank a hit and reach +4 Sp. Atk total."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Sack Gengar after one Shadow Ball. Acrobatics Magmortar; Earthquake Rapidash."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Steelix stays in, use X Defense and Counter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Maractus",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance"
+                ],
+                "tip": "Double switch Gengar → Slowbro into Magmortar. Wait for it to lock into an Electric move, then switch to Gliscor. Earthquake Magmortar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (hard switch)",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "When Ludicolo enters, tank a hit and use a second X Sp. Atk (+4 SpA total) to sweep.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits to sack Gengar",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Salamence enters early",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball",
+                          "Hidden Power Fighting",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "KO Salamence with Shadow Ball; Steelix enters next, hit with Hidden Power Fighting. If Gengar faints, Gliscor: Swords Dance, Agility."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Camerupt",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance"
+                ],
+                "tip": "Bouffalant enters after Counter KOs Camerupt. Switch Slowbro into Magmortar and set up Gliscor (+4 Atk, no Agility). Earthquake Magmortar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

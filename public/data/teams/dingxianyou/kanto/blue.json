@@ -1,0 +1,1354 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Alakazam",
+    "Arcanine",
+    "Blastoise",
+    "Charizard",
+    "Electivire",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Golem",
+    "Gyarados",
+    "Jolteon",
+    "Kingdra",
+    "Leafeon",
+    "Machamp",
+    "Magnezone",
+    "Nidoking",
+    "Ninetales",
+    "Pidgeot",
+    "Politoed",
+    "Poliwrath",
+    "Rhyperior",
+    "Sandslash",
+    "Scizor",
+    "Skarmory",
+    "Tyranitar",
+    "Umbreon",
+    "Vaporeon",
+    "Venusaur"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock until Politoed switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Chansey",
+          "Teleport",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Budget alternative: set up 3x Nasty Plot and [ITEM] X Speed on Gengar instead of buying X Accuracy."
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball throughout; survives unless hit by a critical hit.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar faints",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Spam Yawn until Nidoking switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Leafeon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire or Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Leafeon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If opponent stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Vaporeon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball throughout; survives unless hit by a critical hit.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar faints",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Spam Yawn until Nidoking switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Leafeon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn until Jolteon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock until Politoed switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Chansey",
+          "Teleport",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Budget alternative: set up 3x Nasty Plot and [ITEM] X Speed on Gengar instead of buying X Accuracy."
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey (vs Magnezone)",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Chansey",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget alternative: set up 3x Nasty Plot and [ITEM] X Speed on Gengar instead of buying X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flareon stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Magnezone switches in",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn until Vaporeon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Protect",
+          "Yawn until Magnezone or Venusaur switches in",
+          "[SWITCH] Poliwrath",
+          "Let Poliwrath faint",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Use Giga Drain on Alakazam."
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Vaporeon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock until a Fighting-type switches in",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Leafeon."
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Vaporeon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Machamp switches in",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "Softboiled to force a switch"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Alakazam."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Alakazam."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Chansey",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget alternative: set up 3x Nasty Plot and [ITEM] X Speed on Gengar instead of buying X Accuracy."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Leafeon."
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "OHKO roll on Politoed or phased out (source notes Circle Throw, likely Roar)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Charizard",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Yawn brings out Charizard, use Protect and Yawn to wait for Magnezone."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Charizard",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Magnezone enters",
+                          "Focus Blast"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "OHKO with Focus Blast (Vaporeon enters)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "Sweep"
+                                ],
+                                "tip": "If Gengar faints while using Nasty Plot, switch to Volcarona for 2x Quiver Dance and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "KO on 2nd Focus Blast (Vaporeon enters)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Shadow Ball (let Gengar faint)",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Gengar faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "KO opponent to bait Machamp",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Vaporeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Pidgeot": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn until Jolteon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Politoed": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Skarmory; fine even if rain ends.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpected: Kingdra KOs Politoed",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Heracross switches in",
+                                  "[SWITCH] Volcarona (absorb 2 Close Combats)",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Skip Encore. Use Shadow Ball throughout; keep Gengar at full HP.",
+                                "warning": "Source guide mentions Heracross (not in Blue's current pool)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hidden Power Grass",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Jolteon switches in",
+                          "Protect",
+                          "Yawn until Nidoking or Blastoise switches in",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (absorb 2 Close Combats)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore. Use Shadow Ball throughout; keep Gengar at full HP."
+              }
+            ],
+            "warning": "Source guide mentions Heracross (not in Blue's current pool)."
+          }
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "tip": "Check opponent's held item.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Politoed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Chansey",
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flareon stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "Protect",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock until Politoed switches in",
+          "[SWITCH] Slowbro",
+          "Yawn until Jolteon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "If opponent stays in, alternate Charm and Softboiled to force a switch."
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock (take Earthquake)",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn until Magnezone switches in",
+          "[SWITCH] Poliwrath",
+          "Let Poliwrath faint",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Use Giga Drain on Alakazam."
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn until Vaporeon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Jolteon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire or Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Leafeon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock (bait next switch)",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Skip Encore. Use Focus Blast on Skarmory.",
+        "warning": "Source guide names Kingler here (not in Blue's current pool) — verify enemy name."
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Yawn until Jolteon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald or [SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Alakazam."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Vaporeon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venusaur": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check opponent's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Power Whip",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Check whether Power Whip hits or misses.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hits",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Misses",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Politoed",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Poliwrath",
+                                  "[SWITCH] Politoed",
+                                  "[SWITCH] Chansey",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Budget alternative: set up 3x Nasty Plot and [ITEM] X Speed on Gengar instead of buying X Accuracy."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leech Seed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Spam Charm until Gyarados switches in",
+                          "Teleport"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn until Magnezone switches in",
+                                  "[SWITCH] Poliwrath",
+                                  "Let Poliwrath faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use Giga Drain on Alakazam."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Sandslash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Slack Off (take Earthquake)",
+                                  "Yawn until Magnezone switches in",
+                                  "[SWITCH] Poliwrath",
+                                  "Let Poliwrath faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use Giga Drain on Alakazam."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Chansey",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Budget alternative: set up 3x Nasty Plot and [ITEM] X Speed on Gengar instead of buying X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Alakazam."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Alakazam."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

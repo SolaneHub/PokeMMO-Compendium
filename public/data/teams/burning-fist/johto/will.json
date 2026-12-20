@@ -1,0 +1,1551 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Clefable",
+    "Electivire",
+    "Empoleon",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Golurk",
+    "Grumpig",
+    "Hypno",
+    "Jolteon",
+    "Jynx",
+    "Liepard",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Roserade",
+    "Slowbro",
+    "Stantler",
+    "Typhlosion",
+    "Umbreon",
+    "Xatu"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Gengar",
+          "[ITEM] 2x X Sp. Atk"
+        ],
+        "tip": "Bait Close Combat with Teleport; skip Encore.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Absol switches out",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] KO Flareon",
+                  "[ATTACK] Keep attacking until Bronzong",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Yawn-Protect-Yawn into Alakazam, then Protect and Yawn into Altaria before Teleporting to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "warning": "High risk."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Set Stealth Rock through Altaria.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria switches in while Gengar is at +2 SpA",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Tank the hit, use the second X Sp. Atk, and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore Stantler until it faints and Alakazam enters. Switch to Slowbro on Alakazam, Yawn-Protect-Yawn until Roserade enters, then Teleport to Gengar (skip Encore). Thunderbolt Alakazam twice; watch out for Empoleon's Aqua Jet.",
+                "warning": "If Roserade wakes up immediately, use [ITEM] Energy Root on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Pivot through Slowbro back to Chansey to face Absol, then Teleport to bait Close Combat (skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Softboiled to soak Close Combat, then switch to Gengar (skip Encore). ~11 turns."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Land Yawn on Gardevoir before Teleporting. Fire Punch Empoleon; Body Slam everything else."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Claydol stays in, Teleport.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig or Claydol stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Yawn"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Girafarig switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Land Yawn on the switch-in before Teleporting."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro faints to Girafarig",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Slowbro faces Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "With Lucario asleep, sweep directly without healing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch Empoleon; Earthquake Hypno."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Must set Stealth Rock first.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check Electivire's item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb (Choice Scarf locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Speedrun line uses Teleport. Watch for Volcarona getting burned and stalling turns.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Save items",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor (hard switch)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Use Flying Gem Acrobatics against Umbreon."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No recoil or priority threats."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "Quiver Dance"
+                ],
+                "tip": "Land Yawn on Golduck, then hard switch to Volcarona.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "Check Will's response.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Pivot through Slowbro to Chansey facing Exeggutor, Softboiled until Absol enters, then Teleport to bait Close Combat (skip Encore).",
+                "warning": "Light Screen may be up; Absol targets Slowbro first."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Surf / Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch Empoleon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Softboiled to bait Close Combat; skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch Empoleon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "[ITEM] X Defense",
+          "Stealth Rock"
+        ],
+        "tip": "If Espeon still stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (hard switch)",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Bait Close Combat with Teleport; skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Absol switches out",
+                    "steps": [
+                      {
+                        "actions": [],
+                        "tip": "Check who switches in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Flareon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] KO Flareon",
+                                  "[SWITCH] Chansey",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] 2x X Sp. Atk"
+                                ],
+                                "tip": "KO Flareon, return to Chansey to bait Absol again (skip Encore). If another Fighting attacker enters, also use [ITEM] X Speed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other switch-in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] 2x X Sp. Atk"
+                                ],
+                                "tip": "Return to Chansey to bait Absol again (skip Encore). If another Fighting attacker enters, also use [ITEM] X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Softboiled until Absol enters, then Teleport to bait Close Combat (skip Encore)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Bait Close Combat with Teleport; skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Exeggutor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Softboiled until Absol enters, then Teleport to bait Close Combat (skip Encore)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Altaria",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Tank one hit safely; Thunderbolt real and disguised Lucario."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion.",
+                "warning": "Slight paralysis risk."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Must set Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop or [SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Stealth Rock is required.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Skip Yawn and go straight to Volcarona."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "Check damage taken. Speedrun option: set Stealth Rock immediately to check damage.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "~50% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball KOs Slowbro."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "~35% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Grumpig": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Fire Punch Empoleon. No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (hard switch)",
+          "[ITEM] X Sp. Atk",
+          "Quiver Dance"
+        ],
+        "tip": "Speedrun line uses X Sp. Atk + Quiver Dance directly.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Backup switch-in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check Lucario's set.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Check who switches in.",
+                "warning": "Use [ITEM] Full Restore on Chansey if HP falls below 25%.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb Lucario switches to Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Tank the hit and sweep: Thunderbolt the first disguised Clefable (Zoroark); real Clefable comes out last. Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Focus Sash Lucario switches to Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb Lucario KOs Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use a second X Sp. Atk to reach +4 SpA."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Save items",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb Close Combat Lucario KOs Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Sweep from +2 SpA; Shadow Ball Altaria then Thunderbolt Altaria. Speedrun option: use another X Sp. Atk on Altaria."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Double Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Tank a hit, use another X Sp. Atk, and sweep: Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "Stealth Rock"
+        ],
+        "tip": "Must force Magnezone out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion.",
+                "warning": "Very small risk paralysis prevents Yawn."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line (Girafarig uses Return)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [],
+        "tip": "Does not lead."
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [],
+        "tip": "Does not lead."
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Typhlosion stays in, hard switch to Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Slowbro lands Yawn on Typhlosion staying in",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No Full Restore needed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Must set Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Quiver Dance on Umbreon and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Earthquake Hypno; Fire Punch Empoleon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Earthquake Hypno; Fire Punch Empoleon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Xatu": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "Check Will's response.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Wait for Gardevoir or Empoleon to enter on Yawn before Teleporting."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check Lucario's set.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario. If Lucario switches out, follow the Darmanitan line and use [ITEM] Full Restore if facing priority."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "If Chansey is in red HP, Lucario may switch to Crunch.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Life Orb (Gengar double X Sp. Atk line)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "If Altaria switches in, tank a hit and use the second X Sp. Atk. Shadow Ball Gardevoir, Hidden Power Fighting real Clefable, Thunderbolt real and disguised Altaria, Thunderbolt real and disguised Lucario."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psyshock (non-Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ATTACK] KO Xatu",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Use [ITEM] Full Restore on Darmanitan when facing Typhlosion.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line (untested)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "warning": "Untested; source shorthand '天然鸟5' is unclear."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check damage taken.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~50% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "If crit, use [ITEM] Full Restore on Chansey."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~35% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority threats."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Softboiled until Absol enters, then Teleport to bait Close Combat (skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Bait Close Combat with Teleport; skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heat Wave (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

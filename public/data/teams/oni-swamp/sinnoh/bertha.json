@@ -1,0 +1,2476 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Amoonguss",
+    "Blastoise",
+    "Bronzong",
+    "Camerupt",
+    "Cloyster",
+    "Donphan",
+    "Druddigon",
+    "Durant",
+    "Emboar",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Golem",
+    "Hippowdon",
+    "Nidoking",
+    "Parasect",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Seismitoad",
+    "Skarmory",
+    "Steelix",
+    "Sudowoodo",
+    "Tangrowth",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ]
+      }
+    ],
+    "Amoonguss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Charm Durant. If burned, you can go up to 3x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Gengar enters."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Amoonguss stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Sweep until Forretress enters, use Quiver Dance once more, then finish sweeping."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar enters",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Softboiled to wait for Rhyperior; Yawn until Amoonguss enters.",
+                "warning": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "tip": "If it stays in without using Protect, Yawn again.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Amoonguss enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Giga Drain to KO Donphan."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm"
+                ],
+                "tip": "Check Rhyperior's item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Nasty Plot baits Bronzong or Quagsire; Yawn until Tangrowth enters. If it stays in, KO it. On speedrun line, use X Sp. Atk to sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch Gengar into Tangrowth",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep after X Sp. Atk."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Parasect enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "Check Parasect's move. If Volcarona enters on Rhyperior instead, Giga Drain to KO until Blastoise enters, then switch Quagsire and Yawn until Parasect enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "[ITEM] Full Restore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Nasty Plot baits Bronzong or Quagsire; Yawn until Tangrowth enters. If Gengar faces Tangrowth, go straight to Volcarona 2x Quiver Dance. If hit by Sleep Powder and Leech Seed, wait to wake up naturally."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Yawn until Tangrowth enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "If it still stays in, alternate Charm and Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Emboar stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Druddigon enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Attack until Rhyperior enters; Yawn until Durant enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona sees Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Follow the Emboar line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Donphan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Volcarona enters on Parasect."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "Check Parasect's move. If Volcarona enters on Rhyperior, Giga Drain to KO until Blastoise enters, then switch Quagsire and Yawn until Parasect enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "[ITEM] Full Restore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Rhyperior to enter."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Volcarona enters on Steelix. Giga Drain Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar or Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit KOs Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence",
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Attack Druddigon until Rhyperior enters. If Druddigon already fainted, switch directly to Gengar for 2x Nasty Plot and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Emboar stays in or enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Druddigon enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hippowdon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Charm Durant."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "Stealth Rock baits the Fighting-type.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Crit KOs Scrafty",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Salamence",
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Attack Druddigon until Rhyperior enters. If Druddigon already fainted, switch directly to Gengar for 2x Nasty Plot and X Speed."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Druddigon enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Emboar stays in or enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Recover",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rhyperior enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Defense",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Druddigon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Emboar or Durant enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Druddigon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rhyperior enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Defense",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Recover",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Salamence"
+                                        ],
+                                        "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Rhyperior enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Scrafty",
+                                                  "[ITEM] X Defense",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Druddigon enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Attack",
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ],
+                                                "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Durant enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Chansey",
+                                  "Charm",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Charm Durant."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Softboiled baits Durant. Psychic Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[ITEM] Revive",
+                          "Stealth Rock",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Chansey faints; Yawn until Gengar enters; Revive Chansey, reset Stealth Rock to bait Durant.",
+                        "warning": "Very unlucky RNG."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Stealth Rock baits Durant. Psychic Gengar; if it switches randomly, Softboiled; if Cloyster enters, switch Quagsire and Yawn until Parasect enters then Volcarona Quiver Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock baits Amoonguss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Gengar or Parasect enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock baits Cloyster",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Parasect enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emboar": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Salamence"
+        ],
+        "tip": "Check who enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Druddigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "KO Druddigon until Rhyperior enters; Stealth Rock baits Durant."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Attack Druddigon until Rhyperior enters. If Druddigon already fainted, switch directly to Gengar for 2x Nasty Plot and X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "KO until Rhyperior enters; Stealth Rock baits Durant.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Forretress stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Sweep after 1x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Gengar enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Light Screen"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Volcarona enters on Steelix. Giga Drain Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Gengar enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Salamence"
+        ],
+        "tip": "Stealth Rock baits Emboar or Durant.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Druddigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters. Psychic Cloyster and Emboar; Giga Drain Rhyperior; Flamethrower the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Quagsire",
+                  "Recover",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Durant. If Golem stays in, use Softboiled. Psychic Gengar."
+      }
+    ],
+    "Hippowdon": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Charm Durant."
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "If Volcarona enters on Rhyperior, Giga Drain to KO until Blastoise enters, then Softboiled on Chansey until Parasect enters and Quiver Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "[ITEM] Full Restore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Quagsire"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Parasect enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Psychic Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Yawn"
+        ],
+        "tip": "Switch Quagsire into Rhyperior. If enemy Quagsire stays in, Yawn directly; if Rhyperior stays in, Protect then Yawn again.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tangrowth enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "On speedrun line, you can use X Sp. Atk directly (needs testing)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Amoonguss enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Gengar enters directly after Protect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Stealth Rock baits Rhyperior; Yawn until Gengar enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb, slower than Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Nasty Plot baits Bronzong or Quagsire; Yawn until Tangrowth enters. If it stays in, KO it."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb, faster than Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Volcarona enters on Steelix. Giga Drain Steelix.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Stone Edge KOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Sudowoodo enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Yawn until Gengar enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gengar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "If it keeps staying in, alternate Charm and Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Absol enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona"
+                        ],
+                        "tip": "If Volcarona enters on Rhyperior, Giga Drain to KO until Blastoise enters, then switch Quagsire and Yawn to force it out.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leech Life",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Quiver Dance",
+                                  "[ITEM] Full Restore"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Brick Break",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Durant enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Safer line: switch Quagsire and Yawn until Parasect enters, then Volcarona Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar enters",
+                    "steps": [
+                      {
+                        "warning": "Needs testing: check whether Gengar enters here."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Gengar enters.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch Quagsire into Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit KOs Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence",
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Attack Druddigon until Rhyperior enters. If Druddigon already fainted, switch directly to Gengar for 2x Nasty Plot and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Recover",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Druddigon enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hippowdon or Walrein enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Charm Durant. If burned, you can go up to 3x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "Softboiled baits Emboar.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack",
+                                  "[SWITCH] Quagsire",
+                                  "Recover",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Druddigon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rhyperior enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Defense",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Druddigon enters again",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Yawn until Durant enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Emboar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Recover",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Salamence"
+                                        ],
+                                        "tip": "KO until Rhyperior enters; Recover until Durant enters.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Druddigon enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Attack",
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ],
+                                                "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Rhyperior enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Scrafty",
+                                                  "[ITEM] X Defense",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "If Gliscor enters, go to 3x Dragon Dance. If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rhyperior enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Defense",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If HP is low, use Dragon Dance, Drain Punch, then Dragon Dance. If Gliscor enters, go to 3x Dragon Dance."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Druddigon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "KO Druddigon until Rhyperior enters; Yawn until Durant enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Durant enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Giga Drain to KO Absol."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for it to switch out. If it keeps staying in, switch Volcarona for 2x Quiver Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Durant enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey",
+                          "Charm",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Chansey enters on Hippowdon or Walrein; Charm until Durant enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Nasty Plot baits Quagsire or Bronzong; Yawn until Tangrowth enters. If it stays in, KO it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If burned, you can go up to 3x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Nasty Plot baits Bronzong or Quagsire; Yawn until Tangrowth enters. If it stays in, KO it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Volcarona enters on Steelix. Giga Drain Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Absol. If Skarmory stays in, Softboiled to wait for it to switch, or switch Quagsire and Yawn until Nidoking enters then Volcarona Quiver Dance (crit risk)."
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] Full Heal"
+        ],
+        "tip": "Stealth Rock baits Rhyperior; Volcarona enters on Steelix. Giga Drain Steelix; use Full Restore if Earthquake crits."
+      }
+    ],
+    "Sudowoodo": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Stealth Rock baits Rhyperior; Volcarona enters on Steelix. Giga Drain or Flamethrower Steelix. If Sudowoodo stays in, Charm and Softboiled. Cure poison and heal Volcarona on its own."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Nasty Plot baits Bronzong or Quagsire; Yawn until Tangrowth enters. If Gengar faces Tangrowth directly, switch straight to Volcarona for 2x Quiver Dance; if it stays in, KO it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Softboiled baits Absol. If Super Fang misses, switch straight to Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Charm Durant."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Volcarona enters on Parasect."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "Check Parasect's move. If Volcarona enters on Rhyperior, Giga Drain to KO until Blastoise enters, then switch Quagsire and Yawn until Parasect enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "[ITEM] Full Restore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

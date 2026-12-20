@@ -1,0 +1,1294 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Clefable",
+    "Electivire",
+    "Empoleon",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Golurk",
+    "Grumpig",
+    "Hypno",
+    "Jolteon",
+    "Jynx",
+    "Liepard",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Roserade",
+    "Slowbro",
+    "Stantler",
+    "Typhlosion",
+    "Umbreon",
+    "Xatu",
+    "Zoroark"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Softboiled (wait for Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Roserade enters",
+                  "Protect",
+                  "Yawn until Xatu enters",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain to KO Alakazam."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Wait for Altaria",
+                  "Nasty Plot to +6"
+                ],
+                "tip": "Gengar is safe above 58% HP. Shadow Ball Altaria and Gardevoir, then Thunderbolt the rest.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Zoroark (U-turn)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for Altaria",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Safe if Gengar is above 43% HP. Let Gengar faint to Night Daze before bringing in Scrafty."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Recover until Exeggutor enters",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Absol enters",
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Electivire",
+          "[SWITCH] Quagsire",
+          "Yawn until Jynx or Empoleon enters",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "Use Dragon Claw on Chansey and Grumpig."
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Typhlosion enters",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Encore Psychic",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Knock Off / Body Slam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty on Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Wait for Altaria",
+                  "Nasty Plot to +6"
+                ],
+                "tip": "Gengar is safe above 56% HP.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Zoroark (U-turn)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for Altaria",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Safe above 43% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Attack until Umbreon enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Cross Chop (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty on Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty faces Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty on Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Cross Chop (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Jynx or Empoleon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Use Dragon Claw on Chansey and Grumpig."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty on Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch on Lucario and Umbreon, Crunch on the rest."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Surf / Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Clefable enters",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Empoleon stays in, Yawn again. If Ice Beam is used, follow that branch.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty on Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Recover until Exeggutor enters",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Absol enters",
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Jynx or Empoleon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Use Dragon Claw on Chansey and Grumpig."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance",
+          "[ITEM] X Defense"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Scrafty faces Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey on Umbreon",
+                  "Stealth Rock",
+                  "Wait for Lucario",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Recover until Exeggutor enters",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Absol enters",
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Recover until Exeggutor enters",
+          "[SWITCH] Chansey",
+          "Softboiled until Absol enters",
+          "Softboiled (wait for Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Light Screen",
+          "Wait for Lucario",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Wait for Altaria",
+          "Nasty Plot to +6"
+        ],
+        "tip": "Gengar is safe above 58% HP. Use Shadow Ball on Gardevoir.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Zoroark (U-turn)",
+            "steps": [
+              {
+                "actions": [
+                  "Wait for Altaria",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Safe above 43% HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Encore Psychic",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Heal manually if confused or crit.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Untested alternative line",
+            "warning": "Marked as pending verification in the raw guide.",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn Typhlosion",
+                  "Yawn again without Protect until Mantine enters",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance",
+                  "[ITEM] Energy Root",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Cross Chop / [SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty on Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar switches in on Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty on Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check damage taken to identify the Golurk set.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Takes ~35% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Umbreon enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Cure status if needed. Use Drain Punch on Empoleon and Umbreon, Crunch on the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Takes ~50% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If crit, use [ITEM] Full Restore on Chansey."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Grumpig": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Electivire",
+          "[SWITCH] Quagsire",
+          "Yawn until Jynx or Empoleon enters",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "Use Dragon Claw on Chansey and Grumpig."
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Umbreon enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Umbreon enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Golurk",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Electivire",
+          "[SWITCH] Quagsire",
+          "Yawn until Jynx enters",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "Use Dragon Claw on Chansey and Grumpig."
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Golurk",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "Wait for Lucario",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty on Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "Wait for Lucario",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Wait for Altaria",
+                          "Nasty Plot to +6"
+                        ],
+                        "tip": "Gengar is safe above 58% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Level 71 Liepard poses no threat unless Volcarona's Attack is unusually high."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dual Lucario team",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Wait for Altaria",
+                  "Nasty Plot to +6",
+                  "[ITEM] Full Restore"
+                ],
+                "tip": "Keep Gengar above 58% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[ITEM] Revive Gengar",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty on Altaria",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Raw guide notes Dark Pulse Lucario is a particularly annoying set."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn until Typhlosion enters",
+          "[SWITCH] Salamence",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Hurricane",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "Protect",
+                  "Recover until Girafarig enters",
+                  "Encore Psychic",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn Girafarig",
+                  "Protect",
+                  "Yawn until Typhlosion enters",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Golurk",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Eruption",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Salamence",
+                  "Dragon Claw",
+                  "[ITEM] Full Restore",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use [ITEM] Full Restore if crit.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit forces Magnezone out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Claydol enters",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Gengar on Mantine",
+                          "1x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Girafarig enters early",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Eruption deals over 50%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "[ITEM] Full Restore",
+                          "Dragon Claw",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Encore Psychic",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Umbreon switches out, follow the branch below.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty faces Golurk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Umbreon enters",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty on Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch on Lucario and Umbreon, Crunch on the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Umbreon enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Xatu": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Heat Wave (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Empoleon enters",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Crunch until Mantine enters",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "If Crunch brings out Typhlosion, switch to Chansey for Stealth Rock + Light Screen, then Salamence 2x Dragon Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Typhlosion enters",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If it stays in, Protect and keep using Yawn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Girafarig",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn Girafarig",
+                          "Protect",
+                          "Yawn until Typhlosion enters",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If it stays in, Protect and keep using Yawn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Recover until Exeggutor enters",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Absol enters",
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "Wait for Lucario",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty on Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot to +6"
+                        ],
+                        "tip": "Gengar is safe above 58% HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Zoroark (U-turn)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for Altaria",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Safe above 43% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Jynx or Empoleon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Use Dragon Claw on Chansey and Grumpig."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check damage taken to identify the Golurk set.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~50% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use [ITEM] Full Restore if crit."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~30% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Umbreon enters",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Encore Psychic",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1480 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Altaria",
+    "Ampharos",
+    "Eelektross",
+    "Empoleon",
+    "Feraligatr",
+    "Floatzel",
+    "Flygon",
+    "Gallade",
+    "Haxorus",
+    "Kingdra",
+    "Krookodile",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Nidoking",
+    "Regirock",
+    "Salamence",
+    "Sceptile",
+    "Seviper",
+    "Torkoal"
+  ],
+  "strategies": {
+    "Nidoking": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait until Gallade enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Lapras stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Check Lucario's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hi Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Gamble line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Sweep immediately with Gengar.",
+                                "warning": "Damage roll to OHKO Lapras."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Haxorus",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "Nasty Plot",
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Sweep up to Lucario with Gengar, then sack Politoed into Poliwrath Belly Drum. Use Drain Punch on Ampharos."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Drain Punch on Ampharos."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Sweep up to Lucario with Gengar, then sack Politoed into Poliwrath Belly Drum. Use Drain Punch on Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross / Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Nidoking enters (if Salamence enters, use Protect then Yawn again).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Salamence."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hi Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Let Lucario crash and KO itself with Hi Jump Kick; when Haxorus enters, pivot Chansey back to Gengar, Encore, and use 2x Nasty Plot."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Pivot through Slowbro to Chansey on Lapras, set Stealth Rock until Metagross returns, then Slowbro Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait until Gallade enters before switching to Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check Metagross item and boosts"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb + Atk +1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Flamethrower",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "KO Metagross with Volcarona; when Flygon enters, pivot to Slowbro for Yawn.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other cases",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras / Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Nidoking enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Nidoking",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Metagross stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross / Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Nidoking enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Eelektross stays in and KOs Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters, then set up Volcarona. Keep HP above 75%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Gallade enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Salamence ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Sceptile enters, then set up Volcarona. May use X Sp. Atk if desired; keep HP above 75%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross / Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "tip": "Check Lucario's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Spam Shadow Ball."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hi Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Choose line"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Gamble line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Sweep immediately with Gengar.",
+                                        "warning": "Damage roll to OHKO Lapras."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Safe line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Gengar"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Haxorus",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Encore",
+                                                  "Nasty Plot",
+                                                  "[SWITCH] Politoed",
+                                                  "Final Gambit",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ],
+                                                "tip": "Sweep up to Lucario with Gengar, then sack Politoed into Poliwrath Belly Drum. Use Drain Punch on Ampharos."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Lucario",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Politoed",
+                                                  "Final Gambit",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ],
+                                                "tip": "Use Drain Punch on Ampharos."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Lapras enters (also fine if Metagross stays in).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Sweep up to Lucario with Gengar, then sack Politoed into Poliwrath Belly Drum. Use Drain Punch on Ampharos."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Skip Encore. Click super-effective moves."
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Sceptile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Keep HP above 75%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Teleport brings in Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn"
+                        ],
+                        "tip": "Follow the Gallade branch below (Protect then Yawn if Salamence or Eelektross enters)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "If Salamence or Eelektross enters, use Protect then Yawn again. Continue until Kingdra or Feraligatr enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Kingdra / Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Gallade enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Sweep up to Lucario with Gengar, then sack Politoed into Poliwrath Belly Drum. Use Drain Punch on Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Check Lucario's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hi Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Gamble line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Sweep immediately with Gengar.",
+                                "warning": "Damage roll to OHKO Lapras."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Haxorus",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "Nasty Plot",
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Sweep up to Lucario with Gengar, then sack Politoed into Poliwrath Belly Drum. Use Drain Punch on Ampharos."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Drain Punch on Ampharos."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters, then set up Volcarona. Keep HP above 75%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Spam Shadow Ball."
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Wait until Gallade enters before switching to Slowbro, then Yawn until Empoleon returns.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "When Haxorus enters, pivot Chansey back into Gengar, Encore, and use 2x Nasty Plot."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Lucario enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Regirock": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torkoal": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "warning": "Risky shortcut option exists: sack Politoed directly into Poliwrath Belly Drum.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower / Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Wait until Gallade enters before switching to Gengar. Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Switch Politoed in on Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Let Politoed faint, then set up Poliwrath."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Switch Politoed in on Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Wait until Gallade enters on Chansey, then sack Politoed into Gengar. Skip Encore.",
+                "warning": "Politoed must faint or it will level up."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seviper": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Lapras enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Empoleon enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Empoleon enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters, then set up Volcarona. Keep HP above 75%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Switch Slowbro in on Feraligatr, Yawn until Sceptile returns, then set up Volcarona. Keep HP above 75%."
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Wait until Metagross enters before switching to Slowbro, then Yawn until Lapras enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

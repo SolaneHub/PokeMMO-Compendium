@@ -1,0 +1,1595 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Blastoise",
+    "Electrode",
+    "Excadrill",
+    "Feraligatr",
+    "Flareon",
+    "Gallade",
+    "Garchomp",
+    "Gengar",
+    "Gyarados",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Leafeon",
+    "Lucario",
+    "Luxray",
+    "Mismagius",
+    "Primeape",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Salamence",
+    "Slowbro",
+    "Tyranitar",
+    "Umbreon",
+    "Victreebel",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Defense",
+          "[ITEM] X Sp. Atk",
+          "Quiver Dance"
+        ],
+        "tip": "Heal as needed and sweep."
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Heal as needed and sweep.",
+                "warning": "If Volcarona faints, source notes '贝壳4' (unclear shorthand, possibly a backup/item typo)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Sp. Atk",
+          "Quiver Dance"
+        ],
+        "tip": "Keep Volcarona HP above 56%; otherwise use [ITEM] X Defense. If Feraligatr appears, prioritize KOing it with Counter.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Volcarona faints unexpectedly",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [],
+        "tip": "Check Excadrill's ability.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Mold Breaker (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Land Yawn on Excadrill. Fire Punch KOs Excadrill; no priority threats.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Excadrill switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Counter"
+                        ],
+                        "tip": "When Darmanitan reaches Excadrill at the end, sacrifice Darmanitan and KO Excadrill with Chansey's Counter."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mold Breaker (no Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Set Stealth Rock as Slowbro enters, then switch to Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check damage taken.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~45% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority threats."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~30% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Defense",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Teleport out when Garchomp enters. Keep Volcarona HP above 30%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Gliscor (hard switch)",
+          "Agility"
+        ],
+        "tip": "Wait for Luxray to enter on Yawn, then hard switch to Gliscor. Acrobatics KOs Primeape; cannot OHKO Hydreigon, but even a crit from Hydreigon won't KO Gliscor.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Flareon is poisoned and switches to Flare Blitz",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY]"
+                ],
+                "warning": "Watch out for Flare Blitz after Flareon is poisoned."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "tip": "Speedrun option: set Stealth Rock immediately and follow the branches below.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Set up Gengar when Honchkrow enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Acrobatics",
+                  "Swords Dance",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Acrobatics KOs Gallade. When Feraligatr enters, sacrifice Gliscor with Swords Dance, KO Feraligatr with Chansey's Counter, then set up Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Chansey faints to a crit",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] Revive",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "tip": "Switch Volcarona into Earthquake when Shadow Ball reaches Rhyperior, revive Chansey, set Stealth Rock, then go Gengar on Honchkrow."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake ([STAY])",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Keep Volcarona HP above 56%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Heal as needed and sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch KOs Air Balloon Excadrill."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall ([STAY])",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Acrobatics",
+                  "Swords Dance",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Acrobatics KOs Gallade. When Feraligatr enters, sacrifice Gliscor with Swords Dance, KO Feraligatr with Chansey's Counter, then set up Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Earthquake",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "Hit once with Earthquake, switch to Chansey, and check who enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Agility"
+                ],
+                "tip": "Wait for Luxray to enter on Yawn. Watch out for Quick Attack."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO Honchkrow",
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "When Feraligatr enters, use [ITEM] Full Restore on Chansey while letting Gliscor faint, then Counter Feraligatr. No priority threats.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor faints to a crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Thunderbolt",
+                          "[SWITCH] Chansey",
+                          "[ITEM] Full Restore",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "Counter",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Thunderbolt until Rhyperior enters, heal Chansey and Softboiled until Gallade enters, Encore and Shadow Ball until Rhyperior enters again, Softboiled until Feraligatr enters, then Counter -> Darmanitan. No priority threats."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Acrobatics",
+                  "Swords Dance",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Acrobatics KOs Gallade. Sacrifice Gliscor with Swords Dance on Feraligatr, Counter Feraligatr with Chansey, then set up Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Houndoom stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check Houndoom's item and the move it uses on Chansey.",
+                "warning": "Untested ('待测').",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb Flamethrower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 56%; otherwise use [ITEM] X Defense.",
+                        "warning": "Slowbro risks flinching to Dark Pulse.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Slowbro flinches",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[ITEM] Revive",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ATTACK] KO Houndoom",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Use [ITEM] Revive on Slowbro, then KO Houndoom with Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb Flamethrower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 73%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Heal as needed and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [],
+                "tip": "Check Excadrill's ability and item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Mold Breaker (no Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona on Choice-locked Slowbro."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Mold Breaker (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority threats. Fire Punch KOs Excadrill."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch KOs Excadrill."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Agility"
+                ],
+                "tip": "Wait for Luxray to enter on Yawn before switching to Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "No priority or recoil threats."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "May stay in on Slowbro or bring in Spiritomb; tank the hit and continue setting up."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic twice on Lucario."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check Karen's response.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Counter"
+                ],
+                "tip": "Check who switches in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (hard switch)",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Speedrun option: Teleport instead of hard switching."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other switch-in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "Watch out for Weavile's Ice Shard."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Agility"
+                ],
+                "tip": "Wait for Luxray to enter on Yawn. Watch out for Quick Attack."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Heal as needed and keep HP above 56%; otherwise use [ITEM] X Defense."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Primeape": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Gliscor (hard switch)",
+          "Agility"
+        ],
+        "tip": "Land Yawn on Luxray before hard switching to Gliscor. When you reach Hydreigon, use Swords Dance and sweep."
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "tip": "If Quagsire stays in, Teleport -> Slowbro Yawn and check who enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority or recoil threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Heal as needed and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Yawn lands on Rhyperior / Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority or recoil threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Yawn lands on Houndoom / Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake ([STAY])",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Acrobatics",
+                  "Swords Dance",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Acrobatics KOs Gallade. Sacrifice Gliscor with Swords Dance on Feraligatr, Counter Feraligatr with Chansey, then set up Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO Honchkrow",
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "When Feraligatr enters, use [ITEM] Full Restore on Chansey while letting Gliscor faint, then Counter Feraligatr.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor faints to a crit from Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Thunderbolt",
+                          "[SWITCH] Chansey",
+                          "[ITEM] Full Restore",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "Counter",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Thunderbolt until Rhyperior enters, heal Chansey and Softboiled until Gallade enters, Encore and Shadow Ball until Rhyperior enters again, Softboiled until Feraligatr enters, then Counter -> Darmanitan."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "Land Yawn on Rhyperior before Teleporting. No priority or recoil threats."
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Defense",
+          "2x Quiver Dance"
+        ],
+        "tip": "Set up against Absol (or Teleport anyway if Salamence stays in). Heal as needed and sweep.",
+        "warning": "If Volcarona faints, use [ITEM] Revive."
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Special attackers staying in: use Softboiled to force a switch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch / absorption move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona faces Excadrill on switch-in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check Crunch damage on Slowbro.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch deals over 50%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Fire Punch KOs Excadrill."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch deals under 50%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Fire Punch KOs Excadrill."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Air Balloon, non-Mold Breaker)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "Agility",
+                  "3x Swords Dance"
+                ],
+                "tip": "Use Agility first.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Excadrill switches out on Teleport",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Land Yawn on Tyranitar before Teleporting."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Mold Breaker, Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona when Slowbro enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "No priority threats. Fire Punch KOs Excadrill."
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Umbreon stays in, switch to Volcarona ([ITEM] X Defense, [ITEM] X Sp. Atk, Quiver Dance) and sweep.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Counter KOs into Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Speedrun line."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Victreebel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "If Victreebel stays in, untested whether to use Softboiled or Counter ('赖场测').",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch KOs Excadrill."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority threats. Fire Punch KOs Excadrill."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Acrobatics",
+                  "Swords Dance",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Acrobatics KOs Gallade. Sacrifice Gliscor with Swords Dance on Feraligatr, Counter Feraligatr with Chansey, then set up Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO Honchkrow",
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Chansey",
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "When Feraligatr enters, use [ITEM] Full Restore on Chansey while letting Gliscor faint, then Counter Feraligatr.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor faints to a crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Thunderbolt",
+                          "[SWITCH] Chansey",
+                          "[ITEM] Full Restore",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "Counter",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Thunderbolt until Rhyperior enters, heal Chansey and wait for Gallade, Encore and Shadow Ball until Rhyperior enters again, Softboiled until Feraligatr enters, then Counter -> Darmanitan."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "Quiver Dance"
+                ],
+                "tip": "Hard switch Volcarona when Slowbro enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Weavile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Icicle Crash",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Counter",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "Quiver Dance"
+                ],
+                "tip": "If Weavile stays in, Softboiled again until Excadrill enters. Counter Excadrill, then hard switch Volcarona into Choice-locked Fighting move on Slowbro."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

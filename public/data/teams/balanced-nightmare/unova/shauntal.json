@@ -1,0 +1,66 @@
+{
+  "enemyPool": [
+    "Milotic",
+    "Bronzong",
+    "Banette",
+    "Dragonite"
+  ],
+  "strategies": {
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "if Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock facing Eelektross",
+                  "switch Gengar 2 facing Dragonite",
+                  "Shadow Ball"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Facing Toxicroak"
+          }
+        ]
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock facing Absol",
+          "switch Gengar 2",
+          "if Hydreigon is sent out",
+          "switch Scrafty 3"
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock facing Hydreigon",
+          "Softboiled two times facing Golurk",
+          "switch Gengar 6+2"
+        ],
+        "warning": "Golurk: Rocky Helmet / Lucario: Focus Sash / Chandelure: Choice Specs"
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock facing Absol",
+          "switch Gengar 2",
+          "if Hydreigon is sent out",
+          "switch Scrafty 3"
+        ]
+      }
+    ]
+  }
+}

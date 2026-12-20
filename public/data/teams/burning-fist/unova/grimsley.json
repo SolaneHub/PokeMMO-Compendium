@@ -1,0 +1,1196 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Bisharp",
+    "Chandelure",
+    "Crobat",
+    "Espeon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Honchkrow",
+    "Houndoom",
+    "Kingdra",
+    "Krookodile",
+    "Liepard",
+    "Luxray",
+    "Mismagius",
+    "Roserade",
+    "Salamence",
+    "Samurott",
+    "Scrafty",
+    "Serperior",
+    "Sharpedo",
+    "Spiritomb",
+    "Staraptor",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Use Thunderbolt twice on Absol."
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Check held item",
+          "Stealth Rock"
+        ],
+        "tip": "If Bisharp stays in with Iron Head or another move, keep using Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Bisharp stays in, keep using Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Staraptor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Poisoned Gliscor (Poison Heal) handles this easily. Use Acrobatics on Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (check move)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "warning": "You can survive one crit (crit deals ~68%).",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Bisharp catches Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar (vs Garchomp)",
+                                          "[ITEM] 2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "warning": "Raw Pokeking note says \"混吸出地龙\" (Scrafty Drain Punch until Garchomp enters), which is leftover from another team—Burning Fist has no Scrafty."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire Fang",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Softboiled",
+                                  "Counter (until Staraptor enters)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Alternative: use X Defense and Softboiled until Staraptor enters. Staraptor may use Retaliate, which poisoned Gliscor survives."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Roserade enters)",
+                          "[SWITCH] Volcarona (hard switch)",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ATTACK] KO (until Scrafty enters)",
+                          "Wait for Scrafty to lock in",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Chandelure enters on Quiver Dance",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor (if poisoned)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "warning": "Hidden Power Rock deals ~30% to Gliscor."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Shadow Ball on Mismagius. To save items, switch to Gliscor and use Swords Dance + Agility instead."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Chandelure enters)",
+                          "Protect",
+                          "Yawn (until Krookodile enters)",
+                          "Protect",
+                          "[SWITCH] Volcarona (hard switch, vs Spiritomb)",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Samurott enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Bisharp enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "If Tyranitar enters unexpectedly on Stealth Rock, use Counter to KO it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Chandelure enters)",
+                  "Protect",
+                  "Yawn (until Krookodile enters)",
+                  "Protect",
+                  "[SWITCH] Volcarona (hard switch, vs Spiritomb)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Bisharp enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "If Bisharp flinches you, use Slack Off."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (KO until Scrafty enters)",
+                  "Wait for Scrafty to lock in",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected switch to Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "Wait for Chandelure to lock into Hidden Power Rock",
+                          "[SWITCH] Gliscor (if poisoned)",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "No crit risk; use Flying Gem Acrobatics flexibly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake on Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (check move)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY]",
+                          "[SWITCH] Gliscor (if poisoned)",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Espeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (force it out)",
+                                  "Teleport (if it stays in)",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ATTACK] KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Softboiled",
+                          "Counter (until Staraptor enters)",
+                          "Wait for lock-in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "You can also just use Counter."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Counter",
+          "[ATTACK] KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] KO (until Scrafty enters)",
+                  "Wait for Scrafty to lock in",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Scrafty enters early, switch straight to Volcarona and use 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "If Espeon stays in, keep using Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (take a hit)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] KO (until Scrafty enters)",
+                  "Wait for Scrafty to lock in",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Roserade enters)",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Best if Gliscor is poisoned (Poison Heal)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Fang [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Counter (until Staraptor enters)",
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Gyarados stays in, use Softboiled and Counter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake on Garchomp and Flying Gem Acrobatics flexibly."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[ATTACK] KO (until Scrafty enters)",
+          "Wait for Scrafty to lock in",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn (until Chandelure enters)",
+          "[SWITCH] Chansey (hard switch)",
+          "Stealth Rock (until Honchkrow enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Slack Off (wait while Chandelure sleeps)",
+          "Yawn (until Krookodile enters)",
+          "Protect",
+          "[SWITCH] Volcarona (hard switch, vs Spiritomb)",
+          "2x Quiver Dance"
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Roserade enters)",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Chandelure enters)",
+                  "Protect",
+                  "Yawn (until Krookodile enters)",
+                  "Protect",
+                  "[SWITCH] Volcarona (hard switch, vs Spiritomb)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Chandelure enters)",
+                  "Protect",
+                  "Yawn (until Krookodile enters)",
+                  "Protect",
+                  "[SWITCH] Volcarona (hard switch, vs Spiritomb)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Honchkrow enters)"
+                ],
+                "tip": "Follow the Honchkrow branch above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "warning": "Crit deals ~68%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Wait for lock-in",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Agility"
+        ],
+        "tip": "Even without poison, Gliscor is not threatened, though it costs more healing items."
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast (disguised Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Samurott enters)",
+                  "Wait for lock-in",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Thunderbolt twice on Absol. To save items: Yawn/Protect loop with Slowbro until Luxray enters, then switch to Gliscor with Swords Dance + Agility."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chansey takes Hidden Power Electric",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Roserade enters)",
+                          "[SWITCH] Volcarona (hard switch)",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "No priority moves in the back."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (check who enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Samurott",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Protect",
+                                  "Yawn (repeat until Bisharp enters)",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Tyranitar (Samurott follows)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Counter",
+                                  "[ATTACK] KO (until Samurott enters)"
+                                ],
+                                "tip": "Follow the Samurott branch above."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Tyranitar (Bisharp follows)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Counter",
+                                  "[ATTACK] KO (until Bisharp enters)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Protect",
+                                  "Yawn (repeat until Bisharp enters)",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Roserade enters)",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "tip": "To save items, keep using Softboiled while waiting for Absol.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "To save items, look for an opening to sweep with Gliscor instead."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Luxray enters)",
+                  "Wait for Luxray to lock into an Electric move",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hidden Power Electric",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Roserade enters)",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Serperior",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Samurott or Bisharp enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Samurott or Bisharp enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "If Tyranitar enters unexpectedly on Stealth Rock, use Counter to KO it."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Absol enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Agility"
+        ],
+        "tip": "Heal if Gliscor cannot tank it; poisoned Gliscor (Poison Heal) tanks easily."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Bisharp enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defense",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "You can also keep using Counter."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Spiritomb stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Chandelure enters)",
+                  "Protect",
+                  "Yawn (until Krookodile enters)",
+                  "Protect",
+                  "[SWITCH] Volcarona (hard switch, vs Spiritomb)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Fang [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "2x Softboiled",
+                  "Counter (until Staraptor enters)",
+                  "Wait for lock-in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Acrobatics on Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "2x Softboiled",
+                  "Counter (until Staraptor enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Acrobatics on Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Counter",
+          "[ATTACK] KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Bisharp enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1191 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Bisharp",
+    "Chandelure",
+    "Crobat",
+    "Espeon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Honchkrow",
+    "Houndoom",
+    "Kingdra",
+    "Krookodile",
+    "Liepard",
+    "Luxray",
+    "Mismagius",
+    "Roserade",
+    "Salamence",
+    "Samurott",
+    "Scrafty",
+    "Serperior",
+    "Sharpedo",
+    "Spiritomb",
+    "Staraptor",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Check Bisharp's item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (to bring in Samurott)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "See option below if you want to save X-Items.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Save X-Items (budget line)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm (until Samurott switches in)",
+                          "Softboiled (to bring in Tyranitar)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Against Serperior with lowered accuracy, use Protect then Yawn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Chandelure)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Chandelure)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "Check Garchomp's move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Check whether Earthquake crits.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "No crit",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Keep using Yawn (until Chandelure switches in)",
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Crit",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire Fang",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Keep using Yawn (until Chandelure switches in)",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Staraptor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Chandelure)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (to bring in Chandelure)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Haxorus stays in, keep using Yawn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "Check Garchomp's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check whether Earthquake crits.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "No crit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Keep using Yawn (until Chandelure switches in)",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Yawn (until Chandelure switches in)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro",
+          "Keep using Yawn (until Chandelure switches in)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "If Espeon stays in, keep using Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (take the hit)",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check whether Earthquake crits.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Normal (no crit)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Yawn (until Chandelure switches in)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit on the 2nd Yawn",
+                    "warning": "Run is lost; forfeit / log out.",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Forfeit and reset"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check whether Earthquake crits.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Yawn (until Chandelure switches in)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Fang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Keep using Yawn (until Chandelure switches in)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (no crit)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Yawn (until Chandelure switches in)",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Earthquake crits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Keep using Yawn (until Chandelure switches in)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Samurott)",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Honchkrow)",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Honchkrow)",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock (to bring in Garchomp)",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Check whether Earthquake crits.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No crit",
+            "steps": [
+              {
+                "actions": [
+                  "Keep using Yawn (until Chandelure switches in)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Crit",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled (wait for Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast (Zoroark illusion)",
+            "warning": "If hit by a crit, forfeit / log out and switch regions.",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Mismagius)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Even with -1 Sp. Def if it stays in through Yawn, still switch to Volcarona for 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hidden Power Electric",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Samurott",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Samurott)",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (to bring in Absol)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (to bring in Absol)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hidden Power Electric",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Serperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (to bring in Absol)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Softboiled (to bring in Samurott)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Drain Punch Sharpedo."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor / Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Keep using Yawn (until Chandelure switches in)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Drain Punch Sharpedo."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (to bring in Chandelure)",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn (to bring in Chandelure)",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Drain Punch Sharpedo."
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ]
+  }
+}

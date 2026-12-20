@@ -1,0 +1,2669 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Amoonguss",
+    "Blastoise",
+    "Bronzong",
+    "Camerupt",
+    "Cloyster",
+    "Donphan",
+    "Druddigon",
+    "Durant",
+    "Emboar",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Golem",
+    "Hippowdon",
+    "Nidoking",
+    "Parasect",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Seismitoad",
+    "Skarmory",
+    "Steelix",
+    "Sudowoodo",
+    "Tangrowth",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Walrein",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Amoonguss": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "Quiver Dance"
+                ],
+                "tip": "Attack to bring in Blastoise, then Quiver Dance and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Blastoise stays in, Teleport.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "If Quagsire enters after Yawn, keep using Yawn.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Megahorn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check accuracy"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Item-saving option: Protect and Slack Off until Parasect enters, then Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Slack Off",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Wait for Parasect to enter before switching in Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake / Rock Wrecker",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switched during Teleport (Parasect)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Giga Drain",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Giga Drain KOs Rhyperior to bring in Blastoise.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Slack Off",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Wait for Parasect to enter before switching in Volcarona."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check for Life Orb.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Durant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Two hits on Druddigon. Heal if below 35% HP before Druddigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Reach +4 SpA, +2 Spe total. Sweep with Shadow Ball.",
+                        "warning": "If Shadow Ball gets Disabled (Cursed Body) and Parasect enters, switch to Volcarona and Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Waterfall Rhyperior and Durant. Drain Punch Golem. Ice Punch Druddigon and enemy Gengar.",
+                        "warning": "If Ice Punch gets Disabled (Cursed Body) and Parasect enters, switch to Volcarona and Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Emboar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Reach +4 SpA total. Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Waterfall Rhyperior and Durant. Ice Punch Druddigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Donphan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Donphan stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn baits Parasect."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Parasect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check Megahorn accuracy.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Rhyperior to enter."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Ice Punch enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Emboar / Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Reach +4 SpA total. Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Waterfall Rhyperior and Durant. Ice Punch Druddigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Shadow Ball"
+                        ],
+                        "tip": "KO Durant with Shadow Ball.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Cloyster",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Golem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Use Psychic on enemy Gengar.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Earthquake crits and Golem stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Protect",
+                                          "Yawn",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Yawn baits enemy Gengar."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Hippowdon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Hippowdon on Nasty Plot",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Protect",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "First Yawn baits Durant; Protect and Yawn again into Rhyperior."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hippowdon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Amoonguss",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Flamethrower",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "KO Amoonguss to bait Hippowdon, then X Sp. Atk to sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Flamethrower",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Keep using Yawn until Amoonguss enters. KO Amoonguss to bait Hippowdon, then X Sp. Atk to sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Rhyperior's item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Emboar enters after Stealth Rock.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Reach +4 SpA total. Sweep with Shadow Ball."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Druddigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "[ITEM] X Attack"
+                                        ],
+                                        "tip": "Drain Punch Cloyster. Ice Punch Druddigon. Waterfall everything else."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance",
+                                          "Giga Drain",
+                                          "[ITEM] X Sp. Atk"
+                                        ],
+                                        "tip": "Giga Drain KO baits Hippowdon, then X Sp. Atk to sweep."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Durant",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch to maintain HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switched after Encore (Rhyperior)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[ITEM] Full Restore",
+                  "Softboiled"
+                ],
+                "tip": "If Rhyperior stays in, use Charm.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Durant enters (gamble)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Durant enters (safe)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn baits enemy Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emboar": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Waterfall Rhyperior if switching to Poliwrath.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "KO Emboar to bring in Cloyster."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Emboar enters after Stealth Rock.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Reach +4 SpA total. Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Waterfall Rhyperior and Durant. Ice Punch Druddigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Giga Drain",
+                  "Quiver Dance"
+                ],
+                "tip": "Giga Drain KOs Rhyperior to bring in Blastoise, then Quiver Dance and sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check for Life Orb.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Ice Punch enemy Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Flamethrower",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Attack to bring in Blastoise, then Quiver Dance and sweep. Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn baits enemy Gengar. Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gamble line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Emboar enters after Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot"
+                ],
+                "tip": "Reach +4 SpA total. Sweep with Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Waterfall Rhyperior and Durant. Ice Punch Druddigon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Druddigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Durant enters after Stealth Rock.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn baits enemy Gengar. Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Gamble line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic on enemy Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hippowdon": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Charm until Durant enters, then switch to Slowbro."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Charm baits Durant."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Absol enters after Stealth Rock. Use Psychic on enemy Gengar."
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] (Brick Break)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check Megahorn accuracy.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn hits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Item-saving option: Protect and Slack Off until Parasect enters, then Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn baits Parasect."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Parasect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn baits enemy Gengar. Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gamble line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn baits enemy Gengar. Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Megahorn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake / [SWITCH] Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Psychic on enemy Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check Rhyperior's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Ice Punch enemy Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn (hits)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn (misses)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Ice Punch enemy Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Charm",
+                          "Softboiled"
+                        ],
+                        "tip": "Use Full Restore first if HP gets low.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Use Psychic on enemy Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Parasect",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Use Psychic on enemy Gengar."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Durant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Yawn baits enemy Gengar. Use Psychic on enemy Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport"
+                                ],
+                                "tip": "Follow the Parasect branch below.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Rhyperior",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn"
+                                        ],
+                                        "tip": "Check Megahorn accuracy.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Megahorn hits",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Teleport",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ],
+                                                "tip": "Item-saving option: Protect and Slack Off until Parasect enters, then Volcarona Quiver Dance."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Megahorn misses",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Parasect",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Use Psychic on enemy Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Emboar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Reach +4 SpA total. Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Waterfall Rhyperior and Durant. Ice Punch Druddigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Reach +4 SpA, +2 Spe total."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Hippowdon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Durant",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Protect",
+                                          "Yawn",
+                                          "Teleport",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Amoonguss",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Rhyperior",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Yawn",
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Keep using Yawn until a back-row Pokémon enters."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Druddigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check Rhyperior's item"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Leftovers",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "[ITEM] X Attack"
+                                        ],
+                                        "tip": "Drain Punch Cloyster. Ice Punch Druddigon. Waterfall everything else."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "No Leftovers",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "[STAY]",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Teleport",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance",
+                                                  "Giga Drain",
+                                                  "[ITEM] X Sp. Atk"
+                                                ],
+                                                "tip": "Giga Drain KO baits Hippowdon, then X Sp. Atk to sweep."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Durant",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Teleport",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance",
+                                                  "[ITEM] X Sp. Atk"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switched after Encore (Rhyperior)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[ITEM] Full Restore",
+                          "Softboiled"
+                        ],
+                        "tip": "If Rhyperior stays in, use Charm.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Durant enters (gamble)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Use Psychic on enemy Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Durant enters (safe)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Yawn baits enemy Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check Megahorn accuracy.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn hits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Item-saving option: Protect and Slack Off until Parasect enters, then Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior / Camerupt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Tangrowth",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Durant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Switch Slowbro in against Rhyperior. Ice Punch enemy Gengar."
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "If Skarmory stays in, use Softboiled. Absol enters after Stealth Rock. Use Psychic on enemy Gengar."
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Switch Slowbro in against Rhyperior. Ice Punch enemy Gengar."
+      }
+    ],
+    "Sudowoodo": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Ice Punch enemy Gengar."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Absol enters after Stealth Rock. Yawn baits enemy Gengar / Nidoking. Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic on enemy Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Whiscash stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn baits Parasect."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Parasect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check Megahorn accuracy.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn hits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Item-saving option: Protect and Slack Off until Parasect enters, then Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Megahorn misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1617 @@
+{
+  "enemyPool": [
+    "Articuno",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Dewgong",
+    "Dragonite",
+    "Exeggutor",
+    "Golduck",
+    "Hariyama",
+    "Jynx",
+    "Lapras",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Nidoking",
+    "Nidoqueen",
+    "Raichu",
+    "Slowbro",
+    "Togekiss",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Articuno": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Slowbro",
+          "Yawn until Lapras switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check opponent's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyro Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Sweep"
+                        ],
+                        "tip": "If burned, you can set up 2x Quiver Dance; hit super-effectively.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Volcarona ends up facing Dewgong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt or Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Nidoking switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "[STAY] or KO'd by critical hit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "Check opponent's held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Jynx."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dewgong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Sweep with Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Stealth Rock until Bronzong switches in",
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt or Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Nidoking switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Explosion into Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Explosion into Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to full HP"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Slowbro",
+          "Yawn until Lapras switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Sweep with Shadow Ball."
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If opponent stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "[SWITCH] Slowbro (vs Mantine)",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Psychic on Mantine."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (vs Mantine)",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golduck stays in after Slowbro switch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Let Slowbro faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro (vs Mantine)",
+          "Yawn until Magnezone switches in",
+          "[SWITCH] Poliwrath",
+          "Let Poliwrath faint",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golduck stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Let Slowbro faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Jynx."
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Hariyama)",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Jynx."
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check opponent's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydro Pump (needs testing)",
+                    "warning": "Experimental / needs testing (marked in source guide).",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "Softboiled to force switch into Jynx",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "warning": "Source shorthand for the baited switch is ambiguous (likely Jynx)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "[SWITCH] Slowbro (vs Mantine)",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk (bait Dragonite)",
+                          "KO Dragonite with Psychic (as Weavile enters)",
+                          "Quiver Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (vs Mantine)",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golduck stays in after Slowbro switch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Let Slowbro faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Jynx."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Jynx",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Choose your preferred route"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport"
+                        ],
+                        "tip": "Check opponent's held item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn until Lapras switches in",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Budget line (fewer items)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Sweep with Shadow Ball."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mantine or Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Lucario switches in",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Sweep with Shadow Ball."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt or Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Nidoking switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro"
+        ],
+        "tip": "Check opponent's held item.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Lapras)",
+                  "Stealth Rock until Lucario switches in",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "KO opponent to bait Dragonite",
+                          "[ITEM] X Sp. Atk",
+                          "Sweep"
+                        ],
+                        "warning": "Keep HP above 35%. If lower against Raichu, use [ITEM] Full Restore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep HP above 46%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Lucario switches in",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Lapras switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If opponent stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (vs Mantine)",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golduck stays in after Slowbro switch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Let Slowbro faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "[SWITCH] Slowbro (vs Mantine)",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Psychic on Mantine."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "[SWITCH] Slowbro (vs Mantine)",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Lapras switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt or Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Nidoking switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (vs Mantine)",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golduck stays in after Slowbro switch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Let Slowbro faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If opponent stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "[SWITCH] Slowbro (vs Mantine)",
+                  "Yawn until Magnezone switches in",
+                  "[SWITCH] Poliwrath",
+                  "Let Poliwrath faint",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Psychic on Mantine.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras stays in after Politoed switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (vs Mantine)",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golduck stays in after Slowbro switch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Let Slowbro faint",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Magnezone switches in",
+                          "[SWITCH] Poliwrath",
+                          "Let Poliwrath faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Mantine. Afterward, revive Poliwrath with a Revival Herb and Potion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Lapras switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt or Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Nidoking switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion into Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Hariyama)",
+          "Yawn"
+        ],
+        "warning": "Watch out for Jynx's Dry Skin ability.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Jynx",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Shadow Ball throughout; Bronzong is a roll to OHKO and poses no threat."
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Sweep with Shadow Ball."
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Hariyama)",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Jynx."
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock until Bronzong switches in",
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt or Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Nidoking switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Explosion into Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Explosion into Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to full HP"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "enemyPool": [
+    "Exeggutor",
+    "Golduck",
+    "Magnezone",
+    "Mantine"
+  ],
+  "strategies": {
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock facing Golduck",
+          "switch Gengar 2 facing Lapras",
+          "switch Scrafty to see skill"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "if Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "Scrafty 3"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "if Drill Run",
+            "steps": [
+              {
+                "actions": [
+                  "Dragonite 2 (Don't Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock facing Golduck",
+          "switch Gengar 2 facing Lapras",
+          "switch Scrafty to see skill"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "if Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "Scrafty 3"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "if Drill Run",
+            "steps": [
+              {
+                "actions": [
+                  "Dragonite 2 (Don't Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "switch Gengar 2 facing Lapras",
+          "switch Scrafty to see skill"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "if Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "Scrafty 3"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "if Drill Run",
+            "steps": [
+              {
+                "actions": [
+                  "Dragonite 2 (Don't Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Facing Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "switch Gengar 6"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "facing Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to see skill"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "facing Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "switch Gengar 2 push to Claydol",
+                  "switch Scrafty to see skill"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "facing Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled facing Golduck",
+                  "switch Gengar 6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

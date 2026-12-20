@@ -1,0 +1,2170 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey on Dragonite",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters instead, Softboiled until Dragonite enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Let Volcarona faint"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "warning": "Unverified whether Charizard reliably switches in."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Ampharos enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn until Gyarados or Eelektross enters",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Chansey on Kingdra or Steelix",
+                  "Softboiled until Scizor enters",
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Steelix stays in, Charm and Softboiled to force it out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Stealth Rock was not set",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Salamence KO'd by Lucario",
+                            "warning": "Incomplete note in raw guide (marked as needing testing).",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Needs testing"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Tyranitar",
+          "Let Volcarona faint"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Locked / [ATTACK] Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Metagross enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "warning": "Unverified whether Charizard reliably switches in."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage taken"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Kangaskhan enters",
+                          "Let Gengar faint",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "If it stays in, Yawn again without Protect."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Gyarados or Eelektross enters",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Let Volcarona faint"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "warning": "Unverified whether Charizard reliably switches in."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check damage taken on Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~82% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~65% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint"
+                        ],
+                        "tip": "Check held item / switch-in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Defense",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Faces Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Chansey (tank Dragon Claw)",
+                                  "Charm",
+                                  "Let Chansey faint",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Finish the last Scizor with Volcarona Flamethrower."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Faces Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack to KO until Lapras enters",
+                                          "Let Salamence faint",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Faces Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn until Dragonite enters",
+                                  "Protect",
+                                  "Yawn until Lapras enters",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Wait for Scrafty",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Yawn hits Dragonite, Protect and Yawn again.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits until Gengar faints",
+                          "[SWITCH] Salamence",
+                          "Attack until Feraligatr enters",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Lucario enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Ampharos enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "Let Quagsire faint",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Skip Encore. Even if Yawn does not land, go straight into Gengar 1x Nasty Plot."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Wait for Scrafty",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Yawn hits Dragonite, Protect and Yawn again.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits until Gengar faints",
+                          "[SWITCH] Salamence",
+                          "Attack until Feraligatr enters",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Lucario enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Yawn hits Dragonite, Protect and Yawn again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Salamence",
+                                  "Attack until Lapras enters",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Quagsire faces Infernape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn until Dragonite enters",
+                          "Protect",
+                          "Yawn until Lucario enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "If it stays in, Protect and Yawn again."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Ampharos enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Dragon Claw Hydreigon and Dragonite; Earthquake the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check damage taken on Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Takes >83.1% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Takes <65.6% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Let Chansey faint",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Kangaskhan enters",
+                          "Let Gengar faint",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn hits Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn until Kangaskhan enters",
+                                  "Let Gengar faint",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Kangaskhan enters",
+                  "Let Gengar faint",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey on Dragonite",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, Softboiled until Dragonite enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check damage taken on Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Defense",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Takes 82%+ damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake on Scizor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Wait for Scrafty",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Yawn hits Dragonite, Protect and Yawn again.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits until Gengar faints",
+                          "[SWITCH] Salamence",
+                          "Attack until Feraligatr enters",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Lucario enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey on Dragonite",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, Softboiled until Dragonite enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn until Gyarados or Eelektross enters",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Skip Encore. If it stays in, Protect and Yawn again."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Let Scrafty faint",
+          "[SWITCH] Gengar",
+          "Thunderbolt to KO",
+          "[SWITCH] Quagsire",
+          "Yawn until Eelektross enters",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Let Chansey faint",
+          "[SWITCH] Quagsire",
+          "Yawn until Kangaskhan enters",
+          "Let Gengar faint",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "If it stays in, Yawn again."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Arcanine",
+          "Let Scrafty faint",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "If it stays in, Light Screen and Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Ampharos enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Let Chansey faint",
+          "[SWITCH] Quagsire",
+          "Yawn until Dragonite enters",
+          "Protect",
+          "Yawn until Lucario enters",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "If it stays in after Yawn, keep using Yawn."
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Watch HP and heal as needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Return",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock",
+                  "Let Chansey faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "Let Gengar faint",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Yawn did not land",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Haxorus or Kangaskhan enters",
+                          "Let Gengar faint",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Scizor",
+          "Let Chansey faint",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Earthquake on Scizor."
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Let Volcarona faint"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "warning": "Unverified whether Charizard reliably switches in."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (tank Superpower)",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty faces Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Dragonite enters",
+                          "Protect",
+                          "Yawn until Lapras enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "Alternative test line: pivot Quagsire to Salamence on Dragonite, KO until Lapras enters, Volcarona 1x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty faces Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence on Dragonite",
+                          "Attack to KO until Lapras enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flying Gem Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "If Scizor uses Superpower, Dragon Dance and let Scrafty faint, then Salamence 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Test line",
+                    "warning": "Marked as experimental/testing in the raw guide.",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack to KO until Lapras enters",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Salamence on Dragonite",
+                                  "Attack to KO"
+                                ],
+                                "tip": "If Dragonite does not enter and Volcarona faints to Ice Beam, go 2x Quiver Dance.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lapras",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Other",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn until Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Wait for Dragonite",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, Softboiled until Dragonite enters.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey KO'd by Dragonite crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Revive Chansey",
+                          "Stealth Rock"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Dragon Dance"
+                ],
+                "tip": "Check move used.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Flare Blitz / Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "Wait for Feraligatr",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Ampharos enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "If Arcanine stays in, switch to Quagsire and Yawn until Ampharos enters, then Salamence 1x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Wait for Scrafty",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Wait for Infernape",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Yawn hits Dragonite, Protect and Yawn again.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits until Gengar faints",
+                          "[SWITCH] Salamence",
+                          "Attack until Feraligatr enters",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Lucario enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Ampharos enters",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Wait for Arcanine",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Meteor Mash (Steel Gem)",
+            "steps": [
+              {
+                "actions": [
+                  "Check if Attack boosted"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yes (Attack +1)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Gengar faint",
+                          "[SWITCH] Volcarona",
+                          "Attack until Kangaskhan enters",
+                          "Let Volcarona faint",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No (no Attack boost)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire on Haxorus / Dragonite / Scizor",
+                          "Yawn until Kangaskhan enters",
+                          "Let Gengar faint",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "If it stays in, keep using Yawn until Kangaskhan enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Charizard enters",
+                  "Let Volcarona faint (heal Chansey)",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Tyranitar enters",
+                  "Stealth Rock"
+                ],
+                "tip": "Check move used.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona faces Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Volcarona faint",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Meteor Mash (non-Life Orb & non-Steel Gem)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Shadow Ball sweeps the rest."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Shadow Ball sweeps the rest."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados / Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint to Superpower",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance (absorb Flying Gem Acrobatics)",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Lapras enters",
+                  "Let Salamence faint",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Let Volcarona faint"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Metagross enters",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check damage taken on Chansey.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Takes ~90% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Earthquake on Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Takes ~60% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint"
+                ],
+                "tip": "Check held item and move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Flying Gem Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flying Gem Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack to KO until Lapras enters",
+                                          "Let Salamence faint",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack to KO until Lapras enters",
+                                  "Let Salamence faint",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other switch-in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who enters"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Protect",
+                                          "Yawn until Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lapras",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Salamence on Dragonite",
+                                          "Wait for Lapras",
+                                          "1x Dragon Dance",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense",
+                                  "Wait for Kangaskhan",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense",
+                                  "Wait for Kangaskhan",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait for Infernape",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Wait for Scrafty",
+          "[SWITCH] Quagsire",
+          "Yawn until Lucario enters",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "If Yawn hits Dragonite, Protect and Yawn again.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Dragonite catches Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Trade hits until Gengar faints",
+                  "[SWITCH] Salamence",
+                  "Attack until Feraligatr enters",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Lucario enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled to force it out"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Dragonite enters",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, Softboiled until Dragonite enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check damage taken on Chansey.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake to KO."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Takes ~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Scrafty faces Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "[SWITCH] Salamence on Dragonite",
+                                  "Attack to KO until Lapras enters",
+                                  "Let Salamence faint",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Scrafty faces Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Faces Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack until Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Flying Gem Acrobatics",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "[SWITCH] Salamence on Dragonite",
+                                  "Attack to KO until Lapras enters",
+                                  "Let Salamence faint",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "Let Volcarona faint",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ATTACK] Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Metagross enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

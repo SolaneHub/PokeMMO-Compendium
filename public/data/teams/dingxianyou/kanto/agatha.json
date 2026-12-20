@@ -1,0 +1,1826 @@
+{
+  "enemyPool": [
+    "Alakazam",
+    "Arbok",
+    "Crobat",
+    "Fan Rotom",
+    "Frost Rotom",
+    "Gengar",
+    "Golduck",
+    "Gyarados",
+    "Heat Rotom",
+    "Houndoom",
+    "Hydreigon",
+    "Krookodile",
+    "Lucario",
+    "Mandibuzz",
+    "Marowak",
+    "Muk",
+    "Seismitoad",
+    "Shiftry",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar."
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gunk Shot",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn until Gengar switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn baits Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn baits another Pokémon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar. If paralyzed and unable to Yawn, use [ITEM] Full Heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn until Gengar switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Waterfall on Gengar and Drain Punch on Seismitoad."
+      }
+    ],
+    "Fan Rotom": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Mandibuzz and Waterfall on Gengar."
+      }
+    ],
+    "Frost Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar. If paralyzed and unable to Yawn, switch to Chansey and use [ITEM] Full Heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arbok",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check opponent's held item"
+                ],
+                "tip": "If Focus Blast misses, use Softboiled. If opponent switches, check the branches below.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Gyarados and Ice Punch on Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other Pokémon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Gyarados and Ice Punch on Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check incoming damage range"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "24–28% damage (crit 35–42%)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Def",
+                                  "Softboiled to force a switch"
+                                ],
+                                "tip": "If Sp. Def drops, use another [ITEM] X Sp. Def.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in after 3x Softboiled",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "[SWITCH] Politoed",
+                                          "Let Politoed faint",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Waterfall on Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Alakazam",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport",
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "[SWITCH] Politoed",
+                                          "Let Politoed faint",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Ice Punch on Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Krookodile",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Teleport"
+                                        ],
+                                        "tip": "Check opponent's move.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Earthquake",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Slowbro",
+                                                  "Yawn until Gengar switches in",
+                                                  "[SWITCH] Politoed",
+                                                  "Let Politoed faint",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ],
+                                                "tip": "Use Waterfall on Gengar."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Crunch",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum",
+                                                  "[ITEM] Energy Root",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Source writes '+2' after Energy Root — verify whether X Speed or X Defense is needed in your calc. Use Waterfall on Gengar."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Crobat",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "[SWITCH] Politoed",
+                                          "Let Politoed faint",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Waterfall on Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Arbok",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Rotom",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Protect",
+                                                  "Yawn",
+                                                  "[SWITCH] Politoed",
+                                                  "Let Politoed faint",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ],
+                                                "tip": "Use Ice Punch on Gengar."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Other Pokémon",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Politoed",
+                                                  "Let Politoed faint",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "34–40% damage (crit 50–60%) — Zoroark illusion",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[STAY]",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Use Flamethrower against Zoroark disguised as Gengar, and Psychic against real Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Marowak",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Use Flamethrower against Zoroark disguised as Gengar, and Psychic against real Gengar."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ],
+                        "tip": "See the Pokémon branches below."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Gyarados and Ice Punch on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar or Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Gyarados and Ice Punch on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunder Punch or [SWITCH] Arbok",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar or Mismagius",
+                    "warning": "Source guide mentions Mismagius (not in Agatha's current pool).",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Gengar and Drain Punch on Drapion.",
+                        "warning": "Source guide mentions Drapion (not in Agatha's current pool)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Mandibuzz and Waterfall on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Marowak)",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar. If paralyzed and unable to Yawn, use [ITEM] Full Heal."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other Pokémon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Spam Charm until Muk switches in",
+          "Softboiled if low HP",
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] or [SWITCH] Shiftry",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other Pokémon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Follow the Muk/Gyarados line above."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "warning": "If unexpectedly burned, use [ITEM] Full Heal and [ITEM] X Speed to sweep (rain will not last long enough)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Survives even a critical hit."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak or Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Mandibuzz and Waterfall on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn baits another Pokémon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Check whether Krookodile has Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Toxicroak switches in",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar and Ice Punch on Toxicroak."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check opponent's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn until Gengar switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum",
+                          "[ITEM] Energy Root",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Source writes '+2' after Energy Root — verify whether X Speed or X Defense is needed in your calc. Use Waterfall on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Check the outcome"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock succeeds",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Mandibuzz and Waterfall on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Unable to set Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Mandibuzz and Waterfall on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gengar or Hydreigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Mandibuzz and Waterfall on Gengar."
+      }
+    ],
+    "Marowak": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "tip": "Check opponent's move.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bonemerang",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar. If paralyzed and unable to Yawn, use [ITEM] Full Heal."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Arbok",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "If Volcarona is paralyzed, use [ITEM] Full Heal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance (bait Golduck or Marowak)",
+                          "KO with Giga Drain (bait Houndoom)",
+                          "2x Quiver Dance or [ITEM] X Sp. Atk",
+                          "Sweep"
+                        ],
+                        "tip": "Use Psychic on Gengar (use Flamethrower if Psychic is locked/disabled)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Psychic on Gengar (use Flamethrower if Psychic is locked/disabled)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Charm",
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rotom or Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other Pokémon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Follow the Muk/Gyarados line above."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "KO Gengar with Ice Punch and use Waterfall on Gyarados."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar and Drain Punch on Seismitoad."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump or Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Rotom or Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other Pokémon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Follow the Muk/Gyarados line above."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Follow the '[STAY]' branch."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "5x Quiver Dance"
+                ],
+                "tip": "Can use up to 2x X Sp. Atk if needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Muk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn"
+                        ],
+                        "tip": "See the branches below."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gengar or Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar and Waterfall on Gyarados."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Gyarados and Psychic on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Waterfall on Gengar and Ice Punch on Toxicroak.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Shadow Ball crit triggers Focus Sash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Spam Yawn until Gengar switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Marowak)",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Ice Punch on Gengar. If paralyzed and unable to Yawn, use [ITEM] Full Heal."
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Choose your preferred route"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "Softboiled until Alakazam switches in",
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gamble line (higher risk)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn until Gengar switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

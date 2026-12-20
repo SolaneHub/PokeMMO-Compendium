@@ -1,0 +1,1498 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Bronzong",
+    "Dragonite",
+    "Empoleon",
+    "Espeon",
+    "Gallade",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Hydreigon",
+    "Kecleon",
+    "Lucario",
+    "Medicham",
+    "Metagross",
+    "Mismagius",
+    "Ninetales",
+    "Noctowl",
+    "Raichu",
+    "Sigilyph",
+    "Stantler"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro"
+        ],
+        "tip": "Check for Life Orb.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ninetales",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Drain Punch Metagross. Check whether Girafarig or Ninetales enters first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Girafarig enters before Ninetales",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use X Speed before sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ninetales enters before Girafarig",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch"
+                                ],
+                                "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Golduck",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Switch Gengar in against Gallade; skip Encore and keep setting up."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore. Sweep with Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "If Alakazam stays in, Softboiled. Lucario enters after Softboiled."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Gallade enters after Stealth Rock."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ninetales",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol / Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Check whether Girafarig or Ninetales enters first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Girafarig enters before Ninetales",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use X Speed before sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ninetales enters before Girafarig",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch"
+                                ],
+                                "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn baits Raichu."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "Wait for Gallade to enter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sucker Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (slower than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Gardevoir",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot",
+                                          "[ITEM] X Speed",
+                                          "[ITEM] X Accuracy"
+                                        ],
+                                        "tip": "Gallade enters after Stealth Rock."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Golduck / Absol",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Absol",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "[SWITCH] Gallade",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Skip Encore."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)"
+                                        ],
+                                        "tip": "Check Hydreigon's move.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Dragon Pulse",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "Stealth Rock",
+                                                  "[SWITCH] Gengar",
+                                                  "3x Nasty Plot",
+                                                  "[ITEM] X Speed",
+                                                  "[ITEM] X Accuracy"
+                                                ],
+                                                "tip": "Gallade enters after Stealth Rock."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Dark Pulse",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Raichu",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Raichu",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Absol / Gallade",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Check whether Girafarig or Ninetales enters first.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Girafarig enters before Ninetales",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Use X Speed before sweeping."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Ninetales enters before Girafarig",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Drain Punch"
+                                                ],
+                                                "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                                "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Ninetales",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Protect",
+                                          "Yawn",
+                                          "[SWITCH] Politoed (sack)",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Yawn baits Absol."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (faster than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sucker Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Shadow Ball",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "KO Gallade to bait Raichu. Stealth Rock baits Absol, then Gengar sets up."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn baits Raichu."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Second Gallade (Illusion / Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Sweep with Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Gallade enters after Stealth Rock."
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Gamble line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Shadow Ball"
+                ],
+                "tip": "Gallade enters after Stealth Rock; Nasty Plot baits Dragonite. Focus Blast Girafarig, Shadow Ball everything else (5% roll to OHKO Absol).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Absol survives roll and KOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "Raw note asks to report remaining enemy team members."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol / Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Check whether Girafarig or Ninetales enters first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Girafarig enters before Ninetales",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use X Speed before sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ninetales enters before Girafarig",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch"
+                                ],
+                                "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ninetales",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn baits Absol."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore. Sweep with Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore. Sweep with Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "Check for Life Orb.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed (sack)",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Switch Slowbro in against Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Gallade enters after Stealth Rock."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kecleon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Lucario enters after Softboiled."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Gallade enters after Stealth Rock. Skip Encore. Sweep with Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Yawn baits Golduck.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Sweep with Shadow Ball. Switch Gengar in against Gallade to continue setting up."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore. Sweep with Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Yawn baits Raichu."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Gamble line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Shadow Ball"
+                        ],
+                        "tip": "Dragonite enters after Nasty Plot. Focus Blast Girafarig, Shadow Ball everything else (5% roll to OHKO Absol).",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Absol KOs Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "warning": "Raw note asks to report remaining enemy team members."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol / Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Check whether Girafarig or Ninetales enters first.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Girafarig enters before Ninetales",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Use X Speed before sweeping."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ninetales enters before Girafarig",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Drain Punch"
+                                        ],
+                                        "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                        "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Ninetales",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Yawn baits Absol."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Safe line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol / Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Check whether Girafarig or Ninetales enters first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Girafarig enters before Ninetales",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use X Speed before sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ninetales enters before Girafarig",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch"
+                                ],
+                                "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ninetales",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn baits Absol."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Gallade enters after Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Reach +6 SpA, +2 Spe, +2 Acc total."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Dragonite enters (gamble)",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball"
+                ],
+                "tip": "Focus Blast Girafarig, Shadow Ball everything else (5% roll to OHKO Absol).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Absol survives roll and KOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Dragonite enters (safe)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ninetales",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol / Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Check whether Girafarig or Ninetales enters first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Girafarig enters before Ninetales",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use X Speed before sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ninetales enters before Girafarig",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch"
+                                ],
+                                "tip": "Sweep directly; Poliwrath survives without a crit.",
+                                "warning": "If knocked out by a crit, switch Gengar, Nasty Plot, and finish the sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Noctowl": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Gallade enters after Stealth Rock. If Noctowl stays in, Teleport, switch Gengar, Encore (unless it uses a Ghost move), then switch Chansey vs Bronzong to bait Gallade."
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "First Yawn baits fake Gallade (Zoroark disguise)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore. Sweep with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (faster than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (slower than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sucker Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed (sack)",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Raichu",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gallade (Zoroark disguise)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn",
+                                  "[SWITCH] Politoed (sack)",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Gallade enters after Stealth Rock. Skip Encore. Sweep with Shadow Ball."
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Politoed (sack)",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ]
+  }
+}

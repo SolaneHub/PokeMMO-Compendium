@@ -1,0 +1,1928 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Breloom",
+    "Carracosta",
+    "Conkeldurr",
+    "Crawdaunt",
+    "Dusknoir",
+    "Electivire",
+    "Gliscor",
+    "Golurk",
+    "Gyarados",
+    "Haxorus",
+    "Krookodile",
+    "Lucario",
+    "Luxray",
+    "Machamp",
+    "Magnezone",
+    "Medicham",
+    "Metagross",
+    "Mienshao",
+    "Salamence",
+    "Sawk",
+    "Seismitoad",
+    "Skarmory",
+    "Throh",
+    "Toxicroak",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "Counter",
+          "[ATTACK] KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Skarmory / Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "If Dusknoir switches out to Skarmory, keep setting up."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Slack Off",
+                  "Yawn (until Dusknoir enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO (until Seismitoad enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Dusknoir enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Breloom": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "[ATTACK] KO (Gyarados enters)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Conkeldurr enters)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Agility"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Volcarona paralyzed",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] KO directly"
+                ],
+                "tip": "If paralysis prevents you from moving, use Full Heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Carracosta": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr / Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch [Non-Flame Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Hidden Power Fighting (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Thunderbolt [Life Orb]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Medicham",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "[ITEM] 2x X Sp. Atk"
+                                        ],
+                                        "tip": "Skip Encore."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Toxicroak",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Keep baiting until Chansey faces Crawdaunt",
+                                          "[SWITCH] Gliscor",
+                                          "Swords Dance",
+                                          "Agility"
+                                        ],
+                                        "tip": "If the AI switches randomly, switch back to Chansey to re-lure a Fighting-type."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hidden Power Fighting",
+                          "[ATTACK] KO",
+                          "[SWITCH] Chansey (lure a Fighting-type)",
+                          "[SWITCH] Gengar",
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "If Conkeldurr switches in after +2 SpA, switch to Gliscor and use Swords Dance + Agility."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check held item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Shadow Ball",
+                                  "[ATTACK] KO (check who enters)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Medicham",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "Protect",
+                                          "Yawn (repeat until Salamence enters)",
+                                          "[SWITCH] Gliscor (hard switch)",
+                                          "Swords Dance",
+                                          "Agility"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Salamence",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock (until a Fighting-type enters)",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "Shadow Ball (check who enters)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Hits Salamence",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gliscor",
+                                                  "Swords Dance",
+                                                  "Agility"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Hits another Pokémon",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Shadow Ball",
+                                                  "[ATTACK] KO (until Salamence enters)",
+                                                  "[SWITCH] Gliscor",
+                                                  "Swords Dance",
+                                                  "Agility"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "[ITEM] X Sp. Atk"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Tyranitar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ATTACK] KO (with Gliscor or Chansey)",
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock (wait for a Fighting-type)",
+                                          "[SWITCH] Gengar",
+                                          "[ITEM] X Sp. Atk"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Crawdaunt",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "Protect",
+                                          "Yawn (repeat until Metagross enters)",
+                                          "Teleport",
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Electivire enters)",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Thunderbolt (lure Salamence)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "If Machamp switches out, re-lure a Fighting-type with Chansey and follow the same line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat [Flame Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Shadow Ball (once, check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball",
+                          "[ATTACK] KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Skarmory",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock (until Haxorus enters)",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Encore (until Luxray enters)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Sawk",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Gliscor must be poisoned (Poison Heal). Use Flying Gem Acrobatics flexibly."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use Shadow Ball, and Thunderbolt on Skarmory."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Luxray",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Wait for lock-in",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Use Flying Gem Acrobatics on Gyarados."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro (vs Luxray)",
+                          "Yawn (until Krookodile enters)",
+                          "[SWITCH] Gliscor (hard switch)",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Watch HP and heal as needed (tested line)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat [Non-Flame Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Crawdaunt enters)",
+                  "Teleport",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until a Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "If Chansey's HP is low, Crawdaunt may use Crunch."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch [Flame Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO (until Seismitoad enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Slack Off",
+                  "Yawn (until Dusknoir enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "If Seismitoad stays in, Yawn again. If Skarmory enters, keep setting up.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected Conkeldurr switches out vs Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[SWITCH] Gliscor (vs Conkeldurr)",
+                          "[ATTACK] KO (until Seismitoad enters)"
+                        ],
+                        "tip": "Follow the branch above.",
+                        "warning": "Raw Pokeking text says \"企鹅呆呆切天蝎\" (\"企鹅\" is likely a typo for \"切\" / switch)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (tank Zen Headbutt)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (wait for Medicham)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Thunderbolt (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt faints",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who enters"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (check held item)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "No instructions in raw Pokeking tree"
+                                        ],
+                                        "warning": "The Life Orb sub-branch is left blank in the raw Pokeking data."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Non-Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar (vs Machamp)",
+                                          "Encore",
+                                          "Shadow Ball (until Conkeldurr enters)",
+                                          "[ATTACK] KO (until Salamence enters)",
+                                          "Wait for Salamence to lock into Earthquake",
+                                          "[SWITCH] Gliscor",
+                                          "Swords Dance",
+                                          "Agility"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other Pokémon enters (Conkeldurr)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor (check held item)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Non-Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "2x Swords Dance",
+                                          "Agility"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Defense",
+                                          "2x Swords Dance",
+                                          "Agility"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt survives with Focus Sash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] KO Crawdaunt (Machamp enters)",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball (check who enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hits Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hits another Pokémon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Shadow Ball",
+                                  "[ATTACK] KO (until Salamence enters)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Hidden Power Fighting (check if it stays)"
+                ],
+                "tip": "If the Fighting-type switches out, re-lure it. Breloom may use Seed Bomb to lure another Fighting-type.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] 2x X Sp. Atk"
+                        ],
+                        "tip": "Re-Encore as needed. If Dusknoir enters last, switch to Gliscor and KO with Earthquake."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor (when Conkeldurr enters)",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[ATTACK] KO (Skarmory or Dusknoir enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "If Skarmory switches in, keep setting up. Use Flying Gem Acrobatics on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crawdaunt",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until a Fighting-type enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Machamp enters)",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "2x Softboiled (until Toxicroak enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball (until Conkeldurr enters)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Agility"
+        ],
+        "tip": "If Toxicroak stays in, KO it with Shadow Ball."
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Chansey (hard switch)",
+                  "Stealth Rock (until a Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Flying Gem Acrobatics on Salamence."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Check ability",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Toxicroak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball (check situation)"
+                        ],
+                        "tip": "If Toxicroak stays in, KO it.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Ball hits Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr [Flame Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Acrobatics (KO, Metagross enters)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (wait for Krookodile)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Luxray enters)",
+                          "[SWITCH] Gliscor (hard switch)",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Krookodile catches Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Revive loop Chansey & Gengar",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk (until Luxray enters)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "If Defense drops, use X Defense."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Luxray",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep with Gliscor"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr [Non-Flame Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until a Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk (until Conkeldurr enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If it stays in, use X Sp. Atk to +4 SpA total. Breloom has a very small chance to use Seed Bomb—KO it with Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Encore misses; Lucario / Skarmory enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until a Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If Stealth Rock does not lure a Fighting-type, use Softboiled until one enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball (once, check situation)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) handles this easily."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Hidden Power Fighting",
+                  "[ATTACK] KO (until Luxray enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) handles this easily."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] KO (until Luxray enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr / Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Agility"
+        ],
+        "tip": "Use Flying Gem Acrobatics on Gyarados. Gliscor must be poisoned (Poison Heal) to save items."
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Yawn hits Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (check who enters)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hits Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for lock-in",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] / hits another Pokémon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball",
+                          "[ATTACK] KO (until Salamence enters)",
+                          "Wait for Salamence to lock into Earthquake",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "If Salamence unexpectedly locks into Dragon Claw, heal Gliscor as needed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Poisoned Gliscor (Poison Heal) tanks easily. Use Flying Gem Acrobatics flexibly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] 2x X Sp. Atk"
+                ],
+                "warning": "If Breloom unexpectedly uses Seed Bomb, switch to Volcarona to KO it, then look for an opening to bring Gengar in with X Sp. Atk.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Use Earthquake on Magnezone and Flying Gem Acrobatics on Dusknoir."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hits Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Agility"
+        ],
+        "tip": "Poisoned Gliscor (Poison Heal) handles this easily. Use Flying Gem Acrobatics flexibly."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat [Flame Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Acrobatics (KO, Metagross enters)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (wait for Krookodile)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Luxray enters)",
+                          "[SWITCH] Gliscor (hard switch)",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat [Life Orb / Non-Flame Orb]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Metagross enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Alternative Speedrun line: speedrun line + X Sp. Atk with Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Conkeldurr enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "Watch out for Machamp's Mach Punch and manage HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[ATTACK] KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until a Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crawdaunt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (lure a Fighting-type)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Metagross enters)",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check ability",
+          "Stealth Rock"
+        ],
+        "tip": "If Salamence stays in, use Softboiled. Use Counter if it refuses to switch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Medicham",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "Crit deals ~53%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp / Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball (check who enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hits Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hits another Pokémon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Shadow Ball",
+                                  "[ATTACK] KO (until Salamence enters)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sawk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Acrobatics (KO, Metagross enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (wait for Krookodile)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Luxray enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[ATTACK] KO (check who enters)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory / Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor (if poisoned)",
+                          "3x Swords Dance"
+                        ],
+                        "tip": "If Dusknoir switches out to Skarmory, keep setting up."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ATTACK] KO (until Seismitoad enters)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Slack Off",
+                          "Yawn (until Dusknoir enters)",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance"
+                        ],
+                        "tip": "If Dusknoir switches out to Skarmory, keep setting up."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Skarmory stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO"
+                ],
+                "tip": "Check what enters next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Carracosta / Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Skarmory enters)",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "If it unexpectedly stays in, Yawn again, Teleport, switch to Darmanitan, and use Belly Drum."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Slack Off",
+                          "Yawn (until Dusknoir enters)",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance"
+                        ],
+                        "tip": "Poisoned Gliscor (Poison Heal) handles this easily."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[ATTACK] KO (Dusknoir or Skarmory enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "If Dusknoir switches out to Skarmory, keep setting up.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected [SWITCH] Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ATTACK] KO (until Seismitoad enters)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Slack Off",
+                          "Yawn (until Dusknoir enters)",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance"
+                        ],
+                        "tip": "If Skarmory enters, keep setting up."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Conkeldurr catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk (to +4 SpA total)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Throh": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[ATTACK] KO (Conkeldurr enters)",
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO (until Seismitoad enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Slack Off",
+                  "Yawn (until Dusknoir enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "If Chansey faints, KO with Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ATTACK] KO (until Seismitoad enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Dusknoir enters)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "If Skarmory switches in, ignore it and keep setting up."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hits Conkeldurr (or Toxicroak stays in and faints)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "2x Softboiled",
+                  "Counter",
+                  "[ATTACK] KO (Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] (KO until Conkeldurr enters)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Use Flying Gem Acrobatics on Dusknoir."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Use Flying Gem Acrobatics on Dusknoir."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

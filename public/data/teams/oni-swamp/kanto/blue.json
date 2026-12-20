@@ -1,0 +1,1166 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Alakazam",
+    "Arcanine",
+    "Blastoise",
+    "Charizard",
+    "Electivire",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Glaceon",
+    "Golduck",
+    "Golem",
+    "Gyarados",
+    "Heracross",
+    "Jolteon",
+    "Kingdra",
+    "Leafeon",
+    "Machamp",
+    "Magnezone",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Pidgeot",
+    "Politoed",
+    "Poliwrath",
+    "Rhyperior",
+    "Sandslash",
+    "Scizor",
+    "Skarmory",
+    "Tyranitar",
+    "Umbreon",
+    "Vaporeon",
+    "Venusaur"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock until Poliwrath switches in",
+          "[SWITCH] Scrafty",
+          "Let Scrafty faint",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Alakazam switches in",
+                  "Protect",
+                  "Yawn again until Gyarados switches in",
+                  "Protect",
+                  "Yawn again until Venusaur switches in",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (facing Alakazam)",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk",
+                          "Giga Drain to KO Alakazam"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Skarmory crits and KOs Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (into Nidoking)",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (into Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Electivire switches out, sweep until Nidoking switches in; if Skarmory KOs Gengar, [SWITCH] Salamence and set up 3x Dragon Dance.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Wild Charge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn until Leafeon switches in",
+                  "Protect",
+                  "Yawn again until Nidoking switches in",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (into Umbreon)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Close Combat on Blastoise."
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock until Poliwrath switches in",
+          "[SWITCH] Scrafty",
+          "Let Scrafty faint",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock until Poliwrath switches in",
+          "[SWITCH] Scrafty",
+          "Let Scrafty faint",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Scizor KOs Gengar",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt to KO until Alakazam switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Alakazam switches in",
+                  "Protect",
+                  "Yawn again until Venusaur switches in",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (facing Alakazam)",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk",
+                          "Giga Drain to KO Alakazam"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (into Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Kingdra stays in, Softboiled until it switches out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (into Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Attack until Scizor switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Vaporeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Scizor switches in",
+                          "Let Gengar faint",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Alakazam switches in",
+                  "Protect",
+                  "Yawn again until Gyarados switches in",
+                  "Protect",
+                  "Yawn again until Venusaur switches in",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (facing Alakazam)",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk",
+                          "Giga Drain to KO Alakazam"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Poliwrath switches in",
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Quagsire",
+                  "Let Quagsire faint",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Quagsire puts Ninetales to sleep, [SWITCH] Salamence and set up 2x Dragon Dance directly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "[SWITCH] Gengar",
+                          "Let Gengar faint",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Def",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Charizard switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Salamence faint",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona ends up facing Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn until Leafeon or Ninetales switches in",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Charizard switches in on Yawn, Protect then Yawn again."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Machamp switches out after 1x Nasty Plot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "Softboiled",
+                          "Re-bait opponent"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Pidgeot": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (into Umbreon)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Close Combat on Blastoise."
+      }
+    ],
+    "Politoed": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Let Quagsire faint",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "If Chansey gets critted and faints, send in Scrafty."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock until Poliwrath switches in",
+          "[SWITCH] Scrafty",
+          "Let Scrafty faint",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Giga Drain"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Thunderbolt until Alakazam switches in",
+                          "Let Gengar faint",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Alakazam switches in",
+                          "Protect",
+                          "Yawn again until Venusaur switches in",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona (facing Alakazam)",
+                                  "1x Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "[SWITCH] Gengar",
+                          "Let Gengar faint",
+                          "[SWITCH] Quagsire",
+                          "Yawn until Alakazam switches in",
+                          "Protect",
+                          "Yawn again until Gyarados switches in",
+                          "Protect",
+                          "Yawn again until Venusaur switches in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona (facing Alakazam)",
+                                  "1x Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey faints",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Thunderbolt until Tyranitar switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "You can sacrifice Gengar when Tyranitar switches in. Use Close Combat on Skarmory.",
+                "warning": "Source guide names Kingler (\"蟹\"), which is not in Blue's current pool — verify enemy name."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (into Umbreon)",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Vaporeon stays in, use Light Screen and Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt to KO until Alakazam switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Alakazam switches in",
+                  "Protect",
+                  "Yawn again until Venusaur switches in",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (facing Alakazam)",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk",
+                          "Giga Drain to KO Alakazam"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venusaur": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to force switch"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyarados or Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt to KO until Alakazam switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn until Alakazam switches in",
+                  "Protect",
+                  "Yawn again until Venusaur switches in",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (facing Alakazam)",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk",
+                          "Giga Drain to KO Alakazam"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

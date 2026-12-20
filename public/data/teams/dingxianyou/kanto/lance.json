@@ -1,0 +1,1400 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock until Metagross switches in",
+          "[SWITCH] Volcarona",
+          "Chip to bait Aerodactyl",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "[ITEM] X Attack",
+          "Sweep"
+        ],
+        "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos or Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor or Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos or Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Choose your preferred route"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gamble line (higher risk)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Metagross switches in"
+                ],
+                "tip": "Follow the Metagross entry after Metagross switches in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Use Focus Blast on Tyranitar and Shadow Ball on everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Chip to bait Aerodactyl",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack",
+                  "Sweep"
+                ],
+                "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos or Hydreigon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Ampharos",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix or Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Slowbro",
+          "Yawn until Electivire switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "No notable response (continue standard play)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Use Focus Blast on Tyranitar and Shadow Ball on everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Electivire switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos or Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Chip to bait Aerodactyl",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack",
+                  "Sweep"
+                ],
+                "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Spam Yawn until Dragonite switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos or Hydreigon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix or Ampharos."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos or Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Choose your preferred route"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gamble line (higher risk)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock until Tyranitar switches in",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Sweep"
+        ],
+        "tip": "Use Focus Blast on Tyranitar."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Electivire switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Check opponent's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose your preferred route"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "[ITEM] Full Restore on Chansey",
+                                  "Wait for Ampharos",
+                                  "[SWITCH] Chansey (bait another Fighting-type)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Drain Punch on Ampharos or Metagross."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Gamble line (higher risk)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Drain Punch on Ampharos or Metagross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Use Focus Blast on Tyranitar and Shadow Ball on everything else."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Spam Yawn until Lapras switches in",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Bug Bite lands a critical hit, heal back to full HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras or Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Electivire switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Hydreigon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Spam Yawn until Dragonite switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Scizor)",
+          "Yawn",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Metagross."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn until Ampharos switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Steelix or Ampharos."
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn until Ampharos switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Use Drain Punch on Ampharos or Metagross."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (vs Arcanine)",
+          "Yawn until Hydreigon switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey (vs Dragonite)",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Spam Yawn until Dragonite switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Dragonite switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock until a Fighting-type switches in",
+          "[SWITCH] Slowbro",
+          "Spam Yawn until Dragonite switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Choose your preferred route"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Gamble line (higher risk)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Chip to bait Aerodactyl",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack",
+                  "Sweep"
+                ],
+                "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Electivire switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "If unable to set Stealth Rock, expand the branch below.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "KO'd by crit before setting Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Shadow Ball",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos or Hydreigon switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix or Ampharos."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Check Life Orb recoil on Metagross",
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross drops to 90% HP (Life Orb recoil)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross drops to 90.3% HP (Life Orb recoil)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Chip to bait Aerodactyl",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack",
+                          "Sweep"
+                        ],
+                        "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Meteor Mash misses twice",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Grass Knot or [SWITCH] Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Metagross switches in",
+                                  "[SWITCH] Volcarona",
+                                  "Chip to bait Aerodactyl",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] X Attack",
+                                  "Sweep"
+                                ],
+                                "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor or Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Ampharos or Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Choose your preferred route"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gamble line (higher risk)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] (Bug Bite)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Metagross. Gamble route: sack Politoed immediately."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Ampharos",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor or Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch on Ampharos or Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose your preferred route"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Drain Punch on Ampharos or Metagross."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Gamble line (higher risk)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Let Politoed faint",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Drain Punch on Ampharos or Metagross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Infernape switches in",
+                  "[SWITCH] Slowbro",
+                  "Spam Yawn until Dragonite switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "If Infernape crits with Thunder Punch, heal back to full HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Slowbro",
+          "Yawn until Electivire switches in",
+          "[SWITCH] Politoed",
+          "Let Politoed faint",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Spam Yawn until opponent switches out"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Let Politoed faint",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Chip to bait Aerodactyl",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "[ITEM] X Attack",
+                  "Sweep"
+                ],
+                "tip": "Use Drain Punch on Aerodactyl and Waterfall on Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn until Ampharos switches in",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Steelix or Ampharos."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn until Eelektross or Metagross switches in",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Politoed",
+                  "Let Politoed faint",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Use Focus Blast on Tyranitar and Shadow Ball on everything else."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

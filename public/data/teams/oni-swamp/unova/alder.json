@@ -1,0 +1,1845 @@
+{
+  "enemyPool": [
+    "Accelgor",
+    "Archeops",
+    "Bouffalant",
+    "Braviary",
+    "Chandelure",
+    "Conkeldurr",
+    "Dragonite",
+    "Druddigon",
+    "Escavalier",
+    "Excadrill",
+    "Feraligatr",
+    "Floatzel",
+    "Gigalith",
+    "Krookodile",
+    "Latias",
+    "Latios",
+    "Lucario",
+    "Manectric",
+    "Reuniclus",
+    "Samurott",
+    "Sandslash",
+    "Seismitoad",
+    "Vanilluxe",
+    "Vaporeon",
+    "Volcarona"
+  ],
+  "strategies": {
+    "Archeops": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball (until Excadrill enters)",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Stay in and let Chansey faint",
+          "[SWITCH] Quagsire",
+          "Yawn (until Chandelure or Volcarona enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Dragon Claw Latias and Seismitoad; Earthquake the rest."
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "If Braviary stays in, keep attacking.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Volcarona enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Light Screen",
+          "[SWITCH] Quagsire",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Yawn forces Volcarona in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball (until Excadrill enters)",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "If Encore is not used and Krookodile enters, hit it once with Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Check Krookodile's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Softboiled (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball (until Excadrill enters)",
+          "[SWITCH] Salamence",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Let Chansey faint",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check Excadrill's ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Not Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Softboiled (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ],
+                "tip": "If Excadrill stays in, alternate Charm and Softboiled until Lucario enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Latias",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Gengar faint",
+                          "[SWITCH] Quagsire",
+                          "Encore (Mist Ball)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw text writes '薄暮球' (typo for Mist Ball, '薄雾球').",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encore forces Volcarona in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Heal HP as needed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake or X-Scissor)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Keep HP above 44.4%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep (until Excadrill enters)",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Keep HP above 44.4%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Lucario KOs Gengar with Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (not Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Volcarona faint",
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Rock Slide",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Volcarona faint",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn (until Chandelure or Volcarona enters)",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "If Rock Slide misses, keep letting Volcarona faint.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Chandelure enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Salamence switches into Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey (vs Vaporeon)",
+                                  "Softboiled (until Conkeldurr enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Shadow Ball (until Excadrill enters)",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Salamence switches into Escavalier",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn (until Volcarona enters)",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake)",
+                          "Let Gengar faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Cursed Body triggers, use [ITEM] X Attack and 1x Dragon Dance instead."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball (until Excadrill enters)",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "tip": "If Charm hits the switch-in, ignore it and keep setting Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Check Krookodile's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock (until Escavalier enters)",
+          "Let Scrafty faint",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Dragon Claw Latios/Latias (Psychic/Dragon); Earthquake the rest."
+      }
+    ],
+    "Gigalith": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn"
+        ],
+        "warning": "If 200 < Chansey HP <= 462, Gigalith will use Explosion.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Dragon Claw Seismitoad and Latios; Earthquake Volcarona and Accelgor; Flame Charge Excadrill."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "HP enters Explosion range",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (wait for Explosion until Excadrill enters)",
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Yawn (until Seismitoad enters)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Gigalith does not explode, still let Gengar faint, then send Quagsire and use Yawn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn (until Seismitoad enters)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Gigalith explodes into Protect and Seismitoad enters, let Quagsire faint, then switch to Salamence and use 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Chansey HP > 462, switch to Quagsire gets hit by Explosion crit",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] Revive (Quagsire)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Latios or Hydro Pump Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Seismitoad enters)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Seismitoad enters)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Let Chansey faint",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Keep HP above 44.4%; watch for Extreme Speed from Lucario in the back."
+      }
+    ],
+    "Latias": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Latias stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake)",
+                  "Let Gengar faint",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Latias",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Gengar faint",
+                          "[SWITCH] Quagsire",
+                          "Encore (Mist Ball)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw text writes '薄暮球' (typo for Mist Ball, '薄雾球').",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encore forces Volcarona in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Heal HP as needed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake or X-Scissor)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Keep HP above 44.4%; watch for Extreme Speed from Lucario in the back."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep (until Excadrill enters)",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Keep HP above 44.4%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Lucario KOs Gengar with Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Volcarona and Samurott."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latios": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Cursed Body triggers, use [ITEM] X Attack and 1x Dragon Dance instead."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Vanilluxe",
+            "warning": "Marked '测' (untested) in the raw guide.",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Quagsire",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (yellow HP)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Braviary enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (green HP)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Latias",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Wait for Lucario to KO itself via High Jump Kick recoil (until Excadrill enters)",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake or X-Scissor)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encore forces Volcarona in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Gengar faint",
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Wait for Lucario to KO itself via High Jump Kick recoil (until Excadrill enters)",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake or X-Scissor)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Wait for Lucario to KO itself via High Jump Kick recoil (until Excadrill enters)",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake or X-Scissor)",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Attack",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for Lucario to KO itself via High Jump Kick recoil"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Latias",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Let Gengar faint",
+                                          "[SWITCH] Quagsire",
+                                          "Encore (Mist Ball)",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "warning": "Raw text writes '薄暮球' (typo for Mist Ball, '薄雾球')."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Excadrill",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Let Scrafty faint",
+                                          "[SWITCH] Gengar",
+                                          "Encore (Earthquake or X-Scissor)",
+                                          "[SWITCH] Salamence",
+                                          "[ITEM] X Attack",
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Light Screen",
+                                          "[SWITCH] Salamence",
+                                          "[ITEM] X Attack",
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Excadrill",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Let Scrafty faint",
+                                          "[SWITCH] Gengar",
+                                          "Encore (Earthquake or X-Scissor)",
+                                          "[SWITCH] Salamence",
+                                          "[ITEM] X Attack",
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Gengar",
+                                  "Encore (Earthquake or X-Scissor)",
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Attack",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Krookodile)",
+                  "Stealth Rock",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lucario stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (sweep until Krookodile enters)",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Manectric": [
+      {
+        "actions": [
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Check Krookodile's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ],
+                        "tip": "Ignore Volcarona switching in."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stealth Rock brings Braviary in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (skip Encore)"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Lucario enters)",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Latias",
+            "steps": [
+              {
+                "actions": [
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Encore (Mist Ball)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "warning": "Raw text writes '薄暮球' (typo for Mist Ball, '薄雾球').",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore forces Volcarona in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Heal HP as needed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake or X-Scissor)",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack",
+                  "Dragon Dance"
+                ],
+                "tip": "Keep HP above 44.4%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Volcarona",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep (until Excadrill enters)",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake)",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack",
+                  "Dragon Dance"
+                ],
+                "tip": "Keep HP above 44.4%."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Lucario KOs Gengar with Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (skip Encore)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Latias",
+            "steps": [
+              {
+                "actions": [
+                  "Let Gengar faint",
+                  "[SWITCH] Quagsire",
+                  "Encore (Mist Ball)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "warning": "Raw text writes '薄暮球' (typo for Mist Ball, '薄雾球').",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore forces Volcarona in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Heal HP as needed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake or X-Scissor)",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack",
+                  "Dragon Dance"
+                ],
+                "tip": "Keep HP above 44.4%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Volcarona",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep (until Excadrill enters)",
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake)",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Attack",
+                  "Dragon Dance"
+                ],
+                "tip": "Keep HP above 44.4%."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Lucario KOs Gengar with Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Cursed Body triggers, use [ITEM] X Attack and 1x Dragon Dance instead."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Volcarona enters)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn (until Chandelure or Volcarona enters)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Stealth Rock (until Excadrill enters)",
+          "Let Scrafty faint",
+          "[SWITCH] Gengar",
+          "Encore (Earthquake)",
+          "Let Gengar faint",
+          "[SWITCH] Salamence",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Vanilluxe stays in, use Softboiled until Excadrill enters. If Cursed Body triggers, use [ITEM] X Attack and 1x Dragon Dance instead."
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Gengar",
+                  "Encore (Earthquake)",
+                  "Let Gengar faint",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Dragon Claw Vaporeon. If Cursed Body triggers, use [ITEM] X Attack and 1x Dragon Dance instead."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fiery Dance",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "Trade attacks"
+                ],
+                "tip": "Enemy Volcarona reaches +3 Sp. Atk; after letting Chansey faint, follow the matching branch below.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Your Volcarona faints",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Attack (until Bouffalant or Seismitoad enters)",
+                          "Let Gengar faint",
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Chandelure enters)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Yawn forces Volcarona in, Protect and Yawn again until Chandelure enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Your Volcarona wins",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack (until Latias enters)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Excadrill or Bouffalant enters)",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Volcarona or Chandelure enters)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If enemy Volcarona faints to Stealth Rock, wait for Chandelure."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "Let Volcarona faint"
+                ],
+                "tip": "Check Excadrill's held item. If Rock Slide misses, use Quiver Dance and let Volcarona faint.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore (Earthquake)",
+                          "Let Gengar faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Cursed Body triggers, use [ITEM] X Attack and 1x Dragon Dance instead."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn (until Chandelure or Volcarona enters)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (until Krookodile enters)",
+                          "[SWITCH] Salamence"
+                        ],
+                        "tip": "Check Krookodile's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Ignore Volcarona switching in and keep sweeping."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick (yellow HP)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick (green HP)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (skip Encore)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Latias",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Gengar faint",
+                                  "[SWITCH] Quagsire",
+                                  "Encore (Mist Ball)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "warning": "Raw text writes '薄暮球' (typo for Mist Ball, '薄雾球').",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Encore forces Volcarona in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Let Scrafty faint",
+                                          "[SWITCH] Salamence",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Heal HP as needed."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Gengar",
+                                  "Encore (Earthquake or X-Scissor)",
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Attack",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Keep HP above 44.4%."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep (until Excadrill enters)",
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Gengar",
+                                  "Encore (Earthquake)",
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Attack",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Keep HP above 44.4%."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario KOs Gengar with Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Let Chansey faint",
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Let Scrafty faint",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

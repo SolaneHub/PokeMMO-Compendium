@@ -1,0 +1,1828 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Aggron",
+    "Cacturne",
+    "Crawdaunt",
+    "Darmanitan",
+    "Electivire",
+    "Excadrill",
+    "Garchomp",
+    "Golurk",
+    "Gyarados",
+    "Hariyama",
+    "Huntail",
+    "Luxray",
+    "Magnezone",
+    "Mandibuzz",
+    "Metagross",
+    "Mienshao",
+    "Mightyena",
+    "Sableye",
+    "Salamence",
+    "Scizor",
+    "Scolipede",
+    "Scrafty",
+    "Sharpedo",
+    "Shiftry",
+    "Spiritomb",
+    "Tentacruel",
+    "Toxicroak"
+  ],
+  "strategies": {
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore. Click super-effective moves. Save money option: skip X Accuracy and use 3x Nasty Plot instead."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Click super-effective moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch"
+                ],
+                "tip": "KO Aggron with Drain Punch.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower on Shiftry; Giga Drain or Psychic on everything else. Keep HP above 23%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use Waterfall on Hariyama and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore. Click super-effective moves."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Budget line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Absol enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Absol enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Drain Punch"
+        ],
+        "tip": "KO Aggron with Drain Punch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Shiftry",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Flamethrower on Sableye and Giga Drain or Psychic on everything else. Keep HP above 23%.",
+                "warning": "Raw guide writes Sableye here under the Shiftry branch (other identical branches write Shiftry); verify whether to Flamethrower Shiftry or Sableye."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Use Waterfall on Hariyama and sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Salamence ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Giga Drain on Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Ice Punch"
+                ],
+                "tip": "KO Salamence with Ice Punch.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower only on Shiftry; Giga Drain or Psychic on everything else. Keep HP above 23%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use Waterfall on Hariyama and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Check Gyarados ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Wait until Absol enters before switching to Gengar. Spam Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Darmanitan",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore. Click super-effective moves. Save money option: skip X Accuracy and use 3x Nasty Plot instead."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn forces out a special attacker",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Night Slash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check Slowbro status"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Slowbro survives",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Sucker Punch is not a threat."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Slowbro faints",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "Nasty Plot",
+                                          "[ITEM] X Speed",
+                                          "[ITEM] X Accuracy"
+                                        ],
+                                        "tip": "Save money option: use 3x Nasty Plot and X Speed instead of X Accuracy."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Wait for Absol to enter before switching to Gengar. Save money option: 3x Nasty Plot without X Accuracy."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch"
+                ],
+                "tip": "KO Aggron with Drain Punch.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower on Shiftry; Giga Drain or Psychic on everything else. Keep HP above 23%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use Waterfall on Hariyama and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Spam Shadow Ball."
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Shadow Ball",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Wait until Mienshao enters before switching to Gengar. KO Mienshao; when Mandibuzz or Spiritomb enters, switch to Volcarona and set up. Use Giga Drain on Absol."
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Luxray."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Use Giga Drain on Luxray."
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait until Absol enters before switching to Gengar. Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Budget line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "tip": "Check whether Gengar moves before or after Sableye (determines held item).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar Encores first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Budget line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Spam Shadow Ball."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar Encores second",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore after switching in."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Drain Punch"
+                ],
+                "tip": "KO Aggron with Drain Punch.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower on Shiftry; Giga Drain or Psychic on everything else."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use Waterfall on Hariyama and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Night Slash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Drain Punch",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "tip": "Sack Politoed for rain, KO Absol with Poliwrath to bring out Gyarados, then pivot to Chansey for Stealth Rock.",
+                        "warning": "Raw guide calls this a brutal team matchup and recommends resetting or switching regions if you prefer.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] X Attack",
+                                  "Waterfall",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "KO Garchomp with Waterfall; when Gyarados enters, switch to Volcarona. To save X Attack, use Belly Drum instead."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Sharpedo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] X Attack",
+                                  "Drain Punch",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Switch Poliwrath in when Garchomp enters, KO with X Attack, then set up Volcarona on Gyarados. To save X Attack, use Belly Drum instead."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Wait until Absol enters before switching to Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Spam Shadow Ball."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Luxray",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Spam Shadow Ball."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Night Slash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "warning": "If hit by a critical hit, use a Full Restore before switching to Gengar.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Save money option: use 3x Nasty Plot instead of X Accuracy."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Pursuit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Huntail or Excadrill enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Huntail / Excadrill",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Huntail",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use Giga Drain on Luxray."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Darmanitan",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Save money option: use 3x Nasty Plot and X Speed instead of X Accuracy."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence (Intimidate)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Use Giga Drain on Luxray."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Salamence (No Intimidate)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Ice Punch"
+                        ],
+                        "tip": "KO Salamence with Ice Punch.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Shiftry",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Use Flamethrower only on Shiftry; Giga Drain or Psychic on everything else."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Hariyama",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Spam Shadow Ball."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Giga Drain on Luxray."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Check Luxray ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Wait until Absol enters before switching to Gengar. Save money option: 3x Nasty Plot instead of X Accuracy."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Giga Drain on Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ],
+                        "tip": "KO until Absol enters, then pivot Chansey back to Gengar and use Nasty Plot again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Untested line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Gyarados enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "warning": "Marked untested in raw guide."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Click super-effective moves.",
+                "warning": "If Drain Punch crits, the run is lost (raw recommends switching regions)."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Budget line",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait until Darmanitan enters before switching to Gengar. Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Click super-effective moves."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Budget line",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait until Darmanitan enters before switching to Gengar. Skip Encore. Spam Shadow Ball.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Darmanitan enters during Softboiled",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Shadow Ball",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "KO Darmanitan at +2 Sp. Atk to force out Absol, then pivot through Chansey into Gengar and set up to +6."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mightyena": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Absol enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "KO Mienshao; set up Volcarona when Mandibuzz or Spiritomb enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Shadow Ball",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "KO Mienshao to bring out Mandibuzz, pivot to Chansey for Stealth Rock until Absol enters, then switch to Volcarona. Use Giga Drain on Absol."
+      }
+    ],
+    "Huntail": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "KO Mienshao; when Mandibuzz or Spiritomb enters, switch to Volcarona. Use Giga Drain on Absol."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "KO Mienshao; when Mandibuzz or Spiritomb enters, switch to Volcarona. Use Giga Drain on Absol."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Save money option: use 3x Nasty Plot instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait until Luxray switches out.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Save money option: use 3x Nasty Plot instead of X Accuracy."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Crawdaunt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+      }
+    ],
+    "Scolipede": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Scolipede stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Save money option: use 3x Nasty Plot instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Wait until Absol or Crawdaunt enters before switching to Gengar. Save money option: use 3x Nasty Plot instead of X Accuracy."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Wait until Absol enters.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Budget line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

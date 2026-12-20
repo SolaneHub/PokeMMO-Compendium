@@ -1,0 +1,187 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Arbok": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ITEM] Black Sludge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ITEM] Rocky Helmet",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite"
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "3x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Blissey",
+                  "Trick",
+                  "[SWITCH] Chandelure",
+                  "4x Calm Mind",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Trick"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[ITEM] Choice Scarf",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[ITEM] Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Excadrill",
+                  "Stealth Rock",
+                  "2x Swords Dance",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "check Damage Move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "2x Swords Dance",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[ATTACK] Fire Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Use Burn Heal if Poliwrath is burned"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Trick",
+          "[SWITCH] Excadrill",
+          "2x Swords Dance",
+          "[ITEM] X Speed"
+        ]
+      }
+    ]
+  }
+}

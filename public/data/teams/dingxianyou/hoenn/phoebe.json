@@ -1,0 +1,1166 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Banette",
+    "Chandelure",
+    "Dusknoir",
+    "Froslass",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Lucario",
+    "Luxray",
+    "Mandibuzz",
+    "Mawile",
+    "Meganium",
+    "Mismagius",
+    "Ninetales",
+    "Raichu",
+    "Regice",
+    "Sableye",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Ice Punch",
+          "[ITEM] X Attack"
+        ],
+        "tip": "Wait until Honchkrow enters before sacking Politoed. KO Honchkrow with Ice Punch, sweep up to Hydreigon, then use X Attack to finish (use Drain Punch on Lucario and Hydreigon)."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Wait until Lucario re-enters before switching to Gengar. Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hi Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch opportunity",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Cure burn before sweeping if burned."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in / Hydreigon / Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Drain Punch to keep HP healthy."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Banette",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Ice Punch",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Wait until Honchkrow enters before sacking Politoed. KO Honchkrow with Ice Punch, sweep to Hydreigon, then use X Attack to finish."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "tip": "Yawn until Raichu enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Raichu",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Switch Slowbro in on Arcanine, then Yawn until Raichu enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Raichu",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Ice Punch",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Wait until Honchkrow enters before sacking Politoed. KO Honchkrow with Ice Punch, sweep up to Hydreigon, then use X Attack to finish (use Drain Punch on Lucario and Hydreigon)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Wash Rotom stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Umbreon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Wait until Lucario enters before switching to Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ready to sweep",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Switch Slowbro in on Arcanine, then Yawn until Raichu enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Raichu",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Ice Punch",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Wait until Honchkrow enters before sacking Politoed. KO Honchkrow with Ice Punch, sweep up to Hydreigon, then use X Attack to finish (use Drain Punch on Lucario and Hydreigon)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Yawn until Raichu enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Raichu",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait until Lucario enters before switching to Gengar. Spam Shadow Ball. Against Lv. 71 Lucario, re-apply Encore if you misclick mid-setup."
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Wait until Lucario enters before switching to Gengar. Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "tip": "Pivot to Slowbro for Yawn, then sack Politoed into Poliwrath Belly Drum. If Luxray enters last, pivot Chansey back to Gengar to KO.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Follow-up",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mawile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ready to sweep",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Froslass stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Check Dusknoir ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Dusknoir stays in, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "tip": "Check Lucario's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hi Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Let Lucario crash and KO itself with Hi Jump Kick; when Houndoom enters, sack Politoed into Poliwrath Belly Drum. Use a Full Heal if burned.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Houndoom",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Ice Punch",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Wait until Honchkrow enters before sacking Politoed. KO Honchkrow with Ice Punch, sweep up to Hydreigon, then use X Attack to finish (use Drain Punch on Lucario and Hydreigon)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Raichu enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Raichu",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Froslass."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mawile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Ice Punch on Froslass. If Thunder Punch paralyzes Poliwrath, use a Full Restore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Refuses to switch out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Froslass enters, then sack Politoed into Poliwrath Belly Drum. Use Ice Punch on Froslass.",
+                        "warning": "Raw guide remarks Meteor Mash can disrupt this line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Pressure (Frisk)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Wait until Lucario enters and check its slot in Phoebe's party.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slot 2 (Close Combat)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Spam Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Slot 3 (Hi Jump Kick)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Let Lucario crash and KO itself with Hi Jump Kick; when Hydreigon enters, sack Politoed and sweep with Poliwrath using X Attack."
+                      }
+                    ],
+                    "warning": "Untested in raw guide. Raw asks whether Waterfall can KO Spiritomb."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regice": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Wait until Lucario enters before switching to Gengar. Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Wait until Lucario enters before switching to Gengar. Skip Encore. Save money option: use 3x Nasty Plot instead of X Accuracy."
+      }
+    ],
+    "Meganium": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Raichu enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Raichu",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in / Hydreigon / Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Drain Punch on Lucario and Hydreigon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Banette",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Ice Punch",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Wait until Honchkrow enters before sacking Politoed. KO Honchkrow with Ice Punch, sweep to Hydreigon, then use X Attack to finish."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

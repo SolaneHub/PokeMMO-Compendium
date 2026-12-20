@@ -1,0 +1,1927 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Bronzong",
+    "Dragonite",
+    "Empoleon",
+    "Espeon",
+    "Gallade",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Hydreigon",
+    "Kecleon",
+    "Lucario",
+    "Medicham",
+    "Metagross",
+    "Mismagius",
+    "Mr. Mime",
+    "Ninetales",
+    "Noctowl",
+    "Raichu",
+    "Roserade",
+    "Sigilyph",
+    "Stantler"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Ninetales enters. If it stays in, Protect then Yawn again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Softboiled baits Lucario; Scrafty enters on Kecleon. If Alakazam stays in, use Softboiled to wait for Lucario. Cure poison after setup; Drain Punch Lucario, Crunch the rest."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack"
+        ],
+        "tip": "Stealth Rock baits Gallade.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "Check Hydreigon's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Ninetales enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Ninetales enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Stealth Rock baits Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Shadow Ball baits Dragonite.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gallade enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Empoleon enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Empoleon enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Medicham enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Attack",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Attack until Dragonite enters; Yawn until Empoleon enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "Stealth Rock baits Gallade.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Empoleon enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in with Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Encore locks Shadow Sneak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Encore baits Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Softboiled to wait for Gallade."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Softboiled baits Gallade."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Special Gallade line (raw label ambiguous)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "On speedrun line, stop at 2x Nasty Plot.",
+                "warning": "Raw label '双雷朵' is ambiguous (kept verbatim)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (faster than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Nasty Plot baits Kecleon. If it stays in, 2x Nasty Plot + X Speed. Kecleon crit OHKOs Gengar; to avoid crit risk, KO until Kecleon enters then Scrafty 2x Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "KO baits Raichu",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "tip": "Switch Scrafty into Kecleon."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (slower than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey"
+                                ],
+                                "tip": "Check Hydreigon's item.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Empoleon enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Stays in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "No Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Light Screen",
+                                          "Stealth Rock"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Stays in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Gardevoir enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "3x Nasty Plot",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey"
+                                ],
+                                "tip": "Check Dragon Claw damage.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "33% to 39%",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Ninetales enters. Dragon Claw Dragonite; Earthquake the rest."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "21% to 24.7%",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Scrafty enters on Medicham.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Dragonite enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Salamence",
+                                                  "Dragon Dance"
+                                                ],
+                                                "tip": "Yawn until Empoleon enters."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Espeon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Raichu enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Stealth Rock baits Absol. If Lucario enters, switch Chansey and Softboiled to lure it again."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey"
+                                        ],
+                                        "tip": "Check Hydreigon's item.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "No Life Orb",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Light Screen",
+                                                  "Stealth Rock"
+                                                ],
+                                                "tip": "Check Hydreigon's move.",
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Dragon move",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Scrafty",
+                                                          "2x Dragon Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Fire move",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Quagsire",
+                                                          "Yawn",
+                                                          "[SWITCH] Volcarona",
+                                                          "3x Quiver Dance"
+                                                        ],
+                                                        "tip": "Yawn until Ninetales enters."
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Gardevoir enters",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Gengar",
+                                                          "3x Nasty Plot",
+                                                          "[ITEM] X Speed"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Life Orb",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "Nasty Plot"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Stays in",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "2x Nasty Plot",
+                                                          "[ITEM] X Speed"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Empoleon enters",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Salamence",
+                                                          "Dragon Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bronzong enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Hydreigon enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Volcarona",
+                                                  "3x Quiver Dance"
+                                                ],
+                                                "tip": "Yawn until Ninetales enters."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Stealth Rock baits the Fighting-type."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey"
+                                        ],
+                                        "tip": "Check Dragon Claw damage.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "33% to 39%",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Salamence",
+                                                  "Dragon Dance"
+                                                ],
+                                                "tip": "Yawn until Ninetales enters."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "21% to 24.7%",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "Scrafty enters on Medicham. Ignore Dragonite if it enters."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Yawn until Ninetales enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Attack",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Stealth Rock baits Absol. If burned, cure status while facing Gallade.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lucario enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Softboiled to wait for Absol."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Scrafty enters on Medicham.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Crunch",
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Empoleon enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "tip": "See who enters next."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Check Hydreigon's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Yawn until Ninetales enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gardevoir enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Ninetales enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Gallade."
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Gallade enters, ignore it; if Stealth Rock baits Gallade, skip Encore."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Softboiled baits Gallade.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Encore locks Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Stealth Rock baits Gallade.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "tip": "See who enters next. On speedrun line, you can gamble 3x Nasty Plot + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Check Hydreigon's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Yawn until Ninetales enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gardevoir enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Ninetales enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kecleon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Softboiled baits Lucario; Scrafty enters on Kecleon."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Scrafty enters on Kecleon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Attack",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Attack until Dragonite or Raichu enters; Stealth Rock baits Gallade; Encore baits Dragonite; Yawn until Empoleon enters."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Ninetales or Girafarig enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Scrafty enters on Kecleon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Encore locks Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "tip": "Finish sweeping."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "tip": "See who enters next."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Check Hydreigon's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Yawn until Ninetales enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gardevoir enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "Switch Scrafty into Ninetales",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Quagsire",
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "[SWITCH] Volcarona",
+                                                  "Quiver Dance",
+                                                  "[ITEM] X Sp. Atk"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Ninetales enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Noctowl": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "If Noctowl stays in, keep using Stealth Rock until it switches. Stealth Rock baits Gallade.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "Check Hydreigon's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Pulse",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gardevoir enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Yawn until Ninetales enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Ninetales enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Attack"
+                ],
+                "tip": "See who enters next."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lucario enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gallade enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Medicham enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Empoleon enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gallade enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Encore Gallade."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Empoleon enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "tip": "Check Lucario's team slot.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slot 3",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Quagsire enters on Dragonite or Lucario; Yawn until Raichu enters. If it stays in without Protect, Yawn again.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switch Quagsire into Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Yawn until Raichu enters."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Any other slot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Scrafty enters on Kecleon. Drain Punch Kecleon and Lucario; Crunch the rest."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Gallade. Skip Encore."
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "Protect",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gallade enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Espeon enters",
+                    "steps": [
+                      {
+                        "tip": "Choose your preferred line.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Softboiled baits Gallade."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Defense",
+                                  "Dragon Dance"
+                                ],
+                                "warning": "Crit risk."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Espeon enters",
+            "steps": [
+              {
+                "tip": "Choose your preferred line.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Softboiled baits Gallade."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "Dragon Dance"
+                        ],
+                        "warning": "Crit risk."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Dragon Claw Dragonite; Earthquake the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

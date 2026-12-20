@@ -1,0 +1,1459 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Altaria",
+    "Ampharos",
+    "Eelektross",
+    "Empoleon",
+    "Feraligatr",
+    "Floatzel",
+    "Flygon",
+    "Gallade",
+    "Haxorus",
+    "Kingdra",
+    "Krookodile",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Nidoking",
+    "Regirock",
+    "Salamence",
+    "Sceptile",
+    "Seviper",
+    "Torkoal"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If Gengar faints, send in Volcarona for Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Tank the hit, use a 2nd X Sp. Atk, and finish the sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Use Thunderbolt on Lapras and Shadow Ball twice on Altaria."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters. Safe at ≥73% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Check Lucario's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Skip Encore. Use Thunderbolt on Lapras."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Altaria",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk",
+                                  "Sweep with Gengar"
+                                ],
+                                "tip": "Tank the hit, use a 2nd X Sp. Atk, and finish the sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep with Gengar"
+                                ],
+                                "tip": "Use Thunderbolt on Lapras and Shadow Ball twice on Altaria."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "If Chansey takes a crit, use Full Restore after Stealth Rock. Wait for Gallade (if Gallade enters on Stealth Rock, skip Softboiled and go straight to Gengar). Use Thunderbolt twice on Focus Sash Gallade and Hidden Power Fighting on Aggron."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Sweep with Gengar until Choice-locked Krookodile enters, then switch to Gliscor and set up."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch vs. Slowbro",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Sweep with Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Sceptile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Use X Defense if needed. Safe at ≥73% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Thunderbolt twice on Gallade and Hidden Power Fighting on Aggron."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Thunderbolt twice on Gallade and Hidden Power Fighting on Aggron."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Use Thunderbolt on Gallade (Focus Sash)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Alternative: 3x Quiver Dance. Keep Volcarona at ≥73% HP (you can Teleport straight to Volcarona to preserve HP)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Flygon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Attack boost",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Slack Off",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Use Slack Off until Lapras enters Choice-locked, then switch to Gliscor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Attack boosted",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Yawn Metagross, then Teleport to Gliscor. No priority moves."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword (Focus Sash Gallade)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk",
+                  "Speedrun line",
+                  "Encore"
+                ],
+                "tip": "Check whether Krookodile is in the back. Use Thunderbolt on Gallade. Gamble option: X Sp. Atk only and start sweeping.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Use Shadow Ball on Kingdra, Thunderbolt twice on Gallade, and Hidden Power Fighting on Aggron. If Gengar faints, Volcarona Quiver Dance finishes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Choice Scarf Krookodile in back",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Safe line: use Hidden Power Fighting on Krookodile. If the gamble line loses to Krookodile entering, switch Chansey → Teleport → Gliscor (Swords Dance, Agility) and use Acrobatics (Flying Gem) on Salamence."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Use Thunderbolt on Lapras."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "When Lapras is Choice-locked into an Electric move, switch to Gliscor."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Slack Off",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Protect as Lucario uses Final Gambit, then Slack Off until Lapras enters. Unexpected: if Lucario stays in, keep using Slack Off."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "tip": "Use Full Restore if low HP.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Wait until Lucario enters. Skip Encore. Use Thunderbolt on Lapras."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits [SWITCH] Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Yawn again until Choice-locked Lapras enters. Use Acrobatics (Flying Gem) on Lapras."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits [SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Wait until Lapras is Choice-locked. Use Acrobatics (Flying Gem) on Lapras."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Kingdra stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Thunderbolt twice on Gallade and Hidden Power Fighting on Aggron."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Skip Encore.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Item-saving line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Lapras stays in, use Softboiled to force a switch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Use Thunderbolt on Lapras."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross (check Meteor Mash boost)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Slack Off",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Flying Gem can be used freely. If Meteor Mash boosts Attack, use Slowbro Yawn → Teleport → Gliscor instead."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "Sweep with Gengar"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Skip Encore. Use Thunderbolt on Lapras."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross (check Attack boost)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Slack Off",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Slack Off until Choice-locked Lapras enters. If Attack is boosted, Yawn Metagross then Teleport to Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Check if Chansey survived"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock is up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Skip Encore. Use Thunderbolt on Lapras."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey fainted without Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Slack Off"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Tank the hit, use a 2nd X Sp. Atk, and finish the sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Use Thunderbolt on Lapras and Shadow Ball twice on Altaria."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Close Combat (Chansey fainted)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[ITEM] Revive",
+                  "Teleport",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "Revive Chansey, then follow the Team #8 branch above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters. Safe at ≥73% HP; heal as needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash / Zen Headbutt [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Slack Off",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If Metagross boosts Attack, use Yawn → Teleport → Gliscor instead."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash [No Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Tank the hit, use a 2nd X Sp. Atk, and finish the sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep with Gengar"
+                        ],
+                        "tip": "Use Thunderbolt on Lapras and Shadow Ball twice on Altaria."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross / Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro (hard switch)",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Sp. Atk",
+          "Quiver Dance"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves and no recoil."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regirock": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check ability",
+          "Stealth Rock"
+        ],
+        "tip": "If Salamence stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Sceptile enters. If Volcarona is low HP, use X Defense + Full Restore; without X Defense, safe at ≥75% HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "No Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep with Gengar"
+                                ],
+                                "tip": "Use Hidden Power Fighting on Aggron."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Switch when Krookodile is Choice-locked. If locked into Crunch, use X Defense or heal. Use Acrobatics (Flying Gem) on Salamence."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross / Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use Thunderbolt on Lapras."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Altaria",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Sp. Atk",
+                                          "Sweep with Gengar"
+                                        ],
+                                        "tip": "Tank the hit, use a 2nd X Sp. Atk, and finish the sweep."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lapras",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Sweep with Gengar"
+                                        ],
+                                        "tip": "Use Thunderbolt on Lapras and Shadow Ball twice on Altaria."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk",
+                                  "Sweep with Gengar"
+                                ],
+                                "tip": "Skip Encore. Use Thunderbolt on Lapras."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Metagross (check Attack boost)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "No Attack boost",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Slack Off",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Slack Off until Choice-locked Lapras enters."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Attack boosted",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Yawn Metagross, then switch to Gliscor."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Sceptile enters. Safe at ≥75% HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seviper": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "tip": "No priority moves.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Attack boost",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Slack Off",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Slack Off until Choice-locked Lapras enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Attack boosted",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Yawn Metagross, then Teleport to Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Sweep until Choice-locked Krookodile enters, then switch to Gliscor. Use Acrobatics on Salamence."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torkoal": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches directly to [SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "KO'd — [SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Superpower crits Chansey — Counter hits [SWITCH] Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Wait until Gallade enters. Skip Encore. If Torkoal stays in, KO with Counter."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

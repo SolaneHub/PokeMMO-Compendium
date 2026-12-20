@@ -1,0 +1,1364 @@
+{
+  "enemyPool": [
+    "Abomasnow",
+    "Altaria",
+    "Beartic",
+    "Blissey",
+    "Froslass",
+    "Gallade",
+    "Glalie",
+    "Hariyama",
+    "Lanturn",
+    "Metagross",
+    "Mienshao",
+    "Mismagius",
+    "Nidoqueen",
+    "Serperior",
+    "Skarmory",
+    "Togekiss",
+    "Vanilluxe",
+    "Walrein"
+  ],
+  "strategies": {
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Wait until Metagross enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Pivot through Slowbro to Volcarona when Serperior enters. Watch Volcarona's HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Spam Shadow Ball; if disabled, switch to Focus Blast."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Budget line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Pivot through Slowbro to Volcarona when Serperior enters. Watch Volcarona's HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Pivot through Slowbro to Volcarona when Serperior enters. Watch Volcarona's HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Mismagius enters, then check Slowbro's HP.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro HP < 79%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro HP > 79%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Shadow Ball"
+        ],
+        "tip": "Wait until Mienshao enters before switching to Gengar.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skarmory",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Mismagius enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mismagius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Walrein",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Skarmory stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Mismagius enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Slowbro"
+        ],
+        "tip": "Pivot Gengar to Slowbro to take Stone Edge. Check held item and whether Stone Edge hits.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb (hit)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Take U-turn on Chansey, set Stealth Rock until Mienshao returns, then switch to Gengar and let Mienshao crash and KO itself with Hi Jump Kick.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Mismagius enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb (hit)",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn"
+                ],
+                "tip": "Yawn until Nidoqueen enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Stone Edge misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "Check held item and switch-in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb + U-turn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar"
+                        ],
+                        "tip": "Wait until Mienshao returns, then switch to Gengar and let it crash and KO itself with Hi Jump Kick.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Skarmory",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Mismagius enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Waterfall on Skarmory."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Walrein",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Wait until Mienshao returns, switch to Gengar, use Nasty Plot, and sweep. Only a crit threatens Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mismagius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar"
+                        ],
+                        "tip": "Wait until Mienshao returns, then switch to Gengar and let it crash and KO itself with Hi Jump Kick.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Skarmory",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Mismagius enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Waterfall on Skarmory."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Walrein",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Wait until Hariyama enters before switching to Slowbro.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ready to sweep",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Ice Punch on Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Abomasnow": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "tip": "Check whether Gengar triggers Cursed Body.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Cursed Body triggers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Cursed Body does not trigger",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore"
+                        ],
+                        "tip": "Encore Abomasnow's Grass move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gengar survives",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "KO Abomasnow after X Sp. Atk; use X Speed when Jolteon enters and sweep."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Budget line",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "Charm",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Keep Volcarona HP above 70%.",
+                "warning": "If frozen, Abomasnow may switch to Rock Slide. A critical hit will KO Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Wait until Hariyama enters before switching to Slowbro.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Keeps clicking Super Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If Shadow Ball is disabled, sweep with Focus Blast."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mismagius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball"
+                        ],
+                        "warning": "Untested: verify who enters after Lanturn uses Volt Switch.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Skarmory",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ready to sweep",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ],
+                                        "tip": "Use Waterfall on Skarmory."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Walrein",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Mismagius enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria / Glalie / Metagross / Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball"
+                        ],
+                        "tip": "Sweep spamming Shadow Ball."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Pivot through Slowbro to Volcarona when Serperior enters. Watch Volcarona's HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Ice Punch on Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Pivot through Slowbro to Volcarona when Serperior enters. Watch Volcarona's HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Mismagius enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Use Waterfall on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Spam Shadow Ball.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Nasty Plot vs Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball",
+                          "Nasty Plot"
+                        ],
+                        "tip": "KO Nidoqueen to bring out Skarmory, use Nasty Plot once more, and sweep."
+                      }
+                    ],
+                    "warning": "Marked untested in raw guide."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Spam Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Wait until Metagross enters.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Pivot through Slowbro to Volcarona when Serperior enters. Watch Volcarona's HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "Wait until Gallade enters before switching to Gengar. Use Focus Blast on Walrein.",
+        "warning": "Raw guide also mentions Focus Blast on Empoleon, which is likely a copy-paste leftover from Wallace (Empoleon is not in Glacia's lead pool)."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Spam Shadow Ball.",
+        "warning": "If hit by a critical hit (raw notes 'Drill Peck'), heal to full first."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Mienshao enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Glalie": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "tip": "Wait until Mienshao enters before switching to Gengar. Spam Shadow Ball."
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Shadow Ball"
+        ],
+        "tip": "Wait until Mienshao enters before switching to Gengar.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skarmory",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Yawn until Mismagius enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mismagius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Use Waterfall on Skarmory."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Walrein",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Use Waterfall on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Beartic": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Spam Shadow Ball."
+      }
+    ]
+  }
+}

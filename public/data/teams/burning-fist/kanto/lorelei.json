@@ -1,0 +1,1590 @@
+{
+  "enemyPool": [
+    "Articuno",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Dragonite",
+    "Exeggutor",
+    "Golduck",
+    "Hariyama",
+    "Jynx",
+    "Lapras",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Nidoking",
+    "Nidoqueen",
+    "Raichu",
+    "Slowbro",
+    "Togekiss",
+    "Vileplume"
+  ],
+  "strategies": {
+    "Articuno": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep through to Claydol",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Lucario — Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "Check whether Hariyama holds Flame Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Flame Orb (Cross Chop)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (check who enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Jynx",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona (hard switch)",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Lowest item cost. Speedrun alternative: Teleport to Darmanitan and Belly Drum. Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Nidoking / Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Thunderbolt",
+                                  "[ATTACK] KO Lapras",
+                                  "On [SWITCH] Dragonite: Shadow Ball",
+                                  "[ATTACK] KO Dragonite",
+                                  "On [SWITCH] Nidoking / Nidoqueen (self-locked): [SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Earthquake Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] KO Dragonite",
+                                  "On [SWITCH] Nidoking / Nidoqueen (self-locked): [SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Earthquake Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[STAY] Hariyama",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] KO Hariyama",
+                                  "On [SWITCH] Nidoking / Nidoqueen (self-locked): [SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ],
+                                "tip": "Earthquake Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Encore hits Dragonite directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Thunderbolt",
+                                  "Encore (sack Gengar)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Encore — Lapras switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Thunderbolt (until Dragonite enters)",
+                                  "Shadow Ball",
+                                  "[ATTACK] KO Dragonite",
+                                  "On [SWITCH] Nidoking / Nidoqueen: [SWITCH] Gliscor (hard switch)",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dewgong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Volcarona (vs Nidoking / Nidoqueen)",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Sweep after X Sp. Atk.",
+                "warning": "If crit, heal up against Lapras. Opponent has priority moves."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "On [SWITCH] Dragonite: [ATTACK] KO",
+                  "On [SWITCH] Lapras: [SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "Damage roll vs Lapras — heal up on Lapras, then sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Check Bronzong's move",
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyro Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Sweep after X Sp. Atk."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Not Gyro Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority moves."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Stealth Rock -> [SWITCH] Lucario (X Speed)",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn (repeat until Bronzong switches out)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Fire Punch Lapras, Earthquake Vileplume."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep through to Claydol",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "On [SWITCH] Dragonite: [ATTACK] KO",
+                  "On [SWITCH] Lapras: [SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "Damage roll vs Lapras — heal up on Lapras, then sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Exeggutor",
+            "steps": [
+              {
+                "actions": [
+                  "Counter"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Golduck",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt",
+                          "On [SWITCH] Lapras: [SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Speedrun line: Gengar sweeps after 2x X Sp. Atk."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Magnezone)",
+                  "Softboiled"
+                ],
+                "tip": "If Golduck enters, follow the Golduck branch."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line (no risk)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Salac Berry gives +1 Spe after Belly Drum."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Unified speedrun line route: if Gengar survives Magnezone at +2 SpA, sweep (Thunderbolt Mantine).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Exeggutor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose one of the lines below"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Risky: Speedrun line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[ITEM] X Sp. Atk",
+                                  "Shadow Ball (vs Magnezone)",
+                                  "Hidden Power Fighting (vs Magnezone)"
+                                ],
+                                "tip": "Sweep from here.",
+                                "warning": "Magnezone cannot KO Gengar without a crit.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Crit KOs Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Slowbro",
+                                          "Yawn",
+                                          "Teleport",
+                                          "[SWITCH] Darmanitan",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[ITEM] Full Restore",
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Golduck",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "2nd X Sp. Atk total (+4 SpA); sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Magnezone)",
+                  "Softboiled"
+                ],
+                "tip": "If Golduck enters, follow the Golduck branch.",
+                "warning": "Speedrun route (Slowbro Yawn -> Teleport -> Gengar +2 SpA) is risky against Magnezone."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line (no risk)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn (until Jynx / Nidoqueen enters)",
+          "Teleport",
+          "[SWITCH] Darmanitan",
+          "Belly Drum"
+        ],
+        "tip": "Only Team #2. Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Jynx / Nidoqueen enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Check Lapras's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "On [SWITCH] Dragonite: [ATTACK] KO",
+                          "On [SWITCH] Weavile: [ITEM] X Speed"
+                        ],
+                        "tip": "No fear of flinch — Volcarona can Quiver Dance against Weavile."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Opponent does not use priority moves."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (check who enters)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Jynx",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (hard switch)",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Lowest item cost. X Speed alternative: Teleport to Darmanitan and Belly Drum. Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Nidoking / Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (repeat until Bronzong switches out)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Fire Punch Lapras, Earthquake Vileplume."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (Yawn hits another back-row Pokémon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority moves."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb Lucario (Yawn hits Lucario)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum",
+                          "[ITEM] Full Restore"
+                        ],
+                        "tip": "Raichu also carries Extreme Speed.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lucario wakes immediately and uses Extreme Speed",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Manage HP for Salac Berry",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lucario stays asleep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep through to Bronzong",
+                                  "Earthquake (whiff 1 turn to adjust HP)",
+                                  "Fire Punch"
+                                ],
+                                "tip": "KO Bronzong with Fire Punch after adjusting HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ATTACK] KO",
+                  "On [SWITCH] Lapras (self-locked): [SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "warning": "Unexpected: if Lapras enters early to catch Gengar, switch to Gliscor and use Swords Dance then Agility.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun route",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "Risky against Magnezone with Shadow Ball. Safe alternative (high item cost): X Speed -> Slowbro Yawn -> Teleport -> Darmanitan Belly Drum."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "On [SWITCH] Lucario: [SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sweep reaches Claydol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras enters while Gliscor is setting up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "No priority moves."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Save items — [SWITCH] Dragonite (roll vs Lapras, 17 turns)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "On [SWITCH] Lucario: [SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ATTACK] KO Bronzong and Dragonite",
+                  "On [SWITCH] Lapras: [SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "Damage roll vs Lapras — heal up on Lapras, then sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY] Magnezone (uses Toxic)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ATTACK] Thunderbolt"
+                ],
+                "tip": "If Golduck stays and you speedrun line, Gengar sweeps after 2x X Sp. Atk.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ground move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Psychic move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Scrafty (3x setup)"
+                                ],
+                                "warning": "Verify team slot: Pokeking original note mentions Scrafty (混混3)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (vs Magnezone)",
+                          "Softboiled"
+                        ],
+                        "tip": "If Golduck enters, follow the Golduck branch.",
+                        "warning": "Unexpected: if Lapras enters after Gengar uses X Sp. Atk, switch to Gliscor and use Swords Dance then Agility."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Golduck (untested)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "Marked as untested on Pokeking.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[STAY]",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "2nd X Sp. Atk total (+4 SpA, Pokeking: 鬼4)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lapras catches Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Unified speedrun line (risky)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "On Fighting-type: [SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "Risky: Gengar is not recommended unless a Fighting-type comes out."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun line (no risk)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Salac Berry gives +1 Spe after Belly Drum."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (repeat until Bronzong switches out)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "If Choice-locked Psychic flinches Chansey, hard switch to Slowbro. With Stealth Rock: Body Slam Lapras, Earthquake Vileplume and Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ATTACK] KO",
+                  "On [SWITCH] Lapras: [SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If Golduck stays in, use a 2nd X Sp. Atk (+4 SpA) and sweep.",
+                "warning": "Unified speedrun line route (Gengar +2 SpA sweep) is very risky.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "Unexpected locked Zen Headbutt: use Full Restore on Gliscor if needed (not needed once Poison Heal is active)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Magnezone)",
+                  "Softboiled"
+                ],
+                "tip": "Follow the Golduck branch if Golduck enters.",
+                "warning": "Speedrun route (Slowbro Yawn -> Teleport -> Gengar +2 SpA, skip Encore): low risk using Shadow Ball on Magnezone."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep through to Claydol",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Acrobatics Lapras."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Unified speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team #8",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Watch for Bronzong baiting Yawn"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY] Mantine",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Nidoking stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Magnezone)",
+                  "Softboiled"
+                ],
+                "tip": "Follow the Golduck branch if Golduck enters.",
+                "warning": "Speedrun route (Slowbro Yawn -> Teleport -> Gengar +2 SpA, skip Encore): high risk using Shadow Ball on Magnezone."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn (repeat until Bronzong switches out)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Fire Punch Lapras, Earthquake Vileplume."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "warning": "Unified speedrun line route (Gengar +2 SpA, skip Encore): high risk using Shadow Ball on Magnezone.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Golduck",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] KO",
+                          "On [SWITCH] Lapras: [SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Speedrun route: use a 2nd X Sp. Atk (+4 SpA total) and sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep through to Claydol",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Acrobatics Lapras.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Bait Lucario and reset the line"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Unified speedrun line",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "warning": "Team #8: Bronzong can bait Yawn — use Yawn again.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team #8",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Fire Punch Lapras",
+                          "Earthquake Vileplume"
+                        ],
+                        "tip": "No priority moves."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Jynx / Nidoqueen enters)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "On [SWITCH] Dragonite: Shadow Ball",
+                  "[ATTACK] KO",
+                  "On [SWITCH] Lapras: [SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Sweep after Quiver Dance. Volcarona is safe at 51 HP — monitor HP and heal if needed."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Very high item cost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "On [SWITCH] Dragonite: [ATTACK] KO",
+                  "On [SWITCH] Lapras (self-locked): [SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "Damage roll vs Lapras — heal up on Lapras, then sweep."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport (bait Close Combat)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Very high item cost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun route",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Earthquake Heatproof Bronzong, Fire Punch Lapras, and Body Slam KO everything else."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn (repeat until Bronzong switches out)",
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "No priority moves. Fire Punch Lapras, Earthquake Vileplume and Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

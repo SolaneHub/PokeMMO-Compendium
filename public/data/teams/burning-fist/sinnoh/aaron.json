@@ -1,0 +1,2264 @@
+{
+  "enemyPool": [
+    "Beautifly",
+    "Crawdaunt",
+    "Crustle",
+    "Drapion",
+    "Durant",
+    "Dustox",
+    "Escavalier",
+    "Ferrothorn",
+    "Flygon",
+    "Forretress",
+    "Gastrodon",
+    "Gliscor",
+    "Heracross",
+    "Kabutops",
+    "Kingler",
+    "Octillery",
+    "Omastar",
+    "Sceptile",
+    "Scizor",
+    "Scyther",
+    "Skuntank",
+    "Steelix",
+    "Tyranitar",
+    "Vespiquen",
+    "Volcarona",
+    "Yanmega"
+  ],
+  "strategies": {
+    "Beautifly": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn hits Beautifly; hard switch Darmanitan into Bug Buzz. If Darmanitan faints, switch to Volcarona and Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "warning": "If Crawdaunt crits, Softboiled again.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Durant enters after Stealth Rock. Skip Encore on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crustle": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Crustle stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Encore Poison Jab, then switch Darmanitan in against Forretress. If Darmanitan faints, switch to Volcarona and Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Explosion",
+            "steps": [
+              {
+                "actions": [
+                  "Check who enters"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Forretress",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other Pokémon enters (Drapion)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "Option: speedrun line immediately and Volcarona Quiver Dance (survives unless crit)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drapion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Poison Jab",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Switch Darmanitan in against Forretress. If Darmanitan faints, switch to Volcarona and Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Explosion hits Gengar (Drapion enters)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "Option: use X Speed immediately and Volcarona Quiver Dance (survives unless crit)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Sack Darmanitan after Belly Drum, then set up Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Check who enters"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Ferrothorn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "If Slowbro takes Draco Meteor, Yawn again before Teleport.",
+                "warning": "If Draco Meteor crits or misses, skip the second Yawn and Teleport straight to Volcarona, then Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kabutops",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Ferrothorn",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, Volcarona: [ITEM] X Sp. Atk, Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switched out during Teleport",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Darmanitan (hard switch)",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn hits Volcarona; hard switch Darmanitan into Bug Buzz. If Darmanitan faints, Volcarona: Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY] Crunch (not Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Check Crunch damage to Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "20%–22% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (hard switch)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Sack Darmanitan."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "15%–17% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro (hard switch)",
+                          "Yawn",
+                          "[SWITCH] Darmanitan (hard switch)",
+                          "Belly Drum"
+                        ],
+                        "tip": "Yawn hits Drapion; hard switch Darmanitan into Crunch. If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "KO Heracross, then Stealth Rock on Chansey as Durant enters. Skip Encore on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn hits Sceptile; hard switch Darmanitan into Leaf Storm. If Darmanitan faints, switch to Gengar and KO Kingler.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Sitrus Berry",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Leaf Storm missed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Thunderbolt"
+        ],
+        "tip": "Skip Encore and KO Durant. Heracross must be KO'd with Shadow Ball.",
+        "warning": "See speed branch below if lead Durant outspeeds / uses X Speed.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gliscor / Drapion enters after KO",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Fighting-type enters after Stealth Rock."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Lead Durant outspeeds / uses X Speed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Switch Darmanitan into Superpower. Skip Encore on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dustox": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Whirlwind",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Not Whirlwind",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Fire Punch",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "KO Dustox first, then Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Flygon during Teleport",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Draco Meteor"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Normal hit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn hits Yanmega; follow the Yanmega branch below."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor crits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan (sack)",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Yanmega",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (hard switch)",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Hard switch Darmanitan into Bug Buzz. If Darmanitan dies to a crit, switch to Volcarona and Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip / Gyro Ball",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (hard switch)"
+                ],
+                "tip": "Sack Darmanitan.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other Pokémon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kabutops",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Follow the Flygon branch above."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, switch to Volcarona and Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switched out during Teleport",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Follow the Flygon branch above."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Draco Meteor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Draco Meteor"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Normal hit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona (hard switch)",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Yawn hits Yanmega."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor crits Slowbro",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Octillery",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Yanmega",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (hard switch)",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "warning": "Speed-boost line risks crit: Darmanitan Belly Drum into Explosion, then Volcarona Quiver Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Poison Jab",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Switch Darmanitan in against Forretress."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Explosion hits Gengar (Drapion enters)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "Option: speedrun line immediately and Volcarona Quiver Dance (survives unless crit)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Drill Run misses, Darmanitan can sweep instead (no priority)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Poison Jab",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "Switch Darmanitan in against Forretress. If Darmanitan faints, Volcarona Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Explosion hits Gengar (Drapion enters)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "warning": "Option: speedrun line immediately and Volcarona Quiver Dance (survives unless crit)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Hit Gastrodon twice to KO."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Slight crit risk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Gliscor enters after Counter KOs Tyranitar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Thunderbolt"
+        ],
+        "tip": "If Heracross stays in, KO it with Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Drapion / Gliscor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Durant enters after Stealth Rock. Skip Encore on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kabutops": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Octillery",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Yanmega",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn"
+                        ],
+                        "tip": "Yawn again to hit Yanmega; follow the Yanmega branch above.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor crits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Sack Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Yanmega",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (hard switch)",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingler": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crabhammer",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Yawn hits Beautifly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn hits Sceptile; hard switch Darmanitan into Leaf Storm. If Darmanitan faints, switch to Gengar and KO Kingler.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Sitrus Berry",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Leaf Storm missed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Octillery": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump / Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "warning": "Option: speedrun line immediately and Volcarona Quiver Dance (crit risk).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Draco Meteor"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Normal hit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn",
+                                  "[SWITCH] Volcarona (hard switch)",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Yawn hits Yanmega."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor crits or misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Yanmega / [STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (hard switch)",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Encore Poison Jab, then switch Darmanitan in against Forretress. Gengar Encore Poison Jab → Volcarona Quiver Dance also works.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected Explosion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who enters"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Forretress",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Earthquake Forretress, Crustle, and Skuntank. If Darmanitan faints, Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other Pokémon enters (Drapion)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan (sack)",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "warning": "Option: speedrun line immediately and Volcarona Quiver Dance (survives unless crit)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Omastar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn hits Sceptile; hard switch Darmanitan into Leaf Storm. If Darmanitan faints, switch to Gengar and KO Kingler.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Sitrus Berry",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Leaf Storm missed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan",
+                          "Belly Drum",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Sack Darmanitan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scyther",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Expect Sceptile to use Endeavor.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Endeavor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Wait for Kingler after Softboiled. Yawn hits Sceptile; hard switch Darmanitan into Leaf Storm. If Darmanitan faints, switch to Gengar and KO Kingler."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected crit prevents Belly Drum",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Sitrus Berry",
+                  "Belly Drum"
+                ],
+                "tip": "If Darmanitan wakes up immediately and faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Leaf Storm missed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Darmanitan wakes up immediately and faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Heal up and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Yawn",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn twice until it hits Scizor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scyther": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Escavalier enters after Counter KOs Scyther.",
+                "warning": "If the first hit crits, Full Restore and Counter again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum"
+                ],
+                "tip": "Switch Darmanitan in against Forretress. If Darmanitan faints, Volcarona Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Explosion hits Gengar (Drapion enters)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "warning": "Option: speedrun line immediately and Volcarona Quiver Dance (Aqua Tail does not KO unless crit)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn hits Sceptile; hard switch Darmanitan into Leaf Storm. If Darmanitan faints, switch to Gengar and KO Kingler."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Leaf Storm missed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected crit prevents Belly Drum",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Sitrus Berry",
+                  "Belly Drum"
+                ],
+                "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "[SWITCH] Darmanitan (sack)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Ferrothorn enters after Counter KOs Tyranitar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vespiquen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (hard switch)",
+                  "Yawn",
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "Belly Drum"
+                ],
+                "tip": "Yawn hits Sceptile; hard switch Darmanitan into Leaf Storm. If Darmanitan faints, switch to Gengar and KO Kingler."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Leaf Storm missed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan",
+                  "Belly Drum",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected crit prevents Belly Drum",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Sitrus Berry",
+                  "Belly Drum"
+                ],
+                "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bug Buzz",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Darmanitan (hard switch)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Sack Darmanitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Yanmega": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bug Buzz ([STAY])",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "[SWITCH] Darmanitan"
+                ],
+                "tip": "Check who U-turn brings in.",
+                "warning": "No priority. If Sp. Def drops, Teleport out as well.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (sack)",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switches out",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Draco Meteor"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Normal hit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn hits Yanmega; follow the Yanmega branch below."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If Darmanitan faints, Volcarona Quiver Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Draco Meteor crits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Darmanitan (sack)",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Yanmega",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Darmanitan (hard switch)",
+                          "Belly Drum"
+                        ],
+                        "tip": "If Darmanitan faints, Slowbro Yawn → Teleport → Volcarona Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

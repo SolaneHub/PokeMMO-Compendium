@@ -1,0 +1,1334 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Banette",
+    "Bisharp",
+    "Bronzong",
+    "Chandelure",
+    "Dragonite",
+    "Drifblim",
+    "Eelektross",
+    "Froslass",
+    "Gengar",
+    "Golurk",
+    "Hydreigon",
+    "Jolteon",
+    "Liepard",
+    "Lucario",
+    "Luxray",
+    "Milotic",
+    "Mismagius",
+    "Persian",
+    "Purugly",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Thunderbolt (once)"
+        ],
+        "tip": "If Absol stays in, KO it.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol survives; Hydreigon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro (when Absol enters)",
+                  "[SWITCH] Chansey (vs Hydreigon)",
+                  "Wait for Hydreigon to lock into a Fighting move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol faints; Hydreigon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "If Luxray enters, switch to Slowbro to take Superpower, then switch to Chansey to lock Hydreigon into a Fighting move, then switch to Volcarona and use 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Hydreigon)",
+                  "Wait for Hydreigon to lock into a Fighting move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "If Bisharp stays in with Low Kick, use Softboiled 3x. Do not use Softboiled if it gets a crit.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Low Kick [Life Orb]",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Flying Gem Acrobatics flexibly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "[SWITCH] Gliscor (vs Chandelure)",
+                          "Wait for Chandelure to lock into an Ice move",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Eelektross enters)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "[SWITCH] Gliscor (hard switch, vs Gengar)",
+                          "Wait for Gengar to lock into an Ice move",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Raw Pokeking notes swap Gengar/Chandelure here compared to the branch above; watch which one locks into Ice."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "Wait for Toxicroak to lock into Earthquake",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Iron Head",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake to KO Froslass.",
+                "warning": "If Gliscor unexpectedly fails to hold it down and Dragonite switches in, use Swords Dance and Agility."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Hydreigon)",
+                  "Wait for Hydreigon to lock into a Fighting move",
+                  "[SWITCH] Volcarona (hard switch)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Hydreigon)",
+                  "Wait for Hydreigon to lock into a Fighting move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yawn hits Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "[SWITCH] Gliscor (vs Chandelure)",
+                          "Wait for Chandelure to lock into an Ice move",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Chandelure enters first, follow the same line."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Eelektross enters)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "tip": "Use Earthquake to KO Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If Gliscor is already poisoned (Poison Heal), go straight into 3x Swords Dance + Agility."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "tip": "Check which Dragonite team variant this is.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Other team slot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Eelektross enters)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ],
+                        "warning": "If Lucario enters unexpectedly, switch to Chansey, Teleport to Slowbro, and Yawn again."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team 4",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Bisharp enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Focus Blast [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sp. Def drop [STAY]",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "Softboiled"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team 4 Dragonite switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Protect",
+                          "Yawn (repeat until Dragonite enters)",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Acrobatics on Umbreon and Flying Gem Acrobatics on Wash Rotom (no Flying Gem needed if asleep).",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Speedrun line",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Umbreon)",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Heal if HP drops below 50%.",
+                        "warning": "Raw Pokeking note says \"鬼舞\" (likely a typo for \"鬼拍\" / Encore, matching the Wash Rotom line)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "Wait for Toxicroak to lock into a Ground move",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Try to save Flying Gem Acrobatics for Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower (switches to Eelektross)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Eelektross enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Flying Gem Acrobatics on Eelektross and Earthquake on Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower (stays in after 2x Softboiled)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "2x Softboiled",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Bisharp enters)",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro (vs Lucario)",
+                  "Yawn (until Lucario enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If Defense drops, use X Defense. Poisoned Gliscor (Poison Heal) handles this easily."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Chandelure",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yawn hits Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "[SWITCH] Gliscor (vs Chandelure)",
+                                  "Wait for Chandelure to lock into an Ice move",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn (until Eelektross enters)",
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Agility"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Eelektross enters)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Agility"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar [STAY] with Focus Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for Gengar to lock into Focus Blast",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Another Pokémon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Gengar enters)",
+                          "Protect",
+                          "[SWITCH] Gliscor (vs Chandelure)",
+                          "Wait for Chandelure to lock into an Ice move",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn (until Gengar enters)",
+                          "Protect",
+                          "[SWITCH] Gliscor (vs Chandelure)",
+                          "Wait for Chandelure to lock into an Ice move",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Eelektross enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake to KO Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Softboiled (until Dragonite enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (until Eelektross or Dragonite enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake to KO Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro (vs Dragonite)",
+                  "Yawn (until Eelektross enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Flying Gem Acrobatics on Eelektross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Eelektross enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Gengar enters)",
+                  "Protect",
+                  "[SWITCH] Gliscor (vs Chandelure)",
+                  "Wait for Chandelure to lock into an Ice move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Psychic on Gengar. If Chandelure enters first, follow the same line to lock it into an Ice move."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Item-saving line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Raw Pokeking note says \"天蝎先加速 飞宝美纳斯\" (Gliscor Agility first, Flying Gem Milotic), which conflicts with the Volcarona sweep line listed above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled (check set)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Absol enters)",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Hydreigon)",
+                  "Wait for Hydreigon to lock into a Fighting move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Flamethrower on Banette; if Cursed Body disables it, use Bug Buzz on Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Golurk enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Golurk stays in, switch to Gengar and use X Sp. Atk."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "If Defense drops, use X Defense. Use Flying Gem Acrobatics on Wash Rotom. Gliscor must be poisoned (Poison Heal)."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected Jolteon [STAY]",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)"
+                ],
+                "tip": "Follow the Lucario branch above."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Gengar enters)",
+                  "Protect",
+                  "[SWITCH] Gliscor (vs Chandelure)",
+                  "Wait for Chandelure to lock into an Ice move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "If Chandelure enters before Gengar, follow the same line."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Acrobatics on Umbreon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Eelektross enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake to KO Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake on Froslass and Acrobatics on Bisharp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[ATTACK] KO (until Hydreigon enters)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (if Absol has not entered, use Softboiled once)",
+                  "[SWITCH] Slowbro",
+                  "[SWITCH] Chansey (vs Hydreigon)",
+                  "Wait for Hydreigon to lock into a Fighting move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "Wait for Toxicroak to lock into a Ground move",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Purugly": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt (until Milotic enters)",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Hydreigon stays in, use Thunderbolt and re-Encore as needed.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Hydreigon stays in (Speedrun line)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Speedrun line",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Sweep with Gengar; use Shadow Ball on Purugly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Toxicroak enters)",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "Wait for Toxicroak to lock into a Ground move",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Earthquake on Umbreon."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Poisoned Gliscor (Poison Heal)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Toxicroak)",
+                  "Wait for Toxicroak to lock into a Fighting move",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Use Acrobatics on Umbreon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey (vs Dragonite)",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "Wait for Toxicroak to lock into a Ground move",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Agility"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn (until Gengar enters)",
+                  "Protect",
+                  "[SWITCH] Gliscor (vs Chandelure)",
+                  "Wait for Chandelure to lock into an Ice move",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Thunderbolt to KO."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Protect",
+                  "Yawn (repeat until Lucario enters)",
+                  "[SWITCH] Gliscor (hard switch)",
+                  "2x Swords Dance",
+                  "Agility"
+                ],
+                "tip": "Alternative Speedrun line: speedrun line, Encore with Gengar, switch to Volcarona vs Umbreon, and use 3x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

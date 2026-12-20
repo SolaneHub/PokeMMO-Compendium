@@ -1,0 +1,802 @@
+{
+  "enemyPool": [
+    "Abomasnow",
+    "Altaria",
+    "Beartic",
+    "Blissey",
+    "Empoleon",
+    "Froslass",
+    "Gallade",
+    "Glalie",
+    "Hariyama",
+    "Lanturn",
+    "Mamoswine",
+    "Metagross",
+    "Mienshao",
+    "Mismagius",
+    "Nidoqueen",
+    "Serperior",
+    "Skarmory",
+    "Togekiss",
+    "Vanilluxe",
+    "Walrein"
+  ],
+  "strategies": {
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Wait for Metagross after Stealth Rock and Yawn until Serperior enters."
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If hit by a critical hit, use a Full Restore before switching to Gengar. Thunderbolt to KO Froslass.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Switches to Froslass",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "Reset and lure the next switch-in."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Walrein enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Total +4 SpA (2x Nasty Plot). Skip Encore against Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack to KO Metagross"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Lanturn / Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Wait for Hariyama before switching to Gengar. Thunderbolt Froslass.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Encore brings out Lanturn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Yawn until Froslass enters. Psychic to KO Froslass."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn until Nidoqueen enters. If Walrein enters on Yawn, Protect then Yawn again until Nidoqueen enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona KO'd by Meteor Mash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Grass Knot KOs Quagsire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] Revive",
+                                  "[SWITCH] Volcarona",
+                                  "Attack until Lanturn / Froslass enters",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Sacrifice Salamence to revive Volcarona, wait for Hariyama with Chansey, then set up Gengar.",
+                                "warning": "Raw note: 眉笔 (unlucky / low-roll line)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Mismagius enters. If it stays in, do not Protect; just Yawn again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Attack until Walrein enters",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Mienshao after Stealth Rock. Bring Scrafty in on Blissey and Drain Punch to KO Skarmory."
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Attack until Walrein enters",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Bring Scrafty in on Blissey. Use Drain Punch + Close Combat on Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Walrein enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Total +4 SpA (2x Nasty Plot). Skip Encore against Gallade. Heal if hit by a critical hit."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt to KO Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Attack"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Nidoqueen / Altaria",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Wait for Metagross after Stealth Rock and Yawn until Nidoqueen enters. Check if boosted Metagross can be Encored on Earthquake.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Walrein enters on Yawn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Protect",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn again until Nidoqueen enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Skarmory / Mismagius / Walrein",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Yawn until Mismagius enters. Use Drain Punch + Close Combat on Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[STAY] Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Bring Scrafty in on Blissey. Use Drain Punch + Close Combat on Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Blissey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore. Alternative: +2 against Lanturn or Walrein, then boost again on Blissey to +6."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Yawn until Nidoqueen enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Hariyama after Stealth Rock. Thunderbolt to KO Froslass."
+      }
+    ],
+    "Abomasnow": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Flamethrower",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "Protect",
+          "Yawn",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Flamethrower brings out Jolteon. Yawn until Nidoqueen enters. Needs testing on whether Walrein enters on Yawn (if it stays in, Yawn again without Protect).",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Speedrun line (risky)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Cursed Body triggers, switch back to the normal line."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Wait for Hariyama before switching to Gengar. Thunderbolt Froslass. If Super Fang misses, switch straight to Gengar and set up 2x Nasty Plot + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Walrein enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Total +4 SpA (2x Nasty Plot). Skip Encore against Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Walrein enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Total +4 SpA (2x Nasty Plot), then sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Check Walrein's item to confirm the enemy team.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Bring Scrafty in on Blissey. Use Drain Punch + Close Combat on Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Did not Encore; Walrein enters directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Bring Scrafty in on Blissey. Use Drain Punch + Close Combat on Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Self-destruct / suicide lead",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ],
+                        "tip": "If Blissey appears, use 3x Nasty Plot, Encore Seismic Toss again after boosting, then sweep.",
+                        "warning": "Raw note says '吉利蛋' (Chansey) — likely refers to Blissey in Glacia's team."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Attack until Walrein enters",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Bring Scrafty in on Blissey. Use Drain Punch + Close Combat on Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Walrein enters",
+                  "Nasty Plot"
+                ],
+                "tip": "Total +4 SpA (2x Nasty Plot). Skip Encore against Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt to KO Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "tip": "Wait for Metagross after Stealth Rock, then Yawn until Serperior enters."
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Gallade before switching to Gengar."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Mienshao after Stealth Rock."
+      }
+    ],
+    "Glalie": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Mienshao after Stealth Rock."
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Attack until Walrein enters",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Mienshao after Stealth Rock. Bring Scrafty in on Blissey and use Drain Punch + Close Combat on Skarmory."
+      }
+    ],
+    "Beartic": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade / Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Sweep until Walrein enters",
+                  "Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Total +4 SpA (2x Nasty Plot). Skip Encore against Gallade; ignore Walrein switching in."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

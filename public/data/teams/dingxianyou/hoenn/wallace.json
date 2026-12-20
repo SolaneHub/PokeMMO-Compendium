@@ -1,0 +1,2297 @@
+{
+  "enemyPool": [
+    "Altaria",
+    "Dragonite",
+    "Eelektross",
+    "Empoleon",
+    "Gardevoir",
+    "Gyarados",
+    "Lanturn",
+    "Ludicolo",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Registeel",
+    "Roserade",
+    "Seaking",
+    "Serperior",
+    "Starmie",
+    "Swampert",
+    "Tentacruel",
+    "Togekiss",
+    "Wailord",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Togekiss": [
+      {
+        "actions": [
+          "Teleport"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Slash",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage to Chansey"
+                ],
+                "tip": "If Air Slash misses, check whether Roserade holds Life Orb to confirm the sweep line.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Deals < 15% to Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[ITEM] X Sp. Def",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Roserade enters, then Teleport to Volcarona. Keep HP above 70%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Deals > 15% to Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[ITEM] X Sp. Def",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Yawn until Roserade enters, then Teleport to Volcarona. 2HKO Milotic.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "HP Rock crits and KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Shadow Ball",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "KO Roserade with Gengar to bring out Milotic, sack Gengar with Shadow Ball, then set up Poliwrath with Belly Drum and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage to Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Deals < 20% to Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Pivot Slowbro in on Milotic.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hidden Power Electric",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Keep HP above 70% before sweeping."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Deals > 20% to Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Yawn until Roserade enters, then Teleport to Volcarona. 2HKO Milotic.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "HP Rock crits and KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Shadow Ball",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "KO Roserade with Gengar to bring out Milotic, sack Gengar with Shadow Ball, then set up Poliwrath with Belly Drum and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check Eelektross's held item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Check Eelektross's Electric/Grass move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Thunderbolt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Volt Switch / Grass Knot",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Sweep up to Registeel with Gengar, then sack Politoed into Poliwrath Belly Drum.",
+                                "warning": "Altaria must be KO'd before setting up Poliwrath."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Serperior enters, then set up Volcarona."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters, then Teleport to Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "For safety, switch to Slowbro and Yawn first."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Crit KOs Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Wait until Eelektross enters before switching to Gengar. Sweep to Registeel, then sack Politoed into Poliwrath Belly Drum.",
+        "warning": "Marked untested in raw guide. Altaria must be KO'd before setting up Poliwrath."
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Wait until Eelektross enters before Encore, then pivot Slowbro in on Milotic and Yawn.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ready to sweep",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Yawn until Serperior enters (if Eelektross enters, use Protect then Yawn again)."
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Roserade enters. Keep HP above 70% before sweeping."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport"
+                ],
+                "tip": "Yawn until Roserade enters, then Teleport to Volcarona.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Roserade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "2HKO Milotic.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "HP Rock crits and KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Shadow Ball",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "KO Roserade with Gengar to bring out Milotic, sack Gengar with Shadow Ball, then set up Poliwrath with Belly Drum and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Roserade enters. May use an X Sp. Atk if needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Roserade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "May use an X Sp. Atk if needed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Roserade enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Grass move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "May use X Sp. Atk if needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Poison move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Switch Politoed in on Metagross and let it faint.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Crit KOs Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "Softboiled",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "Shadow Ball"
+                        ],
+                        "tip": "Check Shadow Ball damage.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Above 40% (crit 60%)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "Teleport",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ],
+                                "tip": "Sack Politoed, pivot Slowbro Yawn, then Teleport into Poliwrath Belly Drum."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Below 35% (crit 52%)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gengar survives",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Shadow Ball"
+                                        ],
+                                        "tip": "Fallback: treat as Togekiss or Roserade lead. Do not use the Politoed rain-sack line.",
+                                        "warning": "Raw guide marks the switch-in after KO as uncertain (Togekiss? Roserade?)."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Crit KOs Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance",
+                                          "Quiver Dance",
+                                          "Quiver Dance"
+                                        ],
+                                        "tip": "Keep HP above 75% before sweeping. Heal first if Scald crits."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to another Pokémon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow the matching switch-in branch below"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "On Milotic, use Protect then Yawn until Roserade enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Roserade enters. Keep HP above 70%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check Roserade's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Grass move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Poison move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leaf Storm",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "tip": "Check Serperior's Sp. Atk boost.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "+4 Sp. Atk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep (budget)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "+2 Sp. Atk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "warning": "If a critical hit KOs Volcarona, fall back to the +4 line above."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters, then Teleport to Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Pivot Slowbro in on Milotic.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "[SWITCH] Chansey",
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "tip": "Wait for Eelektross to Encore, pivot Slowbro Yawn until Altaria returns, pivot Chansey until Eelektross returns, then Teleport to Slowbro Yawn.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ready to sweep",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Fast Eelektross line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "tip": "Wait until Eelektross enters before switching to Gengar. Sweep to Registeel, then sack Politoed into Poliwrath Belly Drum."
+              }
+            ],
+            "warning": "Marked untested in raw guide. Altaria must be KO'd before setting up Poliwrath."
+          }
+        ]
+      }
+    ],
+    "Swampert": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot",
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Wait until Eelektross enters before switching to Gengar. Sweep to Registeel, then sack Politoed into Poliwrath Belly Drum.",
+        "warning": "Marked untested in raw guide. Altaria must be KO'd before setting up Poliwrath."
+      }
+    ],
+    "Registeel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check Eelektross's Electric/Grass move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volt Switch / Grass Knot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Sweep to Registeel with Gengar, then sack Politoed into Poliwrath Belly Drum.",
+                        "warning": "Altaria must be KO'd before setting up Poliwrath."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters, then Teleport to Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check Milotic's move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Surf / Hydro Pump",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Ludicolo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scald",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "If Milotic stays in, keep using Yawn.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Serperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Protect",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Lanturn enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Lanturn",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona"
+                                ],
+                                "tip": "Check Roserade's held item.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "HP Rock crits and KOs Volcarona",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "Nasty Plot",
+                                                  "Shadow Ball",
+                                                  "[SWITCH] Poliwrath",
+                                                  "Belly Drum",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "KO Roserade with Gengar to bring out Milotic, sack Gengar with Shadow Ball, then set up Poliwrath with Belly Drum and X Speed."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "No Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Quiver Dance",
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ],
+                                        "tip": "Keep HP above 70%."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gardevoir",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Check Empoleon's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Yawn until Roserade enters.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "HP Rock crits and KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Poliwrath",
+                                  "[ITEM] Max Revive",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Switch in Poliwrath to revive Volcarona, pivot Slowbro Yawn, then set up Volcarona again."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn",
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Yawn until Roserade enters. Keep HP above 70%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "tip": "Check Eelektross's Electric/Grass move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Teleport",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volt Switch / Grass Knot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ],
+                        "tip": "Sweep up to Registeel with Gengar, then sack Politoed into Poliwrath Belly Drum.",
+                        "warning": "Altaria must be KO'd before setting up Poliwrath."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Poliwrath",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Yawn until Serperior enters, then Teleport to Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Whiscash",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum",
+                  "[ITEM] Energy Root",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to set up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "2HKO Milotic.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "HP Rock crits and KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Shadow Ball",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "KO Roserade with Gengar to bring out Milotic, sack Gengar with Shadow Ball, then set up Poliwrath with Belly Drum and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seaking": [
+      {
+        "actions": [
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ],
+        "tip": "Switch Politoed in on Metagross and let it faint.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Crit KOs Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb + Leaf Storm / Sludge Bomb",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn",
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to set up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "2HKO Milotic.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "HP Rock crits and KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Shadow Ball",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "KO Roserade with Gengar to bring out Milotic, sack Gengar with Shadow Ball, then set up Poliwrath with Belly Drum and X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb + Leaf Storm",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Keep HP above 70%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gardevoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb + Sludge Bomb",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Volcarona",
+                  "Flamethrower"
+                ],
+                "tip": "KO Roserade and check the switch-in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Check Milotic's move.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydro Pump / Surf",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Teleport",
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Ludicolo enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Ludicolo",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Scald",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Gardevoir enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Gardevoir",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Togekiss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "[ITEM] X Sp. Def",
+                          "Yawn"
+                        ],
+                        "tip": "Sack Volcarona to bring in Slowbro.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gardevoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Sack Volcarona to bring in Slowbro (if Gardevoir entered on Teleport instead, skip sacking Volcarona and KO Gardevoir with Ice Punch).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ready to sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "warning": "Marked untested in raw guide."
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Poliwrath",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wailord": [
+      {
+        "actions": [
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum"
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "[SWITCH] Slowbro",
+          "Yawn",
+          "Teleport",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Yawn until Serperior enters, then Teleport to Volcarona."
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Teleport",
+          "[SWITCH] Slowbro",
+          "Yawn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ready to sweep",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Politoed",
+                  "Final Gambit",
+                  "[SWITCH] Poliwrath",
+                  "Belly Drum"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Politoed",
+          "Final Gambit",
+          "[SWITCH] Poliwrath",
+          "Belly Drum",
+          "[ITEM] Energy Root",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb + Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb + Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "Teleport",
+                  "[SWITCH] Gengar",
+                  "Shadow Ball"
+                ],
+                "tip": "KO Gardevoir with Gengar.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Whiscash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Safe line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Slowbro",
+                                  "Yawn"
+                                ],
+                                "tip": "Yawn until Roserade enters.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Roserade",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Politoed",
+                                          "Final Gambit",
+                                          "[SWITCH] Poliwrath",
+                                          "Belly Drum"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Gamble line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Slowbro",
+                          "Yawn"
+                        ],
+                        "tip": "Yawn until Roserade enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Togekiss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Focus Blast",
+                          "[SWITCH] Slowbro",
+                          "[ITEM] X Sp. Def",
+                          "Yawn"
+                        ],
+                        "tip": "Sack Gengar with Focus Blast, then bring in Slowbro with X Sp. Def and Yawn until Roserade enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Politoed",
+                                  "Final Gambit",
+                                  "[SWITCH] Poliwrath",
+                                  "Belly Drum"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Slowbro",
+                  "Yawn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ready to sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Politoed",
+                          "Final Gambit",
+                          "[SWITCH] Poliwrath",
+                          "Belly Drum"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

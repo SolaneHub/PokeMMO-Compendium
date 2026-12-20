@@ -1,0 +1,2161 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Altaria",
+    "Arcanine",
+    "Bastiodon",
+    "Braviary",
+    "Bronzong",
+    "Chandelure",
+    "Clefable",
+    "Eelektross",
+    "Excadrill",
+    "Garchomp",
+    "Gastrodon",
+    "Glaceon",
+    "Heracross",
+    "Jellicent",
+    "Lapras",
+    "Lickilicky",
+    "Lucario",
+    "Metagross",
+    "Milotic",
+    "Mismagius",
+    "Nidoqueen",
+    "Rayquaza",
+    "Roserade",
+    "Serperior",
+    "Spiritomb",
+    "Togekiss",
+    "Tyranitar",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Roserade enters. Giga Drain Milotic; Flamethrower Metagross; Psychic the rest."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aerodactyl stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Roserade enters. Giga Drain Milotic; Flamethrower Metagross; Psychic the rest."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "5x Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Garchomp."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "tip": "Check whether Chansey is burned.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Not burned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen"
+                        ],
+                        "tip": "Check again whether Chansey is burned.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Not burned",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "Encore"
+                                ],
+                                "tip": "Nasty Plot baits Bastiodon; use Nasty Plot while waiting for a non-Metal Burst move, then Encore and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Burned",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona (sack)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Volcarona enters on Garchomp; Encore locks Earthquake."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Burned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (sack)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Scrafty enters on Garchomp; Encore locks Earthquake."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. When Arcanine enters, Nasty Plot once more for 2x total and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bastiodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Encore"
+                ],
+                "tip": "Wait for a non-Metal Burst move, then Encore and sweep.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch Gengar into Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (sack)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Encore locks Earthquake."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Something else enters during Nasty Plot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "Nasty Plot",
+                          "Encore"
+                        ],
+                        "tip": "Sweep until Bastiodon enters, then wait for a non-Metal Burst move, Encore, and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Encore locks Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jellicent enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Serperior enters."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Encore baits Bastiodon",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot"
+                ],
+                "tip": "Keep using Nasty Plot while waiting for a non-Metal Burst move, then sweep (minimum +4 Sp. Atk)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot"
+                ],
+                "tip": "2x Nasty Plot total."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bastiodon enters",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "Encore"
+                ],
+                "tip": "Wait for a non-Metal Burst move, then Encore and sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance",
+                          "[ITEM] Full Restore",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Nasty Plot baits Tyranitar; sack Gengar for Scrafty. Close Combat Bronzong and Heracross.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Nasty Plot baits Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Scrafty",
+                                  "Drain Punch",
+                                  "Attack",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Excadrill until Heracross enters; Nasty Plot baits Tyranitar; sack Gengar. Close Combat Heracross and Bronzong; recover on your own if crit."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ],
+                "tip": "Quagsire enters on Garchomp. If Bronzong stays in, Yawn until Nidoqueen enters, then Softboiled on Chansey until Garchomp enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled",
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ],
+                "tip": "Wait for Garchomp. If it keeps staying in, switch Gengar for Nasty Plot to bait Garchomp, then Salamence 5x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyro Ball",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ],
+                "tip": "Wait for Garchomp to enter."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "5x Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Garchomp. If Chandelure stays in, use Softboiled to wait."
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Softboiled baits Heracross; let Chansey faint to bring Gengar in cleanly. Skip Encore."
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled"
+        ],
+        "tip": "Wait for Eelektross to switch out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Yawn until Lapras enters. Close Combat Togekiss."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lapras enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Scrafty (sack)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Yawn until Lucario enters. Keep Salamence HP above 44.4%; if locked into Psychic, switch Scrafty for 2x Dragon Dance (Close Combat Togekiss)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance",
+          "[ITEM] Full Restore",
+          "Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Heracross; Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Excadrill traps Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Drain Punch KOs Excadrill until Heracross enters; Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong; recover on your own if crit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "tip": "Check Earthquake damage roll.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "33% to 39%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire (sack)",
+                          "[SWITCH] Gengar",
+                          "Encore"
+                        ],
+                        "tip": "Do not Encore if Garchomp uses Draco Meteor against Quagsire (see branch below).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encore locks Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "KO'd by Bronzong Hidden Power Ice",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Defense",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Encore baits Tyranitar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance",
+                                  "[ITEM] Full Restore"
+                                ],
+                                "tip": "Stall out sandstorm turns. Close Combat Bronzong and Heracross."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Encore baits Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "Drain Punch",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Slow Drain Punch until Heracross enters; Scrafty enters on Tyranitar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switch Quagsire into Heracross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Tyranitar enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Dragon Dance",
+                                          "[SWITCH] Scrafty (sack)",
+                                          "[SWITCH] Quagsire",
+                                          "Encore",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Sweep until Excadrill enters; sack Scrafty; Encore Earthquake."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Excadrill enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Drain Punch",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Slow Drain Punch until Heracross enters; Scrafty enters on Tyranitar."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Uses Draco Meteor against Quagsire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona (sack)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Quiver Dance once on Volcarona before sacking; Encore Earthquake.",
+                                "warning": "Needs testing (uncertain whether 2x Dragon Dance works here)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "40% to 47%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (sack)",
+                          "[SWITCH] Quagsire",
+                          "Yawn"
+                        ],
+                        "tip": "If it stays in, Protect then Yawn again.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lapras enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "[ITEM] X Sp. Atk"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Roserade enters",
+                            "steps": [
+                              {
+                                "tip": "Giga Drain Milotic; Flamethrower Metagross; Psychic the rest.",
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Quiver Dance + X Sp. Atk",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Quiver Dance",
+                                          "[ITEM] X Sp. Atk"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "3x Quiver Dance",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Eelektross enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (Choice-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "5x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Rush",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (sack)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Encore Earthquake.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Dragon Rush misses or uses Stone Edge",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty (sack)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "warning": "Very unlucky RNG."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance",
+                          "[ITEM] Full Restore",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Nasty Plot baits Tyranitar; sack Gengar for Scrafty. Close Combat Bronzong and Heracross.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Nasty Plot baits Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Scrafty",
+                                  "Drain Punch",
+                                  "Attack",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Excadrill until Heracross enters; Nasty Plot baits Tyranitar; sack Gengar. Close Combat Heracross and Bronzong; recover on your own if crit."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. See who stays or enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Gengar faints; Yawn until Lapras enters. Close Combat Togekiss."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "2x Nasty Plot total."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lapras enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt"
+                        ],
+                        "tip": "Check who enters next.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Arcanine enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Nasty Plot once more and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Softboiled baits Lucario; skip Encore. When Arcanine enters, Nasty Plot once more and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Rayquaza enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack"
+                                ],
+                                "tip": "Keep sweeping to see which of the above enters first."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "5x Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Softboiled to wait if needed."
+      }
+    ],
+    "Glaceon": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "Protect",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Quagsire enters on Garchomp; Yawn until Roserade enters."
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance",
+                  "[ITEM] Full Restore",
+                  "Dragon Dance"
+                ],
+                "tip": "Nasty Plot baits Tyranitar; sack Gengar. Close Combat Heracross and Bronzong.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Nasty Plot baits Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "Drain Punch",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch baits Heracross; Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong; recover on your own if crit."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Heracross stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "tip": "Sweep until Tyranitar enters, then follow the line above."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jellicent": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance",
+                  "[ITEM] Full Restore",
+                  "Dragon Dance"
+                ],
+                "tip": "Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong; Crunch Garchomp.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Excadrill traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Slow Drain Punch KOs Excadrill until Heracross enters; Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong; recover on your own if crit."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Water Spout (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Yawn until Serperior enters. If it stays in without Protect, Yawn again. Arcanine Extreme Speed does roughly 30%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "tip": "Check Lucario's item.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lapras enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Scrafty (sack)",
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Lucario enters. If locked into Psychic, switch Scrafty for 2x Dragon Dance (Close Combat Togekiss); keep Salamence HP above 44.4%."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Eelektross enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence (sack)",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Lapras enters. Close Combat Togekiss."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Garchomp enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Attack",
+                                          "[SWITCH] Quagsire"
+                                        ],
+                                        "tip": "Sweep until Lapras enters, then check Lapras's move.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Psychic",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "Close Combat Togekiss."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Hydro Pump",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Yawn",
+                                                  "[SWITCH] Scrafty (sack)",
+                                                  "[SWITCH] Salamence",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "Yawn until Lucario enters. Keep Salamence HP above 44.4%."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Skip Encore. If Arcanine enters, use Nasty Plot once more and sweep.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario stays in",
+                                    "steps": [
+                                      {
+                                        "tip": "Check whether Stone Edge is locked.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Locked into Stone Edge",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Nasty Plot"
+                                                ],
+                                                "tip": "Sweep after 1 more Nasty Plot."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Not locked",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Encore",
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn"
+                                                ],
+                                                "tip": "Encore Stone Edge.",
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Lapras enters",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Volcarona",
+                                                          "Quiver Dance",
+                                                          "[ITEM] X Sp. Atk"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Mismagius enters",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Salamence",
+                                                          "Dragon Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Rayquaza enters",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "Protect",
+                                                          "Yawn"
+                                                        ],
+                                                        "tip": "Follow the branch matching who Yawn hits above."
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Salamence",
+                          "5x Dragon Dance"
+                        ],
+                        "tip": "Wait for Garchomp to enter."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "5x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ],
+                "tip": "Wait for Garchomp to enter. If flinched, reset Stealth Rock then Softboiled to wait for Garchomp.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lucario enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "Softboiled",
+                          "[SWITCH] Salamence",
+                          "5x Dragon Dance"
+                        ],
+                        "tip": "Wait for Garchomp. If it keeps staying in, switch Gengar and Encore to force Garchomp in."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lickilicky": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "5x Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Garchomp. If Lickilicky stays in, switch Gengar for Nasty Plot to force Garchomp in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switch Gengar into Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ],
+                "tip": "Check Lucario's item.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Eelektross enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire",
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Chansey enters on Lapras; Stealth Rock baits Lucario.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Eelektross enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Salamence (sack)",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Lapras enters. Close Combat Togekiss."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lapras enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "Yawn",
+                                          "[SWITCH] Scrafty (sack)",
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Yawn until Lucario enters. Keep Salamence HP above 44.4%; if locked into Psychic, switch Scrafty for 2x Dragon Dance (Close Combat Togekiss)."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lapras enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Quagsire"
+                                ],
+                                "tip": "Check Lapras's move.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Psychic",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydro Pump",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Stealth Rock baits Lucario.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Eelektross enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Salamence (sack)",
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "Yawn until Lapras enters. Close Combat Togekiss."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Lapras enters",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Quagsire",
+                                                  "Yawn",
+                                                  "[SWITCH] Scrafty (sack)",
+                                                  "[SWITCH] Salamence",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "Yawn until Lucario enters. Keep Salamence HP above 44.4%; if locked into Psychic, switch Scrafty for 2x Dragon Dance (Close Combat Togekiss)."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine enters (confirmed Team 6)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Stealth Rock baits Lucario; Nasty Plot baits Arcanine, then Nasty Plot once more and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch Chansey into Rayquaza",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Attack",
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Attack until Lapras or Mismagius enters; Stealth Rock baits Lucario. Skip Encore.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "V-create misses",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Quagsire",
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Salamence",
+                                          "Attack"
+                                        ],
+                                        "tip": "Lure V-create again, then KO with Salamence.",
+                                        "warning": "Needs testing."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey"
+                        ],
+                        "warning": "Needs testing.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Arcanine or Garchomp enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Skip Encore. When Arcanine enters, Nasty Plot once more and sweep."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rayquaza enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "Attack",
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Tank V-create and KO until Lapras or Mismagius enters; Softboiled baits Lucario. Skip Encore. When Arcanine enters, Nasty Plot once more and sweep. If V-create misses, switch Quagsire then Chansey to lure it again.",
+                                        "warning": "Needs testing."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Light Screen",
+                  "Stealth Rock",
+                  "[SWITCH] Salamence",
+                  "5x Dragon Dance"
+                ],
+                "tip": "Wait for Garchomp. If Lucario stays in, switch Gengar for Nasty Plot to force Garchomp in."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Yawn"
+        ],
+        "tip": "Giga Drain Milotic; Flamethrower Metagross; Psychic the rest.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "3x Quiver Dance",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Quiver Dance + X Sp. Atk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn baits Roserade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aerodactyl enters",
+            "steps": [
+              {
+                "actions": [
+                  "Yawn",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Yawn until Roserade enters. Giga Drain Milotic; Flamethrower Metagross; Psychic the rest."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Lucario. Skip Encore. Nasty Plot baits Arcanine, then Nasty Plot once more for 2x total and sweep."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "5x Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Garchomp. If Nidoqueen stays in, use Softboiled."
+      }
+    ],
+    "Rayquaza": [
+      {
+        "actions": [
+          "[SWITCH] Salamence",
+          "Attack",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Attack until Mismagius or Lapras enters; Stealth Rock baits Lucario. Skip Encore. If Arcanine enters, ignore and continue.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "V-create misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Salamence",
+                  "Attack"
+                ],
+                "tip": "Chansey tanks Draco Meteor.",
+                "warning": "If V-create misses again, the run is likely lost.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "V-create misses again",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (sack)",
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Yawn baits Mismagius or Lapras."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nasty Plot baits Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "Nasty Plot"
+                ],
+                "tip": "Attack until Arcanine enters, then Nasty Plot once more and sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "[SWITCH] Quagsire",
+          "Yawn",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Flamethrower",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Volcarona (sack)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Flamethrower baits Garchomp; Encore locks Earthquake.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Dragon Rush KOs Volcarona",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Yawn until Jellicent enters. Close Combat Arcanine and Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Lucario.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eelektross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Salamence (sack)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Yawn until Lapras enters. Close Combat Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Quagsire",
+                  "Yawn",
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Yawn until Lucario enters. Keep Salamence HP above 44.4%; if locked into Psychic, switch Scrafty for 2x Dragon Dance (Close Combat Togekiss)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Salamence (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Yawn until Lapras enters. Close Combat Togekiss."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lapras enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Quagsire",
+                          "Yawn",
+                          "[SWITCH] Scrafty (sack)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Yawn until Lucario enters. Keep Salamence HP above 44.4%; if locked into Psychic, switch Scrafty for 2x Dragon Dance (Close Combat Togekiss)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance",
+          "[ITEM] Full Restore",
+          "Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Heracross; Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Excadrill traps Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Slow Drain Punch KOs Excadrill until Heracross enters; Scrafty enters on Tyranitar. Close Combat Heracross and Bronzong; recover on your own if crit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Salamence",
+          "5x Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Garchomp."
+      }
+    ]
+  }
+}
