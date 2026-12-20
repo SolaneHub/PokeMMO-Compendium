@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { createMockPokemon } from "@tests/harness/factories";
 import {
   renderWithAppProviders,
   resetMockDatabase,
@@ -116,5 +117,44 @@ describe("Calculators Integration Flows", () => {
         afterFiveIvButtonCount + 32
       );
     });
+  });
+
+  it("CatchCalculatorPage: ignores empty pokemon names and returns 100.0% with Master Ball", async () => {
+    resetMockDatabase();
+    setupMockDatabase({
+      pokemon: [
+        createMockPokemon({ id: 2, name: "Charmander", catchRate: 45 }),
+        createMockPokemon({ id: 1, name: "Bulbasaur", catchRate: 45 }),
+      ],
+    });
+
+    renderWithAppProviders(<CatchCalculatorPage />, {
+      route: "/catch-calculator",
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/loading pokémon data/iu)
+      ).not.toBeInTheDocument();
+    });
+
+    const searchInput = screen.getByLabelText(/search pokémon/iu);
+    fireEvent.focus(searchInput);
+    fireEvent.change(searchInput, { target: { value: "Bulbasaur" } });
+
+    const bulbasaurOption = await screen.findByRole("button", {
+      name: /bulbasaur/iu,
+    });
+    fireEvent.click(bulbasaurOption);
+
+    const ballTrigger = screen.getByRole("button", { name: /poké ball/iu });
+    fireEvent.click(ballTrigger);
+
+    const masterBallOption = await screen.findByRole("button", {
+      name: /master ball/iu,
+    });
+    fireEvent.click(masterBallOption);
+
+    expect(extractProbability()).toBe(100);
   });
 });

@@ -6,8 +6,9 @@ import {
   resetMockDatabase,
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import EliteFourPage from "@/pages/elite-four/EliteFourPage";
+import type { Team } from "@/types/teams";
 
 const renderEliteFourFlow = () =>
   renderWithAppProviders(<EliteFourPage />, {
@@ -190,5 +191,65 @@ describe("EliteFourPage Integration Flow", () => {
         "data/teams/team-kanto-elite4-lorelei/kanto/lorelei.json"
       )
     ).toBe(2);
+  });
+
+  it("sorts community teams alphabetically ignoring case and handles malformed teams index payload", async () => {
+    const baseTeam: Omit<Team, "id" | "name"> = {
+      region: "Kanto",
+      members: [null, null, null, null, null, null],
+      enemyPools: {},
+      strategies: {},
+    };
+
+    resetMockDatabase();
+    setupMockDatabase({
+      teams: [
+        { ...baseTeam, id: "t-z", name: "Wild Taste" },
+        { ...baseTeam, id: "t-b", name: "burning fist" },
+        { ...baseTeam, id: "t-a", name: "Balanced Nightmare" },
+        { ...baseTeam, id: "t-r", name: "Reckless" },
+      ],
+    });
+
+    const { unmount } = renderEliteFourFlow();
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/loading community teams/iu)
+      ).not.toBeInTheDocument();
+    });
+
+    const teamButtons = screen
+      .getAllByRole("button")
+      .map((btn) => btn.textContent?.trim() ?? "")
+      .filter((text) =>
+        ["Balanced Nightmare", "burning fist", "Reckless", "Wild Taste"].some(
+          (name) => text.includes(name)
+        )
+      );
+
+    expect(teamButtons).toHaveLength(4);
+    expect(teamButtons[0]).toContain("Balanced Nightmare");
+    expect(teamButtons[1]).toContain("burning fist");
+    expect(teamButtons[2]).toContain("Reckless");
+    expect(teamButtons[3]).toContain("Wild Taste");
+    unmount();
+
+    vi.spyOn(console, "warn").mockImplementation(() => {
+      // Suppress expected service warnings for malformed payload
+    });
+    resetMockDatabase();
+    setupMockDatabase();
+    failNextFetch("data/teams/index.json", 200, { invalid: true });
+
+    renderEliteFourFlow();
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/loading community teams/iu)
+      ).not.toBeInTheDocument();
+    });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /kanto e4 speed clear/iu })
+    ).not.toBeInTheDocument();
   });
 });

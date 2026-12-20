@@ -10,7 +10,7 @@ import {
   setupMockDatabase,
 } from "@tests/harness/offlineMockHarness";
 import { Route, Routes } from "react-router-dom";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import MyTeamsPage from "@/pages/my-teams/MyTeamsPage";
 import UserTeamEditorPage from "@/pages/my-teams/UserTeamEditorPage";
@@ -93,6 +93,7 @@ describe("UserTeamEditorPage Integration Flow", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     resetMockDatabase();
   });
 
@@ -301,6 +302,31 @@ describe("UserTeamEditorPage Integration Flow", () => {
     ).toBeInTheDocument();
     expect(getFetchCallCount("/__local-api/teams")).toBe(2);
   });
+
+  it("refuses to persist changes outside of DEV mode without modifying disk state", async () => {
+    renderTeamEditorFlow("team-1");
+
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/loading team editor\.\.\./iu)
+      ).not.toBeInTheDocument();
+    });
+
+    vi.stubEnv("DEV", false);
+    const nameInput = screen.getByLabelText(/team name/iu) as HTMLInputElement;
+    fireEvent.change(nameInput, { target: { value: "Prod Attempt" } });
+
+    const callsBefore = getFetchCallCount("/__local-api/teams");
+    fireEvent.click(screen.getByRole("button", { name: /^save$/iu }));
+
+    expect(
+      await screen.findByText(/failed to save team/iu)
+    ).toBeInTheDocument();
+    expect(getFetchCallCount("/__local-api/teams")).toBe(callsBefore);
+
+    const persisted = await readPersistedIndex();
+    expect(persisted[0]?.name).toBe("Kanto E4 Speed Clear");
+  });
 });
 
 describe("MyTeamsPage Integration Flow", () => {
@@ -313,6 +339,7 @@ describe("MyTeamsPage Integration Flow", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     resetMockDatabase();
   });
 
