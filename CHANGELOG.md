@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-20
+
+### Added
+
+- Structured strategy model with atomic `actions[]`, `tip`/`warning` notes, and categorized variations (`ai`, `unexpected`, `option`) rendered via stepper and badge UI in `StrategyModal` and `MoveColoredText`.
+- Pokeking team importer script (`scripts/importPokekingTeam.ts`) with unit test coverage.
+- Modular team datasets under `public/data/teams/` (`burning-fist`, `dingxianyou`, `oni-swamp`, plus migrated `reckless`, `wild-taste`, `balanced-nightmare`) and 7 new item sprites (`Covert_Cloak`, `Damp_Rock`, `Flying_Gem`, `Focus_Sash`, `Punching_Glove`, `Salac_Berry`, `Spooky_Plate`).
+
+### Changed
+
+- Replaced monolithic `public/data/eliteFourTeams.json` with `public/data/teams/index.json` and per-member strategy files (`<teamId>/<region>/<member>.json`).
+- Updated `teamsService`, `localTeamsMiddleware`, `vite.config.ts`, `validateGameData`, `syncItemSprites`, `benchHotPaths`, Elite Four pages, team editor, and test/fuzz harnesses for the modular team layout.
+
+### Fixed
+
+- Used accessible label locator for the catch calculator search input in E2E smoke tests (`7b2882a`).
+
 ## [0.3.8] - 2026-12-20
 
 ### Changed
