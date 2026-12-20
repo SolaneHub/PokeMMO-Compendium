@@ -33,7 +33,7 @@ describe("PokedexPage Integration Flow", () => {
       screen.getByRole("heading", { name: /pokédex/iu })
     ).toBeInTheDocument();
 
-    // All 5 mock pokemon should be visible initially
+    // All 3 mock pokemon should be visible initially
     expect(screen.getByText("Dewgong")).toBeInTheDocument();
     expect(screen.getByText("Lapras")).toBeInTheDocument();
     expect(screen.getByText("Charizard")).toBeInTheDocument();

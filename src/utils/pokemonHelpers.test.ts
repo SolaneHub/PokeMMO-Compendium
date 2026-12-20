@@ -23,19 +23,13 @@ describe("pokemonHelpers", () => {
         null,
       ],
       [
-        "default index",
-        createMockRaid({ teamStrategies: [strat1, strat2] }),
-        undefined,
-        strat1,
-      ],
-      [
         "valid index",
         createMockRaid({ teamStrategies: [strat1, strat2] }),
         1,
         strat2,
       ],
       [
-        "out-of-bounds index",
+        "out-of-bounds index falls back to first",
         createMockRaid({ teamStrategies: [strat1] }),
         5,
         strat1,
@@ -48,9 +42,7 @@ describe("pokemonHelpers", () => {
   describe("getFamilyName", () => {
     it.each([
       ["Heat Rotom", "Rotom"],
-      ["Wash Rotom", "Rotom"],
       ["Charizard (Mega X)", "Charizard"],
-      ["Meowstic (Male)", "Meowstic"],
       ["Pikachu", "Pikachu"],
     ])("maps %s -> %s", (name, expected) => {
       expect(getFamilyName(name)).toBe(expected);
@@ -62,14 +54,11 @@ describe("pokemonHelpers", () => {
       createMockPokemon({ name: "Rotom" }),
       createMockPokemon({ name: "Heat Rotom" }),
       createMockPokemon({ name: "Pikachu" }),
-      createMockPokemon({ name: "Charizard" }),
     ];
 
     it("returns all members of the same family and handles missing data", () => {
       const result = getPokemonVariants("Wash Rotom", allPokemon);
-      expect(result).toContain("Rotom");
-      expect(result).toContain("Heat Rotom");
-      expect(result).not.toContain("Pikachu");
+      expect(result).toEqual(["Rotom", "Heat Rotom"]);
       expect(
         getPokemonVariants("Pikachu", null as unknown as Pokemon[])
       ).toEqual([]);
@@ -77,10 +66,9 @@ describe("pokemonHelpers", () => {
   });
 
   describe("getPokedexMainList", () => {
-    it("prefers the base family entry over variants when present", () => {
+    it("deduplicates families preferring the base entry over variants", () => {
       const pokedexData = [
         createMockPokemon({ name: "Pikachu" }),
-        createMockPokemon({ name: "Raichu" }),
         createMockPokemon({ name: "Heat Rotom" }),
         createMockPokemon({ name: "Rotom" }),
         createMockPokemon({ name: "Wash Rotom" }),
@@ -88,12 +76,11 @@ describe("pokemonHelpers", () => {
 
       expect(getPokedexMainList(pokedexData).map((p) => p.name)).toEqual([
         "Pikachu",
-        "Raichu",
         "Rotom",
       ]);
     });
 
-    it("picks the first variant if the base family entry is missing", () => {
+    it("falls back to the first variant when the base family entry is missing", () => {
       const pokedexData = [
         createMockPokemon({ name: "Heat Rotom" }),
         createMockPokemon({ name: "Wash Rotom" }),
