@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-20
+
+### Added
+
+- Accessible `aria-label` and `aria-pressed` attributes on `StatCircle`, `TreeScheme` zoom/reset controls and breeding tree nodes.
+- Retryable `role="alert"` error banners with `Retry` buttons in `EliteFourPage` for teams index and member strategy loading failures, covered by integration tests.
+- Accessible `aria-label` delete button in `TeamCard` and integration test covering save failure and retry recovery in `UserTeamEditorPage`.
+
+### Changed
+
+- Replaced array `.find()` scans with `Map` lookups in `catchRateCalculation.ts` and internalized helper functions (`getNestBallMultiplier`, `getDreamBallMultiplier`, `calculateBallMultiplier`).
+- Removed unused empty slot placeholder elements from `TeamCard`.
+- Streamlined utility unit tests (`pokedexDataExtraction`, `pokemonFormatters`, `pokemonHelpers`, `typeUtils`) and updated `pokedexFlow` mock count comment.
+- Reordered `Add SPA 404 fallback` before `Check Bundle Budget` in `.github/workflows/release.yml`.
+
+### Fixed
+
+- Matched the `Blissey` label in the structured strategy modal E2E assertion (`1a16f9c`).
+- Updated `smoke.spec.ts` breeding tree locator to use accessible role/name and `aria-pressed="true"`.
+
 ## [0.4.0] - 2026-12-20
 
 ### Added
