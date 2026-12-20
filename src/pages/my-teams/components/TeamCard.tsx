@@ -1,6 +1,5 @@
 import { Edit, Map as MapIcon, Trash2 } from "lucide-react";
 
-import Button from "@/components/ui/Button";
 import type { TeamSummary } from "@/types/teams";
 import {
   getSpriteUrlById,
@@ -42,20 +41,19 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
             </div>
           </div>
           <div className="pointer-events-auto">
-            <Button
-              variant="ghost"
-              size="xs"
+            <button
+              type="button"
+              aria-label={`Delete ${team.name}`}
               onClick={(e) => {
                 e.stopPropagation();
                 if (team.id) {
                   onDelete(team.id);
                 }
               }}
-              className="text-slate-500 hover:text-red-500"
-              icon={Trash2}
+              className="relative flex items-center justify-center rounded-md bg-transparent px-2 py-1 text-xs font-semibold text-slate-500 transition-all duration-300 hover:bg-white/5 hover:text-red-500 active:scale-95"
             >
-              {""}
-            </Button>
+              <Trash2 size={18} />
+            </button>
           </div>
         </div>
 
@@ -100,17 +98,6 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
                 <span className="text-xs text-slate-600">?</span>
               )}
             </div>
-          ))}
-          {Array.from(
-            {
-              length: Math.max(0, 6 - (team.members?.length || 0)),
-            },
-            (_, i) => `slot-${(team.members?.length || 0) + i + 1}`
-          ).map((slotKey) => (
-            <div
-              key={`empty-${team.id}-${slotKey}`}
-              className="h-11 w-11 shrink-0 rounded-full border border-dashed border-white/10 bg-white/5 opacity-30"
-            />
           ))}
         </div>
 

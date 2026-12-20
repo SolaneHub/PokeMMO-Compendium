@@ -1,6 +1,8 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
+  failNextFetch,
+  getFetchCallCount,
   listMockTempTeamsDir,
   readMockTempTeamsFile,
   renderWithAppProviders,
@@ -261,6 +263,44 @@ describe("UserTeamEditorPage Integration Flow", () => {
       ],
     });
   });
+
+  it("shows error feedback on save failure without corrupting persisted data and persists on retry", async () => {
+    renderTeamEditorFlow("team-1");
+
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/loading team editor\.\.\./iu)
+      ).not.toBeInTheDocument();
+    });
+
+    const nameInput = screen.getByLabelText(/team name/iu) as HTMLInputElement;
+    fireEvent.change(nameInput, { target: { value: "Retried Team Name" } });
+
+    failNextFetch("/__local-api/teams", 500);
+
+    const saveBtn = screen.getByRole("button", { name: /^save$/iu });
+    fireEvent.click(saveBtn);
+
+    expect(
+      await screen.findByText(/failed to save team/iu)
+    ).toBeInTheDocument();
+
+    const afterFailure = await readPersistedIndex();
+    expect(afterFailure).toHaveLength(1);
+    expect(afterFailure[0]?.id).toBe("team-1");
+    expect(afterFailure[0]?.name).toBe("Kanto E4 Speed Clear");
+
+    fireEvent.click(saveBtn);
+
+    await waitFor(async () => {
+      const afterRetry = await readPersistedIndex();
+      expect(afterRetry[0]?.name).toBe("Retried Team Name");
+    });
+    expect(
+      await screen.findByText(/team saved successfully/iu)
+    ).toBeInTheDocument();
+    expect(getFetchCallCount("/__local-api/teams")).toBe(2);
+  });
 });
 
 describe("MyTeamsPage Integration Flow", () => {
@@ -326,15 +366,11 @@ describe("MyTeamsPage Integration Flow", () => {
     });
     expect(teamHeading).toBeInTheDocument();
 
-    const cardRoot =
-      teamHeading.closest("div")?.parentElement?.parentElement?.parentElement;
-    expect(cardRoot).not.toBeNull();
-    const deleteBtn = within(cardRoot as HTMLElement)
-      .getAllByRole("button")
-      .find((btn) => !btn.getAttribute("aria-label"));
-    expect(deleteBtn).toBeDefined();
+    const deleteBtn = screen.getByRole("button", {
+      name: /delete kanto e4 speed clear/iu,
+    });
 
-    await user.click(deleteBtn as HTMLButtonElement);
+    await user.click(deleteBtn);
     const cancelDialog = await screen.findByRole("dialog");
     await user.click(
       within(cancelDialog).getByRole("button", { name: /cancel/iu })
@@ -345,7 +381,7 @@ describe("MyTeamsPage Integration Flow", () => {
     expect(screen.getByText("Kanto E4 Speed Clear")).toBeInTheDocument();
     expect(await readPersistedIndex()).toHaveLength(1);
 
-    await user.click(deleteBtn as HTMLButtonElement);
+    await user.click(deleteBtn);
     const confirmDialog = await screen.findByRole("dialog");
     await user.click(
       within(confirmDialog).getByRole("button", { name: /^delete$/iu })
