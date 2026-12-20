@@ -1,7 +1,11 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
-import { generateBreedingTree, toggleTreeNode } from "./breedingTree";
+import {
+  generateBreedingTree,
+  getStatColors,
+  toggleTreeNode,
+} from "./breedingTree";
 
 describe("breedingTree property-based testing", () => {
   const stats = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
@@ -31,6 +35,25 @@ describe("breedingTree property-based testing", () => {
       ),
       { numRuns: 200 }
     );
+  });
+
+  describe("edge cases", () => {
+    it("maps known stats to colors and unknown to #ffffff", () => {
+      const colors = getStatColors(["HP", "UnknownStat"]);
+      expect(colors[0]).toBeDefined();
+      expect(colors[0]).not.toBe("#ffffff");
+      expect(colors[1]).toBe("#ffffff");
+    });
+
+    it("returns empty array when stats are empty", () => {
+      expect(generateBreedingTree(0, [], false)).toEqual([]);
+    });
+
+    it("clamps IV count to maximum 6", () => {
+      const extendedStats = ["HP", "Atk", "Def", "SpA", "SpD", "Spe", "Extra"];
+      const tree = generateBreedingTree(7, extendedStats, false);
+      expect(tree.length).toBe(6);
+    });
   });
 
   describe("Invariant 2: toggleTreeNode - propagation and idempotence", () => {

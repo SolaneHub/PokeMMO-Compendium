@@ -58,6 +58,7 @@ function collectRepoTestFiles(dir: string): string[] {
 const DOMAIN_TEST_PATTERNS = [
   /^src\/pages\/breeding\/utils\/.*\.test\.ts$/,
   /^src\/pages\/catch-calculator\/utils\/.*\.test\.ts$/,
+  /^src\/services\/.*\.test\.ts$/,
   /^src\/types\/.*\.test\.ts$/,
   /^src\/utils\/.*\.test\.ts$/,
   /^scripts\/.*\.test\.ts$/,
