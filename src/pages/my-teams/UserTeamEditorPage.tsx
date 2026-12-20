@@ -14,6 +14,7 @@ import {
   getEnemyStrategies,
   REGIONS,
   removeEnemyFromTeamPool,
+  type StrategyTarget,
   updateEnemyStrategies,
   updateTeamMemberAt,
 } from "@/pages/my-teams/utils/teamEditorState";
@@ -30,7 +31,9 @@ const UserTeamEditorPage = () => {
   const { team, setTeam, loading, saving, saveTeam } = useTeamEditor();
   const [activeView, setActiveView] = useState("settings");
   const [activeId, setActiveId] = useState<string | number | null>(null);
-  const [activeContext, setActiveContext] = useState<string | null>(null);
+  const [activeContext, setActiveContext] = useState<StrategyTarget | null>(
+    null
+  );
   const [showAddEnemyModal, setShowAddEnemyModal] = useState(false);
   const [targetMemberForAdd, setTargetMemberForAdd] =
     useState<EliteFourMember | null>(null);
@@ -41,7 +44,7 @@ const UserTeamEditorPage = () => {
   const handleNavigate = (
     view: string,
     id: string | number | null = null,
-    context: string | null = null
+    context: StrategyTarget | null = null
   ) => {
     setActiveView(view);
     setActiveId(id);
@@ -63,13 +66,19 @@ const UserTeamEditorPage = () => {
   };
 
   const handleRemoveEnemyPokemon = (
+    region: string,
     memberName: string,
     pokemonName: string
   ) => {
     if (!team) {
       return;
     }
-    const updated = removeEnemyFromTeamPool(team, memberName, pokemonName);
+    const updated = removeEnemyFromTeamPool(
+      team,
+      region,
+      memberName,
+      pokemonName
+    );
     if (!updated) {
       return;
     }
@@ -77,7 +86,8 @@ const UserTeamEditorPage = () => {
     if (
       activeView === "strategy" &&
       activeId === pokemonName &&
-      activeContext === memberName
+      activeContext?.region === region &&
+      activeContext?.memberName === memberName
     ) {
       handleNavigate("settings");
     }
@@ -87,9 +97,10 @@ const UserTeamEditorPage = () => {
     if (!(targetMemberForAdd && team)) {
       return;
     }
-    const memberName = targetMemberForAdd.name;
+    const { region, name: memberName } = targetMemberForAdd;
     const { team: updated, alreadyExists } = addEnemyToTeamPool(
       team,
+      region,
       memberName,
       pokemonName
     );
@@ -98,17 +109,17 @@ const UserTeamEditorPage = () => {
       return;
     }
     setTeam(updated);
-    handleNavigate("strategy", pokemonName, memberName);
+    handleNavigate("strategy", pokemonName, { region, memberName });
   };
 
   const handleUpdateStrategies = (newSteps: StrategyStep[]) => {
-    if (
-      activeView !== "strategy" ||
-      !activeContext ||
-      !activeId ||
-      typeof activeId !== "string" ||
-      !team
-    ) {
+    const canUpdate =
+      activeView === "strategy" &&
+      activeContext !== null &&
+      typeof activeId === "string" &&
+      activeId.length > 0 &&
+      team !== null;
+    if (!(canUpdate && activeContext && team && typeof activeId === "string")) {
       return;
     }
     setTeam(updateEnemyStrategies(team, activeContext, activeId, newSteps));
@@ -159,9 +170,14 @@ const UserTeamEditorPage = () => {
     mainContent = (
       <div className="animate-fade-in custom-scrollbar h-full overflow-y-auto p-4 lg:p-8">
         <StrategyEditor
-          key={activeId}
+          key={`${activeContext?.region ?? ""}-${activeContext?.memberName ?? ""}-${activeId}`}
           selectedEnemyPokemon={activeId as string}
-          steps={getEnemyStrategies(team, activeContext, activeId)}
+          steps={getEnemyStrategies(
+            team,
+            activeContext?.region ?? null,
+            activeContext?.memberName ?? null,
+            activeId
+          )}
           onUpdateSteps={handleUpdateStrategies}
         />
       </div>
@@ -188,6 +204,7 @@ const UserTeamEditorPage = () => {
           team={team}
           activeView={activeView}
           activeId={activeId}
+          activeContext={activeContext}
           onNavigate={handleNavigate}
           regions={REGIONS}
           availableMembers={availableMembers}

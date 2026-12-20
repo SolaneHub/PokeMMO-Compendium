@@ -5,6 +5,7 @@ import {
   SidebarItem,
   SidebarSection,
 } from "@/pages/my-teams/components/Editor/SidebarPrimitives";
+import type { StrategyTarget } from "@/pages/my-teams/utils/teamEditorState";
 import type { Team, TeamMember } from "@/types/teams";
 import type { EliteFourMember } from "@/utils/eliteFourMembers";
 import { getSpriteUrlByName } from "@/utils/pokemonImageHelper";
@@ -15,16 +16,21 @@ interface EditorSidebarProps {
   team: Team;
   activeView: string;
   activeId: NavigationId;
+  activeContext: StrategyTarget | null;
   onNavigate: (
     view: string,
     id?: NavigationId,
-    context?: string | null
+    context?: StrategyTarget | null
   ) => void;
   regions: string[];
   availableMembers: EliteFourMember[];
-  enemyPools: Record<string, string[]>;
+  enemyPools: Record<string, Record<string, string[]>>;
   onAddEnemy: (member: EliteFourMember) => void;
-  onRemoveEnemy: (memberName: string, pokemonName: string) => void;
+  onRemoveEnemy: (
+    region: string,
+    memberName: string,
+    pokemonName: string
+  ) => void;
   className?: string;
 }
 
@@ -32,6 +38,7 @@ const EditorSidebar = ({
   team,
   activeView,
   activeId,
+  activeContext,
   onNavigate,
   regions,
   availableMembers,
@@ -120,6 +127,7 @@ const EditorSidebar = ({
         enemyPools={enemyPools}
         activeView={activeView}
         activeId={activeId}
+        activeContext={activeContext}
         onNavigate={onNavigate}
         onAddEnemy={onAddEnemy}
         onRemoveEnemy={onRemoveEnemy}

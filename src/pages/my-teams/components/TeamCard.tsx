@@ -1,14 +1,14 @@
 import { Edit, Map as MapIcon, Trash2 } from "lucide-react";
 
 import Button from "@/components/ui/Button";
-import type { Team } from "@/types/teams";
+import type { TeamSummary } from "@/types/teams";
 import {
   getSpriteUrlById,
   getSpriteUrlByName,
 } from "@/utils/pokemonImageHelper";
 
 interface TeamCardProps {
-  team: Team;
+  team: TeamSummary;
   onClick?: () => void;
   onDelete: (teamId: string) => void;
 }
@@ -60,7 +60,10 @@ const TeamCard = ({ team, onClick, onDelete }: TeamCardProps) => {
         </div>
 
         <div className="mt-auto flex justify-between gap-1 overflow-hidden rounded-lg bg-[#0f1014] p-2">
-          {team.members?.slice(0, 6).map((member, idx) => (
+          {Array.from(
+            { length: 6 },
+            (_, idx) => team.members?.[idx] ?? null
+          ).map((member, idx) => (
             <div
               key={
                 member?.name

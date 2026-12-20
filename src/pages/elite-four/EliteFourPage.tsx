@@ -12,9 +12,18 @@ import PokemonSelection from "@/pages/elite-four/components/PokemonSelection";
 import RegionSelection from "@/pages/elite-four/components/RegionSelection";
 import TeamSelection from "@/pages/elite-four/components/TeamSelection";
 import ViewTeamBuildButton from "@/pages/elite-four/components/ViewTeamBuildButton";
-import { getTeams, TEAMS_QUERY_KEY } from "@/services/teamsService";
+import {
+  getTeamMemberQueryKey,
+  getTeamMemberStrategies,
+  getTeams,
+  TEAMS_QUERY_KEY,
+} from "@/services/teamsService";
 import type { StrategyStep } from "@/types/strategy";
-import type { Team, TeamMember } from "@/types/teams";
+import type {
+  MemberStrategyFile,
+  TeamMember,
+  TeamSummary,
+} from "@/types/teams";
 import { getMembersByRegion } from "@/utils/eliteFourMembers";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 import { getPokemonBackgroundStyle } from "@/utils/pokemonColors";
@@ -25,8 +34,8 @@ function EliteFourPage() {
     data: approvedTeams = [],
     isLoading: loadingTeams,
     error: teamsError,
-  } = useDataQuery<Team[]>(TEAMS_QUERY_KEY, getTeams, {
-    ttl: 1000 * 60 * 10, // 10 minuti di cache per le strategie approvate
+  } = useDataQuery<TeamSummary[]>(TEAMS_QUERY_KEY, getTeams, {
+    ttl: 1000 * 60 * 10, // 10 minuti di cache per l'indice dei team
   });
   const error = teamsError
     ? "Failed to load community strategies. Please try again later."
@@ -55,39 +64,70 @@ function EliteFourPage() {
     [approvedTeams, selectedTeamId]
   );
 
+  const hasMemberFile = Boolean(
+    selectedTeamId &&
+      selectedRegion &&
+      selectedMember &&
+      currentTeamData?.coverage?.[selectedRegion]?.includes(selectedMember)
+  );
+
+  const memberQueryTarget =
+    hasMemberFile && selectedTeamId && selectedRegion && selectedMember
+      ? {
+          teamId: selectedTeamId,
+          region: selectedRegion,
+          member: selectedMember,
+        }
+      : null;
+
+  const { data: memberStrategyData, isLoading: loadingMemberStrategies } =
+    useDataQuery<MemberStrategyFile | null>(
+      memberQueryTarget
+        ? getTeamMemberQueryKey(
+            memberQueryTarget.teamId,
+            memberQueryTarget.region,
+            memberQueryTarget.member
+          )
+        : "teams:member:none",
+      () =>
+        memberQueryTarget
+          ? getTeamMemberStrategies(
+              memberQueryTarget.teamId,
+              memberQueryTarget.region,
+              memberQueryTarget.member
+            )
+          : Promise.resolve(null),
+      {
+        enabled: memberQueryTarget !== null,
+        ttl: 1000 * 60 * 10,
+      }
+    );
+
   const currentTeamBuilds = useMemo(() => {
     if (!currentTeamData?.members) {
       return [];
     }
     return currentTeamData.members
-      .map((m) => {
-        if (!m) {
-          return null;
-        }
-
-        return {
-          name: m.name,
-          item: m.item,
-          ability: m.ability,
-          nature: m.nature,
-          evs: m.evs,
-          ivs: m.ivs,
-          moves: m.moves,
-        };
-      })
-      .filter((m): m is TeamMember => m !== null);
+      .filter((m): m is TeamMember => m !== null)
+      .map((m) => ({
+        name: m.name,
+        item: m.item,
+        ability: m.ability,
+        nature: m.nature,
+        evs: m.evs,
+        ivs: m.ivs ?? "",
+        moves: m.moves,
+      }));
   }, [currentTeamData]);
 
   const filteredEliteFour = getMembersByRegion(selectedRegion);
 
   const pokemonNamesForSelectedTeam = useMemo(() => {
-    if (!(selectedMember && currentTeamData?.enemyPools)) {
+    if (!(hasMemberFile && memberStrategyData?.enemyPool)) {
       return [];
     }
-    const memberName = selectedMember;
-    const pool = currentTeamData.enemyPools[memberName] || [];
-    return [...pool].sort((a, b) => a.localeCompare(b));
-  }, [selectedMember, currentTeamData]);
+    return [...memberStrategyData.enemyPool].sort((a, b) => a.localeCompare(b));
+  }, [hasMemberFile, memberStrategyData]);
 
   const currentPokemonObject = selectedPokemon
     ? pokemonMap.get(selectedPokemon)
@@ -126,15 +166,12 @@ function EliteFourPage() {
     setSelectedPokemon(pokemonName);
     setIsPokemonDetailsVisible(true);
 
-    const memberName = selectedMember;
-    if (!memberName) {
+    if (!selectedMember) {
       return;
     }
 
-    let strategy: StrategyStep[] = [];
-    if (currentTeamData?.strategies?.[memberName]?.[pokemonName]) {
-      strategy = currentTeamData.strategies[memberName][pokemonName] || [];
-    }
+    const strategy: StrategyStep[] =
+      memberStrategyData?.strategies?.[pokemonName] || [];
 
     initializeStrategy(strategy);
   };
@@ -209,14 +246,22 @@ function EliteFourPage() {
         />
       )}
 
-      {selectedMember && pokemonNamesForSelectedTeam.length > 0 && (
-        <PokemonSelection
-          pokemonNames={pokemonNamesForSelectedTeam}
-          selectedPokemon={selectedPokemon}
-          onPokemonClick={handlePokemonCardClick}
-          pokemonMap={pokemonMap}
-        />
+      {Boolean(selectedMember && loadingMemberStrategies) && (
+        <div className="mt-6 text-center text-slate-400">
+          Loading strategies for {selectedMember}...
+        </div>
       )}
+
+      {Boolean(selectedMember) &&
+        !loadingMemberStrategies &&
+        pokemonNamesForSelectedTeam.length > 0 && (
+          <PokemonSelection
+            pokemonNames={pokemonNamesForSelectedTeam}
+            selectedPokemon={selectedPokemon}
+            onPokemonClick={handlePokemonCardClick}
+            pokemonMap={pokemonMap}
+          />
+        )}
 
       {Boolean(pokemonMap) && isTeamBuildVisible && (
         <TeamBuildModal

@@ -1,8 +1,8 @@
-import type { Team } from "@/types/teams";
+import type { TeamSummary } from "@/types/teams";
 import { FEATURE_CONFIG } from "@/utils/featureConfig";
 
 interface TeamSelectionProps {
-  readonly teams: Team[];
+  readonly teams: TeamSummary[];
   readonly selectedTeamId: string | undefined;
   readonly onTeamClick: (teamId: string) => void;
 }

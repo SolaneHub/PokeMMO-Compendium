@@ -32,24 +32,44 @@ const ensureStepIds = (steps: StrategyStep[]): StrategyStep[] => {
   });
 };
 
+const sanitizeMemberStrategies = (
+  memberStrats: Record<string, StrategyStep[]>
+): void => {
+  for (const enemyName of Object.keys(memberStrats)) {
+    const steps = memberStrats[enemyName];
+    if (steps) {
+      memberStrats[enemyName] = ensureStepIds(steps);
+    }
+  }
+};
+
 const sanitizeStrategies = (
   strategies: Team["strategies"]
 ): Team["strategies"] => {
   if (!strategies || typeof strategies !== "object") {
     return {};
   }
-  for (const memberName of Object.keys(strategies)) {
-    const memberStrats = strategies[memberName];
-    if (memberStrats && typeof memberStrats === "object") {
-      for (const enemyName of Object.keys(memberStrats)) {
-        const steps = memberStrats[enemyName];
-        if (steps) {
-          memberStrats[enemyName] = ensureStepIds(steps);
+  for (const regionStrats of Object.values(strategies)) {
+    if (regionStrats && typeof regionStrats === "object") {
+      for (const memberStrats of Object.values(regionStrats)) {
+        if (memberStrats && typeof memberStrats === "object") {
+          sanitizeMemberStrategies(memberStrats);
         }
       }
     }
   }
   return strategies;
+};
+
+const sanitizeRegionPools = (
+  regionPools: Record<string, string[]>
+): Record<string, string[]> => {
+  for (const member of Object.keys(regionPools)) {
+    if (!Array.isArray(regionPools[member])) {
+      regionPools[member] = [];
+    }
+  }
+  return regionPools;
 };
 
 const sanitizeTeam = (teamData: Team | null): Team | null => {
@@ -64,13 +84,12 @@ const sanitizeTeam = (teamData: Team | null): Team | null => {
     sanitized.region = null;
   }
 
-  if (sanitized.enemyPools && typeof sanitized.enemyPools === "object") {
-    const pools = sanitized.enemyPools;
-    for (const key of Object.keys(pools)) {
-      if (!Array.isArray(pools[key])) {
-        pools[key] = [];
-      }
-    }
+  for (const region of Object.keys(sanitized.enemyPools)) {
+    const regionPools = sanitized.enemyPools[region];
+    sanitized.enemyPools[region] =
+      regionPools && typeof regionPools === "object"
+        ? sanitizeRegionPools(regionPools)
+        : {};
   }
   return sanitized;
 };

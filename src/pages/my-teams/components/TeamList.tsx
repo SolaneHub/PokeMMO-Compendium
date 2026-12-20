@@ -1,9 +1,9 @@
-import type { Team } from "@/types/teams";
+import type { TeamSummary } from "@/types/teams";
 
 import TeamCard from "./TeamCard";
 
 interface TeamListProps {
-  teams: Team[];
+  teams: TeamSummary[];
   onTeamClick: (teamId: string) => void;
   onDeleteTeam: (teamId: string) => void;
 }

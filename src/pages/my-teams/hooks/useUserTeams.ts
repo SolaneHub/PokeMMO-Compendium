@@ -8,12 +8,12 @@ import {
   getTeams,
   TEAMS_QUERY_KEY,
 } from "@/services/teamsService";
-import type { Team } from "@/types/teams";
+import type { Team, TeamSummary } from "@/types/teams";
 
 export function useUserTeams() {
   const showToast = useToast();
 
-  const { data, isLoading, error, refetch } = useDataQuery<Team[]>(
+  const { data, isLoading, error, refetch } = useDataQuery<TeamSummary[]>(
     TEAMS_QUERY_KEY,
     () => getTeams(),
     { enabled: true }
@@ -24,7 +24,7 @@ export function useUserTeams() {
   const createTeam = useCallback(
     async (teamName: string) => {
       try {
-        const newTeam: Team = {
+        const newTeam: Omit<Team, "id"> = {
           name: teamName,
           region: null,
           members: new Array(6).fill(null),

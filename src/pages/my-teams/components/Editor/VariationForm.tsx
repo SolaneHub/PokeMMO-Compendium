@@ -160,29 +160,32 @@ const VariationForm = ({
 
         {currentNestedSteps.length > 0 ? (
           <ol className="space-y-3">
-            {currentNestedSteps.map((step: StrategyStep, i: number) => (
-              <SortableStepItem
-                key={step.id}
-                id={step.id}
-                index={i}
-                variant="nested"
-                isFirst={i === 0}
-                isLast={i === currentNestedSteps.length - 1}
-                onMoveUp={() => reorderSteps(i, i - 1)}
-                onMoveDown={() => reorderSteps(i, i + 1)}
-                draggable={true}
-                onDragStart={(e) => handleDragStart(i, e)}
-                onDragOver={handleDragOver}
-                onDrop={(e) => handleDrop(i, e)}
-                onRemove={() => removeStep(step.id)}
-              >
-                {renderStepContent(step, (updated: StrategyStep) => {
-                  const newSteps = [...currentNestedSteps];
-                  newSteps[i] = updated;
-                  updateNestedSteps(newSteps);
-                })}
-              </SortableStepItem>
-            ))}
+            {currentNestedSteps.map((step: StrategyStep, i: number) => {
+              const stepId = step.id ?? `nested-${i}`;
+              return (
+                <SortableStepItem
+                  key={stepId}
+                  id={stepId}
+                  index={i}
+                  variant="nested"
+                  isFirst={i === 0}
+                  isLast={i === currentNestedSteps.length - 1}
+                  onMoveUp={() => reorderSteps(i, i - 1)}
+                  onMoveDown={() => reorderSteps(i, i + 1)}
+                  draggable={true}
+                  onDragStart={(e) => handleDragStart(i, e)}
+                  onDragOver={handleDragOver}
+                  onDrop={(e) => handleDrop(i, e)}
+                  onRemove={() => removeStep(stepId)}
+                >
+                  {renderStepContent(step, (updated: StrategyStep) => {
+                    const newSteps = [...currentNestedSteps];
+                    newSteps[i] = updated;
+                    updateNestedSteps(newSteps);
+                  })}
+                </SortableStepItem>
+              );
+            })}
           </ol>
         ) : (
           <div className="rounded-xl border-2 border-dashed border-white/10 bg-black/10 py-8 text-center">

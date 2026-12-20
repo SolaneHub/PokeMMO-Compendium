@@ -4,6 +4,11 @@ import type { EliteFourMember } from "@/utils/eliteFourMembers";
 
 export const REGIONS = ["Kanto", "Johto", "Hoenn", "Sinnoh", "Unova"];
 
+export interface StrategyTarget {
+  region: string;
+  memberName: string;
+}
+
 export const updateTeamMemberAt = (
   team: Team,
   slotIndex: number,
@@ -16,10 +21,12 @@ export const updateTeamMemberAt = (
 
 export const removeEnemyFromTeamPool = (
   team: Team,
+  region: string,
   memberName: string,
   pokemonName: string
 ): Team | null => {
-  const currentPool = team.enemyPools?.[memberName];
+  const regionPools = team.enemyPools?.[region];
+  const currentPool = regionPools?.[memberName];
   if (!currentPool) {
     return null;
   }
@@ -27,17 +34,22 @@ export const removeEnemyFromTeamPool = (
     ...team,
     enemyPools: {
       ...team.enemyPools,
-      [memberName]: currentPool.filter((p) => p !== pokemonName),
+      [region]: {
+        ...regionPools,
+        [memberName]: currentPool.filter((p) => p !== pokemonName),
+      },
     },
   };
 };
 
 export const addEnemyToTeamPool = (
   team: Team,
+  region: string,
   memberName: string,
   pokemonName: string
 ): { team: Team; alreadyExists: boolean } => {
-  const currentList = team.enemyPools?.[memberName] || [];
+  const regionPools = team.enemyPools?.[region];
+  const currentList = regionPools?.[memberName] || [];
   if (currentList.includes(pokemonName)) {
     return { team, alreadyExists: true };
   }
@@ -46,7 +58,10 @@ export const addEnemyToTeamPool = (
       ...team,
       enemyPools: {
         ...team.enemyPools,
-        [memberName]: [...currentList, pokemonName],
+        [region]: {
+          ...regionPools,
+          [memberName]: [...currentList, pokemonName],
+        },
       },
     },
     alreadyExists: false,
@@ -55,27 +70,34 @@ export const addEnemyToTeamPool = (
 
 export const getEnemyStrategies = (
   team: Team | null,
+  region: string | null,
   memberName: string | null,
   enemyName: string | number | null
 ): StrategyStep[] => {
-  if (!(team && memberName && enemyName) || typeof enemyName !== "string") {
+  if (
+    !(team && region && memberName && enemyName) ||
+    typeof enemyName !== "string"
+  ) {
     return [];
   }
-  return team.strategies?.[memberName]?.[enemyName] || [];
+  return team.strategies?.[region]?.[memberName]?.[enemyName] || [];
 };
 
 export const updateEnemyStrategies = (
   team: Team,
-  memberName: string,
+  target: StrategyTarget,
   enemyName: string,
   steps: StrategyStep[]
 ): Team => ({
   ...team,
   strategies: {
     ...team.strategies,
-    [memberName]: {
-      ...team.strategies?.[memberName],
-      [enemyName]: steps,
+    [target.region]: {
+      ...team.strategies?.[target.region],
+      [target.memberName]: {
+        ...team.strategies?.[target.region]?.[target.memberName],
+        [enemyName]: steps,
+      },
     },
   },
 });
@@ -89,8 +111,9 @@ export const calculateRegionCoveragePercent = (
   if (regionMembers.length === 0) {
     return 0;
   }
+  const regionStrategies = strategies?.[region];
   const coveredCount = regionMembers.filter(
-    (m) => Object.keys(strategies?.[m.name] || {}).length > 0
+    (m) => Object.keys(regionStrategies?.[m.name] || {}).length > 0
   ).length;
   return Math.round((coveredCount / regionMembers.length) * 100);
 };

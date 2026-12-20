@@ -105,33 +105,36 @@ const StrategyEditor = ({
       <div className="flex-1 space-y-4">
         {steps.length > 0 ? (
           <div className="space-y-4 pb-20">
-            {steps.map((step, i) => (
-              <SortableStepItem
-                key={step.id}
-                id={step.id}
-                index={i}
-                isFirst={i === 0}
-                isLast={i === steps.length - 1}
-                onMoveUp={() => moveItem(i, "up")}
-                onMoveDown={() => moveItem(i, "down")}
-                draggable={true}
-                onDragStart={(e) => handleDragStart(i, e)}
-                onDragOver={handleDragOver}
-                onDrop={(e) => handleDrop(i, e)}
-                onRemove={() =>
-                  onUpdateSteps(steps.filter((_, idx) => idx !== i))
-                }
-              >
-                <StepForm
-                  step={step}
-                  onChange={(updatedStep) => {
-                    const newSteps = [...steps];
-                    newSteps[i] = updatedStep;
-                    onUpdateSteps(newSteps);
-                  }}
-                />
-              </SortableStepItem>
-            ))}
+            {steps.map((step, i) => {
+              const stepId = step.id ?? `step-${i}`;
+              return (
+                <SortableStepItem
+                  key={stepId}
+                  id={stepId}
+                  index={i}
+                  isFirst={i === 0}
+                  isLast={i === steps.length - 1}
+                  onMoveUp={() => moveItem(i, "up")}
+                  onMoveDown={() => moveItem(i, "down")}
+                  draggable={true}
+                  onDragStart={(e) => handleDragStart(i, e)}
+                  onDragOver={handleDragOver}
+                  onDrop={(e) => handleDrop(i, e)}
+                  onRemove={() =>
+                    onUpdateSteps(steps.filter((_, idx) => idx !== i))
+                  }
+                >
+                  <StepForm
+                    step={step}
+                    onChange={(updatedStep) => {
+                      const newSteps = [...steps];
+                      newSteps[i] = updatedStep;
+                      onUpdateSteps(newSteps);
+                    }}
+                  />
+                </SortableStepItem>
+              );
+            })}
             {/* Bottom Add Button */}
             <Button
               onClick={addStep}
