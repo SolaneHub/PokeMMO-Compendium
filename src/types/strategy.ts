@@ -1,10 +1,13 @@
 import { z } from "zod";
 
-import { generateId } from "@/utils/idUtils";
+export type StrategyBranchKind = "ai" | "option" | "unexpected";
+
+export const StrategyBranchKindSchema = z.enum(["ai", "option", "unexpected"]);
 
 export interface StrategyVariation {
-  type: string;
+  type?: string | undefined;
   name?: string | undefined;
+  kind?: StrategyBranchKind | undefined;
   warning?: string | undefined;
   steps?: StrategyStep[] | undefined;
 }
@@ -12,30 +15,31 @@ export interface StrategyVariation {
 export const StrategyVariationSchema: z.ZodType<StrategyVariation> = z.lazy(
   () =>
     z.object({
-      type: z.string(),
+      type: z.string().optional(),
       name: z.string().optional(),
+      kind: StrategyBranchKindSchema.optional(),
       warning: z.string().optional(),
       steps: z.array(z.lazy(() => StrategyStepSchema)).optional(),
     })
 );
 
 export interface StrategyStep {
-  id: string;
-  type: string;
-  description?: string | undefined;
-  notes?: string | undefined;
+  id?: string | undefined;
+  type?: string | undefined;
   player?: string | undefined;
+  actions?: string[] | undefined;
+  tip?: string | undefined;
   warning?: string | undefined;
   variations?: StrategyVariation[] | undefined;
 }
 
 export const StrategyStepSchema: z.ZodType<StrategyStep> = z.lazy(() =>
   z.object({
-    id: z.string().default(() => generateId("step")),
-    type: z.string(),
-    description: z.string().optional(),
-    notes: z.string().optional(),
+    id: z.string().optional(),
+    type: z.string().optional(),
     player: z.string().optional(),
+    actions: z.array(z.string()).optional(),
+    tip: z.string().optional(),
     warning: z.string().optional(),
     variations: z.array(StrategyVariationSchema).optional(),
   })

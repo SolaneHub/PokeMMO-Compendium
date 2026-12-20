@@ -1,9 +1,20 @@
-import type { Team } from "@/types/teams";
+import type { MemberStrategyFile, Team, TeamSummary } from "@/types/teams";
+import { getMemberStrategyRelativePath } from "@/utils/teamDataPaths";
 
 const BASE = import.meta.env.BASE_URL || "/";
 
-async function fetchStaticTeams(): Promise<Team[]> {
-  const response = await fetch(`${BASE}data/eliteFourTeams.json`, {
+const TEAMS_QUERY_KEY = "teams:index";
+
+function getTeamMemberQueryKey(
+  teamId: string,
+  region: string,
+  member: string
+): string {
+  return `teams:${teamId}:${region}:${member}`;
+}
+
+async function fetchTeamsIndex(): Promise<TeamSummary[]> {
+  const response = await fetch(`${BASE}data/teams/index.json`, {
     cache: import.meta.env.DEV ? "no-store" : "default",
   });
   if (!response.ok) {
@@ -11,57 +22,131 @@ async function fetchStaticTeams(): Promise<Team[]> {
   }
   const rawList: unknown = await response.json();
   if (!Array.isArray(rawList)) {
-    console.warn("[teamsService] Expected array for teams payload");
+    console.warn("[teamsService] Expected array for teams index payload");
     return [];
   }
-  return rawList as Team[];
+  return [...(rawList as TeamSummary[])].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+  );
 }
 
-async function persistTeams(teams: Team[]): Promise<void> {
+async function getTeamMemberStrategies(
+  teamId: string,
+  region: string,
+  member: string
+): Promise<MemberStrategyFile | null> {
+  const relPath = getMemberStrategyRelativePath(teamId, region, member);
+  const response = await fetch(`${BASE}data/${relPath}`, {
+    cache: import.meta.env.DEV ? "no-store" : "default",
+  });
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(
+      `Failed to load strategies for ${teamId} (${region} - ${member}): ${response.status}`
+    );
+  }
+  const raw: unknown = await response.json();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return null;
+  }
+  return raw as MemberStrategyFile;
+}
+
+type LocalTeamsApiPayload =
+  | { action: "upsert"; team: Team }
+  | { action: "delete"; teamId: string }
+  | {
+      action: "upsert-member";
+      teamId: string;
+      region: string;
+      member: string;
+      data: MemberStrategyFile;
+    };
+
+async function sendLocalTeamsRequest(
+  payload: LocalTeamsApiPayload
+): Promise<void> {
   if (!import.meta.env.DEV) {
     throw new Error("Team persistence is only available in development mode.");
   }
   const response = await fetch("/__local-api/teams", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ teams }),
+    body: JSON.stringify(payload),
   });
   if (!response.ok) {
     throw new Error(`Failed to save teams to disk: ${response.status}`);
   }
 }
 
-export const TEAMS_QUERY_KEY = "teams:all";
-
-export function getTeams(): Promise<Team[]> {
-  return fetchStaticTeams();
+function getTeams(): Promise<TeamSummary[]> {
+  return fetchTeamsIndex();
 }
 
-export async function getUserTeam(teamId: string): Promise<Team | null> {
+async function getUserTeam(teamId: string): Promise<Team | null> {
   const teams = await getTeams();
-  return teams.find((t) => t.id === teamId) ?? null;
+  const summary = teams.find((t) => t.id === teamId);
+  if (!summary) {
+    return null;
+  }
+
+  const enemyPools: NonNullable<Team["enemyPools"]> = {};
+  const strategies: NonNullable<Team["strategies"]> = {};
+  const tasks: Promise<void>[] = [];
+
+  for (const [region, members] of Object.entries(summary.coverage ?? {})) {
+    for (const member of members) {
+      tasks.push(
+        getTeamMemberStrategies(teamId, region, member).then((file) => {
+          if (!file) {
+            return;
+          }
+          enemyPools[region] ??= {};
+          strategies[region] ??= {};
+          enemyPools[region][member] = file.enemyPool;
+          strategies[region][member] = file.strategies;
+        })
+      );
+    }
+  }
+
+  await Promise.all(tasks);
+
+  const paddedMembers: Team["members"] = Array.from(
+    { length: Math.max(6, summary.members.length) },
+    (_, idx) => summary.members[idx] ?? null
+  );
+
+  return {
+    ...summary,
+    members: paddedMembers,
+    enemyPools,
+    strategies,
+  };
 }
 
-export async function createUserTeam(teamData: Partial<Team>): Promise<string> {
+async function createUserTeam(
+  teamData: Omit<Team, "id"> & { id?: string }
+): Promise<string> {
   if (!import.meta.env.DEV) {
     throw new Error("Team persistence is only available in development mode.");
   }
   const { TeamSchema } = await import("@/types/teams");
-  const validatedData = TeamSchema.parse(teamData);
-  const teams = await getTeams();
-  const id = validatedData.id || crypto.randomUUID();
+  const id = teamData.id || crypto.randomUUID();
   const now = new Date().toISOString();
-  const newTeam: Team = {
-    ...validatedData,
+  const validatedData = TeamSchema.parse({
+    ...teamData,
     id,
-    createdAt: now,
+    createdAt: teamData.createdAt ?? now,
     updatedAt: now,
-  };
-  await persistTeams([...teams, newTeam]);
+  });
+  await sendLocalTeamsRequest({ action: "upsert", team: validatedData });
   return id;
 }
 
-export async function updateUserTeam(
+async function updateUserTeam(
   teamId: string,
   updates: Partial<Team>
 ): Promise<void> {
@@ -69,23 +154,51 @@ export async function updateUserTeam(
     throw new Error("Team persistence is only available in development mode.");
   }
   const { TeamSchema } = await import("@/types/teams");
-  const validatedUpdates = TeamSchema.partial().parse(updates);
-  const teams = await getTeams();
-  const updatedTeams: Team[] = teams.map((t) => {
-    if (t.id !== teamId) {
-      return t;
-    }
-    return {
-      ...t,
-      ...validatedUpdates,
-      updatedAt: new Date().toISOString(),
-    } as Team;
+  const existing = await getUserTeam(teamId);
+  if (!existing) {
+    throw new Error(`Team not found: ${teamId}`);
+  }
+  const merged = TeamSchema.parse({
+    ...existing,
+    ...updates,
+    id: teamId,
+    updatedAt: new Date().toISOString(),
   });
-  await persistTeams(updatedTeams);
+  await sendLocalTeamsRequest({ action: "upsert", team: merged });
 }
 
-export async function deleteUserTeam(teamId: string): Promise<void> {
-  const teams = await getTeams();
-  const filtered = teams.filter((t) => t.id !== teamId);
-  await persistTeams(filtered);
+async function saveTeamMemberStrategies(
+  teamId: string,
+  region: string,
+  member: string,
+  data: MemberStrategyFile
+): Promise<void> {
+  if (!import.meta.env.DEV) {
+    throw new Error("Team persistence is only available in development mode.");
+  }
+  const { MemberStrategyFileSchema } = await import("@/types/teams");
+  const validated = MemberStrategyFileSchema.parse(data);
+  await sendLocalTeamsRequest({
+    action: "upsert-member",
+    teamId,
+    region,
+    member,
+    data: validated,
+  });
 }
+
+async function deleteUserTeam(teamId: string): Promise<void> {
+  await sendLocalTeamsRequest({ action: "delete", teamId });
+}
+
+export {
+  createUserTeam,
+  deleteUserTeam,
+  getTeamMemberQueryKey,
+  getTeamMemberStrategies,
+  getTeams,
+  getUserTeam,
+  saveTeamMemberStrategies,
+  TEAMS_QUERY_KEY,
+  updateUserTeam,
+};

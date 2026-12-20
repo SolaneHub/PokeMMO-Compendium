@@ -49,6 +49,10 @@ const membersMap = new Map<string, EliteFourMember>(
   eliteFourMembers.map((m) => [m.name, m])
 );
 
+const membersByRegionAndNameMap = new Map<string, EliteFourMember>(
+  eliteFourMembers.map((m) => [`${m.region}:${m.name}`, m])
+);
+
 const getAllEliteFourMembers = (): EliteFourMember[] => eliteFourMembers;
 
 const getMembersByRegion = (regionName: string | null): EliteFourMember[] => {
@@ -61,10 +65,17 @@ const getMembersByRegion = (regionName: string | null): EliteFourMember[] => {
 const getMemberByName = (memberName: string): EliteFourMember | null =>
   membersMap.get(memberName) || null;
 
+const getMemberByRegionAndName = (
+  regionName: string,
+  memberName: string
+): EliteFourMember | null =>
+  membersByRegionAndNameMap.get(`${regionName}:${memberName}`) || null;
+
 export type { EliteFourMember };
 export {
   eliteFourMembers,
   getAllEliteFourMembers,
   getMemberByName,
+  getMemberByRegionAndName,
   getMembersByRegion,
 };

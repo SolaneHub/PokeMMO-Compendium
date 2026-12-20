@@ -6,7 +6,6 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { configDefaults } from "vitest/config";
-import { z } from "zod";
 
 import { createLocalTeamsMiddleware } from "./scripts/localTeamsMiddleware";
 
@@ -19,12 +18,18 @@ function localTeamsPersistencePlugin(): Plugin {
     name: "local-teams-persistence",
     configureServer(server) {
       const middleware = createLocalTeamsMiddleware({
-        targetPath: resolve(__dirname, "./public/data/eliteFourTeams.json"),
-        validateTeams: async (teams) => {
+        targetDir: resolve(__dirname, "./public/data/teams"),
+        validateTeam: async (team) => {
           const { TeamSchema } = (await server.ssrLoadModule(
             "/src/types/teams.ts"
           )) as typeof import("./src/types/teams");
-          return z.array(TeamSchema).safeParse(teams);
+          return TeamSchema.safeParse(team);
+        },
+        validateMemberFile: async (memberFile) => {
+          const { MemberStrategyFileSchema } = (await server.ssrLoadModule(
+            "/src/types/teams.ts"
+          )) as typeof import("./src/types/teams");
+          return MemberStrategyFileSchema.safeParse(memberFile);
         },
       });
       server.middlewares.use("/__local-api/teams", middleware);

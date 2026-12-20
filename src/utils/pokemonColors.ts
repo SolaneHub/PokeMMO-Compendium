@@ -58,7 +58,7 @@ const getDualShadow = (backgroundStyle: string | null | undefined): string => {
   if (backgroundStyle.startsWith("linear-gradient")) {
     const colors = extractGradientColors(backgroundStyle);
     if (colors.length >= 7) {
-      return ` 0 -7px 12px ${colors[0]}88, /* Red - Top */ 5px -5px 12px ${colors[1]}88, /* Orange */ 7px 0 12px ${colors[2]}88, /* Yellow */ 6px 6px 12px ${colors[3]}aa, /* Green (Opacity Boost) */ 0 7px 12px ${colors[4]}88, /* Blue - Bottom */ -6px 6px 12px ${colors[5]}88, /* Indigo */ -7px 0 12px ${colors[6]}88, /* Violet */ -5px -5px 12px ${colors[0]}88 /* Red Loop Closure */ `;
+      return `-4px 4px 10px ${colors[0]}55, 0 4px 10px ${colors[2]}55, 4px 4px 10px ${colors[6]}55`;
     }
     if (colors.length >= 2) {
       return `0 4px 10px ${colors[0]}aa, 0 2px 5px ${colors[1]}aa`;
