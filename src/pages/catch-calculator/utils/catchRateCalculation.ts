@@ -1,26 +1,21 @@
 import { BALL_TYPES, STATUS_CONDITIONS } from "@/constants/calculatorConstants";
 import type { Pokemon } from "@/types/pokemon";
 
-export interface CatchProbabilityProps {
-  selectedPokemon: Pokemon | null;
-  targetHpPercentage: number;
-  statusCondition: string;
-  ballType: string;
-  dreamBallTurns: number;
-  targetLevel: number;
-  turnsPassed: number;
-  repeatBallCaptures: number;
-  isNightOrCave: boolean;
-}
+const BALL_MULTIPLIER_MAP = new Map(
+  BALL_TYPES.map((b) => [b.name, b.multiplier])
+);
+const STATUS_MULTIPLIER_MAP = new Map(
+  STATUS_CONDITIONS.map((s) => [s.name, s.multiplier])
+);
 
-export const getNestBallMultiplier = (level: number) => {
+const getNestBallMultiplier = (level: number) => {
   if (level <= 16) {
     return 4;
   }
   return Math.max(1, 4 - (level - 16) * 0.2);
 };
 
-export const getDreamBallMultiplier = (turns: number) => {
+const getDreamBallMultiplier = (turns: number) => {
   if (turns >= 3) {
     return 4;
   }
@@ -37,7 +32,7 @@ export const getDreamBallMultiplier = (turns: number) => {
  * Helper to calculate the specific multiplier for each Poke Ball type.
  * Extracted and decomposed to reduce cognitive complexity.
  */
-export const calculateBallMultiplier = (props: {
+const calculateBallMultiplier = (props: {
   ballType: string;
   isNightOrCave: boolean;
   baseSpeed: number;
@@ -58,9 +53,6 @@ export const calculateBallMultiplier = (props: {
     baseCatchRate,
   } = props;
 
-  // Base multiplier from constants
-  const baseMult = BALL_TYPES.find((b) => b.name === ballType)?.multiplier || 1;
-
   switch (ballType) {
     case "Dusk Ball":
       return isNightOrCave ? 2.5 : 1;
@@ -80,9 +72,21 @@ export const calculateBallMultiplier = (props: {
       }
       return 1;
     default:
-      return baseMult;
+      return BALL_MULTIPLIER_MAP.get(ballType) ?? 1;
   }
 };
+
+export interface CatchProbabilityProps {
+  selectedPokemon: Pokemon | null;
+  targetHpPercentage: number;
+  statusCondition: string;
+  ballType: string;
+  dreamBallTurns: number;
+  targetLevel: number;
+  turnsPassed: number;
+  repeatBallCaptures: number;
+  isNightOrCave: boolean;
+}
 
 export function calculateCatchRate({
   selectedPokemon,
@@ -122,8 +126,7 @@ export function calculateCatchRate({
     baseCatchRate,
   });
 
-  const statusMult =
-    STATUS_CONDITIONS.find((s) => s.name === statusCondition)?.multiplier || 1;
+  const statusMult = STATUS_MULTIPLIER_MAP.get(statusCondition) ?? 1;
 
   // Master Ball Check
   if (ballMult === 255) {
