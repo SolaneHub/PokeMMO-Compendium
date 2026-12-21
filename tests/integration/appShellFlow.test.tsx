@@ -57,7 +57,7 @@ describe("App Shell Integration Flows", () => {
       render(<RouterProvider router={memoryRouter} />);
 
       expect(
-        await screen.findByRole("heading", { name: /tools & guides/iu })
+        await screen.findByRole("heading", { name: /welcome, trainer\./iu })
       ).toBeInTheDocument();
       expect(getFetchCallCount("pokedex-summary.json")).toBe(0);
       expect(getFetchCallCount("moves.json")).toBe(0);
@@ -71,7 +71,7 @@ describe("App Shell Integration Flows", () => {
       render(<RouterProvider router={memoryRouter} />);
 
       expect(
-        await screen.findByRole("heading", { name: /tools & guides/iu })
+        await screen.findByRole("heading", { name: /welcome, trainer\./iu })
       ).toBeInTheDocument();
       expect(memoryRouter.state.location.pathname).toBe("/");
     });

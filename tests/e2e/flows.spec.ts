@@ -25,7 +25,7 @@ test.describe("Core User Flows", () => {
     ).toBeVisible();
     await assertNoHorizontalOverflow(page);
 
-    await page.getByRole("button", { name: "Reckless" }).click();
+    await page.getByRole("button", { name: "Burning Fist" }).click();
     await expect(
       page.getByRole("button", { name: "Kanto", exact: true })
     ).toBeVisible();
@@ -45,7 +45,7 @@ test.describe("Core User Flows", () => {
     await expect(
       dialog.getByRole("heading", { name: "Nidoking" })
     ).toBeVisible();
-    await expect(dialog.getByText(/Blissey/iu).first()).toBeVisible();
+    await expect(dialog.getByText(/Stealth Rock/iu).first()).toBeVisible();
     await assertNoHorizontalOverflow(page);
   });
 
@@ -299,11 +299,13 @@ test.describe("Network Error Resilience", () => {
     await page.getByRole("button", { name: "Retry" }).click();
 
     await expect(page.getByRole("alert")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Reckless" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Burning Fist" })
+    ).toBeVisible();
 
     await stubNetworkError(page, "**/data/teams/*/*/*.json", 500);
 
-    await page.getByRole("button", { name: "Reckless" }).click();
+    await page.getByRole("button", { name: "Burning Fist" }).click();
     await expect(
       page.getByRole("button", { name: "Kanto", exact: true })
     ).toBeVisible();
@@ -333,7 +335,7 @@ test.describe("Network Error Resilience", () => {
     await expect(
       dialog.getByRole("heading", { name: "Nidoking" })
     ).toBeVisible();
-    await expect(dialog.getByText(/Blissey/iu).first()).toBeVisible();
+    await expect(dialog.getByText(/Stealth Rock/iu).first()).toBeVisible();
 
     await expect(page.getByText(/Something went wrong/iu)).toHaveCount(0);
     await assertNoHorizontalOverflow(page);
