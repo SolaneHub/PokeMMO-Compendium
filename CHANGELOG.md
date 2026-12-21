@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-21
+
+### Changed
+
+- Replaced `reckless` and `wild-taste` Elite Four team presets with `ghost-dance`, `ghost-wing`, and `reversed-fate`, expanded `balanced-nightmare`, and updated `public/data/teams/index.json`.
+- Updated Elite Four E2E assertions in `tests/e2e/flows.spec.ts` (`Burning Fist`, `Stealth Rock`) and home hero heading assertion in `tests/integration/appShellFlow.test.tsx` (`Welcome, Trainer.`).
+
 ## [0.4.2] - 2026-12-20
 
 ### Added
