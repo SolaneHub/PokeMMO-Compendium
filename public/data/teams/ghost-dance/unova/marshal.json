@@ -1,0 +1,1314 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Breloom",
+    "Carracosta",
+    "Conkeldurr",
+    "Crawdaunt",
+    "Dusknoir",
+    "Electivire",
+    "Gliscor",
+    "Golurk",
+    "Gyarados",
+    "Haxorus",
+    "Krookodile",
+    "Lucario",
+    "Luxray",
+    "Machamp",
+    "Magnezone",
+    "Medicham",
+    "Metagross",
+    "Mienshao",
+    "Salamence",
+    "Sawk",
+    "Seismitoad",
+    "Skarmory",
+    "Throh",
+    "Toxicroak",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Check Chansey's remaining HP"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Around 45% HP",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Around 25% HP",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Breloom": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot (until Tyranitar enters)",
+          "[SWITCH] Scrafty",
+          "Drain Punch",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Fighting-type enters)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ]
+      }
+    ],
+    "Carracosta": [
+      {
+        "actions": [
+          "Stealth Rock (until Fighting-type enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch (Not Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Attack"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crawdaunt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Conkeldurr."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock (until Fighting-type enters)",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot (sweep to Salamence)",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "No Encore needed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Toxicroak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled (until Fighting-type enters)",
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (until Gyarados enters)",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Fighting-type enters)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "3x Nasty Plot",
+                  "Attack to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Fighting-type enters)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sawk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Krookodile enters)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (until Luxray enters)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (Not Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "Sweep"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Mienshao crits and KOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "3x Nasty Plot",
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt survives",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Salamence",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Raw source notes reference [见71]."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Conkeldurr."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "2x Charm (on Aggron)",
+                  "Softboiled (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Tyranitar enters)",
+                  "[SWITCH] Scrafty",
+                  "Drain Punch",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Attack",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr / Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "Attack (until Crawdaunt enters)",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crawdaunt uses Waterfall after Scrafty's defense drop",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (bait Fighting-type)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (sweep to Crawdaunt)",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Fighting-type enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch (deals ~50% to Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Drain Punch crits, use Full Restore on Chansey."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Fighting-type enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Tyranitar enters)",
+                  "[SWITCH] Scrafty",
+                  "Drain Punch",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (until Luxray enters)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr (Not Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Attack (until Skarmory enters)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Fighting-type enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (sweep to Luxray)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Metagross."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock (until Fighting-type enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No switch",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Luxray enters)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross. Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot (sweep to Crawdaunt)",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Conkeldurr catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Breloom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Tyranitar enters)",
+                  "[SWITCH] Scrafty",
+                  "Drain Punch (until Gyarados enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "Check Medicham's status"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Survives",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Medicham)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Conkeldurr."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Faints",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Conkeldurr enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Attack (until Magnezone enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Fighting-type enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack (until Salamence enters)",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Salamence locks into a Ground-type move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Swords Dance",
+                          "Rock Polish (skip X Defense)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr (Not Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Conkeldurr enters)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep to Luxray)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout (until Crawdaunt enters)",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Medicham",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep to Salamence)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (until Machamp enters)",
+                          "[SWITCH] Scrafty (bait Fighting-type)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep to Salamence)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sawk": [
+      {
+        "actions": [
+          "Stealth Rock (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No switch",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Luxray enters)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Conkeldurr. Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout (until Seismitoad enters)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance (sweep to Dusknoir)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Seismitoad)",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Attack",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Throh": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Conkeldurr enters)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Seismitoad)",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Conkeldurr enters)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Scrafty",
+          "Drain Punch (until Gyarados enters)",
+          "[SWITCH] Chansey",
+          "Softboiled (until Fighting-type enters)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ]
+      }
+    ]
+  }
+}

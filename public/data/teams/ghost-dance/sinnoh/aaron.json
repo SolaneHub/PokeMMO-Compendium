@@ -1,0 +1,1369 @@
+{
+  "enemyPool": [
+    "Beautifly",
+    "Crawdaunt",
+    "Crustle",
+    "Drapion",
+    "Durant",
+    "Dustox",
+    "Escavalier",
+    "Ferrothorn",
+    "Flygon",
+    "Forretress",
+    "Gastrodon",
+    "Gliscor",
+    "Heracross",
+    "Kabutops",
+    "Kingler",
+    "Octillery",
+    "Omastar",
+    "Sceptile",
+    "Scizor",
+    "Scyther",
+    "Skuntank",
+    "Steelix",
+    "Tyranitar",
+    "Vespiquen",
+    "Volcarona",
+    "Yanmega"
+  ],
+  "strategies": {
+    "Beautifly": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Softboiled baits Scizor."
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Durant. Skip Encore."
+      }
+    ],
+    "Crustle": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Skuntank; Encore baits Forretress. Use Acrobatics (Flying Gem) to KO Forretress."
+      }
+    ],
+    "Drapion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Drapion switches out on Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Follow the strategy for whichever Pokémon enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Gastrodon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Check Scizor's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Softboiled until Flygon enters. Gengar's Nasty Plot baits Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Nasty Plot baits Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kingler enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Set up Gliscor against Forretress. Use Acrobatics (Flying Gem) to KO Forretress."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Skip Encore. KO Durant with Gengar; Stealth Rock baits a Fighting-type."
+      }
+    ],
+    "Dustox": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance"
+        ],
+        "tip": "Encore baits Drapion.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Gengar enters against Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Nasty Plot baits Drapion."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Scizor. Set up Volcarona against Gastrodon.",
+        "warning": "Raw note marks this line as needing verification (测)."
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyro Ball or Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Raw note marks this line as needing verification (测)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Flygon to enter."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "tip": "Wait for Flygon to enter."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Set up Gliscor against Forretress. Swords Dance first, then use Acrobatics (Flying Gem) to KO Forretress."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Check Scizor's move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Softboiled until Flygon enters. Nasty Plot baits Drapion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Gastrodon. Use Giga Drain on Gastrodon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Skuntank. Set up Gliscor against Forretress (Gyro Ball). Use Acrobatics (Flying Gem) to KO Forretress."
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Drain Punch"
+                ],
+                "tip": "Encore baits Tyranitar.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Jellicent baits Scizor; set up Volcarona against Gastrodon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Nasty Plot baits Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Softboiled until Flygon enters. Nasty Plot baits Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Rock Polish"
+                ],
+                "warning": "Raw note asks whether to Rock Polish and marks this line as needing verification (切🦂加速？ 测)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ferrothorn enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Raw note marks this line as needing verification (测)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "First Nasty Plot baits Drapion; Stealth Rock baits Durant. Skip Encore on the second Gengar entry."
+      }
+    ],
+    "Kabutops": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ferrothorn enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingler": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crabhammer",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Giga Drain",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Giga Drain baits Tyranitar. Use Close Combat on Scizor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Octillery": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled"
+                ],
+                "tip": "Softboiled until Octillery switches out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Set up Gliscor against Forretress. Use Acrobatics (Flying Gem) to KO Forretress."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "tip": "Force Kabutops out and wait for Flygon to enter."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Omastar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Jellicent baits Scizor; set up Volcarona against Gastrodon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kingler enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock and Softboiled bait Kingler."
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Stealth Rock baits Flygon; Nasty Plot baits Drapion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem) to KO Kingler."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scyther": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Jellicent baits Flygon.",
+                "warning": "Raw note marks this line as needing verification (测)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Gastrodon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check for a critical hit or poison.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No critical hit or poison",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Set up Gliscor against Forretress. Use Acrobatics on Forretress."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Critical hit or poisoned",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Jellicent baits Octillery; Softboiled on Chansey to stall two Life Orb attacks from Flygon. Encore baits Forretress."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Kingler."
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Ferrothorn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vespiquen": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Kingler."
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Force Volcarona out with Softboiled. If your Sp. Def drops, use X Sp. Def."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Drain Punch baits Gliscor; set up Volcarona against Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ferrothorn enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Raw note marks this line as needing verification (测)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Yanmega": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Ferrothorn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "tip": "Wait for Flygon to enter."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

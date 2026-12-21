@@ -1,0 +1,1349 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Blaziken",
+    "Bouffalant",
+    "Bronzong",
+    "Cacturne",
+    "Camerupt",
+    "Charizard",
+    "Conkeldurr",
+    "Dragonite",
+    "Drifblim",
+    "Entei",
+    "Flareon",
+    "Haxorus",
+    "Heat Rotom",
+    "Houndoom",
+    "Infernape",
+    "Lopunny",
+    "Lucario",
+    "Ludicolo",
+    "Magmortar",
+    "Maractus",
+    "Medicham",
+    "Ninetales",
+    "Rapidash",
+    "Salamence",
+    "Steelix",
+    "Typhlosion"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball",
+          "[SWITCH] Chansey",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Shadow Ball hits Dragonite; Softboiled baits Blaziken. Skip Encore on the second Gengar entry."
+      }
+    ],
+    "Blaziken": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Arcanine. Sweep with Gengar until Bronzong enters, then set up Gliscor."
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Ice Beam",
+          "Use an item",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance"
+        ],
+        "tip": "Ice Beam hits Dragonite. Use an item until Magmortar enters, then sweep with Gliscor using Earthquake.",
+        "warning": "Raw note does not specify which item to use (吃药)."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Softboiled to stall out Close Combat before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gliscor",
+          "[SWITCH] Chansey",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Charm and Softboiled bait Infernape."
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout baits Bouffalant."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "Use an item",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance"
+                ],
+                "tip": "Ice Beam hits Dragonite. Use an item to wait for Magmortar, then sweep with Gliscor using Earthquake.",
+                "warning": "Raw note does not specify which item to use (吃药)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lopunny enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix and Cacturne/Maractus."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne or Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Conkeldurr. Sweep with Gengar until Steelix enters, then set up Gliscor (Swords Dance first)."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Dragonite to switch out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne or Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Raw note asks to test whether the cactus randomly switches out (测是否概率跑)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout baits Bouffalant.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor enters against Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Ice Beam",
+                          "Use an item",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance"
+                        ],
+                        "tip": "Ice Beam hits Dragonite. Use an item until Magmortar enters, then sweep with Gliscor using Earthquake.",
+                        "warning": "Raw note does not specify which item to use (吃药)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "Use an item",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance"
+                ],
+                "tip": "Ice Beam hits Dragonite. Use an item until Magmortar enters, then sweep with Gliscor using Earthquake.",
+                "warning": "Raw note does not specify which item to use (吃药)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Softboiled until Infernape enters, then stall out Close Combat before switching to Gengar."
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lopunny or Magmortar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix and Cacturne/Maractus."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Softboiled until Haxorus enters, then stall out Close Combat before switching to Gengar."
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Softboiled to stall out Close Combat before switching to Gengar."
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Charm Infernape, then Softboiled to stall out Close Combat before switching to Gengar."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Medicham. Skip Encore."
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor",
+          "[SWITCH] Chansey",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Lopunny": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix and Cacturne/Maractus."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Softboiled baits Haxorus; stall out Close Combat before switching to Gengar."
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Gengar in against Medicham to bait the Scrafty setup. Use Close Combat on Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Steelix enters, then set up Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix and Cacturne/Maractus."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Steelix enters, then set up Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Softboiled to stall out Close Combat before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "Use an item",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance"
+                ],
+                "tip": "Ice Beam hits Dragonite. Use an item to wait for Magmortar, then sweep with Gliscor using Earthquake.",
+                "warning": "Raw note does not specify which item to use (吃药)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ludicolo enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Switch Gengar in against Medicham to bait the Scrafty setup. Use Close Combat on Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Cacturne or Maractus enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Softboiled to stall out Close Combat before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout baits Bouffalant.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor enters against Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Ice Beam",
+                          "Use an item",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance"
+                        ],
+                        "tip": "Ice Beam hits Dragonite. Use an item to wait for Magmortar, then sweep with Gliscor using Earthquake.",
+                        "warning": "Raw note does not specify which item to use (吃药)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne or Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Check its move.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note asks to test whether the cactus switches out (测是否不跑)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Maractus": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Nasty Plot baits Steelix.",
+                "warning": "Raw note asks to test whether Maractus stays in after Encore (测是否👻拍不跑).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar enters against Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Endeavor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Softboiled baits Lopunny or Medicham; Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix and Cacturne/Maractus."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "Use an item",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance"
+                ],
+                "tip": "Ice Beam hits Dragonite. Use an item to wait for Magmortar, then sweep with Gliscor using Earthquake.",
+                "warning": "Raw note does not specify which item to use (吃药)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Bronzong enters, then set up Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout baits Bouffalant.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor enters against Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Ice Beam",
+                          "Use an item",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance"
+                        ],
+                        "tip": "Ice Beam hits Dragonite. Use an item until Magmortar enters, then sweep with Gliscor using Earthquake.",
+                        "warning": "Raw note does not specify which item to use (吃药)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ludicolo enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Gengar in against Medicham to bait the Scrafty setup. Use Close Combat on Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne or Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "warning": "Raw note asks to test whether the cactus randomly switches out (测仙人掌是否有概率跑)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Medicham. Skip Encore."
+      }
+    ],
+    "Rapidash": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Conkeldurr. Sweep with Gengar until Steelix enters, then set up Gliscor."
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Stealth Rock baits Medicham; Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Softboiled to stall out Close Combat before switching to Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Attack",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Sweep with Gengar until Steelix enters, then set up Gliscor (Swords Dance first)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bouffalant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "Use an item",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance"
+                ],
+                "tip": "Ice Beam hits Dragonite. Use an item to wait for Magmortar, then sweep with Gliscor using Earthquake.",
+                "warning": "Raw note does not specify which item to use (吃药)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Steelix enters, then set up Gliscor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lopunny or Medicham enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix and Cacturne/Maractus."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout baits Bouffalant.",
+                "warning": "Raw note marks this line as needing verification (测).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gliscor enters against Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Ice Beam",
+                          "Use an item",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance"
+                        ],
+                        "tip": "Ice Beam hits Dragonite. Use an item until Magmortar enters, then sweep with Gliscor using Earthquake.",
+                        "warning": "Raw note does not specify which item to use (吃药)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne or Maractus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "tip": "Force it out with Charm and Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magmortar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Attack",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep with Gengar until Steelix enters, then set up Gliscor.",
+                "warning": "Raw note asks to test whether Magmortar stays in (测是否不跑)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Medicham; Water Spout baits Cacturne/Maractus. Use Giga Drain on Steelix."
+      }
+    ]
+  }
+}

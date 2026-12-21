@@ -1,0 +1,1099 @@
+{
+  "enemyPool": [
+    "Alakazam",
+    "Arbok",
+    "Crobat",
+    "Drapion",
+    "Fan Rotom",
+    "Frost Rotom",
+    "Gengar",
+    "Golduck",
+    "Gyarados",
+    "Heat Rotom",
+    "Houndoom",
+    "Hydreigon",
+    "Krookodile",
+    "Lucario",
+    "Mandibuzz",
+    "Marowak",
+    "Mow Rotom",
+    "Muk",
+    "Seismitoad",
+    "Shiftry",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom",
+    "Zoroark"
+  ],
+  "strategies": {
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Jellicent",
+          "Icy Wind",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Hydreigon switches in",
+          "[SWITCH] Scrafty",
+          "1x Dragon Dance"
+        ],
+        "tip": "Can use Close Combat against Arbok.",
+        "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind).",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Arbok switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem boosted) to KO Wash Rotom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem boosted) to KO Rotom. Use Earthquake against Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Can use Close Combat against Arbok.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor vs Marowak",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat against Arbok and Marowak."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Volcarona vs Seismitoad",
+          "1x Quiver Dance",
+          "Sweep until Houndoom switches in",
+          "1x Quiver Dance (to +2)"
+        ]
+      }
+    ],
+    "Fan Rotom": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "Encore until Houndoom switches in",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Frost Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor vs Marowak",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Close Combat against Arbok and Marowak."
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage and item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "35% (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Marowak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use Thunderbolt to KO Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "Use Flamethrower to KO Zoroark."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "25%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Thunderbolt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "Water Spout until Wash Rotom switches in",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Focus Blast",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Use Thunderbolt to KO Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat against Arbok and Marowak."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Thunderbolt to KO Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Icy Wind until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona vs Mandibuzz",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Ignore Houndoom.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Use Thunderbolt to KO Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower to KO Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mow Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Water Spout to KO or force out",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor vs Marowak",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Close Combat against Arbok and Marowak."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout until Seismitoad switches in",
+          "[SWITCH] Volcarona",
+          "5x Quiver Dance"
+        ],
+        "tip": "Use Flamethrower against Gengar."
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout until Seismitoad switches in",
+                  "[SWITCH] Volcarona",
+                  "5x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona vs Seismitoad",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Icy Wind until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona vs Mandibuzz",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Ignore Houndoom.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Can use Close Combat against Arbok.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Earthquake against Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Toxicroak switches in",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona vs Mandibuzz",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Ignore Houndoom.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem boosted) to KO Wash Rotom. Use Earthquake against Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Jellicent",
+                          "Icy Wind",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Hydreigon switches in",
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can use Close Combat against Arbok.",
+                        "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Shock Wave until Wash Rotom switches in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Earthquake against Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot until Hydreigon switches in",
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can use Close Combat against Arbok."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Icy Wind until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona vs Mandibuzz",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Ignore Houndoom.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Marowak": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bonemerang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat against Arbok and Marowak."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout until Mow Rotom switches in",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance until Golduck switches in",
+                  "Giga Drain until Houndoom switches in",
+                  "2x Quiver Dance (to +3)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Use Thunderbolt to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout until Seismitoad switches in",
+                  "[SWITCH] Volcarona",
+                  "5x Quiver Dance"
+                ],
+                "tip": "Use Psychic against Gengar. If poisoned, use [ITEM] Full Heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Giga Drain until Krookodile switches in",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Needs testing: check whether Giga Drain baits Crobat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sometimes takes a hit and switches out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower to KO Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Use Thunderbolt to KO Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout until Seismitoad switches in",
+                  "[SWITCH] Volcarona",
+                  "5x Quiver Dance"
+                ],
+                "tip": "Use Flamethrower against Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "5x Quiver Dance"
+                ],
+                "tip": "Use Flamethrower against Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock until Toxicroak switches in",
+          "[SWITCH] Jellicent",
+          "Icy Wind until Wash Rotom switches in",
+          "[SWITCH] Gliscor",
+          "[SWITCH] Volcarona vs Mandibuzz",
+          "2x Quiver Dance"
+        ],
+        "tip": "Ignore Houndoom.",
+        "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor vs Marowak",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Close Combat against Arbok and Marowak."
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Earthquake against Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey until Krookodile switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem boosted) to KO Wash Rotom. Use Earthquake against Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Icy Wind until Wash Rotom switches in",
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona vs Mandibuzz",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Ignore Houndoom.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem boosted) to KO Wash Rotom. Use Earthquake against Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Can use Close Combat against Arbok.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

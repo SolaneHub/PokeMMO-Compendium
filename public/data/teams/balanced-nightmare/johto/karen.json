@@ -1,0 +1,1156 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Blastoise",
+    "Electrode",
+    "Excadrill",
+    "Feraligatr",
+    "Flareon",
+    "Gallade",
+    "Garchomp",
+    "Gengar",
+    "Gyarados",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Leafeon",
+    "Lucario",
+    "Luxray",
+    "Mismagius",
+    "Primeape",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Salamence",
+    "Slowbro",
+    "Tyranitar",
+    "Umbreon",
+    "Victreebel",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Houndoom",
+          "Stealth Rock until Absol switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Houndoom)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If it stays in after Encore, use 1x Nasty Plot with Gengar. KO Quagsire with Close Combat; if locked into Crunch, KO Salamence with Close Combat."
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock until Absol switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Houndoom)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If it stays in after Encore, use 1x Nasty Plot with Gengar. KO Quagsire with Close Combat; if locked into Crunch, KO Salamence with Close Combat."
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled",
+          "[SWITCH] Raichu",
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Self-KO into Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Garchomp with Close Combat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Self-KO into Houndoom",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled until Feraligatr switches in",
+                  "2x Charm (to -4 Atk)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "KO Garchomp with Close Combat. If Garchomp switches in on Scrafty: switch Raichu, Encore into Umbreon, switch Scrafty for 3x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check enemy item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock until Slowbro switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Softboiled and wait if it stays in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Tyranitar",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm",
+          "Check damage dealt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "~30-35% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Charm",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "~40-45% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "KO until Rhyperior switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey vs Rhyperior",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Honchkrow",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Switches to Rhyperior",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Hydreigon",
+          "Stealth Rock until Primeape switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Hydreigon)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[ATTACK] Shadow Ball on Rhyperior",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Raichu",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "3x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "On Scrafty switch: Electrode",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Gengar (let Electrode self-KO into Garchomp)",
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock until Absol switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Houndoom)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If it stays in after Encore, use 1x Nasty Plot with Gengar. KO Quagsire with Close Combat; if locked into Crunch, KO Salamence with Close Combat."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Use Softboiled and wait if it stays in; if it still won't switch, use Charm.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt until KO (vs Rhyperior)",
+                  "Follow the Rhyperior branch above (3x Dragon Dance)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill (non-Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock until Slowbro switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (vs Houndoom)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If it stays in after Encore, use 1x Nasty Plot with Gengar. KO Quagsire with Close Combat; if locked into Crunch, KO Salamence with Close Combat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled until enemy switches"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Charm",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Shadow Ball on Rhyperior",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Honchkrow switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until enemy switches"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Tyranitar",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (vs Hydreigon)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock until Primeape switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Hydreigon)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled until Rhyperior switches in",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock until Salamence switches in",
+          "Charm",
+          "Softboiled until Rapidash switches in",
+          "[SWITCH] Chandelure",
+          "2x [ITEM] X Sp. Atk",
+          "[ATTACK] Shadow Ball (sweep)"
+        ],
+        "tip": "If Lucario stays in, use Softboiled. If it switches out after 1x X Sp. Atk, sweep directly and use the second X Sp. Atk on Houndoom.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "On Chandelure switch: Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot vs Quagsire",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock until Primeape switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Hydreigon)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "If it stays in after Encore, use 1x Nasty Plot."
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (vs Hydreigon)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock until Slowbro switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt / Hidden Power",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled until Feraligatr switches in",
+                  "2x Charm",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "2x Charm",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "If Garchomp switches in: switch Raichu, Encore into Umbreon, switch Scrafty for 3x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Primeape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore (vs Hydreigon)",
+          "[SWITCH] Chansey",
+          "Stealth Rock until Luxray/Flareon switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Hydreigon",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (vs Houndoom)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If it stays in after Encore, use 1x Nasty Plot with Gengar. KO Quagsire with Close Combat; if locked into Crunch, KO Salamence with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Shadow Ball on Rhyperior",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Honchkrow switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Softboiled until Rhyperior switches in",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock until Absol switches in",
+          "[SWITCH] Gengar",
+          "Encore (vs Houndoom)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If it stays in after Encore, use 1x Nasty Plot with Gengar. KO Quagsire with Close Combat; if locked into Crunch, KO Salamence with Close Combat."
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill (non-Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock until Slowbro switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Speed",
+          "Sweep"
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock until Feraligatr switches in",
+          "2x Charm",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance",
+          "[ITEM] X Attack"
+        ],
+        "tip": "Use Charm early if it stays in."
+      }
+    ],
+    "Victreebel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled to ~70% HP",
+                                  "Charm",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gallade",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[ATTACK] Shadow Ball on Rhyperior",
+                                          "[SWITCH] Dragonite",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock until Slowbro switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Shadow Ball on Rhyperior",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Honchkrow switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Weavile": [
+      {
+        "actions": [
+          "Charm until Excadrill switches in",
+          "Stealth Rock until Slowbro switches in",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot (skip Encore)",
+          "[ITEM] X Speed"
+        ]
+      }
+    ]
+  }
+}

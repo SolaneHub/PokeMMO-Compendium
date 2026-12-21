@@ -1,0 +1,1266 @@
+{
+  "enemyPool": [
+    "Altaria",
+    "Dragonite",
+    "Eelektross",
+    "Empoleon",
+    "Gardevoir",
+    "Gyarados",
+    "Lanturn",
+    "Ludicolo",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Registeel",
+    "Roserade",
+    "Seaking",
+    "Serperior",
+    "Starmie",
+    "Swampert",
+    "Tentacruel",
+    "Togekiss",
+    "Wailord",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Wait for Eelektross on Stealth Rock, then switch Gliscor in on Registeel."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Charm",
+          "Charm",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Charm to -4 Attack. Close Combat Milotic."
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Scrafty"
+                ],
+                "tip": "Switch Scrafty in on Registeel or Milotic and Dragon Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismic Toss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Milotic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Focus Blast / Flash Cannon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Slam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch and Crunch Gardevoir.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty is KO'd",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Wait for Eelektross on Stealth Rock, switch Gliscor in on Registeel, and use Flying Gem Acrobatics to KO Eelektross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Shock Wave brings out Roserade. Needs testing.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Jellicent switches into Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Gengar",
+                  "KO enemy"
+                ],
+                "tip": "Let Volcarona faint. Test who Gengar KOs out next; if Roserade enters, switch Scrafty in for Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance"
+                ],
+                "tip": "Let Volcarona faint. Close Combat Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Shock Wave brings out Roserade."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psychic (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psychic (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance"
+                ],
+                "tip": "Let Volcarona faint. Close Combat Togekiss. Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Switch Gliscor in on Registeel and use Flying Gem Acrobatics to KO Eelektross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Wait for Eelektross on Stealth Rock, then switch Gliscor in on Registeel."
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "tip": "Let Jellicent faint.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Jellicent switches into Gardevoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Dragonite catches Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Total +2 Dragon Dance."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Charm to -4 Attack."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "KO Empoleon",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "KO brings out Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lanturn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Switch Scrafty in on Dragonite. Test whether Dragonite reliably uses Fire Punch."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Serperior",
+                          "Psychic",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "KO brings out Wailord; let Volcarona faint after Psychic. Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Gliscor",
+          "KO enemy",
+          "[SWITCH] Jellicent",
+          "Shock Wave",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ],
+        "tip": "Let Gengar faint. Gliscor KOs to bring out Milotic; Shock Wave brings out Roserade."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Switch Scrafty in on Milotic."
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Surf / Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Shock Wave brings out Roserade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Whiscash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Let Gengar faint."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Shock Wave"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lanturn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Let Jellicent faint. Needs testing.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Dragonite catches Scrafty",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Defense",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Total +2 Dragon Dance."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check item"
+                                ],
+                                "tip": "Let Jellicent faint and check Roserade's item.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Milotic and Togekiss."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Non-Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "Volcarona is safe above 51% HP."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Let Volcarona faint. Close Combat Togekiss and Milotic."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Registeel.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismic Toss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch Milotic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Slam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch Gardevoir.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Registeel KOs Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Use Flying Gem Acrobatics to KO Eelektross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Charm",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Charm to -4 Attack. Close Combat Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lanturn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Switch Gliscor in on Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Serperior",
+                          "Psychic",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "KO brings out Wailord; let Volcarona faint after Psychic.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Dragonite catches Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Total +2 Dragon Dance. Close Combat Milotic."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Registeel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heavy Slam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lanturn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Switch Gliscor in on Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Serperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Serperior",
+                          "Psychic",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "KO brings out Wailord; let Volcarona faint after Psychic. Needs testing.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Dragonite catches Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Total +2 Dragon Dance. Close Combat Milotic."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Switch Gliscor in on Registeel. Test whether Flying Gem Acrobatics OHKOs Eelektross against team 1."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sludge Bomb (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Heal as needed. Skip Encore. Gengar is safe above 50% HP.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Shadow Ball locked and Lanturn stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Togekiss."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leaf Storm (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leaf Storm (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Empoleon. Close Combat Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sludge Bomb (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seaking": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Metagross with Softboiled."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leaf Storm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "KO Serperior",
+                  "Psychic",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "KO brings out Wailord; let Volcarona faint after Psychic.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite catches Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Total +2 Dragon Dance. Close Combat Milotic and Lanturn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Switch Gliscor in on Registeel."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Mienshao with Softboiled, then switch Scrafty in on Milotic."
+      }
+    ],
+    "Swampert": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Eelektross with Softboiled, then switch Scrafty in on Registeel. Needs testing."
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Wait for Eelektross on Stealth Rock, switch Gliscor in on Registeel, and use Flying Gem Acrobatics to KO Eelektross."
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere (25% to Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere (17%) or Air Slash (12% to Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Sweep to Roserade before switching Scrafty in. Close Combat Milotic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Air Slash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt",
+                          "[SWITCH] Gliscor",
+                          "Acrobatics",
+                          "[SWITCH] Jellicent",
+                          "Shock Wave",
+                          "[SWITCH] Volcarona",
+                          "4x Quiver Dance"
+                        ],
+                        "tip": "Acrobatics brings out Milotic; Shock Wave brings out Roserade. Test whether Gliscor reliably brings out Milotic."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wailord": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Psychic",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Let Volcarona faint after Psychic.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Dragonite catches Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defense",
+                  "Dragon Dance"
+                ],
+                "tip": "Total +2 Dragon Dance. Close Combat Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Metagross with Softboiled."
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "Dragon Dance"
+        ],
+        "tip": "Let Volcarona faint. Close Combat Togekiss."
+      }
+    ]
+  }
+}

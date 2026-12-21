@@ -1,0 +1,897 @@
+{
+  "enemyPool": [
+    "Accelgor",
+    "Archeops",
+    "Bouffalant",
+    "Braviary",
+    "Chandelure",
+    "Conkeldurr",
+    "Dragonite",
+    "Druddigon",
+    "Escavalier",
+    "Excadrill",
+    "Feraligatr",
+    "Floatzel",
+    "Gigalith",
+    "Krookodile",
+    "Latias",
+    "Latios",
+    "Lucario",
+    "Manectric",
+    "Reuniclus",
+    "Samurott",
+    "Sandslash",
+    "Seismitoad",
+    "Vanilluxe",
+    "Vaporeon",
+    "Volcarona"
+  ],
+  "strategies": {
+    "Accelgor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Accelgor stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing. Acrobatics Excadrill."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gigalith",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing. If Excadrill enters, keep setting up. Acrobatics Excadrill."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Archeops": [
+      {
+        "actions": [
+          "2x Softboiled (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Encore (until Excadrill enters)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Needs testing: check whether Conkeldurr still enters without using Charm."
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Seismitoad)",
+          "2x Quiver Dance"
+        ],
+        "tip": "Needs testing."
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "No Encore needed."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Light Screen",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty (vs Seismitoad)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Drain Punch Seismitoad."
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore (until Excadrill enters)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Encore (until Krookodile enters)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Softboiled (until Conkeldurr enters)",
+          "[SWITCH] Gengar",
+          "Encore (until Excadrill enters)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock (let Chansey faint)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Not Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Attack (until Excadrill enters)",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (check situation)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (Not Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Speed",
+                          "2x Swords Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Gliscor faces Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Ignore Conkeldurr and keep setting up"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent (let faint)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Flying Gem Acrobatics KOs Vaporeon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore (until Excadrill enters)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (let faint)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (until Krookodile enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Krookodile locks into a Dark-type move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock (until Escavalier enters)",
+          "[SWITCH] Scrafty (let faint)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Gigalith": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "5x Quiver Dance"
+                ],
+                "tip": "Can stop at 1x Quiver Dance and gamble against a crit."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No switch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (let faint)",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Latias": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "2x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Attack (until Excadrill enters)",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latios": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (let faint)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent (let faint)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Flying Gem Acrobatics KOs Vaporeon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (yellow HP)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Braviary enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (green HP)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Attack (until Excadrill enters)",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Krookodile)",
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Manectric": [
+      {
+        "actions": [
+          "Stealth Rock (until Lucario enters)",
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore (until Krookodile enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot"
+                ],
+                "tip": "No Encore needed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "Light Screen (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball (until Excadrill enters)",
+          "[SWITCH] Gliscor",
+          "[ITEM] X Speed",
+          "3x Swords Dance"
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Softboiled (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Attack (until Excadrill enters)",
+          "[SWITCH] Gliscor",
+          "[ITEM] X Speed",
+          "3x Swords Dance"
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "No Encore needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent (let faint)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Flying Gem Acrobatics KOs Vaporeon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Needs testing: check whether Braviary reliably stays in."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona (let faint)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Two crits KO Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (on Earthquake)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Unlucky RNG noted in raw source."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock (until Excadrill enters)",
+          "[SWITCH] Jellicent (let faint)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Flying Gem Acrobatics KOs Vaporeon."
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (until Excadrill enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "No Encore needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Needs testing: check whether Braviary reliably stays in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent (let faint)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Flying Gem Acrobatics KOs Vaporeon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fiery Dance",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (let faint)",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Seismitoad)",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Drain Punch Seismitoad."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent (let faint)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Flying Gem Acrobatics KOs Vaporeon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (until Excadrill enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (until Krookodile enters)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick (yellow HP)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "No Encore needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick (green HP)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (sweep to Excadrill)",
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Speed",
+                          "3x Swords Dance"
+                        ],
+                        "tip": "No Encore needed.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario uses Crunch on Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "Water Spout"
+                                ],
+                                "tip": "Needs testing to see who enters next."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (let faint)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

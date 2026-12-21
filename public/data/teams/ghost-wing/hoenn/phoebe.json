@@ -1,0 +1,2286 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Banette",
+    "Chandelure",
+    "Dusknoir",
+    "Froslass",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Lucario",
+    "Luxray",
+    "Mandibuzz",
+    "Mawile",
+    "Meganium",
+    "Mismagius",
+    "Ninetales",
+    "Raichu",
+    "Regice",
+    "Wash Rotom",
+    "Sableye",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Thunderbolt (KO) until Hydreigon switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence (may face Banette)",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Banette switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Pulse (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full",
+                          "[SWITCH] Sableye (tank Dragon Pulse)",
+                          "Light Screen (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Sableye dies to a crit, switch in Scrafty, use X Speed, and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye ends up vs Banette",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen (stay in)",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario switches in on Softboiled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot (until Hydreigon switches in)",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Lucario (Salamence line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance",
+                  "Heal"
+                ],
+                "tip": "KO Regice with Dragon Claw."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Lucario (Volcarona line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona vs Regice",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Can recover HP on Sableye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Check for Pressure.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Check who switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar (check move)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "High Jump Kick (Scrafty DD line)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore (until Hydreigon switches in)",
+                                  "[SWITCH] Scrafty",
+                                  "1x Dragon Dance",
+                                  "Drain Punch (KO) until Spiritomb switches in",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "High Jump Kick (X Speed sweep line)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore (until Hydreigon switches in)",
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Speed",
+                                  "Sweep"
+                                ],
+                                "tip": "Guaranteed 2HKO on Spiritomb."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "1x Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dusknoir",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ],
+                                        "tip": "Use Drain Punch on Dusknoir, Close Combat on Alomomola."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "React to switch-in or move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (tank Close Combat)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice Punch (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (force out)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot (until Umbreon switches in)",
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Mawile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Flamethrower (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rotom-Wash",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Froslass",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Fire Fang (KO)"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "unexpected",
+                                                    "name": "Fire Fang misses and Salamence faints",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Volcarona",
+                                                          "3x Quiver Dance"
+                                                        ],
+                                                        "tip": "Watch HP and heal if needed."
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Umbreon switches in",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Scrafty",
+                                                          "2x Dragon Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Anything else switches in",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "Sweep"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Umbreon switches in directly",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Scrafty",
+                                                  "[ITEM] X Sp. Def",
+                                                  "2x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye (check move)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Chandelure",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Reflect",
+                                          "Wait for Flamethrower and Encore",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Ignore Hydreigon if it switches in. Can recover HP on Sableye."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect (until Houndoom or Mismagius switches in)",
+                                  "Light Screen (stay in)",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Can recover HP; ignore Houndoom."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Thunderbolt (KO) until Hydreigon switches in",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragon Pulse (stays in)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled to full",
+                                  "[SWITCH] Sableye (tank Dragon Pulse)",
+                                  "Light Screen (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Sableye dies to a crit, switch in Scrafty, use X Speed, and sweep.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Sableye ends up vs Banette",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Light Screen (stay in)",
+                                          "[SWITCH] Scrafty"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Hydreigon",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "1x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Stays in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Scrafty",
+                                                  "[ITEM] X Speed",
+                                                  "Sweep"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Lucario switches in on Softboiled",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "1x Nasty Plot (until Hydreigon switches in)",
+                                          "[SWITCH] Sableye",
+                                          "Light Screen (sack)",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire Blast (stays in)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence (may face Banette)",
+                                  "1x Dragon Dance"
+                                ],
+                                "warning": "Incomplete Pokeking note (marked pending)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Banette switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Speed",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use X Sp. Def if you want to avoid getting locked.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Locked into a move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Scrafty",
+                                          "1x Dragon Dance",
+                                          "Crunch (KO)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Flamethrower (KO) until Rotom-Wash switches in",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance (until Froslass switches in)",
+                          "Fire Fang"
+                        ],
+                        "tip": "If Umbreon switches in directly, follow its branch below.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in after Fire Fang KO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Anything else switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in directly on DD",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Fire Fang misses and Salamence faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Watch HP and heal if needed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak / Haze (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (wait for switch out)",
+                          "[SWITCH] Sableye vs Lucario",
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chandelure",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect",
+                                  "Wait for Flamethrower and Encore",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Pain Split / Haze (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore (until Lucario switches in)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "Flamethrower (KO) until Rotom-Wash switches in",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Froslass",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Fire Fang (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Fire Fang misses and Salamence faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Watch HP and heal if needed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Anything else switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If locked on Crunch against Dusknoir, pivot to Volcarona then back to Scrafty for 2x Crunch."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Claw (KO) until Umbreon switches in",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "1x Quiver Dance",
+                  "Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore (until Umbreon switches in)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore (until Umbreon switches in)",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot",
+          "Thunderbolt (KO)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full",
+                          "[SWITCH] Salamence (may face Banette)",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Banette switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Pulse (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full",
+                          "[SWITCH] Sableye (tank Dragon Pulse)",
+                          "Light Screen (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Sableye dies to a crit, switch in Scrafty, use X Speed, and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye ends up vs Banette",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen (stay in)",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario switches in on Softboiled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot (until Hydreigon switches in)",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Thunderbolt (KO) until Hydreigon switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence (may face Banette)",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Banette switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Pulse (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full",
+                          "[SWITCH] Sableye (tank Dragon Pulse)",
+                          "Light Screen (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Sableye dies to a crit, switch in Scrafty, use X Speed, and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye ends up vs Banette",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen (stay in)",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario switches in on Softboiled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot (until Hydreigon switches in)",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect (until Houndoom or Mismagius switches in)",
+                  "Light Screen (stay in)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Can recover HP; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rotom-Wash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Froslass",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Fire Fang (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Fire Fang misses and Salamence faints",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "Watch HP and heal if needed."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Anything else switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Thunderbolt (KO) until Hydreigon switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence (may face Banette)",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Banette switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Pulse (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full",
+                          "[SWITCH] Sableye (tank Dragon Pulse)",
+                          "Light Screen (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Sableye dies to a crit, switch in Scrafty, use X Speed, and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye ends up vs Banette",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen (stay in)",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario switches in on Softboiled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot (until Hydreigon switches in)",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona vs Regice",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Can recover HP on Sableye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Sableye"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Close Combat (Salamence line)",
+            "steps": [
+              {
+                "actions": [
+                  "Reflect (until Hydreigon switches in)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Lucario switches in)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance",
+                  "Heal"
+                ],
+                "warning": "Needs testing.",
+                "tip": "KO Regice with Dragon Claw.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Hydreigon unexpectedly stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona vs Regice",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Can recover HP on Sableye and Regice."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Close Combat (Volcarona line)",
+            "steps": [
+              {
+                "actions": [
+                  "Reflect (until Hydreigon switches in)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Lucario switches in)",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona vs Regice",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Can recover HP on Regice and Sableye."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Reflect",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Raichu (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock (until Arcanine switches in)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Mandibuzz switches in, Scrafty 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "Reflect",
+                  "Recover (until Hydreigon or Houndoom switches in)",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Honchkrow switches in)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Spot KO until Hydreigon switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence (may face Banette)",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Banette switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Pulse (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to full",
+                          "[SWITCH] Sableye (tank Dragon Pulse)",
+                          "Light Screen (sack)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Sableye dies to a crit, switch in Scrafty, use X Speed, and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye ends up vs Banette",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen (stay in)",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario switches in on Softboiled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot (until Hydreigon switches in)",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen (sack)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Reflect (until Mismagius or Houndoom switches in)",
+                  "Light Screen (stay in)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mawile": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Flamethrower (KO)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rotom-Wash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Froslass",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Fire Fang (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Fire Fang misses and Salamence faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Watch HP and heal if needed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Anything else switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Meganium": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (tank Close Combat)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect (until Houndoom or Mismagius switches in)",
+                  "Light Screen (stay in)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Can recover HP; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect (until Houndoom or Mismagius switches in)",
+                  "Light Screen (stay in)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Can recover HP; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect or Light Screen (until Tropius switches in)",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regice": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Lucario (Salamence line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance",
+                  "Heal"
+                ],
+                "tip": "KO Regice with Dragon Claw."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Lucario (Volcarona line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona vs Regice",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Can recover HP on Sableye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona vs Regice",
+                  "3x Quiver Dance"
+                ],
+                "tip": "KO Regice with Dragon Claw if using Salamence. Can recover HP on Sableye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rotom-Wash switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance (wait for Volt Switch)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Froslass",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Fire Fang (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Fire Fang misses and Salamence faints",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "Watch HP and heal if needed."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Anything else",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (check reaction)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Keeps staying in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mawile switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow the Mawile branch above"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot (until Umbreon switches in)",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Spot KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rotom-Wash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Froslass",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Fire Fang (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Fire Fang misses and Salamence faints",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "Watch HP and heal if needed."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Anything else switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

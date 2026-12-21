@@ -1,0 +1,2134 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Blastoise",
+    "Electrode",
+    "Excadrill",
+    "Feraligatr",
+    "Flareon",
+    "Gallade",
+    "Garchomp",
+    "Gengar",
+    "Gyarados",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Leafeon",
+    "Lucario",
+    "Luxray",
+    "Mismagius",
+    "Primeape",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Salamence",
+    "Slowbro",
+    "Tyranitar",
+    "Umbreon",
+    "Victreebel",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Houndoom",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Absol enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Absol; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Absol enters",
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Absol; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Electrode stays in, Softboiled to full.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to -4",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Refuses to switch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for switch-in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect",
+                          "Wait for Flamethrower and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check held item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock",
+                  "Slowbro enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If it stays in, Softboiled until it switches.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar enters after Charm",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can 1x Dragon Dance again when Gyarados enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rock Slide",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect",
+                                  "Recover to force out",
+                                  "Mismagius enters",
+                                  "Light Screen",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Ignore Houndoom."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "KO into Slowbro",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Counter KO",
+                  "Check switch-in"
+                ],
+                "tip": "Can mix in Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Rhyperior",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Watch HP to heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall (39%+, stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Light Screen",
+                  "Houndoom enters",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "Honchkrow/Gallade enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If low HP, use Drain Punch first. Watch HP to heal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall (36% or less)",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "warning": "Raw note has uncertainty marker \"后台水喷，待测\" (Aqua Jet in the back; needs testing).",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Charm line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm to -4",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Screen line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Light Screen",
+                          "Houndoom enters",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Heal"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Honchkrow enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "Gallade enters",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Rhyperior",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Watch HP to heal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled to force out"
+                ],
+                "tip": "If it stays in after Charm, Charm again.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm to -4",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays after 2x Charm",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Absol; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Gyarados stays in, use Charm and Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Tyranitar enters",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Leafeon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot",
+          "KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Gallade enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Rhyperior",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Watch HP to heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If non-Life Orb stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Check Air Balloon"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Has Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Choose line"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "X Speed line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Speed",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "DD line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "1x Dragon Dance",
+                                          "Sweep until Gyarados enters",
+                                          "1x Dragon Dance"
+                                        ],
+                                        "tip": "Risk of flinch or freeze."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "Slowbro enters",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Can heal with Giga Drain on Weavile.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpectedly faces Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rock Slide",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Reflect",
+                                          "Recover to force out",
+                                          "Mismagius enters",
+                                          "Light Screen",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Ignore Houndoom."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore and sack Sableye",
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance",
+                                          "KO into Slowbro",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Hydreigon enters",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "May enter directly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Rhyperior enters",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Branch if Vileplume enters.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Vileplume",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Rhyperior",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Watch HP to heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb Fire move (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter KO",
+                          "Leafeon enters",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flamethrower (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm x2"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Garchomp.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Garchomp enters at +1",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Defense",
+                                          "Continue Dragon Dance to 3x"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Absol; ignore Houndoom."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Leafeon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm x2"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat vs Garchomp.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp enters at +1",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "Continue Dragon Dance to 3x"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Hydreigon enters",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "Leafeon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check outcome"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Salamence enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Salamence vs Rapidash",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "~40%+ chance to OHKO Spiritomb, no threat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Salamence vs Rapidash",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "Roll to OHKO Spiritomb, no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "tip": "If Luxray stays in, KO directly.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Fighting-type enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Hydreigon enters",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Mismagius stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Slowbro enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rock Slide",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect",
+                                  "Recover to force out",
+                                  "Mismagius enters",
+                                  "Light Screen",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Ignore Houndoom."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "KO into Slowbro",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Hydreigon enters",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm x2"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "Continue Dragon Dance to 3x"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb Thunderbolt (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Recover to force out Feraligatr",
+                  "Recover to full",
+                  "Wait for Waterfall",
+                  "Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Primeape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey vs Hydreigon (may switch directly)",
+                  "Stealth Rock",
+                  "Fighting-type enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Hydreigon enters (may enter directly)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Quagsire stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Leafeon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Absol; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Rhyperior",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Watch HP to heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Aqua Jet in the back.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If low HP, use Drain Punch first. Watch HP to heal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Check switch-in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Gengar",
+                          "Thunderbolt KO",
+                          "Quagsire enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "At Houndoom, 1x Quiver Dance again and heal with Giga Drain."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Leafeon enters",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Use Giga Drain on Absol; ignore Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Slowbro stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "2x Recover to force out",
+                          "Mismagius enters",
+                          "Light Screen",
+                          "[SWITCH] Volcarona vs Vileplume",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Check Air Balloon"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "Slowbro enters",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Weavile enters, Softboiled to force out Slowbro.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpectedly faces Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Rock Slide",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Reflect",
+                                          "Recover to force out",
+                                          "Mismagius enters",
+                                          "Light Screen",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Ignore Houndoom."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore and sack Sableye",
+                                          "[SWITCH] Salamence",
+                                          "KO",
+                                          "KO into Slowbro",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter",
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If low HP, 1x Dragon Dance and sweep (risk of Gyarados flinch)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ],
+                "tip": "Can 1x Dragon Dance again when Gyarados enters."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Check switch-in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Umbreon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Charm line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm to -4",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Screen line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Light Screen",
+                          "Wait for Houndoom",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Victreebel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Wait for Leaf Blade",
+                  "When low HP, Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Dragon Claw to KO Excadrill."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Slowbro enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Branch if Excadrill re-enters.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rock Slide",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect",
+                                  "Recover to force out",
+                                  "Mismagius enters",
+                                  "Light Screen",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Ignore Houndoom."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "KO into Slowbro",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If low HP, use Drain Punch first. Watch HP to heal."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Rhyperior",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If low HP, 1x Dragon Dance then Drain Punch first. Watch HP to heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Weavile": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Icicle Crash",
+            "steps": [
+              {
+                "actions": [
+                  "Charm until Excadrill enters",
+                  "Softboiled until Slowbro enters",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Chansey flinches, Softboiled first then Charm.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rock Slide",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect",
+                                  "Recover to force out",
+                                  "Mismagius enters",
+                                  "Light Screen",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Ignore Houndoom."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "KO into Slowbro",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

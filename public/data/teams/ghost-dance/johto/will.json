@@ -1,0 +1,1432 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Clefable",
+    "Electivire",
+    "Empoleon",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Golurk",
+    "Grumpig",
+    "Hypno",
+    "Jolteon",
+    "Jynx",
+    "Liepard",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Roserade",
+    "Slowbro",
+    "Stantler",
+    "Typhlosion",
+    "Umbreon",
+    "Xatu",
+    "Zoroark"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Softboiled (wait for Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (out comes Alakazam)",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent (stall Trick Room)",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "[ITEM] X Speed",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor (vs Altaria)",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Bronzong traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Flareon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Absol",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Bronzong.",
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled (wait for Close Combat)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Skip Encore.",
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Electivire)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep to Chansey",
+          "Nasty Plot to +6"
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def (force it out)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep (watch who enters first)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mantine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Claydol",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Claydol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep the rest"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Uses Body Slam / Takedown",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor (vs Altaria)",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Attack until Umbreon enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ignore if it switches to Lucario."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cross Chop (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Chansey",
+                  "[SWITCH] Gliscor",
+                  "1x Swords Dance",
+                  "Sweep the rest"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Cross Chop crits Chansey (next move is Electric)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Full Restore on Chansey (bait Fighting move)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Surf / Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Absol)",
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Chansey",
+                  "Nasty Plot to +6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance",
+          "[ITEM] X Defense"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Lucario crits and KOs Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Bronzong traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Flareon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Absol",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Bronzong.",
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled (wait for Close Combat)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Skip Encore.",
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (wait for Absol)",
+          "[SWITCH] Gliscor",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "Skip Encore.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Superpower crits Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore on Chansey"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Light Screen (wait for Lucario)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor (vs Altaria)",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Gliscor sets up and sees Life Orb (confirms Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Attempt sweep"
+                ],
+                "warning": "Unverified line — test switch order and Scrafty HP (watch out for Lucario Extreme Speed)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Light Screen",
+          "[SWITCH] Gengar",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish",
+          "Sweep (watch who enters first)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Mantine",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep to Claydol",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Claydol",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep the rest"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop / [SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "[SWITCH] Gengar vs Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Flying Gem Acrobatics KOs Umbreon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock (check damage)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "35% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Umbreon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "50% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Drain Punch crits, use Full Restore on Chansey."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Grumpig": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Electivire)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep to Chansey",
+          "Nasty Plot to +6"
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep to Umbreon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Umbreon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Golurk)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Electivire)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep to Chansey",
+          "[SWITCH] Gliscor",
+          "1x Swords Dance",
+          "Sweep the rest"
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Golurk)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock (wait for Lucario)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen (wait for Lucario)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor (vs Altaria)",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Double Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (out comes Altaria)",
+                  "Nasty Plot to +6",
+                  "Heal HP"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Revive Gengar",
+                  "Resume line"
+                ],
+                "warning": "Bad RNG line if Dark Pulse hits Gengar on the switch."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def (force it out)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep (watch who enters first)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mantine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Claydol",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Claydol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep the rest"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave Mantine",
+                  "[SWITCH] Gliscor (vs Magnezone)",
+                  "Earthquake",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Cure burn on Chansey if burned.",
+                "warning": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep (watch who enters first)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mantine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Claydol",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Claydol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep the rest"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Golurk)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eruption",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave Mantine",
+                  "[SWITCH] Gliscor (vs Magnezone)",
+                  "Earthquake (out comes Typhlosion)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Test whether Jellicent without Light Screen consistently forces Typhlosion out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep (watch who enters first)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Mantine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Claydol",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Claydol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep the rest"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Umbreon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Xatu": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heat Wave (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Golurk)",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Umbreon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to full",
+                  "Stealth Rock (wait for Girafarig)",
+                  "Softboiled (stall Light Screen)",
+                  "Refresh Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Bronzong traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled (wait for Close Combat)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Flareon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Absol",
+                                  "[SWITCH] Scrafty",
+                                  "4x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Bronzong.",
+                                "warning": "Raw note wrote 👊4 (4x Dragon Dance); verify whether 3x Dragon Dance is sufficient."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (wait for Lucario)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep to Chansey",
+                  "Nasty Plot to +6"
+                ],
+                "tip": "If Chansey takes a crit, use Full Restore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (check damage)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "50% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Drain Punch crits (next move is Earthquake)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Full Restore on Chansey (bait Fighting move)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "30% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep to Umbreon",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Try to save Flying Gem Acrobatics to KO Claydol.",
+                "warning": "Test whether it consistently stays in against Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Zoroark": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Jellicent locks move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Locked into Dark move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

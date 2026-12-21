@@ -1,0 +1,1375 @@
+{
+  "enemyPool": [
+    "Dragonite",
+    "Lucario",
+    "Seismitoad",
+    "Krookodile",
+    "Feraligatr",
+    "Sandslash",
+    "Vaporeon",
+    "Excadrill",
+    "Chandelure",
+    "Vanilluxe",
+    "Floatzel",
+    "Samurott",
+    "Reuniclus",
+    "Conkeldurr",
+    "Druddigon",
+    "Archeops",
+    "Volcarona",
+    "Manectric",
+    "Bouffalant",
+    "Latias",
+    "Escavalier",
+    "Latios",
+    "Gigalith",
+    "Braviary"
+  ],
+  "strategies": {
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock (vs Lucario)",
+          "[SWITCH] Gengar",
+          "Encore (Krookodile switches in)",
+          "[SWITCH] Scrafty",
+          "Check move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Def is lowered, use X Defend."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Check move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey (vs Dragonite)",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lucario switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Dragonite)",
+                          "[ATTACK] Shadow Ball (KO)",
+                          "Sweep until Krookodile",
+                          "[SWITCH] Scrafty",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Check Lucario HP"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Green HP",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore"
+                        ],
+                        "tip": "If it doesn't switch out after Encore, use 1x Nasty Plot.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If burned, Close Combat KOs Samurott (same if Excadrill stays in)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Latias/Latios switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If burned, Close Combat KOs Samurott."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Yellow HP",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (vs Vaporeon)",
+                          "Stealth Rock (vs Braviary)",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ],
+                        "tip": "For safety, use X Speed; if Gengar faints, switch Chandelure and sweep with Flamethrower."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower (faint)",
+          "[SWITCH] Gengar",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Chandelure is KO'd by Earthquake, switch straight to Dragonite; if Dragonite faints, Scrafty 2x Dragon Dance."
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore)",
+          "Sweep until Krookodile",
+          "[SWITCH] Scrafty",
+          "Check move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, use Softboiled, then Charm + Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (Krookodile switches in)",
+                  "[SWITCH] Scrafty",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Def is lowered, use X Defend."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)",
+                  "Sweep until Krookodile",
+                  "[SWITCH] Scrafty",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ],
+                "tip": "If Gengar faints, switch Chandelure and sweep with Flamethrower."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                  "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "For safety, use X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ],
+                "tip": "If Gengar faints, switch Chandelure and sweep with Flamethrower."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (Excadrill switches in)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                  "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure (vs Latias/Latios)",
+                          "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+                          "[SWITCH] Raichu",
+                          "1x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If Raichu takes Iron Head and trades with Excadrill via Surf, switch Chandelure vs Sandslash, then Dragonite 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Latias/Latios switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If burned, Close Combat KOs Samurott."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Dragonite faints, Scrafty 2x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Volcarona switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "Encore (Excadrill switches in)",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure (vs Latias/Latios)",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Latias/Latios switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (Excadrill switches in)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+          "[SWITCH] Raichu",
+          "[SWITCH] Chandelure (vs Seismitoad)",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Dragonite faints, Scrafty 2x Dragon Dance."
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Stealth Rock (vs Excadrill)",
+          "[SWITCH] Raichu",
+          "[SWITCH] Chandelure (vs Latias/Latios)",
+          "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+          "[SWITCH] Raichu",
+          "1x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "If it stays in, use Softboiled and wait."
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock (vs Escavalier)",
+          "[SWITCH] Chandelure",
+          "Memento",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock (vs Lucario)",
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "If it doesn't switch out after Encore, use 1x Nasty Plot.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Latias/Latios switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If burned, Close Combat KOs Samurott."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If burned, Close Combat KOs Samurott; if KO'd by Reuniclus, Gengar 2x Nasty Plot."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Volcarona switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Shadow Ball (KO, Latias/Latios or Excadrill switches in; follow matching line above)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "Stealth Rock (vs Lucario)",
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Latias/Latios switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If burned, Close Combat KOs Samurott."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If burned, Close Combat KOs Samurott."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Volcarona switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Shadow Ball (KO, Latias/Latios or Excadrill switches in; follow matching line above)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore (Excadrill switches in)",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ],
+        "tip": "If it doesn't switch out after Encore, hit once with Shadow Ball."
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Softboiled (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "Encore (Excadrill switches in)",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Archeops": [
+      {
+        "actions": [
+          "Softboiled",
+          "Charm",
+          "Softboiled (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "Encore (Excadrill switches in)",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ],
+        "tip": "If Excadrill switches straight in, Dragonite 4x Dragon Dance (skip Encore)."
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fiery Dance",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Light Screen",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower (KO)"
+                ],
+                "tip": "If switching Chandelure vs Bouffalant, Dragonite 2x Dragon Dance; if Dragonite faints, Scrafty 2x Dragon Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bouffalant switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower (faint)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore (Krookodile switches in)",
+                          "[SWITCH] Scrafty",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Def is lowered, use X Defend."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Lucario HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yellow HP",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Green HP",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Latias/Latios switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "Memento",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If burned, Close Combat KOs Samurott."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Excadrill switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Raichu",
+                                          "[SWITCH] Chandelure (vs Latias/Latios)",
+                                          "Memento",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If burned, Close Combat KOs Samurott."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Volcarona switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ATTACK] Shadow Ball (KO, Latias/Latios or Excadrill switches in; follow matching line above)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (Excadrill switches in)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If it doesn't switch out after Encore, hit once with Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                  "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Manectric": [
+      {
+        "actions": [
+          "Stealth Rock (vs Lucario)",
+          "[SWITCH] Gengar",
+          "Check move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (Krookodile switches in)",
+                  "[SWITCH] Scrafty",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Def is lowered, use X Defend."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ],
+                "tip": "If Gengar faints, switch Chandelure and sweep with Flamethrower."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Dragonite faints, Scrafty 2x Dragon Dance."
+      }
+    ],
+    "Latias": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Latias/Latios switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If burned, Close Combat KOs Samurott."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure (vs Latias/Latios)",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If burned, Close Combat KOs Samurott."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball (KO, Excadrill or Latias/Latios switches in; follow matching line above)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure (vs Seismitoad)",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Dragonite faints, Scrafty 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Seismitoad)",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Dragonite faints, Scrafty 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "Memento",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Latios": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure (vs Latias/Latios)",
+                  "[ATTACK] Shadow Ball (KO, Excadrill switches in)",
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gigalith": [
+      {
+        "actions": [
+          "Stealth Rock (tank damage until Chansey is below 65% HP)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey HP below 65%",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure (KO'd by Explosion)"
+                ],
+                "tip": "If Chandelure faints, follow the two branches below.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower (KO, Seismitoad switches in)",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure KO'd by Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Gengar (vs Seismitoad)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If worried about burn, Dragonite 6x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure KO'd by Rock Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Gengar (vs Seismitoad)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If worried about burn, Dragonite 6x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ATTACK] KO (Sandslash switches in)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (vs Lucario)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore)"
+        ],
+        "tip": "If Gengar faints, switch Chandelure and sweep with Flamethrower."
+      }
+    ]
+  }
+}

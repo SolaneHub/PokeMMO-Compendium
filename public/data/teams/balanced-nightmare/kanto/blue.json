@@ -1,0 +1,1073 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Alakazam",
+    "Arcanine",
+    "Blastoise",
+    "Charizard",
+    "Electivire",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Golem",
+    "Gyarados",
+    "Jolteon",
+    "Kingdra",
+    "Leafeon",
+    "Machamp",
+    "Magnezone",
+    "Nidoking",
+    "Ninetales",
+    "Pidgeot",
+    "Politoed",
+    "Poliwrath",
+    "Sandslash",
+    "Scizor",
+    "Skarmory",
+    "Tyranitar",
+    "Umbreon",
+    "Vaporeon",
+    "Venusaur"
+  ],
+  "strategies": {
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock until Poliwrath switches in",
+          "[SWITCH] Dragonite",
+          "1x Dragon Dance",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to full HP",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chansey vs Venusaur",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leech Seed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar vs Gyarados",
+                          "Thunderbolt to KO",
+                          "[SWITCH] Chandelure vs Alakazam",
+                          "Shadow Ball (break Focus Sash)",
+                          "[ITEM] Potion (sack)",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poliwrath switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Dragon Dance",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock until Arcanine switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Vaporeon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Flamethrower to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golem switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Golem switches in",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Umbreon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "Flamethrower to KO",
+                  "[SWITCH] Chansey vs Vaporeon",
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Golem switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches out to Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball to KO",
+                  "[SWITCH] Dragonite vs Nidoking/Nidoqueen",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "Stealth Rock",
+          "Softboiled until opponent switches"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sandslash switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Dragon Claw until Vaporeon switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Gyarados switches in",
+                  "Softboiled until Gyarados faints to recoil/self-KO",
+                  "[SWITCH] Dragonite vs Sandslash",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "Shadow Ball (break Focus Sash, then sack)",
+          "[SWITCH] Dragonite",
+          "1x Dragon Dance",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Golem switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Golem switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled and wait.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Vaporeon",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Flamethrower to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golem switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "1x Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock until Kingler switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore)",
+          "KO until Tyranitar switches in",
+          "Nasty Plot (sack)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Same if it switches directly to Tyranitar; use Close Combat to KO Skarmory."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock until Poliwrath switches in",
+          "[SWITCH] Dragonite",
+          "1x Dragon Dance",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Pidgeot": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock",
+          "[SWITCH] Dragonite",
+          "Dragon Claw until Vaporeon switches in",
+          "[SWITCH] Chansey",
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sandslash switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyarados switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt to KO",
+                  "[SWITCH] Chandelure vs Alakazam",
+                  "Shadow Ball (break Focus Sash)",
+                  "[ITEM] Potion (sack)",
+                  "[SWITCH] Dragonite",
+                  "1x Dragon Dance",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venusaur": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sandslash switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Dragon Claw until Vaporeon switches in",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt to KO",
+                          "[SWITCH] Chandelure vs Alakazam",
+                          "Shadow Ball (break Focus Sash)",
+                          "[ITEM] Potion (sack)",
+                          "[SWITCH] Dragonite",
+                          "1x Dragon Dance",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Dragon Dance",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar vs Gyarados",
+                  "Thunderbolt to KO",
+                  "[SWITCH] Chandelure vs Alakazam",
+                  "Shadow Ball (break Focus Sash)",
+                  "[ITEM] Potion (sack)",
+                  "[SWITCH] Dragonite",
+                  "1x Dragon Dance",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "1x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock until Arcanine switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Magnezone",
+          "Stealth Rock until Politoed switches in",
+          "[SWITCH] Dragonite",
+          "1x Dragon Dance",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "Stealth Rock to check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Sack",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Politoed": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)",
+                  "[ITEM] Heal item"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey vs Jolteon",
+                          "Stealth Rock until Heracross switches in",
+                          "Sack",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Golem switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sandslash switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Dragon Claw until Vaporeon switches in",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt to KO",
+                          "[SWITCH] Chandelure vs Alakazam",
+                          "Shadow Ball (break Focus Sash)",
+                          "[ITEM] Potion (sack)",
+                          "[SWITCH] Dragonite",
+                          "1x Dragon Dance",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Golem switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leafeon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Check enemy team slot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team slot 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Chansey vs Rhyperior",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "If Leafeon stays in, Dragonite 4x Dragon Dance (skip Encore) or 2x Dragon Dance + [ITEM] X Attack (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team slot 4",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Ninetales",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball to KO",
+                          "[SWITCH] Chansey vs Magnezone",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leafeon switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Machamp switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled until Sandslash switches in",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

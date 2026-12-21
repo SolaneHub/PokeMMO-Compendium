@@ -1,0 +1,1541 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance vs Aerodactyl / Dragonite until fainted",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Locked / Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (out comes Charizard)",
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty (vs Lapras)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Gengar",
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Chansey (vs Dragonite)",
+                          "Softboiled (wait for Scizor)",
+                          "Sacrifice Scrafty",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled (force it out)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Tyranitar)",
+          "Sacrifice Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Locked / Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch (out comes Charizard)",
+                  "Sacrifice Volcarona",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Lapras)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "If it switches to Haxorus, use X Defense first."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to -4",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Eelektross traps Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "Sacrifice Jellicent",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar disabled (Cursed Body)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (out comes Charizard)",
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty (vs Lapras)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (out comes Scrafty)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits with Gengar",
+                          "If Gengar faints, [SWITCH] Jellicent and trade hits",
+                          "When Scrafty / Electivire enters, [SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Light Screen",
+          "[SWITCH] Gliscor",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (out comes Scrafty)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits with Gengar",
+                          "If Gengar faints, [SWITCH] Jellicent and trade hits",
+                          "When Scrafty / Electivire enters, [SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[ITEM] Full Restore",
+                  "Softboiled"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Softboiled (wait for Arcanine)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Claw",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance vs Aerodactyl / Dragonite until fainted",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Acrobatics / Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bullet Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (out comes Scrafty)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits with Gengar",
+                          "If Gengar faints, [SWITCH] Jellicent and trade hits",
+                          "When Scrafty / Electivire enters, [SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance vs Aerodactyl / Dragonite until fainted",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Charm",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Ignore Dragonite."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Charm",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Sacrifice Chansey",
+          "[SWITCH] Gliscor",
+          "[ITEM] X Defense",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Arcanine)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Stealth Rock brings out Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Arcanine)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Sacrifice Chansey",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Trade hits with Gengar",
+                  "If defeated, [SWITCH] Jellicent and keep trading hits",
+                  "When Electivire / Scrafty enters, [SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "[SWITCH] Gliscor vs Haxorus / Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Return",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock (sacrifice Chansey)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switches to Scizor during sacrifice",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey to Superpower",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Switches to Haxorus / Dragonite during sacrifice",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defense",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Scizor)",
+          "Sacrifice Scrafty",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (out comes Charizard)",
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty (vs Lapras)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar locked",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose setup sweeper"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Gliscor line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Scrafty line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Did Stealth Rock come out?"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Yes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty (vs Dragonite)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "No",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty (vs Dragonite)",
+                          "Sacrifice Scrafty",
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defense",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (out comes Scrafty)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Trade hits with Gengar",
+                          "If Gengar faints, [SWITCH] Jellicent and trade hits",
+                          "When Scrafty / Electivire enters, [SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Metal Coat / Steel Gem)",
+            "steps": [
+              {
+                "actions": [
+                  "Did Attack boost?"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Gengar",
+                          "[SWITCH] Volcarona",
+                          "Attack until Kangaskhan enters",
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor (vs Haxorus / Dragonite)",
+                          "[ITEM] X Defense",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Charizard enters",
+                  "Sacrifice Volcarona",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Lapras)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (no Life Orb & no Steel Gem)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Gengar",
+                          "Attack until Garchomp enters",
+                          "Sacrifice Gengar",
+                          "[SWITCH] Chansey",
+                          "Charm",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Ignore Dragonite.",
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Chansey",
+                          "Charm",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Ignore Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock (check damage)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "90% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "60% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Haxorus / Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Swords Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Acrobatics",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bullet Punch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Infernape)",
+          "[SWITCH] Gengar",
+          "Encore (out comes Scrafty)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "warning": "Needs testing.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Dragonite traps Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Trade hits with Gengar",
+                  "If Gengar faints, [SWITCH] Jellicent and trade hits",
+                  "When Scrafty / Electivire enters, [SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (force it out)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance vs Aerodactyl / Dragonite until fainted",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Sacrifice Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch (out comes Charizard)",
+                  "Sacrifice Volcarona",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Lapras)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar disabled (Cursed Body)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

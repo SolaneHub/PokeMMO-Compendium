@@ -1,0 +1,935 @@
+{
+  "enemyPool": [
+    "Abomasnow",
+    "Altaria",
+    "Beartic",
+    "Blissey",
+    "Froslass",
+    "Gallade",
+    "Glalie",
+    "Hariyama",
+    "Jolteon",
+    "Lanturn",
+    "Metagross",
+    "Mienshao",
+    "Mismagius",
+    "Nidoqueen",
+    "Serperior",
+    "Skarmory",
+    "Togekiss",
+    "Vanilluxe",
+    "Walrein"
+  ],
+  "strategies": {
+    "Abomasnow": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Chansey SR line",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Encore (sack)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Sableye X Attack line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore (sack)",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Beartic": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "tip": "If Nidoqueen stays in, use Softboiled to force it out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade / Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Skip Encore vs Gallade. Ignore Walrein switch-in; 1x Nasty Plot has a roll to KO."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock (until Mienshao switches in)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot (sweep until Walrein switches in)",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty vs Blissey",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Drain Punch on Skarmory."
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Froslass with Thunderbolt."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Walrein switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (bait Fighting-type)",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Walrein is not a threat and may switch out; 1x Nasty Plot has a roll to KO."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Spot KO",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (bait Beartic)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "If it still stays in, 2x Nasty Plot."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Glalie": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock (force)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If hit by a crit, do not switch to Gengar yet—heal to full first. KO Froslass with Thunderbolt."
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot (until Walrein switches in)",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch on Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Walrein",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Skip Encore vs Gallade. Roll to KO Walrein."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Froslass with Thunderbolt."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "Counter (KO) until Walrein switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Roll to KO (noted in raw data)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stay in",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (bait Fighting-type)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hariyama",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use Thunderbolt on Froslass."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Mienshao",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Walrein",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Volcarona unexpectedly faces Nidoqueen",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Walrein",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Walrein",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Togekiss."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Sableye",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Walrein",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Mienshao switches in)",
+                  "[SWITCH] Sableye",
+                  "Light Screen (until Nidoqueen switches in)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edge (Life Orb, stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (wait for it to KO itself)",
+                  "Wait for Walrein",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Drain Punch KOs Skarmory; Skarmory and Mismagius are not threats."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Mienshao switches in)",
+                  "[SWITCH] Sableye",
+                  "Light Screen (wait for Full Restore)",
+                  "Reflect"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona vs Nidoqueen",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "U-turn into Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (wait for Mienshao to return)",
+                  "[SWITCH] Gengar",
+                  "Spot KO until Walrein switches in",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot (wait for self-KO)",
+                  "Sweep until Walrein switches in",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch on Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Walrein",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade / Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Skip Encore vs Gallade. Roll to KO Walrein."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot (wait for self-KO)",
+                  "Sweep until Walrein switches in",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch on Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep"
+                ],
+                "tip": "Skip Encore vs Gallade. Roll to KO Walrein."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Gallade (Gengar setup line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Tested. Can recover on Vanilluxe."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Gallade (Volcarona line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot (sweep until Nidoqueen switches in)",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona vs Walrein",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Tested. Can recover on Vanilluxe."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Walrein",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat on Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Setup line:",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check held item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Scrafty vs Blissey",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Drain Punch on Skarmory."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Non-Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in and KOs itself",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who switches in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Spot KO until Walrein switches in",
+                                  "[SWITCH] Scrafty",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Use Drain Punch on Skarmory."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Walrein",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Scrafty vs Blissey",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Drain Punch on Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Altaria",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Skip Encore vs Gallade. Roll to miss KO on Walrein."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Hariyama)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Froslass with Thunderbolt."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

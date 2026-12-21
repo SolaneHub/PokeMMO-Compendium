@@ -1,0 +1,868 @@
+{
+  "enemyPool": [
+    "Arbok",
+    "Ariados",
+    "Bisharp",
+    "Crobat",
+    "Ditto",
+    "Electrode",
+    "Ferrothorn",
+    "Floatzel",
+    "Flygon",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Hypno",
+    "Lanturn",
+    "Lapras",
+    "Lucario",
+    "Magmortar",
+    "Muk",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Parasect",
+    "Rhyperior",
+    "Samurott",
+    "Scizor",
+    "Sharpedo",
+    "Skarmory",
+    "Skuntank",
+    "Starmie",
+    "Stunfisk",
+    "Swalot",
+    "Tangrowth",
+    "Tentacruel",
+    "Venomoth",
+    "Weezing"
+  ],
+  "strategies": {
+    "Ariados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona (vs Tangrowth)",
+          "[ITEM] X Defense",
+          "2x Quiver Dance"
+        ],
+        "warning": "Needs testing.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Megahorn misses",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "Ice Beam (out comes Lapras)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Gengar."
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Water Spout (out comes Lapras)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Earthquake Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (vs Ferrothorn)",
+                          "Attack until Nidoking enters",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Brave Bird / Poison Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep to Skarmory",
+                  "Swords Dance to +6"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Drain Punch (out comes Skarmory)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Lanturn)",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ],
+                "tip": "If Scizor gets burned, 3x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Ariados)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "If Rhyperior enters, Charm to force it out.",
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Tangrowth stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ditto": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Ferrothorn)",
+          "Attack until Nidoking enters",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Tentacruel)",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Drain Punch (out comes Skarmory)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Ferrothorn)",
+          "Flamethrower until Nidoking enters",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Ferrothorn)",
+                  "Flamethrower until Nidoking enters",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Samurott)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "Ice Beam (out comes Lapras)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Gengar."
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Lucario)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Lanturn)",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Samurott)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Lucario)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Lanturn)",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "Ice Beam (out comes Lapras)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Gengar."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock (wait for Lucario)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Lanturn)",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Ferrothorn)",
+          "Flamethrower until Nidoking enters",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Samurott)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Ferrothorn)",
+          "Flamethrower until Nidoking enters",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sludge Wave / Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep to Skarmory",
+                  "Swords Dance to +6"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Drain Punch (out comes Skarmory)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Charm (vs Tangrowth)",
+          "Stealth Rock (wait for Ariados)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "If Rhyperior enters, Charm and Softboiled to force it out.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Tangrowth stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Lucario)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Lanturn)",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout (out comes Lapras)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Earthquake Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Ariados)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Same Charm line to force out Rhyperior.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Tangrowth stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "[ITEM] X Sp. Atk",
+          "1x Quiver Dance"
+        ],
+        "tip": "If Scizor gets burned, 3x Quiver Dance."
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Charm (vs Tangrowth)",
+          "Stealth Rock (wait for Ariados)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "If Rhyperior enters, Charm to force it out.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Tangrowth stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drill Peck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Drain Punch (out comes Skarmory)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Lucario)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona (vs Lanturn)",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Toxicroak)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ]
+      }
+    ],
+    "Stunfisk": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (vs Scizor)",
+          "[ITEM] X Sp. Atk",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Swalot": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (vs Scizor)",
+          "[ITEM] X Sp. Atk",
+          "1x Quiver Dance"
+        ],
+        "tip": "If Scizor gets burned, 3x Quiver Dance."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock (wait for Ariados)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "If Rhyperior enters, Charm to force it out.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Tangrowth stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Drain Punch (out comes Skarmory)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish",
+                  "Sweep to Skarmory",
+                  "Swords Dance to +6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venomoth": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona (vs Scizor)",
+          "[ITEM] X Sp. Atk",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Weezing": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Crobat)",
+          "[SWITCH] Jellicent",
+          "Ice Beam (out comes Lapras)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Gengar."
+      }
+    ]
+  }
+}

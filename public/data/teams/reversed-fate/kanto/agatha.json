@@ -1,0 +1,1440 @@
+{
+  "enemyPool": [
+    "Alakazam",
+    "Arbok",
+    "Crobat",
+    "Fan Rotom",
+    "Frost Rotom",
+    "Gengar",
+    "Golduck",
+    "Gyarados",
+    "Heat Rotom",
+    "Houndoom",
+    "Hydreigon",
+    "Krookodile",
+    "Lucario",
+    "Mandibuzz",
+    "Marowak",
+    "Muk",
+    "Seismitoad",
+    "Shiftry",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "tip": "If Jirachi has no Encore, use Gallade Encore into Scrafty X Sp. Def + 2x Dragon Dance.",
+                "warning": "Raw note: 'Need crit solve'.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Focus Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw note: 'Need crit solve'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Arbok item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Raw data contains an empty unnamed branch node (id=mo286ue3).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Krookodile (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Fan Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Raw entry had an empty label.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Houndoom (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Frost Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Pikachu",
+          "[ITEM] 2x X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Frost Rotom is self-locked. Raw entry had an empty label."
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Shadow Ball",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] 3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use X Speed first. On crit against Jirachi, use Max Potion."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crobat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Heal above 50% HP"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Krookodile (self-locked)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "Hone Claws",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Use Dragon Rush on Houndoom.",
+                                        "warning": "Raw note: 'Need solve for houndoom HP ice crit'."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore (let Jirachi faint)",
+                                          "[SWITCH] Gallade",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If Jirachi has no Encore, use Scrafty Encore."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Heat Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Overheat hit",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Hone Claws",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Overheat miss",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] 2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Thunderbolt",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] 2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fan Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "[SWITCH] Pikachu",
+                                  "Encore",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Be wary of Jirachi's HP."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Max Potion (Jirachi) with Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Close Combat",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "Stealth Rock"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Seismitoad",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gallade",
+                                                  "Encore",
+                                                  "[ITEM] X Attack",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fan Rotom (electric move)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock",
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Be wary of HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Disguised Zoroark.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Can also set up with Dragonite (high chance of fainting).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Beat Up disabled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[STAY] Check switch-in"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Golduck",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "Thunderbolt"
+                                        ],
+                                        "warning": "Raw note unsure: 'Jirachi tbolt?'.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Mismagius",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Jirachi",
+                                                  "Encore",
+                                                  "[SWITCH] Pikachu",
+                                                  "Thunderbolt KO"
+                                                ],
+                                                "warning": "Raw note unsure: 'Jirachi encore ?'."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Marowak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] 3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Psycho Cut on Arbok first, then Psycho Cut to KO Gengar; otherwise Leaf Blade."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seismitoad (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Earthquake Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Muk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[ITEM] Energy Root"
+                        ],
+                        "warning": "Test needed: raw says 'Test if root is needed. If not encore stall'.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heat Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Gyarados, use Dragonite Hone Claws + X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Houndoom item and speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Mandibuzz, continue setting up. Shadow Ball Houndoom, Flamethrower KO Ghost-types."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Mandibuzz, continue setting up."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches out, see branches below.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Krookodile (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Max Potion",
+                                  "[STAY] Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gallade",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ITEM] X Sp. Def",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Wash Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[SWITCH] Pikachu",
+                                  "Encore",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile (no Intimidate, self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile (Intimidate)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "tip": "Hydreigon is self-locked.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dark Pulse (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "warning": "Raw note unsure: 'Encore after stat boost?'."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If no Stealth Rock, use Dragonite Hone Claws + X Attack + X Speed + Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi"
+                ],
+                "warning": "Raw note: 'Solve no work'.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge miss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Flamethrower KO Gengar.",
+                        "warning": "Raw note unsure: 'Energy root?'."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge hit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Flamethrower KO Ghost-types."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Marowak": [
+      {
+        "actions": [
+          "U-turn",
+          "[SWITCH] Dragonite"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Earthquake Gengar and remove paralysis."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bonemerang",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Psycho Cut on Fan Rotom."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Power (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[ITEM] X Defense",
+          "Thunderbolt"
+        ],
+        "tip": "Stay in and Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seismitoad (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "tip": "Use Leaf Blade to KO Gengar (later).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Stealth Rock"
+                ],
+                "tip": "Stay in and Thunderbolt.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Beat Up is locked, use Drain Punch on Arbok."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Jirachi (42% HP or above)"
+                ],
+                "tip": "If Jirachi is below 42% HP, follow the Crunch branch below.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Below 42% HP (self-locked Crunch)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "warning": "Test needed: raw says 'Scrafty 3? Scrafty 4+2? Test'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] 2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump (test)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Hidden Power Ice on Gengar.",
+                "warning": "Raw label marked 'Test'."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

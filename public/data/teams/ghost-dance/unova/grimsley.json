@@ -1,0 +1,1074 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Bisharp",
+    "Chandelure",
+    "Crobat",
+    "Drapion",
+    "Espeon",
+    "Garchomp",
+    "Gliscor",
+    "Gyarados",
+    "Haxorus",
+    "Honchkrow",
+    "Houndoom",
+    "Kingdra",
+    "Krookodile",
+    "Liepard",
+    "Luxray",
+    "Mismagius",
+    "Roserade",
+    "Salamence",
+    "Samurott",
+    "Scrafty",
+    "Serperior",
+    "Sharpedo",
+    "Spiritomb",
+    "Staraptor",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Check held item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Samurott enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Tyranitar)",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Samurott."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Bisharp stays in, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (stall Close Combat)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Earthquake Garchomp.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Bisharp catches Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "Drain Punch (until Garchomp enters)",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "Scrafty lures Gyarados",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[ITEM] X Speed",
+                                                  "Heal and sweep"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire Fang",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled (until Staraptor enters)",
+                                  "[SWITCH] Gliscor",
+                                  "2x Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (stall Close Combat)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep to Krookodile)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Krookodile locks into a Dark-type move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Staraptor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty (vs Bisharp)",
+                          "Drain Punch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crobat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Charm (take Super Fang)",
+                                  "Softboiled (until Haxorus enters)",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Do not use Softboiled if Super Fang misses."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Earthquake Garchomp.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Bisharp catches Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Drain Punch (until Garchomp enters)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Scrafty lures Gyarados",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] X Speed",
+                                          "Heal and sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (until Staraptor enters)",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Tyranitar enters)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Heal if low HP. Close Combat Samurott."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Thunderbolt (until Krookodile enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Krookodile locks into a Dark-type move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stall Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Bisharp)",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm (take Super Fang)",
+                          "Softboiled (until Haxorus enters)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Do not use Softboiled if Super Fang misses."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Haxorus enters)",
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Super Fang misses, keep using Charm until it lands."
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Earthquake Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stall Close Combat)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty (vs Bisharp)",
+                  "Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm (take Super Fang)",
+                          "Softboiled (until Haxorus enters)",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Do not use Softboiled if Super Fang misses."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Earthquake Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock (until Garchomp enters)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Garchomp."
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Thunderbolt (until Krookodile enters)",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Krookodile locks into a Dark-type move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Softboiled (until Samurott enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (sweep to Bisharp)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Garchomp."
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock (until Honchkrow enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack (until Krookodile enters)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Krookodile locks into a Dark-type move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock (until Honchkrow enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Thunderbolt (until Krookodile enters)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Krookodile locks into a Dark-type move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock (until Garchomp enters)",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Garchomp."
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled (until Absol enters)",
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stall Life Orb recoil to 80% HP)",
+                  "[SWITCH] Jellicent",
+                  "Water Spout (until Samurott enters)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (sweep to Bisharp)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Heal if low HP. Close Combat Samurott."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stall Close Combat)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Softboiled (until Samurott enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled (until Absol enters)",
+          "Softboiled (stall Close Combat)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No switch",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Heal if low HP. Close Combat Samurott."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty (vs Bisharp)",
+          "Drain Punch"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Haxorus enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Charm (take Super Fang)",
+                  "Softboiled (until Haxorus enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Do not use Softboiled if Super Fang misses."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock (until Samurott enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Tyranitar)",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Thunderbolt (until Krookodile enters)",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Krookodile locks into a Dark-type move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty",
+          "[ITEM] X Speed",
+          "Drain Punch (until Samurott enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ]
+  }
+}

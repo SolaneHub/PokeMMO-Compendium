@@ -1,0 +1,1427 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Aerodactyl switches in and sacrifice Volcarona",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ignore Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Softboiled until a Fighting-type switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to bait Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Metagross traps Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Steelix switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Aerodactyl switches in and sacrifice Volcarona",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ignore Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam vs Dragonite",
+                  "[SWITCH] Gengar vs Feraligatr",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Arcanine switches in",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam vs Dragonite",
+                  "[SWITCH] Gengar vs Feraligatr",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Raw note has emoji typo \"蓝🦋\" (Volcarona) for \"蓝鳄\" (Feraligatr)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Arcanine switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite (non-Leftovers)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot until Feraligatr switches in",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "warning": "Raw note has emoji typo \"蓝🦋\" (Volcarona) for \"蓝鳄\" (Feraligatr)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor vs Scrafty",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "If Defense is dropped, use [ITEM] X Defense. Gliscor is safe at 46% HP."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor vs Scrafty",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Gliscor is safe at 46% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Softboiled until a Fighting-type switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to bait Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out, check the base line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot until Feraligatr switches in",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Ignore Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Swords Dance first."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite (non-Leftovers)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Swords Dance first."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Aerodactyl switches in and sacrifice Volcarona",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ignore Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock until Tyranitar switches in",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sometimes takes a hit and switches out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor vs Scrafty",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "If Defense is dropped, use [ITEM] X Defense. Gliscor is safe at 46% HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[ITEM] Full Restore",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor vs Scrafty",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Infernape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Water Spout to KO",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Scizor switches in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to bait Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out, check the base line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam vs Dragonite",
+                  "[SWITCH] Gengar vs Feraligatr",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor vs Scrafty",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "If Defense is dropped, use [ITEM] X Defense. Gliscor is safe at 46% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock until Scizor switches in",
+          "[SWITCH] Jellicent",
+          "Water Spout until Lapras switches in",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock until Arcanine switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Steelix switches in",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Dragonite",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to bait Close Combat",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Metagross traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock until Arcanine switches in",
+          "[SWITCH] Jellicent",
+          "Ice Beam vs Dragonite",
+          "[SWITCH] Gengar vs Feraligatr",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Chansey",
+          "Stealth Rock until Scizor switches in",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Aerodactyl switches in and sacrifice Volcarona",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ignore Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor vs Scrafty",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "If Defense is dropped, use [ITEM] X Defense. Gliscor is safe at 46% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot until Feraligatr switches in",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Ignore Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Swords Dance first."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite (non-Leftovers)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Swords Dance first."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Ignore Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Tyranitar switches in",
+                          "[SWITCH] Gliscor",
+                          "3x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Softboiled until a Fighting-type switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to bait Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Metagross traps Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Check damage"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "60%",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Water Spout until Lapras switches in",
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled to bait Close Combat",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in (Chansey faints)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "90%",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor vs Scrafty",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "If Defense is dropped, use [ITEM] X Defense. Gliscor is safe at 46% HP."
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Steelix switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Swords Dance first."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Aerodactyl switches in and sacrifice Volcarona",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ignore Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Tyranitar switches in",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

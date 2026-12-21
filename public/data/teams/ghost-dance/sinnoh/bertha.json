@@ -1,0 +1,1381 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Amoonguss",
+    "Blastoise",
+    "Bronzong",
+    "Camerupt",
+    "Cloyster",
+    "Donphan",
+    "Druddigon",
+    "Durant",
+    "Emboar",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Golem",
+    "Hippowdon",
+    "Nidoking",
+    "Parasect",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Seismitoad",
+    "Skarmory",
+    "Steelix",
+    "Sudowoodo",
+    "Tangrowth",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Use Thunderbolt on Gengar (Volcarona does not have Thunderbolt).",
+        "warning": "Raw note lists 电杀鬼 (Thunderbolt KOs Gengar) on a Volcarona setup line; verify intended move slot."
+      }
+    ],
+    "Amoonguss": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Switch Scrafty in to bait Walrein, then set up Volcarona.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Durant stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Hippowdon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Amoonguss; Flamethrower baits Blastoise."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout"
+                ],
+                "tip": "KO Rhyperior with Water Spout.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Amoonguss enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Attack baits Blastoise."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tangrowth enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Jellicent baits Rhyperior; Water Spout baits Tangrowth."
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "If Cloyster keeps staying in, use Charm and Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defend",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Durant is Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Follow the Emboar line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Donphan": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Parasect."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Rhyperior to enter."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Set up Volcarona against Steelix. Use Giga Drain on Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar or Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defend",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Druddigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Stealth Rock baits Emboar. First Dragon Dance baits Gliscor; then Dragon Dance 2 more times (3 total). Scrafty is safe at 40% HP or higher.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defend",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Stealth Rock baits Rhyperior."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Walrein enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emboar": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits Durant. First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Rhyperior stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defend",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Volcarona",
+          "Flamethrower",
+          "Quiver Dance"
+        ],
+        "tip": "Jellicent baits Rhyperior; Water Spout baits Amoonguss; Flamethrower baits Blastoise.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Forretress stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Light Screen"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Walrein."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Set up Volcarona against Steelix. Use Giga Drain on Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Volcarona",
+                          "Flamethrower",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Water Spout baits Amoonguss; Flamethrower baits Blastoise.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Jellicent is frozen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "[SWITCH] Volcarona",
+                                  "Giga Drain",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Giga Drain baits Blastoise."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance"
+        ],
+        "tip": "Stealth Rock baits a Fighting-type. First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Rhyperior stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defend",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Durant."
+      }
+    ],
+    "Hippowdon": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Jellicent baits Durant; Water Spout baits Walrein.",
+        "warning": "Raw note marks this line as needing verification (测)."
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Absol; set up Volcarona against Walrein."
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Water Spout",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Water Spout baits Parasect."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Parasect."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Use Psychic on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout"
+        ],
+        "tip": "Jellicent baits Rhyperior.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tangrowth enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Amoonguss enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "Quiver Dance"
+                ],
+                "tip": "Flamethrower baits Blastoise."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb, slower than Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Tangrowth."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb, faster than Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Set up Volcarona against Steelix. Use Giga Drain on Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "If Rhyperior keeps staying in, use Charm and Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Absol enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Set up Volcarona against Walrein."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Water Spout",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "KO Rhyperior with Water Spout."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Durant enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar enters",
+                    "steps": [
+                      {
+                        "actions": [],
+                        "warning": "Raw note asks to test whether Gengar enters (测是否出鬼)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Volcarona",
+                          "Attack",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Water Spout baits Amoonguss; Attack baits Blastoise."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defend",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hippowdon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "Quiver Dance",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Charm Durant; set up Volcarona against Walrein."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Druddigon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Softboiled baits Emboar. First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Emboar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "First Dragon Dance baits Gliscor; then Dragon Dance 3 more times (4 total). Scrafty is safe at 40% HP or higher."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Durant enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "[SWITCH] Volcarona",
+                                  "Quiver Dance",
+                                  "Quiver Dance",
+                                  "Quiver Dance"
+                                ],
+                                "tip": "Set up Volcarona against Walrein."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team 7 matchup",
+                    "steps": [
+                      {
+                        "actions": [],
+                        "warning": "Raw note marks team 7 matchup as pending testing (7队情况待测)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Set up Volcarona against Walrein."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "warning": "Raw note asks whether to set up Volcarona and marks this line as needing verification (🦋强化？ 测)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout"
+                ],
+                "warning": "Raw note asks what Water Spout baits and marks this line as needing verification (喷出？ 测)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Tangrowth."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Set up Volcarona against Steelix. Use Giga Drain on Steelix."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Volcarona",
+          "Quiver Dance"
+        ],
+        "tip": "Stealth Rock baits Absol; set up Volcarona against Walrein.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Skarmory stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "Wait for Skarmory to switch out."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Stealth Rock baits Rhyperior. Set up Volcarona against Steelix and use Giga Drain on Steelix."
+      }
+    ],
+    "Sudowoodo": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Stealth Rock baits Rhyperior. Set up Volcarona against Steelix and use Giga Drain on Steelix. If Sudowoodo stays in, use Softboiled."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "Quiver Dance"
+        ],
+        "tip": "Jellicent baits Rhyperior; Water Spout baits Tangrowth."
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Softboiled baits Absol; set up Volcarona against Walrein. If Super Fang misses, switch directly to Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Charm Durant; set up Volcarona against Walrein."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior enters",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ],
+                "tip": "Water Spout baits Parasect."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

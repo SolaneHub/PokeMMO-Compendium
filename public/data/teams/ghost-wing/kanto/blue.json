@@ -1,0 +1,1586 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Alakazam",
+    "Arcanine",
+    "Blastoise",
+    "Charizard",
+    "Electivire",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Glaceon",
+    "Golem",
+    "Gyarados",
+    "Jolteon",
+    "Kingdra",
+    "Leafeon",
+    "Machamp",
+    "Magnezone",
+    "Nidoking",
+    "Ninetales",
+    "Pidgeot",
+    "Politoed",
+    "Poliwrath",
+    "Rhyperior",
+    "Sandslash",
+    "Scizor",
+    "Skarmory",
+    "Tyranitar",
+    "Umbreon",
+    "Vaporeon",
+    "Venusaur"
+  ],
+  "strategies": {
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "Choose strategy"
+                ],
+                "tip": "Fire Fang KO Magnezone; if it misses and Salamence is KO'd, Volcarona 1x Quiver Dance to finish.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Charm + sacrifice Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Charm did not get off, switch to Gengar for Encore + 3x Nasty Plot + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Sacrifice Scrafty -> Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Let Scrafty faint",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Politoed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose strategy"
+                        ],
+                        "tip": "Fire Fang KO Magnezone; if it misses and Salamence is KO'd, Volcarona 1x Quiver Dance to finish.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Charm + sacrifice Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Let Chansey faint",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Charm did not get off, switch to Gengar for Encore + 3x Nasty Plot + X Speed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Gengar Encore + 3x Nasty Plot + X Speed",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "3x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sandslash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Option: 2x Quiver Dance, Giga Drain once, then 3x Quiver Dance; Giga Drain Vaporeon and Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Sandslash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore Earthquake",
+                                  "Let Sableye faint",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona vs Vaporeon",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Giga Drain Vaporeon and Alakazam; low HP 2x Quiver Dance to sweep if Vaporeon survives first hit."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "Light Screen",
+                                  "Wait for Sandslash",
+                                  "Recover until Earthquake",
+                                  "Encore and let Sableye faint",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona vs Vaporeon",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Giga Drain Alakazam and Vaporeon (likely two hits); Psyshock hits Volcarona for ~55%."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Wait until low HP",
+                          "Encore Shadow Ball and let Sableye faint",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ],
+                        "warning": "Raw Pokeking note is marked as needs testing (\"待测\")."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Keeps staying in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Let Sableye faint",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain to recover."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine / Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Nidoking switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If it stays in, Encore + 1x Nasty Plot + X Speed. Fire Fang KO Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Attack to KO into Scizor",
+                  "Let Gengar faint",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Faster line (skip reset)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine / Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Nidoking switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If it stays in, use X Speed and sweep; Fire Fang KO Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Guaranteed 2HKO on Umbreon.",
+                        "warning": "Raw Pokeking label has an uncertainty marker \"不走？\" (stays in?)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot",
+          "Sweep until Nidoking switches in",
+          "[SWITCH] Salamence",
+          "2x Dragon Dance"
+        ],
+        "tip": "If it stays in, Encore + 1x Nasty Plot + X Speed. Fire Fang KO Skarmory. Survives Brave Bird recoil."
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Charm + Softboiled to force switch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Charizard traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt KO",
+                          "[SWITCH] Chansey to bait Politoed",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO"
+                ],
+                "tip": "If flinched, use Full Restore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sandslash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Alakazam and Vaporeon (likely two hits); Psyshock hits Volcarona for ~55%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Light Screen",
+                          "Wait for Sandslash",
+                          "Recover until Earthquake",
+                          "Encore and let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Alakazam and Vaporeon (likely two hits); Psyshock hits Volcarona for ~55%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sandslash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Recover until Earthquake",
+                          "Encore and let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Option: 2x Quiver Dance, Giga Drain once, then 3x Quiver Dance; Giga Drain Alakazam and Vaporeon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Sandslash switches in",
+                          "[SWITCH] Sableye",
+                          "Encore and let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Option: 2x Quiver Dance, Giga Drain once, then 3x Quiver Dance; Giga Drain Alakazam and Vaporeon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Claw KO into Vaporeon",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Option: 2x Quiver Dance, Giga Drain once, then 3x Quiver Dance; Giga Drain Alakazam and Vaporeon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Charizard stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "If Scizor is Disabled, Salamence can 1x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar gets trapped",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Jolteon switches in",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Let Sableye faint",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor switches in (may switch in directly)",
+                  "Let Gengar faint",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "If Kingdra is KO'd, 1x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower (~60%)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Let Scrafty faint",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Thunderbolt KO into Tyranitar",
+                  "[SWITCH] Scrafty"
+                ],
+                "tip": "Tyranitar may switch in directly.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar trapped / Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Nidoking switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "May switch out directly; if it stays in, Encore + 1x Nasty Plot + X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "Choose strategy"
+                ],
+                "tip": "Fire Fang KO Magnezone; if it misses and Salamence is KO'd, Volcarona 1x Quiver Dance to finish.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Charm + sacrifice Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Charm did not get off, switch to Gengar for Encore + 3x Nasty Plot + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gengar Encore + 3x Nasty Plot + X Speed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Pidgeot": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot into Umbreon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "If Espeon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Do not use Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Let Sableye faint",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona vs Vaporeon",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Option: 2x Quiver Dance (Vaporeon may survive); Giga Drain Vaporeon and Alakazam; if Sableye survives, use Reflect."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venusaur": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "Choose strategy"
+                ],
+                "tip": "Fire Fang KO Magnezone; if it misses and Salamence is KO'd, Volcarona 1x Quiver Dance to finish.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Charm + sacrifice Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Let Chansey faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Charm did not get off, switch to Gengar for Encore + 3x Nasty Plot + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Gengar Encore + 3x Nasty Plot + X Speed",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake",
+                  "Let Sableye faint",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona vs Vaporeon",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Option: 2x Quiver Dance, Giga Drain once, then 3x Quiver Dance; Giga Drain Vaporeon and Alakazam."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sandslash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Vaporeon and Alakazam; Vaporeon likely takes two hits."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Light Screen",
+                          "Wait for Sandslash",
+                          "Recover until Earthquake",
+                          "Encore and let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Alakazam and Vaporeon (likely two hits); Psyshock hits Volcarona for ~55%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Gyarados switches in, follow the Gyarados branch above"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Fire Fang KO Magnezone; ignore Politoed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine / Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Nidoking switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If it stays in, Encore + 1x Nasty Plot + X Speed. Fire Fang KO Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine / Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Nidoking switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Fire Fang KO Skarmory."
+              },
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Fire Fang KO Magnezone; if it misses, Volcarona 1x Quiver Dance to finish."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "Stealth Rock (force it up)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              },
+              {
+                "actions": [
+                  "Let Chansey faint",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Fire Fang KO Magnezone; if it misses, Volcarona 1x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey KO'd before Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Giga Drain KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Politoed": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Sableye",
+                  "Encore Ice Beam",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Salamence (let faint)",
+                  "[SWITCH] Sableye",
+                  "Encore Ice Beam (let faint)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (let faint)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Scizor switches in at +2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (let faint)",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Vaporeon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Def",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Prioritize Giga Drain if low HP; Giga Drain Alakazam and Vaporeon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Scizor switches in",
+                  "Let Gengar faint",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sandslash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Vaporeon and Alakazam; Vaporeon likely takes two hits."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Light Screen",
+                          "Wait for Sandslash",
+                          "Recover until Earthquake",
+                          "Encore and let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona vs Vaporeon",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Alakazam and Vaporeon (likely two hits); Psyshock hits Volcarona for ~55%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Golem stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "KO until Scizor switches in",
+                  "Thunderbolt until Gengar faints",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "If Gengar survives and triggers Cursed Body, Gengar finishes sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Leafeon is no threat.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Charizard switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack to KO into Magnezone",
+                          "[SWITCH] Chansey to wait for Machamp",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ],
+                        "tip": "If Leafeon unexpectedly switches in, Salamence 1x Dragon Dance or Volcarona 2x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ninetales switches back in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Let Sableye faint (Light Screen if it survives)",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona (let faint)",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Fire Blast",
+                  "Encore",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If burned, cure burn on the spot."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

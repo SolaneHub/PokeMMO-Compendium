@@ -1,0 +1,1359 @@
+{
+  "enemyPool": [
+    "Beautifly",
+    "Crawdaunt",
+    "Crustle",
+    "Drapion",
+    "Durant",
+    "Dustox",
+    "Escavalier",
+    "Ferrothorn",
+    "Flygon",
+    "Forretress",
+    "Gastrodon",
+    "Gliscor",
+    "Heracross",
+    "Kabutops",
+    "Kingler",
+    "Octillery",
+    "Omastar",
+    "Sceptile",
+    "Scizor",
+    "Scyther",
+    "Skuntank",
+    "Steelix",
+    "Tyranitar",
+    "Vespiquen",
+    "Volcarona",
+    "Yanmega"
+  ],
+  "strategies": {
+    "Beautifly": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Let Scrafty faint",
+                          "[ITEM] Max Potion on Jirachi",
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Max Potion on Jirachi"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flygon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gliscor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crustle": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "U-turn",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Drapion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check turn order and item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves first (no Life Orb, Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "U-turn",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Attack",
+                          "Encore"
+                        ],
+                        "tip": "Use X Speed first before X Attack."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let Jirachi faint",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Team may include Forretress."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gliscor",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gastrodon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore after stat boost."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[LOCK] Self-locked",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "X-Scissor (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to use Energy Root before pushing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dustox": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi gets crit, Encore with Scrafty."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drill Run",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drapion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ITEM] Energy Root",
+                          "Encore",
+                          "Let Jirachi faint",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "If Crunch crits Jirachi, use Max Potion, then switch to Gallade for Encore + X Attack + X Speed.",
+                        "warning": "Raw note marks Energy Root with '?'."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore vs Gliscor",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi gets crit, Encore with Scrafty."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check turn order"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check damage taken"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "79% or below",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Fully heal Jirachi",
+                                  "Let Scrafty faint",
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "82% or above",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock",
+                                  "Let Jirachi faint",
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit on Jirachi",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "Heal Jirachi",
+                                  "Let Pikachu faint",
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let Jirachi faint",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Still testing: if Jirachi gets crit, switch to Scrafty for Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi gets crit, Encore with Scrafty."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Gallade",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Kabutops": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gliscor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore after stat boost."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Let Jirachi faint",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gastrodon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ferrothorn",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi gets crit, Encore with Scrafty."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingler": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "If crit, use Max Potion, then Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] Max Potion on Jirachi",
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If low HP, use Max Potion before Encore ends."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Octillery": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Surf",
+            "steps": [
+              {
+                "actions": [
+                  "Fully heal Jirachi"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi gets crit, Encore with Scrafty."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves last",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi gets crit, Encore with Scrafty."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi gets crit, switch to Chandelure, heal Jirachi, then switch back to Jirachi to Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Omastar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to Encore after stat boost; runs to Vespiquen to continue setting up."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gastrodon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore after stat boost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check move and item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[ITEM] Max Potion"
+                        ],
+                        "tip": "Raw note also says: Stay Thunderbolt.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flygon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Def.",
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ],
+                                "tip": "If Jirachi gets crit, Encore with Scrafty."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gastrodon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Superpower (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gastrodon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let Jirachi faint",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Unsure solve if Jirachi gets crit (try Scrafty Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves last",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi cannot Encore, sacrifice Chandelure to heal Jirachi, then Encore with Jirachi."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scyther": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion if crit."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Alternative risky path: Chandelure with X Speed only (0+2). Heal poison if poisoned."
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "[ITEM] X Attack"
+                ],
+                "warning": "Needs testing: raw says '4+2' with attention 'Dance2+x atk testing'."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi gets crit, use Max Potion, then switch to Gallade for Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi gets crit, sacrifice Chandelure to heal Jirachi, then switch to Jirachi to Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vespiquen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to Encore after stat boost; runs to Vespiquen to continue setting up."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Shadow Ball to KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drapion",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: runs to Gliscor, Encore with Scrafty, then Gallade X Attack + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Max Potion on Jirachi",
+                  "Stealth Rock",
+                  "Encore",
+                  "Let Jirachi faint",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "At 28% HP, use Max Potion, Stealth Rock, then Encore sacrifice."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Yanmega": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "Stay in and Thunderbolt.",
+        "warning": "Both routes need new solves per raw remark. Test alternative: Stealth Rock, Chandelure Flamethrower KO on Yanmega, sacrifice Chandelure vs Kabutops, Scrafty Drain Punch (+X Speed) on Kabutops, set up on Drapion.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "Let Jirachi faint",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi is not full HP, Stealth Rock and let faint. Scrafty Encore (3x if Draco Meteor); if Earthquake, switch to Gallade and use Max Potion before pushing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ferrothorn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Broken solve: raw note says 'solve doesn't work' and 'Stays if para. Next time try X Speed only (0+2)'."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

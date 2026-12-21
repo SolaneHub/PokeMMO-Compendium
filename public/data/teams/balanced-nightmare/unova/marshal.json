@@ -1,0 +1,2483 @@
+{
+  "enemyPool": [
+    "Magnezone",
+    "Lucario",
+    "Machamp",
+    "Metagross",
+    "Electivire",
+    "Aggron",
+    "Salamence",
+    "Seismitoad",
+    "Krookodile",
+    "Gyarados",
+    "Toxicroak",
+    "Tyranitar",
+    "Haxorus",
+    "Skarmory",
+    "Luxray",
+    "Golurk",
+    "Mienshao",
+    "Crawdaunt",
+    "Dusknoir",
+    "Carracosta",
+    "Conkeldurr",
+    "Sawk",
+    "Throh",
+    "Breloom",
+    "Medicham"
+  ],
+  "strategies": {
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Breloom switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (Tyranitar switches in)",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch (KO)"
+                ],
+                "tip": "If it doesn't switch out after Encore, click Nasty Plot.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Breloom/Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "If it switches out, switch Chansey, Softboiled, and re-bait.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr or Toxicroak switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crawdaunt switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore, faint vs Magnezone)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (vs Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball (KO, Magnezone switches in)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Toxicroak)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Crawdaunt",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Scrafty gets Def lowered, switch Chansey then Gengar."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Sweep until Luxray",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Luxray)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Def is lowered, use X Defend."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chansey (vs Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Shadow Ball (KO, Crawdaunt switches in)",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Scrafty gets Def lowered, switch Chansey then Gengar 2x Nasty Plot + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Crawdaunt",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Scrafty gets Def lowered, switch Chansey then Gengar 2x Nasty Plot + X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "Check move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heavy Slam",
+            "steps": [
+              {
+                "actions": [
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory or Seismitoad switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Seismitoad)",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey (vs Seismitoad)",
+                          "Stealth Rock (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Seismitoad)",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Head Smash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory or Seismitoad switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Seismitoad)",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey (vs Seismitoad)",
+                          "Stealth Rock (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Seismitoad)",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check for Intimidate",
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in with Fire Fang, Charm + Softboiled and wait.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate: Conkeldurr/Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches out, switch Chansey and re-bait a Fighting-type."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate: Medicham switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore, faint vs Magnezone)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (vs Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball (KO, Magnezone switches in)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate: Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore, faint vs Magnezone)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (vs Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball (KO, Magnezone switches in)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar (vs Medicham)",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ATTACK] Shadow Ball (vs Seismitoad)",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Defend"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Aggron switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Head Smash",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ATTACK] Drain Punch (KO)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Skarmory switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled (vs Conkeldurr)",
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Conkeldurr switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Heavy Slam",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Memento",
+                                          "[SWITCH] Scrafty",
+                                          "[ATTACK] Drain Punch (KO)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Skarmory switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled (vs Conkeldurr)",
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Conkeldurr switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aggron switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Head Smash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Slam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Luxray switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Stealth Rock (vs Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Sweep until Luxray",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Check for Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (vs Breloom)",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (vs Tyranitar)",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Breloom/Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "If it switches out, switch Chansey and re-bait a Fighting-type."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flame Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Sweep until Luxray",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Switches to Krookodile",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Luxray)",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Def is lowered, use X Defend."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Flame Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "tip": "If it switches out, switch Chansey, Softboiled, and bait a Fighting-type."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Toxicroak switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Switches to Magnezone",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Toxicroak/Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot"
+                                        ],
+                                        "tip": "If Crawdaunt switches in, Gengar 3x Nasty Plot (skip Encore)."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crawdaunt switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr or Toxicroak switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty",
+          "[ATTACK] Drain Punch (KO)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyarados switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (vs Breloom/Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "If it switches out, switch Chansey, Softboiled, and re-bait."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ATTACK] KO (Skarmory switches in)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "If Skarmory stays in, Softboiled and wait."
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ATTACK] Shadow Ball (vs Seismitoad)",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Defend"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Aggron switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Head Smash",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ATTACK] Drain Punch (KO)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Skarmory switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled (vs Conkeldurr)",
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Conkeldurr switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Heavy Slam",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Memento",
+                                          "[SWITCH] Scrafty",
+                                          "[ATTACK] Drain Punch (KO)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Skarmory switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled (vs Conkeldurr)",
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Conkeldurr switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Defend"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aggron switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Head Smash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Slam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Sweep until Luxray",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore",
+          "[ATTACK] Thunderbolt (hit once)"
+        ],
+        "tip": "If switching Gengar vs Medicham, check the last entry (Medicham).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Continue sweep"
+                ],
+                "tip": "If Gengar faints to a crit, switch Chandelure Shadow Ball KO into Metagross, then Dragonite 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Does not KO (Focus Sash triggered)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Speed",
+                  "Continue sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magnezone switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switch Gengar vs Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aggron switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Head Smash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Slam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aggron switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Head Smash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Drain Punch (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory or Seismitoad switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Heavy Slam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Drain Punch (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory or Seismitoad switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Breloom switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (vs Tyranitar)",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch (KO)"
+                ],
+                "tip": "Same if it switches straight to Tyranitar; if Breloom stays in, Shadow Ball KOs.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Breloom/Conkeldurr)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "If it switches out, switch Chansey and re-bait."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Carracosta": [
+      {
+        "actions": [
+          "Stealth Rock (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ATTACK] KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (vs Haxorus)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sawk switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (vs Krookodile)",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Luxray)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (no Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "tip": "If KO'd by a Mienshao crit, switch Chandelure Shadow Ball KO into Metagross, then Dragonite 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey (vs Seismitoad)",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aggron switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Head Smash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Drain Punch (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory or Seismitoad switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Heavy Slam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Drain Punch (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory or Seismitoad switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (vs Seismitoad)",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ATTACK] Shadow Ball (vs Seismitoad)",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Defend"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Aggron switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Follow the Aggron entry"
+                                ],
+                                "tip": "If Seismitoad doesn't switch in, Gengar 2x Nasty Plot + X Defend."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch (no Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Shadow Ball (hit once)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO, Gyarados switches in)",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (vs Breloom)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Crawdaunt",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Scrafty gets Def lowered, switch Chansey then Gengar 2x Nasty Plot + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chansey"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar (vs Medicham)",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled (vs Toxicroak)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] KO (Crawdaunt switches in)",
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If Scrafty gets Def lowered, switch Chansey then Gengar 2x Nasty Plot + X Speed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar (vs Medicham)",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sawk": [
+      {
+        "actions": [
+          "Stealth Rock (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Sweep until Luxray",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (vs Luxray)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Def is lowered, use X Defend."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Throh": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aggron switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Head Smash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heavy Slam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Skarmory or Seismitoad switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Conkeldurr)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Conkeldurr switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (vs Seismitoad)",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Shadow Ball (vs Seismitoad)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Defend"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aggron switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Head Smash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Drain Punch (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Defend"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Defend"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Heavy Slam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Drain Punch (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (vs Conkeldurr)",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Defend"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Conkeldurr switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Defend"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Breloom": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (vs Tyranitar)",
+          "[SWITCH] Scrafty",
+          "[ATTACK] Drain Punch (KO)"
+        ],
+        "tip": "If it stays in after 1x Nasty Plot, Shadow Ball KOs.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyarados switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (vs Conkeldurr)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "If it switches out, switch Chansey, Softboiled, and wait again."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[ATTACK] Shadow Ball (KO, Magnezone switches in)",
+          "[SWITCH] Chansey",
+          "Softboiled (vs Conkeldurr)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ]
+  }
+}

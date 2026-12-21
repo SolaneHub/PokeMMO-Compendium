@@ -1,0 +1,1069 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Altaria",
+    "Ampharos",
+    "Eelektross",
+    "Empoleon",
+    "Feraligatr",
+    "Floatzel",
+    "Flygon",
+    "Gallade",
+    "Haxorus",
+    "Kingdra",
+    "Krookodile",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Nidoking",
+    "Regirock",
+    "Salamence",
+    "Sceptile",
+    "Seviper",
+    "Torkoal"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ],
+        "tip": "Wait for Gallade with Softboiled."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Lucario on Stealth Rock; sweep to Altaria, then add a second Nasty Plot (total +4)."
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Shock Wave brings out Sceptile; heal Volcarona as needed (safe above 75% HP)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Sweep to Altaria, then add a second Nasty Plot (total +4)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ice Beam brings out Lapras."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Wait for Gallade with Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ],
+        "tip": "Wait for Gallade with Softboiled."
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Jellicent",
+                          "Shock Wave",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Shock Wave brings out Sceptile; heal Volcarona as needed (safe above 75% HP)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "KO enemy",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "KO brings out Krookodile.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Krookodile locks into Dark-type move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Shock Wave brings out Sceptile; heal Volcarona as needed (safe above 75% HP)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "Flamethrower",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Wait for Metagross on Stealth Rock; Flamethrower brings out Flygon."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "KO enemy",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Wait for Gallade on Stealth Rock; KO brings out Krookodile.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Krookodile locks into Dark-type move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Kingdra",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ],
+                        "tip": "Wait for Gallade with Softboiled."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout brings out Lapras."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Ice Beam",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Ice Beam brings out Lapras."
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ],
+        "tip": "Wait for Gallade with Softboiled."
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep to Metagross before switching Gliscor in.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Regirock catches Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey"
+                        ],
+                        "tip": "Bait a Fighting-type move and reset the line."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Sweep to Altaria, then add a second Nasty Plot (total +4)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Ice Beam brings out Lapras."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "KO Metagross",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "KO brings out Flygon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "KO Metagross",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "KO brings out Flygon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait for Lucario on Stealth Rock; sweep to Altaria, then add a second Nasty Plot (total +4)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Wait for a Fighting-type on Stealth Rock; Ice Beam brings out Lapras."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Flamethrower brings out Flygon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "KO Metagross"
+                        ],
+                        "tip": "If it boosted Attack too high, sacrifice Jellicent. Needs testing.",
+                        "warning": "Raw note reads 空间，切🦋点掉 (Trick Room? None of the team has Trick Room — verify this line)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Shock Wave brings out Sceptile; heal Volcarona as needed (safe above 75% HP)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Sweep to Altaria, then add a second Nasty Plot (total +4)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Regirock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regirock": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep to Metagross before switching Gliscor in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "KO Metagross",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "KO brings out Flygon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Sweep to Altaria, then add a second Nasty Plot (total +4)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Chansey"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Kingdra",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Wait for Gallade with Softboiled."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Wait for Gallade with Softboiled; sweep to Krookodile.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Krookodile locks into Dark-type move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Shock Wave",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Shock Wave brings out Sceptile; heal Volcarona as needed (safe above 75% HP)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Shock Wave",
+          "[SWITCH] Volcarona",
+          "Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Wait for Feraligatr on Stealth Rock; Shock Wave brings out Sceptile; heal Volcarona as needed (safe above 75% HP)."
+      }
+    ],
+    "Seviper": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Sweep to Krookodile before switching Gliscor in.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Krookodile locks into Dark-type move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "KO Metagross",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "KO brings out Flygon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torkoal": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Torkoal."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

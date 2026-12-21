@@ -1,0 +1,922 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Banette",
+    "Chandelure",
+    "Dusknoir",
+    "Froslass",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Lucario",
+    "Luxray",
+    "Mandibuzz",
+    "Mawile",
+    "Meganium",
+    "Mismagius",
+    "Ninetales",
+    "Regice",
+    "Wash Rotom",
+    "Sableye",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "Softboiled",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock vs Honchkrow",
+          "1x Nasty Plot",
+          "[ATTACK] KO Honchkrow",
+          "[SWITCH] Chansey vs Hydreigon",
+          "Softboiled",
+          "Wait for Banette",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Speed",
+          "Sweep"
+        ],
+        "tip": "If Hydreigon stays in, set up Light Screen and Softboiled."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey vs Hydreigon",
+          "[SWITCH] Gengar vs Lucario",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Check Pressure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check enemy team slot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Team 3",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "vs Dusknoir",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "2x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "vs Espeon",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "2x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs real Dusknoir (Pressure)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Team 2",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs real Dusknoir (Pressure)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Chandelure",
+                                          "[ATTACK] Flamethrower to KO",
+                                          "[SWITCH] Scrafty vs real Dusknoir (Pressure)",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Chandelure is not low HP, switch to Dragonite first, then Scrafty. Same operation if Dusknoir switches in against Chansey.",
+                                        "warning": "Raw Pokeking mentions switching Chandelure into Raichu here, which is not in Phoebe's pool — verify the exact Pokémon that switches in."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar to check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Nasty Plot",
+                                  "Let Gengar faint vs Houndoom",
+                                  "[ATTACK] Thunderbolt to KO",
+                                  "[SWITCH] Chansey vs Meganium",
+                                  "Softboiled vs Luxray",
+                                  "1x Nasty Plot",
+                                  "[ITEM] X Defend"
+                                ],
+                                "tip": "Alternate: Encore with Gengar vs Houndoom, Scrafty uses X Sp. Def + 2x Dragon Dance, KO Meganium with Close Combat."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey vs Hydreigon",
+                                  "[SWITCH] Gengar vs Lucario",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot",
+                          "[ATTACK] KO Honchkrow",
+                          "[SWITCH] Chansey vs Hydreigon",
+                          "Softboiled",
+                          "Wait for Banette",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ],
+                        "tip": "If Hydreigon stays in, set up Light Screen."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake / Ice Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stay in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[LOCK] Encore with Dragonite",
+                                  "[SWITCH] Scrafty vs Umbreon",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Mawile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Flamethrower to KO",
+                                  "[SWITCH] Chansey vs Rotom-Wash",
+                                  "Softboiled",
+                                  "Wait for Hydreigon",
+                                  "[LOCK] Encore with Gengar",
+                                  "[SWITCH] Scrafty vs Umbreon",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower to KO",
+                          "[SWITCH] Chansey vs Rotom-Wash",
+                          "Softboiled",
+                          "Wait for Hydreigon",
+                          "[LOCK] Encore with Gengar",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Test line (verify in-game)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[SWITCH] Raichu",
+                                  "Encore",
+                                  "[SWITCH] Scrafty vs Umbreon",
+                                  "2x Dragon Dance"
+                                ],
+                                "warning": "Marked as a test line in Pokeking — verify in-game before relying on it."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Pain Split / Haze",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "Wait for Lucario",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Chansey vs Hydreigon",
+                          "[SWITCH] Gengar vs Lucario",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock vs Mawile",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO",
+          "[SWITCH] Chansey vs Rotom-Wash",
+          "Softboiled",
+          "Wait for Hydreigon",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling."
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "1x Nasty Plot",
+          "[ATTACK] KO Honchkrow",
+          "[SWITCH] Chansey vs Hydreigon",
+          "Stealth Rock",
+          "Wait for Banette",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Speed",
+          "Sweep"
+        ],
+        "tip": "If Hydreigon stays in, set up Light Screen and Softboiled while waiting."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "[ATTACK] KO Honchkrow",
+                  "[SWITCH] Chansey vs Hydreigon",
+                  "Softboiled",
+                  "Wait for Banette",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Hydreigon",
+                  "[SWITCH] Gengar vs Lucario",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "[ATTACK] KO Honchkrow",
+                  "[SWITCH] Chansey vs Hydreigon",
+                  "Softboiled",
+                  "Wait for Banette",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "Sweep"
+                ],
+                "tip": "If Hydreigon stays in, set up Light Screen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Chansey vs Rotom-Wash",
+                  "Softboiled",
+                  "Wait for Hydreigon",
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Test line (verify in-game)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Marked as a test line in Pokeking — verify in-game before relying on it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar survives (vs Hydreigon / Houndoom)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Banette",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar faints (vs Dusknoir)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[ITEM] Revive Gengar vs Banette",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ],
+                        "tip": "If Hydreigon uses Focus Blast, set up Light Screen and Softboiled while waiting for Banette."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey vs Hydreigon",
+                  "Stealth Rock vs Lucario",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Hydreigon or Regice",
+                  "[SWITCH] Gengar vs Lucario",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Softboiled",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Chandelure",
+                  "Let Chandelure faint vs Houndoom",
+                  "[ATTACK] Memento",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Meganium."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "2x Nasty Plot",
+          "[ITEM] X Defend"
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "2x Softboiled",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Mawile": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[ATTACK] KO Mawile",
+          "[SWITCH] Chansey vs Rotom-Wash",
+          "Softboiled",
+          "Wait for Hydreigon",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Crunch is locked vs Dusknoir, use X Defend and stall."
+      }
+    ],
+    "Meganium": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Ninetales",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Shadow Ball to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Tropius",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Lucario",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regice": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey vs Hydreigon",
+          "[SWITCH] Gengar vs Lucario",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey vs Hydreigon",
+          "[SWITCH] Gengar vs Lucario",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Stall with Softboiled while waiting.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Crunch is locked, use X Defend and heal while stalling. If Mawile switches in on Gengar, follow the Mawile branch below."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Chansey vs Rotom-Wash",
+                  "Softboiled",
+                  "Wait for Hydreigon",
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock vs Mawile",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO",
+          "[SWITCH] Chansey vs Rotom-Wash",
+          "Softboiled",
+          "Wait for Hydreigon",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Crunch is locked by Encore, use X Defend and heal while stalling."
+      }
+    ]
+  }
+}

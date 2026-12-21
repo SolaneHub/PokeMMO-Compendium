@@ -1,0 +1,1958 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Bronzong",
+    "Dragonite",
+    "Empoleon",
+    "Espeon",
+    "Gallade",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Hydreigon",
+    "Kecleon",
+    "Lucario",
+    "Medicham",
+    "Metagross",
+    "Mismagius",
+    "Ninetales",
+    "Noctowl",
+    "Raichu",
+    "Sigilyph",
+    "Stantler"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "Stealth Rock",
+                          "baits Fighting-type",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "baits Lucario",
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot",
+          "baits Kecleon",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance",
+          "Sweep"
+        ],
+        "tip": "If it stays in, Softboiled."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Branch setup.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "VolcaronaKO -> baits Gardevoir",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "sack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance ([ITEM] X Accuracy)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> check who comes incheck whoever comes in branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "baits Gallade",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "stays incontinue Softboiled/GirafarigNo threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chanseyvs Dragonite",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Option 1: sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon DanceOption 2: GengarKO -> baits Dragonite",
+                                  "Softboiled",
+                                  "baits Gallade",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore [SWITCH] SalamenceKODragonitebaits Medicham",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "no Encore to, direct switch to Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Drain Punch Medichamheal/ignore Dragonite, 2HKO on Dragonite., No threat."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Direct switch: Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "ignore Dragonite"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore [SWITCH] SalamenceKODragonite",
+                                  "baits Medicham",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: mis-encored Gallade Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x DanceSweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword faster (confirmed Choice Scarf)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "2HKO on Kecleon; Gengar survives unless crit."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "moves firstEncore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball",
+                          "check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "baits Gallade",
+                                  "SableyeEncore Light Screen",
+                                  "baits"
+                                ],
+                                "tip": "If it stays in, Reflect.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ninetales",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chanseycheck",
+                                  "Dragon Claw damage"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "33.3%-39.3%",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Encore (Reflect)wait for baits Ninetales",
+                                          "again [SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "baits Fighting-type",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "1x Nasty Plot",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "20.9%-24.7%",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Stealth Rock",
+                                          "baits Medicham",
+                                          "Salamence",
+                                          "[ITEM] X Defense1"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "KO -> baits?"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Espeon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Raichu",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "baits Absol",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hydreigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "check situation"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Dragon Pulsenon-Life Orb",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "ChanseyStealth Rock",
+                                                  "[SWITCH] Sableye",
+                                                  "Light Screen",
+                                                  "sack",
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Life Orb",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "Encore [SWITCH] Salamencevs Empoleon1x Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bronzong",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Flamethrower KO baits Gardevoir",
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "3x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Absol",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "1x Nasty Plot"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Medicham",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "[SWITCH] Chansey",
+                                                  "Stealth Rock",
+                                                  "baits Gallade",
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "[SWITCH] Chanseyvs Dragonite",
+                                                  "[SWITCH] Volcaronavs Medicham",
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "may switch in directly/ignore Dragonite"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "baits Fighting-type",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Kecleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)",
+                          "KO",
+                          "baits Raichu",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "baits Absol",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "direct switch to Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore [SWITCH] SalamenceKODragonite",
+                                  "baits Medicham",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Branch setup.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance ([ITEM] X Accuracy)"
+                                ],
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] VolcaronaKO -> baits Gardevoir",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> check who comes incheck whoever comes in branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol/Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO'd by If burned, can set upcure or cure"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengarunexpectedly faces Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "KO'd by If burned, can set upcure or cure"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled",
+          "check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled againbaits Gallade",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "mis-encored Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "baits Gallade",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Branch setup.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] VolcaronaKO -> baits Gardevoir",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> check who comes incheck whoever comes in branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kecleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "baits Kecleon",
+                  "Scrafty",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "baits Kecleon",
+                  "Scrafty",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "stays inGengarcontinue Encore, 2x Nasty Plot, [ITEM] X Speed+[ITEM] X Defenseitem"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)",
+                  "KO baits Raichu",
+                  "ChanseyStealth Rock",
+                  "baits Absol",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Lucario switches in, [SWITCH] Scrafty, [SWITCH] Gengar, Encore, 2x Nasty Plot, [ITEM] X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore [SWITCH] Salamencevs DragoniteKO",
+                                  "baits Medicham",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Option 1: sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon DanceOption 2: GengarKO -> baits Dragonite",
+                                  "Softboiled",
+                                  "baits Gallade",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "wait for it to self-KO",
+                          "baits Empoleon",
+                          "Light Screen",
+                          "wait for Hydro Pump",
+                          "Encore sack [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Unexpected: Gengar faces Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "baits Kecleon",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengarmoves secondEncore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Optional"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Option 1",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "2x Nasty Plot (skip Encore)",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "warning": "2HKO on Kecleon., need use Foul Play, be careful if high Attack IV"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Option 2",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "KO -> baits Kecleon",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "moves firstEncore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "check situation"
+                ],
+                "tip": "Branch setup.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball once"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "KO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "baits whoever comes incheck whoever comes in branch"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "use baits Focus Sash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Flamethrower KO baits Gardevoir",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance ([ITEM] X Accuracy)"
+                                ],
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Noctowl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Branch setup.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance ([ITEM] X Accuracy)"
+                                ],
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] VolcaronaKO",
+                          "baits Gardevoir",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> check who comes incheck whoever comes in branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Failed; switched to Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "forces out",
+                          "use Recover"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "baits Gallade (Zoroark)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "KO (may bring in Dragonite)",
+                                  "baits Mr. Mime",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "Sweep"
+                                ],
+                                "tip": "If Gallade (Zoroark) stays in, Encore, 2x Nasty Plot, [ITEM] X Speed also works."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Succeeded",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scraftyvs Kecleon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (slower than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "switches out Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] SableyeReflect",
+                                  "Recover",
+                                  "forces out baits Zoroark (disguised as Gallade)",
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "KO (Dragonite)",
+                                  "baits Mr. Mime",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "Sweep (if it stays in, Encore + 1x Nasty Plot + [ITEM] X Speed also works)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (faster than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "2HKO on Kecleon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "KO'd by If burned, can set upcure or cure"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "direct switch to LeftoversDragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Follow branch if it switches out.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "switches out Zoroark (disguised as Gallade) (check Stealth Rock damage)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "KO -> baits Mr. Mime",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore [SWITCH] SalamenceKODragonitebaits Medicham",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack Scrafty",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "baits Gallade",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)",
+          "[ITEM] X Speed"
+        ],
+        "tip": "KO'd by If burned, can set upcure or cure"
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "if self- KO, baits whoever comes incheck whoever comes in branch",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Gallade",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamencevs DragoniteKO -> baits Medicham",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Medicham",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Option 1: sack Chansey",
+                          "[SWITCH] Salamence",
+                          "1x Dragon DanceOption 2: GengarKO -> baits Dragonite",
+                          "Softboiled",
+                          "baits Gallade",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpowerstays in/Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x DanceSweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

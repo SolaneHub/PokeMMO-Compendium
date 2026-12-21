@@ -1,0 +1,1423 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Amoonguss",
+    "Blastoise",
+    "Bronzong",
+    "Camerupt",
+    "Cloyster",
+    "Donphan",
+    "Druddigon",
+    "Durant",
+    "Emboar",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Golem",
+    "Hippowdon",
+    "Nidoking",
+    "Parasect",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Seismitoad",
+    "Skarmory",
+    "Steelix",
+    "Sudowoodo",
+    "Tangrowth",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Max Potion"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Fire Blast / Ice Beam",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Shadow Ball Gengar.",
+                                        "warning": "Unsure if frozen; needs a solve."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Amoonguss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Forretress comes out, follow the branch below.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Forretress",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Water Spout (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "If crit on any Pokemon, use Max Potion."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: check whether Leaf Blade KOs Gengar. If Jirachi is low HP, Encore sacrifice and skip Encore on Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Rhyperior (test)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ATTACK] Gallade KO"
+                ],
+                "tip": "If Jirachi is low HP, Encore sacrifice; no need to Encore with Gallade.",
+                "warning": "Needs testing: check whether you can KO without Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Forretress",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade"
+                ],
+                "tip": "Sacred Sword Tangrowth. Leaf Blade Donphan and Quagsire.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Donphan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Attack"
+        ],
+        "tip": "Sacred Sword Tangrowth."
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golem",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Donphan": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Encore after stat boost to save money."
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball Dragonite and Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Psycho Cut Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check item and move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Superpower",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Max Potion or Energy Root",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Needs testing: test Max Potion on Jirachi, Encore, then switch to Chandelure for X Sp. Atk + X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "X-Scissor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check Jirachi HP"
+                        ],
+                        "warning": "Raw note says 'Goes under life orb will fix mb'.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Full health Jirachi",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Shadow Ball Dragonite."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Low health",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "If Jirachi does not Encore, switch to Dragonite to Encore, sacrifice with Dragon Rush, then Chandelure X Sp. Atk."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Misses Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Continue until item is revealed"
+                        ],
+                        "warning": "Raw note: might just be no Life Orb, will confirm later; Stealth Rock went last."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emboar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Flamethrower KO on Emboar; Shadow Ball Dragonite."
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Psycho Cut, then Sacred Sword."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Sacred Sword, then Psycho Cut Forretress.",
+                "warning": "Needs testing: check Dragonite Encore + X Attack + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Rhyperior (test)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Gallade KO"
+                ],
+                "warning": "Needs testing: see if you can KO without Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Forretress",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Thunderbolt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock",
+                                  "[SWITCH] Pikachu",
+                                  "Encore",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Lightning Rod gives +1 SpA (total +5/+2). Hidden Power Ice on Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Ball",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock",
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Beat Up to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Nidoking",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "Let Scrafty faint",
+                                          "[SWITCH] Jirachi",
+                                          "Encore",
+                                          "Let Jirachi faint"
+                                        ],
+                                        "tip": "If Scrafty lives, skip Encore sacrifice on Jirachi.",
+                                        "warning": "Needs testing: alternative is Gallade Encore.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Ice Beam / Fire Blast",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Thunderbolt",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Pikachu",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Earth Power",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gallade",
+                                                  "[ITEM] X Attack",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Seismitoad",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gallade",
+                                          "Encore",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gallade",
+                                          "Encore",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Encore after stat boost."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Druddigon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "[ITEM] Max Potion"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Fire Punch",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Encore",
+                                                  "Let Jirachi faint",
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Earthquake",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gallade",
+                                                  "Encore",
+                                                  "[ITEM] X Attack",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "If Jirachi does not faint, Encore sacrifice."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "Stealth Rock",
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Use X Speed first. Hidden Power Ice on Ghost-types. Raw notation: 6+2."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "U-turn",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "U-turn causes faint; hard switch to avoid it, but you must Encore after stat boost."
+      }
+    ],
+    "Hippowdon": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore"
+        ],
+        "tip": "If Jirachi is low HP, Encore sacrifice. Raw note mentions Gallade '22' (X Attack + X Speed).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod gives +1 SpA (total +3/+2). Hidden Power Ice Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball Nidoking."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion facing Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Leaf Blade Donphan."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golem",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Donphan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: raw note asks whether to Encore after stat boost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Sacred Sword Tangrowth; test Psycho Cut.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Forretress",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Encore after stat boost."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Psycho Cut Tangrowth; no Forretress."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Insta KO",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Encore after stat boost.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Forretress",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No KO",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Encore after stat boost; Forretress KO is a damage roll."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion before pushing or early if needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If frozen, sacrifice Chandelure, Encore with Scrafty, then Gallade X Attack + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod gives +1 SpA (total +5/+2).",
+                        "warning": "Needs testing: raw note says 'Test Pikachu 2+2'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Psycho Cut Gengar."
+      }
+    ],
+    "Sudowoodo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Sacred Sword Tangrowth."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Hidden Power Ice Gengar.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Super Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking (Thunderbolt)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore",
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Thunderbolt, switch to Pikachu for 2x X Sp. Atk + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "warning": "Needs testing: raw note asks 'Leaf blade donphan?'."
+      }
+    ]
+  }
+}

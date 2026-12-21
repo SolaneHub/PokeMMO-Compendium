@@ -1,0 +1,2199 @@
+{
+  "enemyPool": [
+    "Alakazam",
+    "Arbok",
+    "Crobat",
+    "Fan Rotom",
+    "Frost Rotom",
+    "Gengar",
+    "Golduck",
+    "Gyarados",
+    "Heat Rotom",
+    "Houndoom",
+    "Hydreigon",
+    "Krookodile",
+    "Lucario",
+    "Mandibuzz",
+    "Marowak",
+    "Muk",
+    "Seismitoad",
+    "Shiftry",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Golduck": [
+      {
+        "actions": [
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If locked into Crunch, use Close Combat on Arbok."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arbok",
+            "steps": [
+              {
+                "actions": [
+                  "Earthquake KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey vs Hydreigon",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Focus Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Light Screen",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Wash Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ],
+                                "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Wash Rotom directly on Encore (after Light Screen)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "Encore until Houndoom switches in",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar vs Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom directly on Encore (after Light Screen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Choose strategy"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Sableye -> Gengar vs Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Gengar vs Seismitoad",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Gyarados switches in, 1x Dragon Dance and sweep (3x Quiver Dance Volcarona if KO'd); Earthquake KO Gengar; if Sableye is poisoned it won't switch out—cure status before switching to Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Charm + Softboiled into Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Gengar switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Muk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "[SWITCH] Gengar vs Seismitoad",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to force switch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Gengar; if Seismitoad switches in, switch to Volcarona and Giga Drain to KO, then set up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Choose strategy"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Sableye -> Gengar vs Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "[SWITCH] Gengar vs Seismitoad",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Gyarados switches in, 1x Dragon Dance and sweep (3x Quiver Dance Volcarona if KO'd); Earthquake KO Gengar; if Sableye is poisoned it won't switch out—cure status before switching to Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Charm + Softboiled into Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Gengar switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Shiftry",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "Giga Drain KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm",
+                          "[SWITCH] Scrafty vs Krookodile",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Non-Intimidate Krookodile has Choice Scarf.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (non-Intimidate)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Gengar; if Seismitoad switches in, switch to Volcarona and Giga Drain to KO, then set up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (Intimidate)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Toxicroak switches in",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Wash Rotom / Gengar",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Ignore Houndoom; Psychic KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Gengar / Wash Rotom",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic KO Gengar; ignore Houndoom; if it stays in, alternate Reflect and Recover until it switches."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "[SWITCH] Sableye"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar vs Seismitoad",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "Earthquake KO Gengar; if Gyarados switches in, 1x Dragon Dance and sweep (likely KO; if KO'd back, Volcarona 3x Quiver Dance)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in (Waterfall)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Choose strategy"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Sableye -> Gengar vs Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "[SWITCH] Gengar vs Seismitoad",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Gyarados switches in, 1x Dragon Dance and sweep (3x Quiver Dance Volcarona if KO'd); Earthquake KO Gengar; if Sableye is poisoned it won't switch out—cure status before switching to Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Charm + Softboiled into Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Gengar switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Shiftry",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Overheat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye vs Muk",
+                  "[SWITCH] Gengar vs Seismitoad",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Sableye vs Muk",
+          "[SWITCH] Gengar vs Seismitoad",
+          "[SWITCH] Salamence",
+          "2x Dragon Dance",
+          "Sweep"
+        ],
+        "tip": "Earthquake KO Gengar.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Leaf Blade hits Sableye (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar vs Seismitoad",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Leaf Blade crits, switch directly to Salamence for 1x Dragon Dance; Earthquake KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Watch Focus Blast damage carefully so you do not misidentify Zoroark.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage and item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No item shown, ~35% (Choice Specs — disguised Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until Marowak switches in",
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ],
+                        "tip": "Earthquake KO Gengar.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Defense drop, stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "1st Bonemerang misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Recover until low HP",
+                                  "Encore",
+                                  "Let Sableye faint",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "2nd Bonemerang misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Claw to KO"
+                                ],
+                                "warning": "Raw Pokeking note is marked as needs testing / unknown next switch-in (\"待测/出谁未知\")."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb (~26%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "tip": "Note: if Sableye unexpectedly faces Alakazam, switch to Chansey and back to Sableye.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Wash Rotom",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "Ignore Hydreigon; can Giga Drain Alakazam."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Krookodile",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance",
+                                          "Sweep"
+                                        ],
+                                        "tip": "Earthquake Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Houndoom",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Light Screen",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb (~33%, real Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      },
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Attack to KO, then set up"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Muk",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Gengar vs Seismitoad",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Choose strategy"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Sableye -> Gengar vs Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "[SWITCH] Gengar vs Seismitoad",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Gyarados switches in, 1x Dragon Dance and sweep (3x Quiver Dance Volcarona if KO'd); Earthquake KO Gengar; if Sableye is poisoned it won't switch out—cure status before switching to Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Charm + Softboiled into Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Gengar switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Shiftry",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Sableye",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Double-Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If locked into Crunch, use Close Combat on Arbok."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Marowak; if Mismagius appears while locked into Crunch, switch to Gengar for 1x Nasty Plot + Encore to finish.",
+                        "warning": "Raw Pokeking note is marked as needs testing (\"待测\")."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom directly on Encore (after Light Screen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Gengar / Wash Rotom",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic KO Gengar; ignore Houndoom; if it stays in, alternate Reflect and Recover until it switches."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arbok",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Light Screen",
+                  "Wait for Gengar",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If locked into Crunch, use Close Combat on Arbok."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom directly on Encore (after Light Screen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "Earthquake Gengar; Earthquake Dragon-locked switch into Lucario.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow the Alakazam branch above"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom directly on Encore (after Light Screen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gunk Shot (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Guaranteed 2HKO on Umbreon.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If locked into Crunch, use Close Combat on Arbok."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom directly on Encore (after Light Screen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Not poisoned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Wash Rotom",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Can do 2x Quiver Dance; 3x lets you Giga Drain Alakazam; guaranteed 2HKO on Hydreigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Poisoned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stay in and cure poison",
+                          "[SWITCH] Salamence vs Wash Rotom",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Can do 2x Quiver Dance; 3x lets you Giga Drain Alakazam; guaranteed 2HKO on Hydreigon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Faces Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Follow the Alakazam branch above"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Wash Rotom stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Gengar / Wash Rotom",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic KO Gengar; ignore Houndoom; if it stays in, alternate Reflect and Recover until it switches."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Gengar; if Seismitoad switches in, switch to Volcarona and Giga Drain to KO, then set up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain on Alakazam to heal to full; ignore Hydreigon (guaranteed 2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom directly on Encore (after Light Screen)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Light Screen stays up; ignore Hydreigon (guaranteed 2HKO); Psychic KO Gengar; can dance again on Hydreigon and Giga Drain Alakazam."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in and Softboiled until Alakazam switches in",
+                  "Follow the Alakazam branch above"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in and keep using Softboiled until Krookodile switches in",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Keeps staying in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "Wait for Volt Switch to check who switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance",
+                          "Use X item only if needed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Salamence unexpectedly faces Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Frost Rotom": [
+      {
+        "actions": [
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If locked into Crunch, use Close Combat on Arbok."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arbok",
+            "steps": [
+              {
+                "actions": [
+                  "Earthquake KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Marowak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If locked into Crunch, use Close Combat on Arbok."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arbok",
+            "steps": [
+              {
+                "actions": [
+                  "Earthquake KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Frost Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "Attack to KO into Umbreon",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Marowak": [
+      {
+        "actions": [
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Let Sableye faint",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Gengar; if locked into Earthquake, finish with Fire Fang.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Thunderbolt paralyzes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Heal Powder / Full Heal on the spot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bonemerang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If locked into Crunch, use Close Combat on Arbok."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Sableye",
+          "Encore"
+        ],
+        "tip": "If it stays in, use Reflect.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Wash Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Toxicroak switches in",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Gengar / Wash Rotom",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic KO Gengar; ignore Houndoom; if it stays in, alternate Reflect and Recover until it switches."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Gengar / Wash Rotom",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic KO Gengar; ignore Houndoom; if it stays in, alternate Reflect and Recover until it switches."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Houndoom switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Gengar / Wash Rotom",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Psychic KO Gengar; ignore Houndoom; if it stays in, alternate Reflect and Recover until it switches."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to full",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "[SWITCH] Volcarona"
+                ],
+                "tip": "If it keeps staying in, set up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (keeps staying in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain KO Houndoom; Psychic KO Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Gengar; if Seismitoad switches in, switch to Volcarona and Giga Drain to KO, then set up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Fan Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, use Softboiled; if it still stays in, Charm again.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Krookodile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Gengar; if Seismitoad switches in, switch to Volcarona and Giga Drain to KO, then set up.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Gengar comes out first",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "Light Screen",
+                                  "Wait for Houndoom",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Still stays in after 2x Charm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

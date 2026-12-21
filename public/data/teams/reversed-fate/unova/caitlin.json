@@ -1,0 +1,2356 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Blissey",
+    "Bronzong",
+    "Cinccino",
+    "Emolga",
+    "Empoleon",
+    "Entei",
+    "Gothitelle",
+    "Houndoom",
+    "Jolteon",
+    "Leafeon",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Musharna",
+    "Nidoqueen",
+    "Raichu",
+    "Reuniclus",
+    "Serperior",
+    "Sigilyph",
+    "Slowking",
+    "Snorlax",
+    "Staraptor",
+    "Togekiss",
+    "Umbreon",
+    "Vaporeon"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Dragonite",
+                          "1x X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Alternative: [SWITCH] Gallade, [ITEM] X Attack, [ITEM] X Speed. If Jirachi cannot Encore, Encore with Scrafty or heal Jirachi with Chandelure and reset."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Encore",
+                  "Let faint",
+                  "[SWITCH] Dragonite",
+                  "1x X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Alternative: [SWITCH] Gallade, [ITEM] X Attack, [ITEM] X Speed. If Jirachi cannot Encore, Encore with Scrafty or heal Jirachi with Chandelure and reset."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore Focus Blast; if it uses Shadow Ball, U-turn to Scrafty for 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Jirachi Faints Without Encore",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "Hidden Power Ice",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Umbreon, continue as normal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Beat Up on Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "4x Dragon Dance",
+                  "Encore"
+                ],
+                "warning": "Needs testing: try Scrafty 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Extreme Speed hits Jirachi at 12%.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sacred Fire Misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "Shadow Ball (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Use [ITEM] Max Potion on the 3rd hit.",
+                                        "warning": "Raw note asks: \"0iv can take 4 ?\"."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "tip": "If it ends on Blissey, KO with Gallade.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "warning": "Needs testing: try 1x and 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty Burned / Switches to Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Flamethrower on Togekiss."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore after boosting; KO Metagross if it switches in. Facing Emolga, use [ITEM] X Speed and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cinccino": [
+      {
+        "actions": [
+          "Encore",
+          "[SWITCH] Chandelure",
+          "Shadow Ball (once)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Beat Up on Raichu.",
+                "warning": "Raw note asks: \"beat up meta if not plus 6?\"."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emolga": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Pikachu",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Emolga has Focus Sash."
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed",
+                  "[ITEM] Max Potion (push)"
+                ],
+                "tip": "Use Dragon Rush, then Earthquake on Metagross. Rock Slide is 65%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emolga (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "4x Dragon Dance",
+                  "Encore"
+                ],
+                "warning": "Needs testing: try Scrafty 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: try Jirachi Encore, then Chandelure [ITEM] X Sp. Atk + [ITEM] X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "U-turn Goes First",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Extreme Speed hits Jirachi at 14%.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sacred Fire Misses (Jirachi Alive)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "Shadow Ball (KO)"
+                                ],
+                                "tip": "If Shadow Ball does not KO, switch Scrafty for Life Orb KO.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Use [ITEM] Max Potion on the 3rd Foul Play."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Scrafty (Unknown Matchup)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Need data"
+                                        ],
+                                        "warning": "Raw data says: \"Need data\" for \"Scrafty facing ??\"."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "U-turn Moves Last",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gothitelle": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "U-turn",
+          "[SWITCH] Chandelure"
+        ],
+        "warning": "Fire Blast route needs a new solve. Raw note suggests trying: Stealth Rock, Encore, sacrifice, Chandelure [ITEM] X Sp. Atk + [ITEM] X Speed.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Flamethrower (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Emolga",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Milotic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Serperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Emolga",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "Encore"
+                        ],
+                        "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Facing Metagross: Chandelure Flamethrower KO. Facing Emolga: follow the Emolga branch above."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance",
+                  "Encore"
+                ],
+                "tip": "At low HP, use Drain Punch on Bronzong.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Emolga",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Heal (if above 29%)",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note has a question mark: \"heal anything above 29%?\"."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Flamethrower (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Houndoom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance",
+                                  "Encore"
+                                ],
+                                "warning": "Will not work if Defense drops."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Encore",
+          "[SWITCH] Pikachu",
+          "2x X Sp. Atk",
+          "[ITEM] X Speed",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to Reuniclus (Against Pikachu)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "[ITEM] X Defend",
+          "Wait / Bait"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Emolga (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore again after boosting."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item and speed order"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "1x X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves Last (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Alternative: [SWITCH] Dragonite, 1x X Attack, [ITEM] X Speed. Either works."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Needs testing: try Scrafty 2x Dragon Dance; if it switches to Staraptor (self-lock), Chandelure [ITEM] X Sp. Atk + [ITEM] X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Beat Up on Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Snorlax",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Cinccino",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Snorlax",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Dragonite",
+                          "2x X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Beat Up on Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] Full Heal (Dragonite)",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Ice Punch happens again, repeat the process into Scrafty Encore + 2x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "1x X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Use [ITEM] X Speed first.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross (Self-Lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "1x X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Umbreon, continue as normal. 14% Extreme Speed on Jirachi.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sacred Fire Misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "Shadow Ball (KO)"
+                                ],
+                                "tip": "Lives Shadow Ball, go Scrafty for Life Orb KO.",
+                                "warning": "Needs testing: try hard-switching into Chandelure without sacrificing.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Use [ITEM] Max Potion on the 3rd Foul Play."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Scrafty (Unknown Matchup)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Need data"
+                                        ],
+                                        "warning": "Raw data says: \"Need data\" for \"Scrafty facing ??\"."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chandelure take High Jump Kick to faint Mienshao"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Entei",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If Jirachi faints to a crit, Scrafty Encore + 2x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Cinccino",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "Shadow Ball"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Snorlax",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "Encore",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Full-HP Mienshao: Chandelure +2/+2. Half-HP Mienshao: bait/sacrifice, Chandelure +2/+2."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[SWITCH] Jirachi"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "Swap between Chandelure and Jirachi until Mienshao faints from High Jump Kick recoil"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Cinccino",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Snorlax",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Watch for Extreme Speed.",
+                        "warning": "Needs testing: check how low HP can be."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge Hits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Extreme Speed hits Jirachi at 12%.",
+                                "warning": "Raw note asks \"gallade encore ??\".",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Sacred Fire Misses",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "Shadow Ball (KO)"
+                                        ],
+                                        "tip": "If Shadow Ball does not KO, switch Scrafty for Life Orb KO.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Umbreon",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Use [ITEM] Max Potion on the 3rd Foul Play. 0 IV needed for this."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Scrafty (Unknown Matchup)",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Need data"
+                                                ],
+                                                "warning": "Raw data says: \"Need data\" for \"Scrafty facing ???\"."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge Misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Snorlax",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Raichu",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Snorlax",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Let faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If High Jump Kick misses Jirachi, KO with Chandelure Flamethrower.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "warning": "Raw data has an empty \"Staraptor\" variation placeholder.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Speed-tie with Dragonite.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emolga (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: [SWITCH] Dragonite, Encore, 1x Hone Claws, 1x X Attack, [ITEM] X Speed. Encore after boosting."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Musharna": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If crit, [SWITCH] Jirachi, Stealth Rock, Encore, then [SWITCH] Chandelure [ITEM] X Sp. Atk + [ITEM] X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge Hits",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Sacred Fire Misses",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "Shadow Ball (KO)"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Umbreon",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Heal with [ITEM] Max Potion on the 3rd hit. Needs 0 IV."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge Misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade Encore Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade Encore Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Hidden Power Ice (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Togekiss",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross (Self-Lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "1x X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Encore",
+          "[SWITCH] Pikachu",
+          "[SWITCH] Chandelure"
+        ],
+        "tip": "Raichu has Focus Sash.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Beat Up on Metagross and Raichu."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Flamethrower (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Houndoom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "2x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ],
+                                "tip": "Use Beat Up on Bronzong, Metagross, and Emolga.",
+                                "warning": "Needs a crit solve."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Beat Up on Raichu and Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "Encore",
+                  "Let faint",
+                  "[SWITCH] Dragonite",
+                  "1x X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Alternative: [SWITCH] Gallade, [ITEM] X Attack, [ITEM] X Speed. If Jirachi cannot Encore, Encore with Scrafty or heal Jirachi with Chandelure and reset."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Snorlax": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[SWITCH] Scrafty",
+          "Encore",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Beat Up on Raichu and Metagross."
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Check for Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Reuniclus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "If Chandelure faces Jolteon: [SWITCH] Jirachi, Encore, [SWITCH] Pikachu, [ITEM] X Sp. Atk, [ITEM] X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "2x X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Nidoqueen may outspeed Dragonite.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ice Beam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "1x X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Use [ITEM] X Speed on Dragonite first, then Encore. If Jirachi cannot Encore, heal Jirachi with Chandelure and reset."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Check if Beat Up KO's Milotic. Use Beat Up on Metagross. Watch out for Hidden Power; a crit will KO."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Speed-tie with Dragonite.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi",
+                  "[SWITCH] Chandelure"
+                ],
+                "tip": "Keep pivoting until Mienshao faints from High Jump Kick recoil.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Full Restore or Max Potion",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Umbreon, continue as normal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Umbreon, continue as normal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "warning": "Raw data contains 1 empty variation placeholder.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Reuniclus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

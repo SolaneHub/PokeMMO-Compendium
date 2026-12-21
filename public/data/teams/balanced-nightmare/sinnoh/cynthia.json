@@ -1,0 +1,1005 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Arcanine",
+    "Bastiodon",
+    "Bronzong",
+    "Chandelure",
+    "Clefable",
+    "Eelektross",
+    "Excadrill",
+    "Garchomp",
+    "Gastrodon",
+    "Glaceon",
+    "Heracross",
+    "Jellicent",
+    "Lapras",
+    "Lickilicky",
+    "Lucario",
+    "Metagross",
+    "Milotic",
+    "Mismagius",
+    "Nidoqueen",
+    "Rayquaza",
+    "Roserade",
+    "Serperior",
+    "Spiritomb",
+    "Tyranitar",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Garchomp)",
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball once"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Togekiss."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled vs Lucario",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot vs Lapras",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Togekiss."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Lucario",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore) vs Arcanine",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Light Screen",
+          "Softboiled (wait for Garchomp)",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hit by Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore vs Tyranitar",
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Bronzong and Heracross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hit by Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyro Ball / Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Garchomp)",
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance"
+                ],
+                "tip": "Do not use Charm."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Lucario",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore) vs Lapras/Arcanine",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot vs Lapras",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Togekiss."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure",
+                  "Flamethrower to KO vs Garchomp",
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot vs Lapras",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Heracross",
+                  "[SWITCH] Scrafty (sacrifice)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure vs Garchomp",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Defense",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Close Combat to KO Metagross."
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Tyranitar",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Bronzong and Heracross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Heracross",
+                  "[SWITCH] Scrafty (sacrifice)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock vs Garchomp",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore) vs Arcanine",
+          "2x Nasty Plot",
+          "Sweep"
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Softboiled (wait for Heracross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chandelure vs Tyranitar",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Close Combat to KO Heracross and Bronzong."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore) vs Lapras/Arcanine",
+                  "1x Nasty Plot",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Unknown hawk/eagle (into Bastiodon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore vs Bastiodon",
+                          "Nasty Plot (check move)"
+                        ],
+                        "tip": "If Arcanine switches back in during Nasty Plot, sweep until Bastiodon and continue.",
+                        "warning": "Raw Pokeking label says \"出鹰\" (literally \"hawk/eagle\"), likely referring to Togekiss or another Pokémon before Bastiodon.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Toxic / Stealth Rock",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Metal Burst",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Nasty Plot (check move)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Toxic / Stealth Rock",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aerodactyl": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Crunch + Drain Punch KO Metagross."
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Chansey (check move)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragon Rush",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "[SWITCH] Chandelure",
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Arcanine."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm (sacrifice Chansey)",
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch for Garchomp/Metagross, Close Combat for Heracross/Togekiss.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Heracross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sacrifice Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Lucario",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore) vs Arcanine",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Use Close Combat to KO Arcanine."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot vs Lapras",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Togekiss."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Tyranitar",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Heracross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Heracross",
+                          "[SWITCH] Scrafty (sacrifice)",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Glaceon": [
+      {
+        "actions": [
+          "Charm vs Garchomp",
+          "[SWITCH] Chandelure vs Aerodactyl",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Crunch + Drain Punch KO Metagross."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Lapras",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Close Combat to KO Togekiss."
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock vs Heracross",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chandelure vs Tyranitar",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Close Combat to KO Bronzong and Heracross."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock vs Garchomp",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "Flamethrower to KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Jellicent",
+            "steps": [
+              {
+                "actions": [
+                  "Flamethrower (sacrifice Chandelure, check move)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Water Spout",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Thunderbolt once",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Arcanine."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Surf",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Arcanine."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Arcanine."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch to KO Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance (skip Encore)",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure vs Garchomp",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Defense",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Jellicent": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Water Spout",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure (sacrifice)",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt once",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Tyranitar",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Bronzong and Heracross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock vs Garchomp",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ],
+        "tip": "If Gastrodon stays in, Softboiled and wait."
+      }
+    ],
+    "Lickilicky": [
+      {
+        "actions": [
+          "Stealth Rock vs Garchomp",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance (skip Encore)"
+        ]
+      }
+    ],
+    "Bastiodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch to KO Garchomp, Close Combat to KO Arcanine."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Softboiled vs Heracross",
+          "[SWITCH] Scrafty (sacrifice)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Rayquaza": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock vs Lucario",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore) vs Arcanine",
+          "1x Nasty Plot",
+          "Sweep"
+        ]
+      }
+    ]
+  }
+}

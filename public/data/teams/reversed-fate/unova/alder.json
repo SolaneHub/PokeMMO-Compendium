@@ -1,0 +1,1379 @@
+{
+  "enemyPool": [
+    "Archeops",
+    "Bouffalant",
+    "Braviary",
+    "Chandelure",
+    "Conkeldurr",
+    "Dragonite",
+    "Druddigon",
+    "Escavalier",
+    "Excadrill",
+    "Feraligatr",
+    "Floatzel",
+    "Gigalith",
+    "Krookodile",
+    "Latias",
+    "Latios",
+    "Lucario",
+    "Manectric",
+    "Reuniclus",
+    "Samurott",
+    "Sandslash",
+    "Seismitoad",
+    "Vanilluxe",
+    "Vaporeon",
+    "Volcarona"
+  ],
+  "strategies": {
+    "Archeops": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Encore",
+          "[SWITCH] Gallade",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Sacred Sword on Dragonite and Leaf Blade on Vaporeon."
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "[SWITCH] Dragonite",
+          "Encore",
+          "1x Hone Claws",
+          "1x X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "KO Excadrill with Dragon Rush. Raw remark notes you can simply Stealth Rock with Jirachi instead.",
+        "warning": "Needs a crit solve."
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Leaf Blade on Vaporeon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Manectric",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Sweep if it switches to Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Chandelure is self-locked."
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "warning": "Needs testing: try Stealth Rock into Scrafty if it stays.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Scrafty cannot Encore, use Pikachu Encore. Switches to Vaporeon.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Vaporeon Crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill (Self-Lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Stealth Rock",
+          "U-turn",
+          "[SWITCH] Pikachu",
+          "Encore",
+          "Let faint",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If it switches to Volcarona: Chandelure [ITEM] X Sp. Atk + [ITEM] X Speed."
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Let faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Needs a crit solve.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Let faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check for Air Balloon"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi cannot Encore, Encore with Scrafty."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves Last (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves First",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check ability"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Mold Breaker (Focus Sash)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "Let faint",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ],
+                                "tip": "If Jirachi cannot Encore, use Scrafty Encore.",
+                                "warning": "Needs a crit solve."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Mold Breaker (Focus Sash)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "1x X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ],
+                                "tip": "If Jirachi cannot Encore, use Scrafty Encore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Krookodile (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Lucario with Dragon Rush."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "Let faint",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "Let faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Volcarona",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA.",
+                        "warning": "Needs testing: try Pikachu Encore sacrifice into Dragonite 1x Hone Claws + [ITEM] X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Scout move used"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "Thunderbolt (KO)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Let faint",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Jirachi Gets Crit (Thunderbolt KO Facing Volcarona)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Max Potion",
+                  "Stealth Rock",
+                  "Encore",
+                  "Let faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Raw note asks: \"Wait till it fiery dances, don't encore bug buzz??, x speed first??\"."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gigalith": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Gallade",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Sacred Sword on Latios."
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Dragonite",
+          "1x X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Krookodile is self-locked. KO Lucario with Dragon Rush."
+      }
+    ],
+    "Latias": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Raw data contains 1 empty variation placeholder.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "1x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latios": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Encore"
+        ],
+        "tip": "Use Sacred Sword on Latios and Vanilluxe.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Draco Meteor",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Check speed order and held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves Last",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If High Jump Kick misses once, sacrifice Jirachi and go Gallade [ITEM] X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick Miss (Switches to Excadrill)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defend",
+                                  "Encore",
+                                  "Let faint",
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "1x X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick Miss (Encored but Stays)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Full Restored / Faint",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Flamethrower (KO) or wait for Excadrill"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Excadrill",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Hidden Power Ice",
+                                                  "Let faint",
+                                                  "[SWITCH] Scrafty",
+                                                  "Encore",
+                                                  "[SWITCH] Dragonite",
+                                                  "1x Hone Claws",
+                                                  "1x X Attack",
+                                                  "[ITEM] X Speed",
+                                                  "Encore"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "U-turn",
+                                  "[SWITCH] Chandelure",
+                                  "Hidden Power Ice",
+                                  "Let faint",
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "1x X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Max Potion",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "May not need [ITEM] Max Potion."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge Hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "May not need [ITEM] Energy Root."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Manectric": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + [ITEM] X Speed. Sweep even if it switches to Volcarona; KO Manectric with Hidden Power Ice. On Thunder crit, sweep with Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + [ITEM] X Speed. If it switches to Dragonite, sweep; KO Manectric with Hidden Power Ice."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "2x Dragon Dance",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Use Beat Up, then Drain Punch on Excadrill.",
+                "warning": "Needs a better solve for Flame Body procs here."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Let faint",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "1x X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "1x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "Let faint",
+                  "[SWITCH] Jirachi",
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock",
+                          "Encore",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "1x X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "U-turn",
+          "[SWITCH] Gallade"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leftovers",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Leftovers",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Crit Jirachi",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Raw note asks: \"Encore after stat boost?\"."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Power (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "Thunderbolt"
+        ],
+        "warning": "Needs testing: try [ITEM] X Sp. Def, then switch Scrafty.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Let faint",
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi cannot Encore, use Scrafty Encore.",
+                "warning": "Needs testing: try Scrafty Encore, Dragonite 1x Hone Claws + 1x X Attack + [ITEM] X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Let faint",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Hydro Pump misses, U-turn to Gallade facing Sandslash, Encore, and [ITEM] X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "U-turn Moves Last (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "U-turn Moves First",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Alternative: [SWITCH] Dragonite, 1x Hone Claws, 1x X Attack, [ITEM] X Speed. If Scrafty cannot Encore, use Jirachi Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stealth Rock Moves First",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use [ITEM] Energy Root before sweeping.",
+                        "warning": "If no potion, Chandelure faints; raw note suggests testing Dragonite Encore + 3x Hone Claws."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed",
+                          "Shadow Ball (Volcarona)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stealth Rock Moves Last",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Sp. Def drops to -1 or -2, it is still fine."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check move used"
+                        ],
+                        "warning": "Raw data contains 1 empty sibling variation placeholder.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fiery Dance",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If it instant-KOs Chandelure, check the Hidden Power Rock follow-up below.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hidden Power Rock",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "Encore",
+                                          "Earthquake",
+                                          "Let faint",
+                                          "[SWITCH] Gallade",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bug Buzz",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Encored",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Use Shadow Ball on Conkeldurr."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Not Encored",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Check next move"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Bug Buzz",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gallade",
+                                                  "Encore",
+                                                  "Sacred Sword",
+                                                  "Let faint",
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ],
+                                                "tip": "Use Shadow Ball on Conkeldurr."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Fiery Dance (Boosted +1)",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Dragonite",
+                                                  "Encore",
+                                                  "Dragon Rush",
+                                                  "Let faint",
+                                                  "[SWITCH] Gallade",
+                                                  "[ITEM] X Attack",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

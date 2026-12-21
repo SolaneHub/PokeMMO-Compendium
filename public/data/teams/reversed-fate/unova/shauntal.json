@@ -1,0 +1,2123 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Banette",
+    "Bisharp",
+    "Bronzong",
+    "Chandelure",
+    "Dragonite",
+    "Drifblim",
+    "Eelektross",
+    "Froslass",
+    "Gengar",
+    "Golurk",
+    "Hydreigon",
+    "Jolteon",
+    "Liepard",
+    "Lucario",
+    "Luxray",
+    "Milotic",
+    "Mismagius",
+    "Purugly",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom",
+    "Zoroark"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "Absol does not use Sucker Punch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If locked into Fire Blast, switch Chandelure: [ITEM] X Sp. Atk, [ITEM] X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Banette",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Beat Up (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Luxray",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (No Paralysis)",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Paralysis",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Banette with Shadow Ball.",
+                "warning": "Needs testing and a crit solve."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon (Self-Lock Fire Blast)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "KO Banette with Shadow Ball."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon (Self-Lock Superpower)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Beat Up"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Chandelure",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Will not work if Sp. Def drops; use [ITEM] X Sp. Def if so."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Banette with Shadow Ball."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gliscor",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use X Speed first, then Encore on Dragonite to save money. Fast Hone Claws + X Speed lets it U-turn out."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Hidden Power Ice on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Grass Knot on Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flamethrower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Hidden Power Ice on Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: [SWITCH] Gallade, [ITEM] X Attack, [ITEM] X Speed. If it uses Close Combat, [SWITCH] Chandelure: [ITEM] X Sp. Atk, [ITEM] X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves Last (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Flamethrower on Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves First",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "[ITEM] X Sp. Def",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use [ITEM] Max Potion if below 50% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Energy Ball on Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "4x Dragon Dance"
+                ],
+                "tip": "If locked into Fire Blast, [SWITCH] Chandelure: [ITEM] X Sp. Atk, [ITEM] X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Extreme Speed is at 33% HP range, use [ITEM] Max Potion if needed.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item and speed order"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "No confirmed line"
+                        ],
+                        "warning": "Raw data says: \"no data yet\"."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "1x X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Use [ITEM] Max Potion if needed. Heal burn; KO Froslass with Earthquake."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (Stealth Rock Moves Last, Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item and HP threshold"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock Moves Last (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Flamethrower on Gengar if Bisharp is KO'd.",
+                        "warning": "Needs testing: check if Energy Ball KO's Wash Rotom."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (75% and Above, Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (50%, Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi is burned, U-turn to Scrafty, Encore, Chandelure +2 SpA / +2 Spe, KO Banette with Shadow Ball.",
+                        "warning": "Check whether Fire Blast is a roll to KO Scrafty."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit (81%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hex",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Night Daze (No Life Orb, Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Beat Up on Dragonite/Bronzong. Use [ITEM] X Accuracy if needed.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "If paralysis procs, use Stealth Rock and wait for its move.",
+        "warning": "Dragon Claw line takes up to 7 turns and needs a new solve. Raw remark suggests trying: Thunderbolt, Stealth Rock, U-turn, Chandelure [ITEM] X Sp. Atk + Hidden Power Ice (lives two turns) to see who switches in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Leftovers"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "KO Froslass with Energy Ball. Use [ITEM] Max Potion on crit."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "Thunderbolt"
+                ],
+                "tip": "If Dragonite stays, keep using Thunderbolt and heal to full with medicine as needed.",
+                "warning": "Can take up to 7 turns; needs a new solve.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Toxicroak (Self-Lock Close Combat)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Can get hit by Sucker Punch. Needs testing: Chandelure, Scrafty Encore, Dragonite 2x X Attack + X Speed + Encore.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Mismagius",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "Thunderbolt",
+                                  "[SWITCH] Pikachu",
+                                  "2x X Sp. Atk",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Toxicroak",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Dragonite",
+                                  "2x X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Needs testing: KO Toxicroak with Chandelure and see what switches in next."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "KO Drifblim if it stays in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Lightning Rod (+1) + 2x X Sp. Atk reaches +5 SpA.",
+                        "warning": "Needs a paralysis solve."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Jolteon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Encore",
+                                  "[SWITCH] Pikachu",
+                                  "2x X Sp. Atk",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ],
+                                "tip": "Lightning Rod (+1) + 2x X Sp. Atk reaches +5 SpA."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chandelure (Self-Lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + X Sp. Atk boosts reach +6 SpA. Use Hidden Power Ice on Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Hidden Power Ice on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "Encore"
+        ],
+        "warning": "If paralyzed, heal it; if HP is low, use [ITEM] Full Restore. Still testing restarting the process.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Eelektross: [SWITCH] Chandelure, [SWITCH] Pikachu, Encore, [ITEM] X Sp. Atk (to +3 with Lightning Rod), [ITEM] X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Shadow Ball",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite (Superpower)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Froslass with Shadow Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Grass Knot on Froslass.",
+                "warning": "Needs testing: check if you can Stealth Rock before switching Chandelure; otherwise surviving is a roll."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Hidden Power Ice on Gengar. If paralyzed, continue until Stealth Rock is up."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Shadow Ball",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Scrafty",
+                  "KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bisharp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Drain Punch",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Needs testing: check whether Iron Head KO's Scrafty."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "[SWITCH] Dragonite",
+          "Encore",
+          "1x Hone Claws",
+          "1x X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Earthquake on Golurk; Encore after the first Earthquake if it does not KO. Use Dragon Rush on Lucario."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball on Banette if Chandelure would be KO'd."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse (No Life Orb, Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "4x Dragon Dance"
+                ],
+                "tip": "Skipping Stealth Rock is fine if Jirachi flinches."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Let faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing: check whether to use [ITEM] Max Potion before Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "No data on non-self-lock; still testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Encore",
+          "[SWITCH] Pikachu",
+          "2x X Sp. Atk",
+          "[ITEM] X Speed",
+          "Encore"
+        ],
+        "tip": "Lightning Rod (+1) + 2x X Sp. Atk reaches +5 SpA.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance",
+                  "[ITEM] X Sp. Def"
+                ],
+                "warning": "Needs a better solve; run can be ruined by Cursed Body Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Hidden Power Ice on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Original solve does not work. See test solves below.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Test: Life Orb Fire KO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Speed",
+                                  "Flamethrower (KO)"
+                                ],
+                                "warning": "Marked (Test) in raw data.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Froslass",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Shadow Ball (KO)"
+                                        ],
+                                        "tip": "Check what switches in next.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Chandelure (Uncertain)",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Jirachi",
+                                                  "Let faint",
+                                                  "[SWITCH] Scrafty",
+                                                  "Encore (Flamethrower)",
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite (Chandelure Low HP)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Hidden Power Ice (KO)"
+                                        ],
+                                        "tip": "Author forgot to Encore here while Chandelure was low HP, so routes may differ.",
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Froslass",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Shadow Ball (KO)"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Chandelure (Shadow Ball Disabled)",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Jirachi",
+                                                          "Let faint",
+                                                          "[SWITCH] Scrafty",
+                                                          "Encore",
+                                                          "[SWITCH] Chandelure",
+                                                          "[ITEM] X Sp. Atk",
+                                                          "[ITEM] X Speed"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Chandelure (Not Disabled)",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "Shadow Ball (KO)",
+                                                          "Sweep"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Test: Alternate Fire KO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "Flamethrower (KO)"
+                                ],
+                                "warning": "Marked (Test/works but don't like) in raw data.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Froslass",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "Let faint",
+                                          "[SWITCH] Dragonite",
+                                          "Encore",
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "KO Froslass with Energy Ball."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "May switch to Golurk: Dragonite/Gallade Encore +2/+2. Use [ITEM] Max Potion on crit; may need healing for Jirachi switch-in."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "1x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: [SWITCH] Gallade, Encore, [ITEM] X Attack, [ITEM] X Speed. Use Earthquake on Golurk; Encore after the first Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Waiting for feedback: if it does not self-lock, record the interaction."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "KO Banette with Shadow Ball. If Dragonite has no Encore, use Gallade Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If locked into Fire Blast, [SWITCH] Chandelure: [ITEM] X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Or Dragonite Encore + 1x Hone Claws + 1x X Attack + X Speed to save money. Use Earthquake on Golurk, then Encore if it does not KO."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "Hidden Power Ice (KO)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Hidden Power Ice (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Toxicroak (Self-Lock)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "2x X Attack",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Chandelure",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "Encore",
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "warning": "Does not work: Bisharp will use Sucker Punch. Raw note also lists \"Dragonite setup?\"."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "Dragon Dance vs Toxicroak (Self-Lock)",
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "warning": "Needs data on AI switching to Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: [SWITCH] Dragonite, 2x X Attack, [ITEM] X Speed. Either works."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Purugly": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (if flinched)",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Milotic, Encore; when it switches to Chandelure (self-lock), set up Chandelure.",
+                "warning": "Raw note marks the Milotic-to-Chandelure transition as \"unsure\".",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock",
+                          "Let faint",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Beat Up on Milotic. If it used a Fire move, [SWITCH] Chandelure: [ITEM] X Sp. Atk, [ITEM] X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: [SWITCH] Dragonite, Encore, 1x X Attack, [ITEM] X Speed; KO Golurk with Earthquake."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Toxicroak is self-locked.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Ends with Bisharp; KO with Scrafty."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If it switches to Toxicroak: [SWITCH] Chandelure, [ITEM] X Sp. Atk, [ITEM] X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Probably uses Earthquake.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Alternative: [SWITCH] Dragonite, 2x X Attack, [ITEM] X Speed. Either works."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Wash Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "Thunderbolt"
+                ],
+                "tip": "If it stays, use Thunderbolt again.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure (Self-Lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Lightning Rod (+1) + 2x X Sp. Atk reaches +5 SpA. If it switches to Umbreon: [SWITCH] Scrafty, 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs data for Chandelure without a Choice item."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw data has \"6+2?\" (question mark); verify boost count."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore"
+                ],
+                "tip": "Wash Rotom speed-ties with Dragonite.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hidden Power Ice (Encore Sacrifice)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Dragonite survives, switch directly to Chandelure."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydro Pump",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use [ITEM] Max Potion or [ITEM] Energy Root if needed. Watch for Lucario priority."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Lightning Rod (+1) + X Sp. Atk reaches +3 SpA. Use Hidden Power Ice on Gengar and Thunderbolt on Wash Rotom."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chandelure (Self-Lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Shadow Ball on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

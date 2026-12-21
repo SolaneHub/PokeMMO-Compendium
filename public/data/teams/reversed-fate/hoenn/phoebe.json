@@ -1,0 +1,1509 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Banette",
+    "Chandelure",
+    "Dusknoir",
+    "Froslass",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Lucario",
+    "Luxray",
+    "Mandibuzz",
+    "Mawile",
+    "Meganium",
+    "Mismagius",
+    "Ninetales",
+    "Raichu",
+    "Regice",
+    "Sableye",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "[ATTACK] Encore",
+          "[ATTACK] Encore",
+          "[STAY] Let Jirachi faint",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Budget option: switch Chandelure, then Pikachu Encore, 2x X Sp. Atk + X Speed."
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Dark Pulse, switch Scrafty for 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Houndoom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Budget option: switch Chandelure, Scrafty Encore, Dragonite 1x Hone Claws + X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "[ATTACK] U-turn"
+        ],
+        "warning": "Test Thunderbolt, then Encore (sack Jirachi) into Chandelure X Sp. Atk + X Speed.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use X Sp. Def on Scrafty, then Jirachi Encore sack."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "[STAY] Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Dragon Rush on Lucario, Hydreigon, and Houndoom. Earthquake on Froslass.",
+                        "warning": "Multiple team lines still marked 'Need data' in raw notes."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[ATTACK] Encore"
+                        ],
+                        "tip": "If flinched, use Max Potion then Encore.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb (Dark Pulse)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Multiple team lines still marked 'Need data' in raw notes."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Fire Blast (no Life Orb)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] U-turn",
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario (self lock Close Combat)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball on Dusknoir."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dark Pulse (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball on Dusknoir (does not need chip)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flamethrower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi faints, use Scrafty Encore then Chandelure X Sp. Atk + X Speed. Scrafty survives a crit."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Night Daze (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore"
+                        ],
+                        "warning": "Accuracy drops and misses need a solve.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flamethrower",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Need crit solve."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Night Daze",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Flamethrower deals around 45%."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit on Jirachi",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def (or X Defend?)",
+          "[ATTACK] Encore"
+        ],
+        "warning": "Test whether X Defend prevents Dusknoir from switching in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Shadow Ball",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "May need a Max Potion before sweeping."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+5 SpA (Lightning Rod + 2x X Sp. Atk) and +2 Spe. Grass Knot on Froslass.",
+                "warning": "Need paralysis solve for Jirachi.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dusknoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "[ITEM] X Sp. Def"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[ATTACK] Thunderbolt"
+        ],
+        "warning": "Alternative test line: Stealth Rock into Chandelure.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dark Pulse",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast / Surf",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Test: Hydreigon (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Energy Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Ends with Dusknoir: KO with Scrafty."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dark Pulse",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Check how low HP can be; test whether Max Potion or Energy Root is needed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "tip": "Lucario Dragon Pulse deals 62% to Dragonite; watch HP if Stealth Rock is not up.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check item and turn order"
+                ],
+                "warning": "Fire Blast solves need work.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (no Life Orb, self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Jirachi faints. Push with Dragonite until you see Dusknoir, Absol, Houndoom, or Honchkrow, then use Max Potion. Heal facing Hydreigon if below 62% HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Umbreon, continue. Use Max Potion before sweeping if below 60% HP.",
+                        "warning": "Needs a better solve when facing Chandelure.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Facing Chandelure",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Can use Jirachi if Occa Berry is still intact."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast misses (Encore moved first)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Misses again",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[ATTACK] Encore",
+                                  "1x Hone Claws",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use X Speed first, then Encore, then Hone Claws. Watch HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast misses (Encore moved last)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore"
+                        ],
+                        "warning": "Raw note ends abruptly after Encore; incomplete solve."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use X Attack then X Speed to prevent flinching. If flinched, Encore again; if flinched twice, Max Potion then Encore.",
+                "warning": "Need feedback on another team with Dark Pulse."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Surf (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check turn order and item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "[ATTACK] Encore",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball KOs Ninetales and Dusknoir. Flamethrower KOs Pressure Dusknoir."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Encore",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "On crit, use Max Potion. Be wary of Extreme Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check crit"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Encore",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball on Houndoom.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Missed 2nd High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Opponent will use Full Restore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit on Jirachi",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "[ATTACK] Encore",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "On crit, Encore sack. Budget no-medicine line probably will not work; try Chandelure Flamethrower KO."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Need feedback on switch-in to Houndoom."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet (Earthquake)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Encore after stat boost?"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet (Earthquake)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves last (no Life Orb, self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] U-turn (after Fire Blast)",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "On Dark Pulse, switch Scrafty for 2x Dragon Dance (or try hard switch to save money)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves last (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use X Speed first, then X Attack."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Houndoom",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Uncertain line ('?'). If it does not work, test: U-turn -> Scrafty Drain Punch KO facing bird -> Jirachi Thunderbolt facing Dusknoir -> U-turn -> Dragonite Encore, X Attack + X Speed, Max Potion. Test if heal is needed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore (Facade)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Houndoom."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Dragon Rush on Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meganium",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mawile": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Earthquake on Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Meganium": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Luxray",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Dragon Rush on Houndoom."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "[ATTACK] Encore"
+        ],
+        "warning": "Need paralysis solve.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defend"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore.",
+                "warning": "Test whether Fire Blast is a damage roll."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Crit on Jirachi (no Stealth Rock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "At 38% HP facing Dusknoir, use Max Potion. Shadow Ball KOs Pressure Dusknoir.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lucario crits Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Defend"
+                        ],
+                        "warning": "Need paralysis solve on Jirachi. Test whether Hidden Power Ice KOs Raichu."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regice": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+5 SpA (Lightning Rod + 2x X Sp. Atk) and +2 Spe."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore"
+                ],
+                "tip": "If Dark Pulse flinches, use Max Potion then Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dark Pulse",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "warning": "Need crit solve."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Earthquake on Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Raw Pokeking entry had an empty Chinese label; identified from operate text 'Rotom wash'.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use X Speed first. Heal if needed. Only Volt Switches on Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dusknoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

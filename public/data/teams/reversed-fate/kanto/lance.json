@@ -1,0 +1,1896 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Encore",
+          "[SWITCH] Dragonite",
+          "Hone Claws",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed",
+          "Encore"
+        ],
+        "tip": "Aerodactyl holds Focus Sash. Use Dragon Rush on Steelix, then Earthquake."
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Do not use contact moves on Ampharos.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] 2x X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hidden Power Ice until it switches"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ampharos (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Raw data contains an empty child node labeled 'Need data' and an empty unnamed node (mo34ga1q)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite"
+                        ],
+                        "tip": "Be wary of HP; heal/boost as needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "[ITEM] X Attack"
+                        ],
+                        "warning": "Test needed: raw says 'Test Scrafty 2'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "U-turn",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion before sweeping."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Dragonite, continue sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore (let Jirachi faint)",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Hidden Power Ice to KO Dragonite.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Heal Jirachi (let Chandelure faint)",
+                  "[SWITCH] Jirachi",
+                  "Thunderbolt"
+                ],
+                "tip": "Stay in and KO.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Encore after stat boost."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball"
+                ],
+                "tip": "Stay in and KO.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock (let Jirachi faint)",
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Extreme Speed KOs Dragonite around 30% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Raw data contains two empty unnamed branch nodes (mo32st2j, mo32syrx).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Pikachu"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Pikachu Encore (let faint)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ],
+                                "tip": "Heal burn."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Extreme Speed on Pikachu",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Encore (let Jirachi faint)",
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Heal burn."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit on Pikachu",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Encore (let Jirachi faint)",
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Heal burn."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Pikachu faints",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Encore (let Jirachi faint)",
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed",
+                                  "Encore"
+                                ],
+                                "tip": "Heal burn."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encored",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore (let Pikachu faint)",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Extreme Speed on Pikachu",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Encore (let Jirachi faint)",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Encore (let Jirachi faint)",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunder",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi (if not paralyzed)",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Remove paralysis first."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Scizor has Bullet Punch; use Full Heal when facing it if it doesn't come out last. If last, KO with Gallade.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Draco Meteor crit on Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (to heal Jirachi)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Thunderbolt"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Haxorus",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "[SWITCH] Gallade",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If Jirachi has no Encore, use Pikachu Encore."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ],
+                "warning": "Raw note: 'Run to Dragonite need data'."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Pikachu",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Electivire is self-locked.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Hidden Power Ice"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Facing Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Facing Electivire (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "On crit, use Scrafty Encore vs Fire Fang, then Chandelure X Sp. Atk + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[SWITCH] Pikachu",
+                          "Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Pikachu",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball"
+                        ],
+                        "tip": "If Pikachu has no Encore, use Jirachi Encore.",
+                        "warning": "Raw data contains an empty child node labeled 'Need data'.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ampharos (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hidden Power Ice"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ampharos (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hidden Power Ice"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Electivire (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hone Claws",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "tip": "If Jirachi has no Encore, use Scrafty Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Scizor, continue boosting. Finish Feraligatr with Gallade."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Dragonite",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If facing Scizor, continue boosting. Finish Feraligatr with Gallade."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Encore",
+          "[SWITCH] Dragonite",
+          "Hone Claws",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed",
+          "Encore"
+        ],
+        "tip": "Haxorus holds Focus Sash."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "U-turn",
+          "[SWITCH] Dragonite",
+          "Hone Claws",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use X Speed first. Heal poison and use Max Potion before sweeping. Extreme Speed triggers around 34% HP."
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Jirachi faints",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Infernape move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunder Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] 2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note: 'Need crit solve'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "Stay in, use Max Potion if needed, and Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[ITEM] 2x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Test needed: raw says 'Test Dragonite encore 1+2'."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Surf (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion before sweeping. Dragon Rush Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross (Earthquake)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[ITEM] 2x X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Test needed: raw says 'Test Dragonite encore 1+2'."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Raw root note: 'Aura sphere, life orb try. Stealth Rock, encore, Chandelure fire kill, gator comes out, Scrafty xdef+5+2. Beat up dnite'.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Energy Root",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Raw note: 'Energy root ? Vacuum Wave hits Jirachi at 25% / solve doesn't work.'"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi"
+                ],
+                "tip": "If facing Charizard, see branch below.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge hits",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge misses",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note unsure: 'Unsure of this solve need feedback. May have to Stealth Rock + Encore?'."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note: 'Needs a better solve. Doesn't die see under'.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Electivire (self-locked, if alive)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] 2x X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Test needed: raw says 'Test how low special attack can be'."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Charizard",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (to heal Jirachi)",
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ampharos",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] 2x X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn"
+                ],
+                "tip": "Life Orb Earthquake will be used again if Jirachi is at low HP.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Earthquake Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "Dragon Dance",
+                  "[ITEM] X Attack"
+                ],
+                "warning": "Test needed: raw says 'Run to Dragonite continue/test'. Scrafty reaches +3 Atk / +1 Spe.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore"
+                        ],
+                        "tip": "Stay in, Max Potion, Thunderbolt.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "Encore",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar (self-locked Crunch)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ],
+                                "warning": "Test needed: raw says 'Test Scrafty 2'."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar (self-locked Superpower)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Hone Claws",
+                                  "[ITEM] X Attack"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit, use Scrafty Encore, then Dragonite Hone Claws + X Speed + Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check damage taken"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Jirachi 45% HP or above (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jirachi 44% HP or below",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bug Bite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion before sweeping. Shadow Ball Garchomp, finish Feraligatr with Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "U-turn (facing Infernape)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Test needed: raw says 'Test who to encore with'."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus (Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi has no Encore, use Pikachu Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Scrafty move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Dragonite, see branch below.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "Stealth Rock",
+                                  "Thunderbolt",
+                                  "Encore (let Jirachi faint)",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[ITEM] 2x X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] Max Potion (Dragonite)",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "tip": "Tyranitar is self-locked.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Attack"
+                ],
+                "tip": "Extreme Speed hits Dragonite at ~38% HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "[ITEM] X Attack"
+                ],
+                "warning": "Test needed: raw says 'Wary of hp. Test when e speed hits'."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

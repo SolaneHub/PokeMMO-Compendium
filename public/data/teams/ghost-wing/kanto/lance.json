@@ -1,0 +1,2234 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Watch HP and heal as needed; Earthquake KO Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO into Aerodactyl",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance vs Dragonite"
+                ],
+                "tip": "Do not let Dragonite stay at full HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "Keep Salamence HP above 39.2%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "36% or higher",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "29% or lower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ],
+                        "tip": "Watch HP and heal as needed; Earthquake KO Scizor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite (non-Leftovers)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Steelix; if Scrafty gets burned, Gyarados switches in — cure status and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty gets paralyzed KOing Ampharos",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar vs Arcanine",
+                                  "Encore",
+                                  "1x Nasty Plot to finish (Arcanine and Gyarados left)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence vs Arcanine",
+                                          "1x Dragon Dance",
+                                          "Sweep"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "Arcanine switches out on 1x Dragon Dance",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "KO with Close Combat until Lucario switches in",
+                                                  "[SWITCH] Volcarona",
+                                                  "2x Quiver Dance"
+                                                ],
+                                                "tip": "Guaranteed 2HKO on Hydreigon, no threat.",
+                                                "warning": "Raw Pokeking says \"近战杀了\" (KO with Close Combat), which Salamence cannot learn — verify whether Scrafty or another move is intended."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr / Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Haxorus",
+                  "[SWITCH] Chansey",
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Steelix",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO into Aerodactyl",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance vs Dragonite"
+                ],
+                "tip": "Ignore Dragonite if it switches in, but do not let it stay at full HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Steelix; if Scrafty gets burned, Gyarados switches in — cure status and sweep.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty gets paralyzed",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot and continue sweeping"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot into Feraligatr",
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence vs Arcanine",
+                                  "1x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence vs Arcanine",
+                                  "1x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO into Aerodactyl",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance vs Dragonite"
+                ],
+                "tip": "Do not let Dragonite stay at full HP; Close Combat Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Spam Charm until Scizor switches in",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Lucario",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Lucario and Steelix; if low HP, Giga Drain Lucario first."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance (heal if low)"
+                ],
+                "tip": "Try to keep Salamence HP above 39.2%."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Watch HP and heal as needed; Earthquake KO Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO",
+                  "Check who switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Ignore Dragonite, do not let it stay at full HP; Close Combat Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If defense drops, use X Defense."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Recover to force switch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Eelektross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Tyranitar switches in",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Extreme Speed in back; keep HP above 39.2%."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack to KO into Scizor",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr / Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Haxorus",
+                  "[SWITCH] Chansey",
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (if Earthquake stays in, Charm + Softboiled)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Lucario",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Lucario and Steelix; if low HP, Giga Drain Lucario first."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence vs Arcanine",
+                                  "1x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO into Aerodactyl",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance vs Dragonite"
+                ],
+                "tip": "Do not let Dragonite stay at full HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance and heal"
+                ],
+                "tip": "Keep HP above 39.2%; Dragonite has Extreme Speed in back."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence vs Arcanine",
+                                          "1x Dragon Dance",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gunk Shot",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sableye unexpectedly faces Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Flamethrower KO into Aerodactyl",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Ignore Dragonite; Close Combat Steelix."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in (Gunk Shot)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "Wait for Lapras",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "Wait for Lapras",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence vs Arcanine",
+                                          "1x Dragon Dance",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack to KO into Feraligatr, follow the Feraligatr directly branch"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Keep Salamence HP above 30%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~40%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~25%",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Watch HP and heal as needed; Earthquake KO Scizor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "Keep Salamence HP above 39.2%."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Steelix",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO; if defense drops, use X Defense for Extreme Speed in back; if Charizard switches in, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack to KO into Haxorus",
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Recover until Ampharos switches in",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until a Fighting-type switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ampharos switches in directly",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Light Screen",
+                                          "[SWITCH] Volcarona"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Thunderbolt",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "2x Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Feraligatr",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Sableye",
+                                                  "Encore",
+                                                  "[SWITCH] Salamence",
+                                                  "1x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Charm"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Charmed into Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence to tank Superpower",
+                                  "Check move for Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Move unchanged",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Keep using Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Salamence vs Scrafty",
+                                          "1x Dragon Dance"
+                                        ],
+                                        "tip": "May switch in directly."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Scizor",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Infernape",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "1x Nasty Plot into Steelix",
+                                          "[SWITCH] Chansey",
+                                          "Softboiled until Scizor switches in",
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Steelix",
+                  "Softboiled until Scizor switches in",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "~90% / crit KOs Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Earthquake Scizor; Dragon Claw + Earthquake KO Steelix."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "~60%",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled again",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr / Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence vs Dragonite",
+                          "Attack to KO into Haxorus",
+                          "[SWITCH] Chansey",
+                          "Softboiled to tank Close Combat",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack to KO into Scizor",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Salamence",
+                                  "[ITEM] X Defense",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Watch HP and heal as needed; Earthquake KO Scizor."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Double-switch between Gengar and Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ],
+                        "tip": "Keep Salamence HP above 39.2%."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Counter KO into Tyranitar",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Keep Salamence HP above 39.2%."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Lucario",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Lucario and Steelix; if low HP, Giga Drain Lucario first."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr / Scizor / Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Haxorus",
+                  "[SWITCH] Chansey",
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence vs Arcanine",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Arcanine switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Hydreigon",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "tip": "If Feraligatr comes out directly or Hydreigon stays in, proceed with setup.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence vs Arcanine",
+                                  "1x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydreigon stays in (Focus Blast)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Keep HP above 44.4%."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Arcanine switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Attack to KO into Lucario",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Giga Drain Lucario and Steelix; if low HP, Giga Drain Lucario first."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence vs Arcanine",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "If Dragonite switches in on 1x Dragon Dance, sweep directly."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot into Feraligatr",
+                                  "[SWITCH] Scrafty",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence vs Arcanine",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Softboiled until Arcanine switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence vs Dragonite",
+                          "Attack to KO into Lucario",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Lucario and Steelix; if low HP, Giga Drain Lucario first."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO into Aerodactyl",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance vs Dragonite"
+                ],
+                "tip": "Do not let Dragonite stay at full HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Watch HP and heal as needed; Earthquake KO Scizor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr / Scizor / Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

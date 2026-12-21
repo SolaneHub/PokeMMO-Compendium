@@ -1,0 +1,1755 @@
+{
+  "enemyPool": [
+    "Archeops",
+    "Bouffalant",
+    "Braviary",
+    "Chandelure",
+    "Conkeldurr",
+    "Dragonite",
+    "Druddigon",
+    "Escavalier",
+    "Excadrill",
+    "Feraligatr",
+    "Floatzel",
+    "Gigalith",
+    "Krookodile",
+    "Latias",
+    "Latios",
+    "Lucario",
+    "Manectric",
+    "Reuniclus",
+    "Samurott",
+    "Sandslash",
+    "Seismitoad",
+    "Vanilluxe",
+    "Vaporeon",
+    "Volcarona"
+  ],
+  "strategies": {
+    "Archeops": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Thunderbolt (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Excadrill may switch in directly. Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Head Charge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect (wait for move)",
+                          "Encore (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "tip": "If Braviary stays in, KO it.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sandslash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Earthquake Volcarona.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Counter (break Focus Sash)",
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar (sacrifice Gengar)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar vs Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[ATTACK] Thunderbolt (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Krookodile may enter directly.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Volcarona switches in at +1, sweep directly; Earthquake Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Thunderbolt (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Excadrill may enter directly. Earthquake Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Archeops",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Conkeldurr enters; follow Conkeldurr branch)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Sacrifice Chansey",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "Earthquake Escavalier and Volcarona."
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Volcarona.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Vaporeon switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sacrifice Salamence",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Flamethrower + Giga Drain to KO Latios."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Earthquake Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (No Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Earthquake does less than half to Sableye, 1x Dragon Dance on Salamence is enough. Earthquake Volcarona.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye vs Conkeldurr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen (wait for Volcarona)",
+                                  "Encore Bug Buzz",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Conkeldurr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ATTACK] Thunderbolt (until Excadrill enters)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Excadrill may enter directly. Earthquake Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Archeops",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (until Conkeldurr enters; follow Conkeldurr branch)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Lucario enters)",
+                  "[SWITCH] Sableye",
+                  "Reflect (wait for Volcarona)",
+                  "Light Screen (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Waterfall (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance",
+                          "Sweep"
+                        ],
+                        "tip": "Earthquake Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Lucario switches in on Sableye Encore",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen (stay in until Manectric enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Lucario stays in, use Reflect.",
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (if not up)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Krookodile may enter directly.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Volcarona switches in at +1, sweep directly; Earthquake Volcarona."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Earthquake Escavalier and Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gigalith": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake/Rock Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Stall with Stealth Rock until Chansey reaches ~450 HP (~60%+)",
+                  "[SWITCH] Sableye (wait for Explosion)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydro Pump",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[STAY] Sacrifice Sableye",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Earthquake Volcarona / Dragon Claw Air Balloon Excadrill (no need to Fire Fang)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earth Power",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Earthquake Volcarona / Dragon Claw Air Balloon Excadrill (no need to Fire Fang)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey heavily damaged, Gigalith did not Explode",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect",
+                          "Recover (until Seismitoad enters; follow Seismitoad branch)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Explosion triggered early",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Chansey status"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chansey alive, Latios enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Light Screen (wait for Seismitoad; sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If locked into Earth Power, switch to Salamence directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chansey KO'd, Latios enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Encore Draco Meteor (sacrifice Sableye)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore Earthquake (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Fire Fang Excadrill."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latias": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Do not confuse Latias with Latios. If Latias stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch Sableye, Reflect (wait for Volcarona), Light Screen (sacrifice Sableye), Salamence 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Latios": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Do not confuse Latios with Latias. Earthquake Volcarona.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Flamethrower + Giga Drain to KO Latios."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey (after Stealth Rock)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona/Vaporeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (until Braviary enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Counter (break Focus Sash)",
+                          "[SWITCH] Sableye",
+                          "Encore (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile enters directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock (check move)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "If Volcarona switches in at +1, sweep directly; Earthquake Volcarona."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore lands",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey vs Krookodile",
+                          "Stealth Rock (take Close Combat; sacrifice Chansey)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Manectric": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (skip Encore)",
+                          "Sweep"
+                        ],
+                        "tip": "Meteor Mash deals ~80% to Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (until Krookodile enters)",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Dance"
+                                ],
+                                "tip": "If Volcarona switches in at +1, sweep directly; Earthquake Volcarona."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt to KO (until Lucario enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1: Sacrifice Chansey -> Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "Dragon Dance"
+                        ],
+                        "tip": "+3 Attack is a roll to OHKO Reuniclus."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2: Sableye screens -> Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect (wait for Volcarona)",
+                          "Light Screen (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect (wait for Volcarona)",
+                  "Light Screen",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Sandslash stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "warning": "Unexpected: if Sableye dies to a critical hit, switch to Gengar, Encore Earthquake, and let it faint.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon switches in at +1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Flamethrower + Giga Drain to KO Latios."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt to KO (until Lucario enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen"
+                ],
+                "tip": "Earthquake Volcarona.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect (wait for Fiery Dance)",
+                          "Encore (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Vanilluxe stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Flamethrower + Giga Drain to KO Latios."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Keep Gengar at full HP.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ],
+                "tip": "Gengar tanks Meteor Mash (~80% HP)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Archeops",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Conkeldurr enters; follow Conkeldurr branch)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Sweep to Lucario",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Thunderbolt (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Flamethrower + Giga Drain to KO Latios."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Always Earthquake Volcarona with Salamence.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encore lands",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[STAY] Choose line"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Option 1: Scrafty sweep",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence (vs Krookodile)",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Option 2: Salamence sweep",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty (vs Krookodile; sacrifice Scrafty)",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Krookodile enters directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "If Volcarona switches in at +1, sweep directly; Earthquake Volcarona."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check remaining HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Yellow HP",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot (skip Encore)",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Green HP",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Fails, Latias enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Encore",
+                                          "Light Screen (wait for Volcarona)",
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Volcarona enters directly",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Light Screen (sacrifice Sableye)",
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Excadrill enters directly",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Encore (sacrifice Sableye)",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Dance",
+                                          "[ITEM] X Attack"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Thunderbolt (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Excadrill may enter directly on Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Archeops",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Conkeldurr enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Thunderbolt (until Excadrill enters)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fiery Dance (Life Orb, stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore Fiery Dance (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Volcarona gets +1 Sp. Atk, skip Sableye and sacrifice Gengar instead. Sableye has a 6.3% chance to be OHKO'd.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sableye OHKO'd",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore (sacrifice Gengar)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Cursed Body triggers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Ignore Latias."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Vaporeon catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt to KO (until Lucario enters)",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

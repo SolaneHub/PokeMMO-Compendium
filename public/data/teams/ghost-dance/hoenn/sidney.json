@@ -1,0 +1,1243 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Aggron",
+    "Cacturne",
+    "Crawdaunt",
+    "Darmanitan",
+    "Electivire",
+    "Excadrill",
+    "Garchomp",
+    "Golurk",
+    "Gyarados",
+    "Hariyama",
+    "Huntail",
+    "Luxray",
+    "Magnezone",
+    "Mandibuzz",
+    "Metagross",
+    "Mienshao",
+    "Mightyena",
+    "Sableye",
+    "Salamence",
+    "Scizor",
+    "Scolipede",
+    "Scrafty",
+    "Sharpedo",
+    "Shiftry",
+    "Spiritomb",
+    "Tentacruel",
+    "Toxicroak"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Slower than Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Water Spout"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gyarados (non-Intimidate)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Aqua Tail (Life Orb)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Charm",
+                                          "Softboiled"
+                                        ],
+                                        "tip": "Wait for Toxicroak, then switch Gengar in for 2x Nasty Plot + Encore."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gyarados (Intimidate)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock"
+                                ],
+                                "tip": "Stealth Rock until a Fighting-type enters, then switch Gengar in and use Nasty Plot."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Garchomp"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Test whether Gliscor is likely to switch in directly against Magnezone."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Stealth Rock until a Fighting-type enters, then switch Gengar in and use Nasty Plot."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Water Spout brings out Huntail; Stealth Rock until Mienshao enters, then Gengar Nasty Plot. Needs testing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill (no Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Stealth Rock until a Fighting-type enters."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone (no Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Wait for Absol on Stealth Rock, switch Scrafty in on Garchomp, and Close Combat Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Stealth Rock until Darmanitan enters. Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Heal as needed. Giga Drain Shiftry; can also Giga Drain Aggron and Absol. Test speed with 1x Quiver Dance + X Sp. Atk.",
+                "warning": "Raw note says 吸草狗 (likely referring to Shiftry or Mightyena)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "tip": "Check Chansey's remaining HP.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey at 50% HP",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Stealth Rock until Absol enters. Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey at 30% HP",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Stealth Rock until Absol enters. Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Stealth Rock until Darmanitan enters. Skip Encore."
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Skip Encore."
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Skip Encore.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Gengar switches into Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Defense",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Test whether +2 Speed outspeeds Darmanitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Absol on Stealth Rock."
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check info"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Stealth Rock until a Fighting-type enters, then switch Gliscor in on Excadrill."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "tip": "Wait for Mienshao on Stealth Rock.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Huntail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Switch Volcarona in on Absol."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Fang (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait for Absol before switching Gengar in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Switch Gliscor in on Garchomp and use Acrobatics against Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot"
+        ],
+        "tip": "Wait for Darmanitan before Stealth Rock. Skip Encore."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Wait for a Fighting-type on Stealth Rock."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "tip": "Force it to switch out."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill / Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Mightyena",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Darmanitan",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Close Combat",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat brings out Salamence; Ice Beam brings out Absol. Needs testing.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Ice Beam brings out Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Acrobatics"
+                        ],
+                        "tip": "KO Hariyama and test who enters next."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Huntail": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Huntail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Switch Volcarona in on Absol."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Switch Volcarona in on Absol, then Scrafty. Close Combat Scizor and Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Wait for Absol on Stealth Rock, then switch Gliscor in on Excadrill."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Switch Gliscor in on Garchomp and use Acrobatics against Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Water Spout"
+        ],
+        "tip": "Wait for Mienshao on Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Huntail",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Switch Volcarona in on Absol."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mandibuzz",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for a Fighting-type on Stealth Rock."
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Water Spout brings out Huntail; wait for Absol on Stealth Rock."
+      }
+    ],
+    "Mightyena": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Absol on Stealth Rock."
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slower than Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Switch Gliscor in on Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Wait for Absol after Full Restore. Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Switch Volcarona in on Hariyama and Giga Drain Absol."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Scizor and Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Switch Volcarona in on Absol, then Scrafty. Close Combat Scizor and Luxray."
+      }
+    ],
+    "Scolipede": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Wait for Absol on Stealth Rock, then switch Gliscor in on Excadrill. If it stays in, use Softboiled."
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Scizor and Luxray."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Wait for Absol on Stealth Rock, switch Gliscor in on Garchomp, and use Acrobatics against Garchomp."
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Close Combat",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat brings out Salamence; Ice Beam brings out Absol. Needs testing.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Ice Beam brings out Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Acrobatics"
+                        ],
+                        "tip": "KO Hariyama and test who enters next."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Huntail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Switch Volcarona in on Absol."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mandibuzz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Luxray and Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "2x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Giga Drain Luxray."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ]
+  }
+}

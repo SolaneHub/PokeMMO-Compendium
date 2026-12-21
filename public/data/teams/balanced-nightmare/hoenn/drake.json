@@ -1,0 +1,1218 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Altaria",
+    "Ampharos",
+    "Eelektross",
+    "Empoleon",
+    "Feraligatr",
+    "Floatzel",
+    "Flygon",
+    "Gallade",
+    "Haxorus",
+    "Kingdra",
+    "Krookodile",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Nidoking",
+    "Regirock",
+    "Salamence",
+    "Sceptile",
+    "Seviper",
+    "Torkoal"
+  ],
+  "strategies": {
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "Wait for Gallade",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock vs Lucario",
+          "2x Nasty Plot"
+        ],
+        "tip": "If Altaria switches in, continue setting up. Otherwise KO and sweep until Altaria, then keep setting up."
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar to check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[LOCK] Encore with Gengar",
+                          "[SWITCH] Chansey vs Altaria",
+                          "Stealth Rock vs Lucario",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If Altaria switches in, continue setting up.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch to Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep until Altaria",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "High Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey vs Lapras",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar (sack vs Ampharos)",
+                                  "[SWITCH] Chansey (vs Volt Switch into Haxorus)",
+                                  "Softboiled",
+                                  "2x Nasty Plot",
+                                  "Encore"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Charm until Ampharos",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Feraligatr stays in at -6 Atk: X Attack + 2x Dragon Dance, Drain Punch KOs Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled to check move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Gallade",
+                  "2x Nasty Plot",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Softboiled vs Gallade",
+          "3x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm until Ampharos",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Feraligatr stays in at -6 Atk: X Attack + 2x Dragon Dance, Drain Punch KOs Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm until Ampharos",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Feraligatr stays in at -6 Atk: X Attack + 2x Dragon Dance, Drain Punch KOs Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "Choose setup line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "Encore",
+                          "[ATTACK] KO Gallade"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty to check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Raichu",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "[ITEM] X Speed",
+                                          "[ITEM] X Accuracy"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure vs Metagross",
+          "[ATTACK] Flamethrower to KO",
+          "[SWITCH] Chansey vs Salamence",
+          "Stealth Rock",
+          "2x Dragon Dance (skip Encore)"
+        ],
+        "tip": "If Flygon switches in on Stealth Rock: Softboiled, Charm, switch Dragonite, 2x Dragon Dance with Scrafty, Drain Punch once, then 1x Dragon Dance to sweep."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "Encore",
+                  "[ATTACK] KO Gallade"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Not Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep sweeping"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Krookodile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty to check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "2x Nasty Plot (skip Encore)",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Haxorus",
+                  "Softboiled",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboiled",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Softboiled",
+          "Wait for Gallade",
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey vs Salamence",
+          "Stealth Rock vs Gallade",
+          "3x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey to check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[LOCK] Encore with Gengar",
+                          "[SWITCH] Chansey vs Altaria",
+                          "Stealth Rock vs Lucario",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If Altaria switches in, continue setting up."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled vs Haxorus",
+                          "Softboiled",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Chansey vs Salamence",
+                  "Stealth Rock",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch to Flygon on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defend",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch to Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch to Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Chansey vs Lapras",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Chansey vs Salamence",
+                  "Stealth Rock",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch to Flygon on Stealth Rock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Charm",
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "[ATTACK] Drain Punch once",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch to Flygon on Dragonite switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Dragon Claw to KO",
+                          "[SWITCH] Chandelure vs Lapras",
+                          "[ATTACK] Memento",
+                          "1x Dragon Dance",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Chansey vs Altaria",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If Altaria switches in, continue setting up.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch to Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep until Altaria",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Altaria switches in, keep setting up. Otherwise KO and sweep until Altaria, then keep setting up."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm until Ampharos",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Do not get greedy with Softboiled.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch to Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball to KO",
+                          "[ATTACK] Shadow Ball to KO Floatzel"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Sceptile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] Hyper Potion",
+                                  "[ATTACK] Memento",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Drain Punch KOs Sceptile and Metagross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash / Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Lapras switches in: switch Chandelure, Memento, 1x Dragon Dance + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Metagross",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switch to Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch to Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Regirock": [
+      {
+        "actions": [
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Switch to Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Intimidate"
+        ],
+        "tip": "Stall with Softboiled while waiting.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "Encore",
+                          "[ATTACK] KO Gallade"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Not Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Keep sweeping"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty to check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Raichu",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "[ITEM] X Speed",
+                                          "[ITEM] X Accuracy"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Eelektross / Regirock",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch to Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Switch to Regirock",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "Charm to -6 Atk",
+                          "[ITEM] X Attack",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch KOs Metagross. If Ampharos switches in, 2x Nasty Plot + X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Metagross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower to KO",
+                          "[SWITCH] Chansey vs Salamence",
+                          "Stealth Rock",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "If Flygon switches in on Stealth Rock: Softboiled, Charm, switch Dragonite, 2x Dragon Dance with Scrafty, Drain Punch once, then 1x Dragon Dance to sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey to check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "Wait for Haxorus",
+                                  "Softboiled",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[LOCK] Encore with Gengar",
+                                  "[SWITCH] Chansey vs Altaria",
+                                  "Stealth Rock vs Lucario",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "If Altaria switches in, continue setting up. Otherwise sweep until Altaria and continue setting up."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Charm until Ampharos",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Feraligatr stays in at -6 Atk: X Attack + 2x Dragon Dance, Drain Punch KOs Metagross."
+      }
+    ],
+    "Seviper": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Chansey vs Salamence",
+                  "Stealth Rock",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If Flygon switches in on Stealth Rock: Softboiled, Charm, switch Dragonite, 2x Dragon Dance with Scrafty, Drain Punch once, then 1x Dragon Dance to sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torkoal": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Gallade",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

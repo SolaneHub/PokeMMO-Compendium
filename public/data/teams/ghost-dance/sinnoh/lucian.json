@@ -1,0 +1,946 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Bronzong",
+    "Dragonite",
+    "Empoleon",
+    "Espeon",
+    "Gallade",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Hydreigon",
+    "Kecleon",
+    "Lucario",
+    "Medicham",
+    "Metagross",
+    "Mismagius",
+    "Mr. Mime",
+    "Ninetales",
+    "Noctowl",
+    "Raichu",
+    "Roserade",
+    "Sigilyph",
+    "Stantler"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance"
+        ],
+        "tip": "Softboiled baits Lucario; Encore baits Kecleon."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Gallade; switch Scrafty in to bait Gardevoir, then set up Gengar."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar enters against Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey is hit by a critical Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Full Restore"
+                        ],
+                        "tip": "If Superpower crits, Dragonite will switch to Dragon Claw; use Full Restore to bait a Fighting-type."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Set up Gliscor against Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "tip": "Stealth Rock baits Gallade.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Switch Jellicent in to bait Medicham."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Softboiled baits Gallade."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Double Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (faster than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Set up Scrafty against Kecleon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword (slower than Gengar)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Use an item"
+                                ],
+                                "tip": "Use an item to wait for the switch-in.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Empoleon enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Softboiled baits Gallade."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gardevoir enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "[SWITCH] Jellicent",
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Stealth Rock baits Gallade; switch Scrafty in to bait Gardevoir."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Golduck enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Ignore if Gallade switches out."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Team 2 switch-in",
+                                    "steps": [
+                                      {
+                                        "actions": [],
+                                        "tip": "With Stealth Rock up, Gengar at +2 Nasty Plot sweeps.",
+                                        "warning": "Raw note marks team 2 switch-in as pending testing (2队出谁待测)."
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "warning": "Raw note does not specify which item to use (吃药等)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Ice Beam"
+                                ],
+                                "tip": "Check Ice Beam damage.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "21% to 25% damage",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Jellicent",
+                                          "[SWITCH] Gliscor",
+                                          "Swords Dance",
+                                          "Rock Polish"
+                                        ],
+                                        "tip": "Switch Jellicent in to bait Medicham."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "34% to 41% damage",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot"
+                                        ],
+                                        "warning": "Raw note marks this line as needing verification (测)."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Protect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Attack",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Stealth Rock baits Absol."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Switch Jellicent in to bait Medicham."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Gallade; switch Scrafty in to bait Gardevoir, then set up Gengar."
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Gallade."
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Ignore if Gallade switches out."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Softboiled baits Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Stealth Rock baits Gallade; switch Scrafty in to bait Gardevoir, then set up Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kecleon": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance"
+        ],
+        "tip": "Softboiled baits Lucario; Encore baits Kecleon."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Encore baits Kecleon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Ice Beam",
+          "[SWITCH] Chansey",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Ice Beam hits Dragonite; Softboiled baits Gallade."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Encore baits Kecleon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Watch what enters next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Attack"
+                        ],
+                        "tip": "Sweep from here."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Encore",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Switch Scrafty in to bait Gardevoir, then set up Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Noctowl": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Gallade; switch Scrafty in to bait Gardevoir, then set up Gengar."
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "Check team position"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team 3",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Set up Gliscor against Dragonite.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lucario is Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Set up Scrafty against Kecleon."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other teams",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Set up Scrafty against Kecleon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stealth Rock baits Gallade. Skip Encore."
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gallade enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Encore locks Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Softboiled until Gallade enters.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar Encores Shadow Sneak",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite or Empoleon enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Nasty Plot hits Gallade; switch Jellicent in to bait Medicham."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

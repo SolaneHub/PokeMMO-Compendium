@@ -1,0 +1,2015 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Altaria",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Clefable",
+    "Electivire",
+    "Empoleon",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Golurk",
+    "Grumpig",
+    "Hypno",
+    "Jolteon",
+    "Jynx",
+    "Liepard",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Slowbro",
+    "Stantler",
+    "Typhlosion",
+    "Umbreon",
+    "Xatu"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[LOCK] Self-locked",
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Against Close Combat, set up Chandelure with X Sp. Atk and X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Absol (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Attack",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "KO Empoleon"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Xatu (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Leaf Blade",
+                  "[ATTACK] Sacred Sword to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Xatu",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "KO Altaria"
+                ],
+                "tip": "If Fire Blast misses: Stealth Rock, Encore, Encore, then Scrafty Encore and 2x Dragon Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ITEM] Heal Jirachi",
+                          "Encore",
+                          "U-turn",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Encore locks Shadow Ball, switch to Scrafty and use 1x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty crit (KO with Chandelure)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ITEM] Heal Scrafty",
+                          "Encore with Jirachi"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Focus Blast",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "U-turn",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Shadow Ball",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi cannot Encore, use Scrafty to Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Night Daze",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Scrafty can also Encore Night Daze and use 2x Dragon Dance (add X Accuracy if needed)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Clefable",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "KO Empoleon"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Xatu (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Leaf Blade",
+                  "[ATTACK] Sacred Sword to KO"
+                ],
+                "warning": "Needs testing: check what happens if KOing with Sacred Sword only.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Xatu (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Attack",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Needs testing: test Scrafty 2x Dragon Dance instead."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Flareon switches to Empoleon, continue the Empoleon branch."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty",
+          "1x Dragon Dance"
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Umbreon switches in, switch to Scrafty and use X Attack + 1x Dragon Dance.",
+                "warning": "Needs testing: test Scrafty X Attack + X Speed and heal poison after setup."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stay (Night Daze)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (no Life Orb, self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x [ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Wild Charge",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Attack",
+                          "1x Dragon Dance"
+                        ],
+                        "warning": "Needs testing: test Scrafty 1x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jynx",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore (if needed)",
+                  "[ATTACK] Sacred Sword to KO"
+                ],
+                "warning": "Raw note uncertain: probably Sacred Sword KO only without Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Xatu (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "If Hydro Pump misses or paralyzes, continue Thunderbolt. If it hits without paralysis, see below."
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Jirachi faint",
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty gets crit, switch to Dragonite and set up Hone Claws + X Attack + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed",
+                  "[ITEM] Energy Root"
+                ],
+                "warning": "Raw note has uncertainty marker (?) on Energy Root."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flareon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Leaf Blade",
+                          "[ATTACK] Sacred Sword to KO"
+                        ],
+                        "tip": "Try Sacred Sword KO.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Xatu (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "[ITEM] X Sp. Def",
+          "Stealth Rock"
+        ],
+        "tip": "If Jirachi gets crit and Espeon stays in, use Max Potion to force a switch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x [ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Umbreon, switch to Scrafty and use 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "[SWITCH] Gallade"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Sacred Sword to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Absol (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Xatu (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ATTACK] Sacred Sword to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Xatu (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Attack",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Empoleon switches in, continue setting up. If crit, KO with Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Sacred Sword to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Xatu (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Can use Air Slash branch below if needed.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Xatu self-locked on Air Slash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stay",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ATTACK] Thunderbolt to KO"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Absol",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Flareon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Clefable",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Remove poison if afflicted; use Hidden Power Ice against Altaria."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Zoroark",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "tip": "Use Psycho Cut against Xatu."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "2x [ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Electivire (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x [ITEM] X Sp. Atk (+5 SpA with Lightning Rod)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "U-turn",
+          "[SWITCH] Dragonite"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leftovers",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Leftovers",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Grumpig": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Attack",
+                  "1x Dragon Dance"
+                ],
+                "warning": "Needs testing: test Scrafty 1x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seismic Toss",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Encore",
+          "[SWITCH] Pikachu",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If crit, switch to Scrafty and use Encore."
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty",
+          "[ATTACK] Beat Up on Jynx"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Check Lucario move and item below."
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi does not faint, see sub-branch.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Jirachi survives",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Jolteon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ITEM] Max Potion on Jirachi",
+                                          "[SWITCH] Jirachi",
+                                          "Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "warning": "Raw note uncertain: Pikachu Sp. Atk boost may need to be higher than +2."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note uncertain: if crit, Max Potion Jirachi?"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat (no Life Orb, Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note uncertain: against Crunch, Scrafty 2x Dragon Dance?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower or Night Daze",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire (self-locked on Thunderbolt)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x [ITEM] X Sp. Atk (+5 SpA with Lightning Rod)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "U-turn",
+          "[SWITCH] Pikachu",
+          "Encore",
+          "[ITEM] X Sp. Atk (+3 SpA with Lightning Rod)",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk (+3 SpA with Lightning Rod)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Typhlosion (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "Check Stantler move and item below."
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hidden Power or Jump Kick",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Energy Root",
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note uncertain on move: \"Hidden power or jump kick??\"."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Let faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If crit, use Max Potion."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat (no Life Orb, Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower or Night Daze",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire (self-locked on Thunderbolt)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x [ITEM] X Sp. Atk (+5 SpA with Lightning Rod)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "[LOCK] Self-locked",
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed",
+          "[ATTACK] Energy Ball to KO Typhlosion",
+          "[ATTACK] Shadow Ball on Mantine"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mantine switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Thunderbolt"
+                ],
+                "tip": "If Mantine stays in, use Max Potion.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Attack",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If crit, solve with Scrafty 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Xatu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Night Daze",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "2x [ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Pikachu",
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Clefable",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Clefable",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Needs testing: check if you can survive without healing Toxic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Zoroark",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk (+3 SpA with Lightning Rod)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Sacred Sword to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Xatu (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Exeggutor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Encore",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flareon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Empoleon, KO with Flamethrower; against self-locked Absol, use Scrafty 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Typhlosion (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Sacred Sword to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Xatu (self-locked)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ATTACK] Leaf Blade",
+                          "[ATTACK] Sacred Sword to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Xatu (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2292 @@
+{
+  "enemyPool": [
+    "Articuno",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Dragonite",
+    "Exeggutor",
+    "Golduck",
+    "Hariyama",
+    "Jynx",
+    "Lapras",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Nidoking",
+    "Nidoqueen",
+    "Raichu",
+    "Slowbro",
+    "Togekiss",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Exeggutor stays in with Low Kick, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Drill Run",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Let Sableye faint",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Magnezone stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "Sweep"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly runs into Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Drill Run",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly runs into Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Drill Run",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Mantine stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6) and sweep"
+                        ],
+                        "tip": "If it stays in, 3x Dragon Dance; cure status if Effect Spore triggers."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Sableye vs Nidoking",
+                          "Reflect",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake to KO Vileplume."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who switches in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance",
+                                          "Sweep until Vileplume switches in",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore)",
+                                  "Sweep until Chansey switches in",
+                                  "Set up to +6"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Drill Run",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "tip": "Watch Chansey's HP."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot vs Articuno/Lapras",
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lapras catches Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey to bait Lucario",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot vs Lapras",
+                                  "KO until Claydol switches in",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Ignore Mantine; if Claydol locks into a Psychic move, switch to Scrafty for 2x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Claydol locks into a Psychic move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Nidoking stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot vs Articuno/Lapras",
+                  "Thunderbolt KO into Claydol",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Claydol locks into a Psychic move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras switches in on 1x Dragon Dance",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey to bait Lucario",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot vs Lapras",
+                          "KO until Claydol switches in",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Ignore Mantine; if Claydol locks into a Psychic move, switch to Scrafty for 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6) and sweep"
+                        ],
+                        "tip": "If it stays in, 3x Dragon Dance; cure status if Effect Spore triggers."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who switches in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance",
+                                          "Sweep until Vileplume switches in",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore)",
+                                  "Sweep until Chansey switches in",
+                                  "Set up to +6"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Sableye vs Nidoking",
+                          "Reflect",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake to KO Vileplume."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Psychic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Articuno",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt KO into Claydol",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lapras catches Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey to bait Lucario",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot vs Lapras",
+                                  "KO until Claydol switches in",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Ignore Mantine; if Claydol locks into a Psychic move, switch to Scrafty for 2x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Claydol locks into a Psychic move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO until Lapras switches in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt",
+                          "Check outcome"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar moves first and KOs into Claydol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lapras moves first with Psychic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check battle state"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Gengar low HP and Lapras KO'd",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Check who switches in"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Dragonite",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Keep attacking"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Bronzong",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Volcarona",
+                                                          "1x Quiver Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamence vs Dragonite",
+                          "Dragon Claw KO into Weavile",
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Recover to force out into Lapras",
+                          "Light Screen"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hydro Pump",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice Beam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Use Giga Drain on Weavile to recover HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydro Pump",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Sp. Def",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Watch HP; Banette has Thief."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Guaranteed 2HKO."
+                      },
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Golduck switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Nidoqueen",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Heatproof Bronzong is a guaranteed 2HKO; can use Giga Drain on Nidoqueen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6) and sweep"
+                        ],
+                        "tip": "If it stays in, 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Sableye vs Nidoking",
+                          "Reflect",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake to KO Vileplume."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check who switches in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance",
+                                          "Sweep until Vileplume switches in",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore)",
+                                  "Sweep until Chansey switches in",
+                                  "Set up to +6"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Psychic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Nidoqueen",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Can use Giga Drain on Nidoqueen; Heatproof Bronzong is a guaranteed 2HKO."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Nidoqueen",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Heatproof Bronzong is a guaranteed 2HKO; can use Giga Drain on Nidoqueen."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Sableye"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Heatproof Bronzong is a guaranteed 2HKO; can use Giga Drain on Nidoqueen."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Wait for Nidoqueen",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Can use Giga Drain on Nidoqueen; Heatproof Bronzong is a guaranteed 2HKO."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyro Ball (~7%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Sp. Atk",
+                          "Sweep"
+                        ],
+                        "tip": "If burned, set up 2x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "Set up to +6"
+                        ],
+                        "tip": "If it stays in, 3x Dragon Dance; cure status if Effect Spore triggers."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Nidoking)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to force switch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6 and finish"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance",
+                                          "Sweep until Vileplume switches in",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Sableye vs Nidoking",
+                          "Reflect",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake to KO Vileplume."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gyro Ball (~17%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance until Vileplume switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "Set up to +6"
+                        ],
+                        "tip": "If Bronzong stays in, 2x Dragon Dance and sweep; use Giga Drain/Drain Punch on Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Chansey)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ],
+                        "tip": "If it switches out, sweep until Chansey switches in and set up to +6."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Recover until Nidoking switches in",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Bronzong.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lapras directly catches Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence vs Dragonite",
+                                  "Dragon Claw KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Cloyster",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Attack to KO into Nidoking",
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Use Close Combat on Bronzong."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lapras",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance",
+                                          "Sweep"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "3x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Sp. Atk",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "Ignore Togekiss if it switches in; can use Giga Drain on Jynx."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dewgong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Sweep until Bronzong switches in",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep"
+                ],
+                "tip": "If burned, skip X Sp. Atk and set up 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Dragon Claw KO into Lapras",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Dragon Claw KO into Lapras",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot vs Lapras/Articuno",
+                          "Thunderbolt KO into Claydol",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Lapras catches Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey to bait Lucario",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot vs Lapras",
+                                  "KO until Claydol switches in",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Ignore Mantine; if Claydol locks into a Psychic move, switch to Scrafty for 2x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Claydol locks into a Psychic move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot"
+                        ],
+                        "tip": "If it stays in, continue to 3x Nasty Plot + X Speed.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack to KO into Lapras",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Articuno": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot vs Articuno/Lapras",
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lapras catches Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey to bait Lucario",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot vs Lapras",
+                          "KO until Claydol switches in",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Ignore Mantine; if Claydol locks into a Psychic move, switch to Scrafty for 2x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Claydol locks into a Psychic move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot vs Articuno/Lapras",
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Articuno switches in against Salamence, sweep directly.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Claydol locks into a Psychic move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Caught by Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey to bait Lucario",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot vs Lapras",
+                          "KO until Claydol switches in",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Ignore Mantine; if Claydol locks into a Psychic move, switch to Scrafty for 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Dragon Claw KO into Lapras",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Dragonite",
+                  "Dragon Claw KO into Lapras",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyro Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance until Vileplume switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "Set up to +6"
+                        ],
+                        "tip": "If Bronzong stays in, 2x Dragon Dance and sweep; use Giga Drain/Drain Punch on Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "Set up to +6 and sweep"
+                        ],
+                        "tip": "If it stays in, 3x Dragon Dance; cure status if Effect Spore triggers."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Nidoking)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to force switch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Nasty Plot to sweep"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance",
+                                          "Sweep until Vileplume switches in",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Chansey)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ],
+                        "tip": "If it switches out, sweep until Chansey switches in and set up to +6."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye vs Nidoking",
+                          "Light Screen",
+                          "Encore",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use Earthquake to KO Vileplume.",
+                        "warning": "Raw Pokeking note is marked as needs testing (\"待测\")."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye vs Nidoking",
+                          "Reflect",
+                          "Let Sableye faint on Earth Power",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake to KO Vileplume."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gyro Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance until Vileplume switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "Set up to +6"
+                        ],
+                        "tip": "If Bronzong stays in, 2x Dragon Dance and sweep; use Giga Drain/Drain Punch on Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Chansey)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ],
+                        "tip": "If it switches out, sweep until Chansey switches in and set up to +6."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Nidoking)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to force switch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Light Screen",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "Sweep until Chansey switches in",
+                                          "Set up to +6"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance until Vileplume switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "Set up to +6"
+                        ],
+                        "tip": "If it stays in, 3x Dragon Dance; cure status if Effect Spore triggers."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

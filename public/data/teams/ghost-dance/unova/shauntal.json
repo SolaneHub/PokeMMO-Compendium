@@ -1,0 +1,1206 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Banette",
+    "Bisharp",
+    "Bronzong",
+    "Chandelure",
+    "Dragonite",
+    "Drifblim",
+    "Eelektross",
+    "Froslass",
+    "Gengar",
+    "Gliscor",
+    "Golurk",
+    "Hydreigon",
+    "Jellicent",
+    "Jolteon",
+    "Liepard",
+    "Lucario",
+    "Luxray",
+    "Milotic",
+    "Mismagius",
+    "Persian",
+    "Purugly",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom",
+    "Zoroark"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey (vs Hydreigon)",
+          "Softboiled",
+          "Stealth Rock (until Fighting-type enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (until Hydreigon enters)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong."
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock (until Absol enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (until Hydreigon enters)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong."
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Bisharp stays in and uses Iron Head, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Low Kick (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait until behavior stabilizes)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Low Kick only",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Needs testing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep to Froslass)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Eelektross enters)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Froslass",
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Fighting-type enters)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock (until Absol enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (until Hydreigon enters)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check whether Sp. Def dropped"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yes (Sp. Def dropped)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (sweep to Bisharp)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "No Encore needed. Close Combat Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No (Sp. Def unchanged)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled (until Dragonite enters)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Hydreigon enters)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Golurk enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep to Froslass",
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Eelektross enters)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Check team slot order"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slot 4",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot (until Bisharp enters)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Slot 2",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sweep to Froslass",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until Eelektross enters)",
+                                  "Charm",
+                                  "Softboiled (until Dragonite enters)",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (sweep to Froslass)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Dragonite stays in instead of switching to Eelektross, use Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Jellicent (vs Toxicroak)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Acrobatics Umbreon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "Softboiled (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No switch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (sweep to Froslass)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (sweep to Froslass)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (sweep to Froslass)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock (until Eelektross enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Golurk enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Not Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Absol enters)",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (until Hydreigon enters)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Softboiled (until Lucario enters)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Lucario enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock (until Eelektross enters)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat (Chansey faints)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] Revive on Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat (Chansey survives)",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (sweep to Froslass)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (until Eelektross enters)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Golurk enters)",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Attack (until Hydreigon enters)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Absol enters)",
+          "[SWITCH] Gengar",
+          "Nasty Plot (until Hydreigon enters)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Bronzong."
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Charm (on Hydreigon)",
+          "Stealth Rock (until Golurk enters)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock (until Toxicroak enters)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "[SWITCH] Gengar (vs Toxicroak)",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Persian": [
+      {
+        "actions": [
+          "See variations below"
+        ],
+        "warning": "Raw source data appears misplaced from a Cynthia (\"白菜姐\") guide and references non-Ghost-Dance team members (\"地鼠\" Excadrill, \"灯\" Chandelure) and moves (\"戏法\" Trick). Remember to remove Gliscor's Flying Gem if following the Cynthia line.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lickilicky",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt (until Garchomp enters)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Trick (check held item)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Choice Scarf / Choice Band",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Excadrill",
+                          "Swords Dance",
+                          "Rock Polish",
+                          "Stealth Rock"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Trick"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volt Switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt (force Garchomp in)",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flamethrower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Set up (+2 Sp. Atk, +2 Speed)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "Trick (lock onto Fire move)",
+                  "[SWITCH] Chandelure",
+                  "Set up (+2 Sp. Atk, +2 Speed)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Other leads",
+            "steps": [
+              {
+                "actions": [
+                  "Trick (lock onto Garchomp)",
+                  "Check held item and follow Garchomp line above"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Purugly": [
+      {
+        "actions": [
+          "Charm (on Hydreigon)",
+          "Stealth Rock (until Golurk enters)",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock (until Toxicroak enters)",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "[SWITCH] Gengar (vs Toxicroak)",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar (vs Toxicroak)",
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Jolteon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Lucario enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty (vs Umbreon)",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

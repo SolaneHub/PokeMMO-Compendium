@@ -1,0 +1,617 @@
+{
+  "enemyPool": [
+    "Abomasnow",
+    "Altaria",
+    "Beartic",
+    "Blissey",
+    "Empoleon",
+    "Froslass",
+    "Gallade",
+    "Glalie",
+    "Hariyama",
+    "Lanturn",
+    "Mamoswine",
+    "Metagross",
+    "Mienshao",
+    "Mismagius",
+    "Nidoqueen",
+    "Serperior",
+    "Skarmory",
+    "Togekiss",
+    "Vanilluxe",
+    "Walrein"
+  ],
+  "strategies": {
+    "Abomasnow": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock",
+          "Light Screen",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Mienshao on Stealth Rock."
+      }
+    ],
+    "Beartic": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for a Fighting-type on Stealth Rock. Skip Encore on Gallade."
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Mienshao on Stealth Rock, sweep to Walrein, then switch Scrafty in on Blissey. Drain Punch and Close Combat Skarmory."
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Hariyama on Stealth Rock."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Glalie": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Mienshao on Stealth Rock."
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Hariyama on Stealth Rock.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Test note",
+            "steps": [
+              {
+                "actions": [
+                  "Verify switch behavior"
+                ],
+                "tip": "Test whether Hariyama has a chance to stay in against Jellicent."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Sweep to Walrein, then switch Scrafty in on Blissey. Drain Punch and Close Combat Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore on Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Walrein. Close Combat Togekiss."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "KO Metagross"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lanturn / Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Wait for Hariyama with Softboiled. Thunderbolt Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Jellicent",
+                          "Ice Beam",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Ice Beam brings out Walrein."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Walrein. Close Combat Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lanturn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Quiver Dance"
+                        ],
+                        "tip": "Sweep after Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Skarmory and Drain Punch Metagross. Test when Metagross enters."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Jellicent",
+          "Ice Beam"
+        ],
+        "tip": "Wait for Mienshao on Stealth Rock.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Walrein (Leftovers)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Blissey. Drain Punch and Close Combat Skarmory. Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Walrein (no Leftovers)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Volcarona",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Mienshao on Stealth Rock, sweep to Walrein, then switch Scrafty in on Blissey. Drain Punch and Close Combat Skarmory."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Use the second Nasty Plot on Walrein (total +4). Skip Encore on Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Walrein. Close Combat Togekiss."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Metagross on Stealth Rock, then switch Scrafty in on Walrein. Close Combat Togekiss."
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Sweep to Walrein, then switch Scrafty in on Blissey. Drain Punch and Close Combat Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Use the second Nasty Plot on Walrein (total +4). Skip Encore on Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Wait for Metagross on Stealth Rock, then switch Scrafty in on Walrein. Close Combat Togekiss."
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Gallade with Softboiled."
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Wait for Hariyama with Softboiled. Thunderbolt Froslass. If Super Fang misses, switch Gengar in immediately for 2x Nasty Plot + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Beartic / Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore on Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Check which team it is using Walrein's Leftovers.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team 6",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Sweep to Walrein, then switch Scrafty in on Blissey. Drain Punch and Close Combat Skarmory."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team 5",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Walrein. Close Combat Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

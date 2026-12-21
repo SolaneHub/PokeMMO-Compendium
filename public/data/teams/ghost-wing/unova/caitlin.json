@@ -1,0 +1,1708 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Blissey",
+    "Bronzong",
+    "Cinccino",
+    "Emolga",
+    "Empoleon",
+    "Entei",
+    "Gothitelle",
+    "Houndoom",
+    "Jolteon",
+    "Leafeon",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Musharna",
+    "Nidoqueen",
+    "Raichu",
+    "Reuniclus",
+    "Serperior",
+    "Sigilyph",
+    "Slowking",
+    "Snorlax",
+    "Staraptor",
+    "Togekiss",
+    "Umbreon",
+    "Vaporeon"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (until Absol enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Togekiss. If Metagross switches in, KO it with Volcarona Flamethrower and restart."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Alakazam enters)",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch Metagross. If Jolteon enters, switch back to Chansey and restart."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Wait until setup is complete to cure burn. Close Combat Togekiss. If Metagross switches in, KO it with Volcarona Flamethrower and restart."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Houndoom/Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (bait Metagross)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)"
+                        ],
+                        "tip": "Serperior is no threat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cinccino": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Snorlax",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Cure paralysis."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emolga": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Emolga stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross (No Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty vs Milotic",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Bronzong. If Metagross stays in, 2x Nasty Plot. If Bronzong switches in, switch back to Chansey to re-bait Metagross for Gengar Encore + 2x Nasty Plot."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ATTACK] Flamethrower to KO (until Entei enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "If Entei stays in, use Charm and Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Encore Shadow Ball (sacrifice Sableye)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei/Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Alakazam enters)",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Surf",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Fire Fang Metagross. Watch HP for Extreme Speed in the back."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hydro Pump",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Sableye KO'd",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Fire Fang Metagross."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hydro Pump misses",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei/Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Alakazam enters)",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ATTACK] Flamethrower to KO (until Entei enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "If Entei stays in, use Charm and Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Encore Shadow Ball (sacrifice Sableye)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled"
+        ],
+        "tip": "Alakazam may switch in directly; follow its branch if so.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Fire (Life Orb), Mienshao enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Drain Punch 2HKOs Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Fire (No Life Orb), Alakazam enters",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Fire (No Life Orb), Leafeon enters",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Charm",
+                  "Softboiled (until Alakazam enters)",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Fire (No Life Orb), Metagross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ATTACK] Flamethrower to KO (until Entei enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "If Entei stays in, use Charm and Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Encore Shadow Ball (sacrifice Sableye)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gothitelle": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross and Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey (re-bait Metagross)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Alakazam)",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ATTACK] Flamethrower to KO (until Entei enters)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "If Entei stays in, use Charm and Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Encore Shadow Ball (sacrifice Sableye)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leaf Blade (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Alakazam enters)",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Shadow Ball (sacrifice Sableye)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Check for Air Balloon"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Houndoom switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (re-bait Gallade)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Serperior is no threat."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hammer Arm",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Nasty Plot (to +4)"
+                                        ],
+                                        "tip": "Serperior is no threat."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Umbreon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Metagross and Milotic."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Milotic",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Bronzong."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bronzong",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled (bait Metagross)",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "2x Nasty Plot"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Ice Punch hits Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Reflect",
+                                          "Recover (until Nidoqueen enters)",
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Jolteon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until a Fighting-type enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If Mienshao enters, KO it with Gengar and bait Staraptor with Chansey."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Drain Punch 2HKOs Metagross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Blissey",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Togekiss. If Metagross switches in, KO it with Volcarona Flamethrower and restart."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona"
+                        ],
+                        "tip": "If burned, go straight to the +0 branch.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Meteor Mash +1 Attack",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Flamethrower to KO (until Staraptor enters)",
+                                  "Sacrifice Volcarona",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Meteor Mash +0 Attack",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Reflect (until Jolteon enters)",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (until a Fighting-type enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If Mienshao enters, KO it with Gengar, then bait with Chansey for Gengar Encore."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "tip": "If Stone Edge misses, Stealth Rock directly. If Entei stays in, Charm + Softboiled.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Alakazam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock (if not up)",
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Encore Shadow Ball (sacrifice Sableye)",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Leafeon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock (if not up)",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona vs Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Encore Shadow Ball (sacrifice Sableye)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Drain Punch Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Snorlax switches in directly",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (until Mienshao enters)",
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect (wait for Full Restore)",
+                  "Light Screen (wait for switch)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sigilyph",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Mienshao enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Snorlax",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Cure paralysis."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jolteon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (bait a Fighting-type)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)"
+                        ],
+                        "tip": "Serperior is no threat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Metagross enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Metagross and Milotic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Bronzong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Musharna": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Drain Punch 2HKOs Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Cure burn after setup finishes. Close Combat Togekiss. If Metagross switches in, KO it with Volcarona Flamethrower and restart."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross and Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Snorlax",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)"
+                        ],
+                        "tip": "Serperior is no threat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (bait Metagross)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Snorlax",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Cure paralysis."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Togekiss. If Metagross switches in, KO it with Volcarona Flamethrower and restart."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Snorlax": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Snorlax",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Cure paralysis."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Check for Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt to KO (until Umbreon enters)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Metagross and Milotic."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Metagross and Milotic."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Blissey",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Togekiss. If Metagross switches in, KO it with Volcarona Flamethrower and restart."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Metagross and Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Drain Punch Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

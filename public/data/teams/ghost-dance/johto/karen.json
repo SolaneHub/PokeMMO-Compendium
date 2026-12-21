@@ -1,0 +1,1453 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Blastoise",
+    "Electrode",
+    "Excadrill",
+    "Feraligatr",
+    "Flareon",
+    "Gallade",
+    "Garchomp",
+    "Gengar",
+    "Gyarados",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Leafeon",
+    "Lucario",
+    "Luxray",
+    "Mismagius",
+    "Primeape",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Salamence",
+    "Slowbro",
+    "Spiritomb",
+    "Tyranitar",
+    "Umbreon",
+    "Victreebel",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Thunderbolt Houndoom",
+          "[SWITCH] Chansey",
+          "Softboiled (wait for Absol)",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ],
+        "tip": "If Houndoom gets paralyzed, keep using Thunderbolt. If Gengar enters, Softboiled to force it out."
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Thunderbolt Houndoom",
+          "[SWITCH] Chansey",
+          "[SWITCH] Volcarona (vs Absol)",
+          "2x Quiver Dance"
+        ],
+        "tip": "If Houndoom gets paralyzed, keep using Thunderbolt."
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "[SWITCH] Gengar (out comes Garchomp)",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Garchomp."
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Check ability / item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mold Breaker",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Stealth Rock (wait for Slowbro)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Stealth Rock brings out Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance",
+                          "Drain Punch (out comes Gyarados)",
+                          "1x Dragon Dance (2 total)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock (check damage)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "40%+ damage",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[ITEM] Full Restore",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Rhyperior traps Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "[SWITCH] Volcarona (vs Rhyperior)",
+                                  "Giga Drain (sacrifice Volcarona)",
+                                  "[SWITCH] Jellicent",
+                                  "Water Spout"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Gallade",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot",
+                                          "Sweep to Vileplume",
+                                          "Nasty Plot to +4"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Vileplume",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "Heal HP"
+                                        ],
+                                        "tip": "Skip Encore. Gengar is safe above 56% HP."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Volcarona (vs Rhyperior)",
+                          "Giga Drain (sacrifice Volcarona)",
+                          "[SWITCH] Jellicent",
+                          "Water Spout"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Vileplume",
+                                  "Nasty Plot to +4"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Vileplume",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Heal HP"
+                                ],
+                                "tip": "Skip Encore. Gengar is safe above 56% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "30%+ damage",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to -4",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (out comes Hydreigon)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (wait for Primeape)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (out comes Hydreigon)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "If Flareon stays in, attack to KO it."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball Rhyperior",
+          "[SWITCH] Chansey",
+          "Stealth Rock (wait for Honchkrow)",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Earthquake Garchomp."
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Thunderbolt Houndoom",
+          "[SWITCH] Chansey",
+          "[SWITCH] Volcarona (vs Absol)",
+          "2x Quiver Dance"
+        ],
+        "tip": "If Houndoom gets paralyzed, keep using Thunderbolt."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "No action recorded"
+                ],
+                "warning": "Raw note: 测是否赖 (test whether Gyarados stays in)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch (out comes Gyarados)",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "3x Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Leafeon)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Thunderbolt (out comes Rhyperior)",
+          "[SWITCH] Gliscor",
+          "[SWITCH] Volcarona (vs Rhyperior)",
+          "Giga Drain (sacrifice Volcarona)",
+          "[SWITCH] Chansey",
+          "Stealth Rock (wait for Gallade)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep to Vileplume",
+          "Nasty Plot to +4"
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled (wait for Feraligatr)",
+                  "Charm to -4",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Mold Breaker)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Slowbro)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch (out comes Gyarados)",
+                  "1x Dragon Dance (2 total)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt Houndoom",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Volcarona (vs Absol)",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Houndoom gets paralyzed, keep using Thunderbolt."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Leafeon)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (out comes Hydreigon)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Volcarona (vs Rhyperior)",
+                          "Giga Drain (sacrifice Volcarona)",
+                          "[SWITCH] Jellicent",
+                          "Water Spout"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Vileplume",
+                                  "Nasty Plot to +4"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Vileplume",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Heal HP"
+                                ],
+                                "tip": "Skip Encore. Gengar is safe above 56% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball (hit Rhyperior)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (wait for Honchkrow)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Fighting type)",
+          "[SWITCH] Gengar",
+          "Encore (out comes Hydreigon)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm Rhyperior",
+                  "[SWITCH] Scrafty (vs Gyarados)",
+                  "1x Dragon Dance",
+                  "[ITEM] X Attack"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Heal HP as needed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona (vs Quagsire)",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Jellicent (vs Rapidash?)",
+                  "[SWITCH] Gliscor",
+                  "2x Swords Dance",
+                  "Rock Polish"
+                ],
+                "warning": "Raw note wrote 火马 (Rapidash), which is not in Karen's listed enemyPool — verify the intended switch target.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "[SWITCH] Gliscor vs Quagsire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock (wait for Fighting type)",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (out comes Hydreigon)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled (force it out)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Mold Breaker)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Slowbro)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Primeape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore (out comes Hydreigon)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to -4",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Close Combat Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Primeape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (check switch)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep to Hydreigon",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (wait for Fighting type)",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (out comes Hydreigon)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Leafeon)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Thunderbolt Houndoom",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Volcarona (vs Absol)",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If Houndoom gets paralyzed, keep using Thunderbolt."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for Leafeon)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "1x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Volcarona (vs Rhyperior)",
+                          "Giga Drain (sacrifice Volcarona)",
+                          "[SWITCH] Jellicent",
+                          "Water Spout"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Vileplume",
+                                  "Nasty Plot to +4"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Vileplume",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Heal HP"
+                                ],
+                                "tip": "Skip Encore. Gengar is safe above 56% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona (vs Rhyperior)",
+                  "Giga Drain (sacrifice Volcarona)",
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep to Vileplume",
+                          "Nasty Plot to +4"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Vileplume",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Heal HP"
+                        ],
+                        "tip": "Skip Encore. Gengar is safe above 56% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Charm Rhyperior",
+          "Stealth Rock (wait for Leafeon)",
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ],
+        "warning": "Needs testing.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Rhyperior stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Thunderbolt Houndoom",
+          "[SWITCH] Chansey",
+          "[SWITCH] Volcarona (vs Absol)",
+          "2x Quiver Dance"
+        ],
+        "tip": "If Houndoom gets paralyzed, keep using Thunderbolt."
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain / Giga Drain bait",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "[SWITCH] Volcarona vs Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[ITEM] X Defense",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch (out comes Gyarados)",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Mold Breaker)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Slowbro)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch (out comes Gyarados)",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock (wait for Feraligatr)",
+          "Charm to -4",
+          "[SWITCH] Jellicent",
+          "[SWITCH] Scrafty (vs Umbreon)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat Garchomp.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "May stay briefly then switch right away."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Victreebel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch (out comes Gyarados)",
+                  "1x Dragon Dance (2 total)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[ITEM] X Speed",
+                  "3x Swords Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Excadrill (Mold Breaker)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Gliscor (vs Slowbro)",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Rhyperior traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Volcarona (vs Rhyperior)",
+                          "Giga Drain (sacrifice Volcarona)",
+                          "[SWITCH] Jellicent",
+                          "Water Spout"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Gallade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep to Vileplume",
+                                  "Nasty Plot to +4"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "[SWITCH] Vileplume",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Heal HP"
+                                ],
+                                "tip": "Skip Encore. Gengar is safe above 56% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "[SWITCH] Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona (vs Rhyperior)",
+                  "Giga Drain (sacrifice Volcarona)",
+                  "[SWITCH] Jellicent",
+                  "Water Spout"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep to Vileplume",
+                          "Nasty Plot to +4"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "[SWITCH] Vileplume",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "Heal HP"
+                        ],
+                        "tip": "Skip Encore. Gengar is safe above 56% HP."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Weavile": [
+      {
+        "actions": [
+          "Softboiled",
+          "Charm Excadrill",
+          "Stealth Rock (wait for Slowbro)",
+          "[SWITCH] Volcarona",
+          "2x Quiver Dance"
+        ]
+      }
+    ]
+  }
+}

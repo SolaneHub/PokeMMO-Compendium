@@ -1,0 +1,1965 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock until Dragonite switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Thunderbolt once"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball on Hydreigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Feraligatr switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Keep clicking Shadow Ball if Dragonite switches in. If it switches out after 1x Nasty Plot, sweep directly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[STAY] Let Chansey faint and check enemy move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[SWITCH] Dragonite",
+          "3x Dragon Dance"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "2x Charm",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Check for Life Orb"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Steelix switches in",
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball on Hydreigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Feraligatr switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Keep clicking Shadow Ball if Dragonite switches in. If it switches out after 1x Nasty Plot, sweep directly."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock until Tyranitar switches in",
+          "[STAY] Let Chansey faint and check enemy move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower (~90% damage)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Thunderbolt on Aerodactyl until Steelix switches in",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Stealth Rock was not set up, follow the recovery branch.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Chansey fainted (no Stealth Rock up)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ITEM] Max Revive on Chansey (vs Steelix)",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore)",
+                                  "Sweep until Steelix switches in",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check enemy item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ATTACK] Shadow Ball on Hydreigon",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Feraligatr switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Keep clicking Shadow Ball if Dragonite switches in. If it switches out after 1x Nasty Plot, sweep directly."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower (~60% damage)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Defense (vs Kangaskhan)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If Scizor switches in on Gengar: switch Chansey vs Dragonite -> Gengar Encore -> X Defense vs Kangaskhan -> Dragonite 3x Dragon Dance (skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check damage dealt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Same line if it immediately switches to Steelix after Encore. If Lapras switches in on Gengar Encore, switch Scrafty for 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "2x Charm",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If burned and Arbok switches in, use Full Heal and keep sweeping. KO Metagross with Close Combat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore) vs Dragonite",
+                  "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+                  "[ATTACK] Thunderbolt (sack Gengar)",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Shadow Ball on Hydreigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Arcanine switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Keep clicking Shadow Ball if Dragonite switches in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[STAY] Let Chansey faint and check enemy move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Raichu",
+          "[SWITCH] Chandelure vs Garchomp/Dragonite",
+          "[ATTACK] Memento",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Dragonite switches in, use X Defense and keep setting up. KO Metagross with Close Combat."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock until Infernape switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore) vs Dragonite",
+          "[ATTACK] Thunderbolt (sack Gengar)",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance (skip Encore)"
+        ],
+        "tip": "Use Softboiled and wait if it stays in. If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to ~70% HP",
+                  "Charm",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Infernape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore) vs Dragonite",
+                          "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+                          "[ATTACK] Thunderbolt (sack Gengar)",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check damage dealt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ITEM] X Defense (vs Kangaskhan)",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Chansey vs Aerodactyl",
+                          "Softboiled until Dragonite switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore) vs Steelix",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check damage dealt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Chansey vs Arcanine",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Steelix switches in",
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Dragonite switches in on Chansey, Softboiled until Arcanine appears and continue the line."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Shadow Ball until KO (vs Steelix)",
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until enemy switches"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Chansey vs Dragonite",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense (vs Kangaskhan)",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense (vs Kangaskhan)",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled until Scizor switches in",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Steelix switches in",
+                                  "[SWITCH] Raichu",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Steelix switches in",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters before Steelix: switch Chansey -> Softboiled until Lucario -> Gengar Encore -> Shadow Ball vs Steelix -> Dragonite Encore + 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore) vs Dragonite",
+                  "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+                  "[ATTACK] Thunderbolt (sack Gengar)",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Dragonite",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Defense (vs Kangaskhan)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Dragonite",
+                  "Softboiled"
+                ],
+                "tip": "Use Full Restore if HP drops below 26%.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[ATTACK] Shadow Ball on Hydreigon",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "tip": "Keep clicking Shadow Ball if Dragonite switches in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Arcanine",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot (skip Encore)"
+                                ],
+                                "tip": "If it switches out after 1x Nasty Plot, sweep directly."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "If it switches out after 1x Nasty Plot, sweep directly."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Aerodactyl",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "tip": "If Aerodactyl switches in, Softboiled until Dragonite appears and resume the line.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "If Aerodactyl enters before Steelix: switch Chansey -> Softboiled to re-bait Lucario -> Gengar Encore -> Shadow Ball vs Steelix -> Dragonite 3x Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lucario",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "1x Nasty Plot",
+                                          "Sweep until Steelix switches in",
+                                          "[SWITCH] Dragonite",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "[ATTACK] Shadow Ball on Steelix",
+                                          "[SWITCH] Dragonite",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock",
+          "[SWITCH] Dragonite",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Memento",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Dragonite or Gyarados switches in, use X Defense and keep setting up. KO Metagross with Close Combat."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Charm (let Chansey faint)",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Memento",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Dragonite switches in, use X Defense and keep setting up. KO Metagross with Close Combat."
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Dragonite",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[ITEM] X Defense (vs Kangaskhan)",
+          "[SWITCH] Dragonite",
+          "3x Dragon Dance (skip Encore)"
+        ],
+        "tip": "If Chansey gets hit by a critical hit, use Full Restore before continuing."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball on Hydreigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Feraligatr switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Keep clicking Shadow Ball if Dragonite switches in. If it switches out after 1x Nasty Plot, sweep directly."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey vs Dragonite",
+                  "Stealth Rock until Infernape switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore) vs Dragonite",
+                  "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+                  "[ATTACK] Thunderbolt (sack Gengar)",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Infernape switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore) vs Dragonite",
+                  "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+                  "[ATTACK] Thunderbolt (sack Gengar)",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Dragonite",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Defense (vs Kangaskhan)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Defense (vs Kangaskhan)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Full Restore",
+                  "Softboiled until Haxorus/Dragonite switches in",
+                  "Follow the corresponding branch above"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock until Scizor switches in",
+          "[SWITCH] Gengar",
+          "[SWITCH] Chansey vs Feraligatr/Dragonite",
+          "Softboiled until Arcanine switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Steelix switches in",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "2x Dragon Dance"
+        ],
+        "tip": "Skip Encore if Scizor switches in."
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[STAY] Let Chansey faint and check enemy move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Steelix switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore) vs Dragonite",
+                  "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Infernape switches in",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Dragonite vs Scrafty",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball until Hydreigon switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Feraligatr switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "Keep clicking Shadow Ball if Dragonite switches in. If it switches out after 1x Nasty Plot, sweep directly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Check if Stealth Rock is up"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Stealth Rock up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ITEM] Max Revive on Chansey"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix / Aerodactyl",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock until Dragonite switches in",
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Chansey vs Aerodactyl",
+                                  "Softboiled until Dragonite switches in",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore) vs Steelix",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty (sack)",
+                                  "[SWITCH] Chansey",
+                                  "Charm",
+                                  "Stealth Rock until Lucario switches in",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Steelix switches in",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock up",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Dragonite",
+                          "[SWITCH] Gengar",
+                          "[ATTACK] Thunderbolt on Aerodactyl until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "warning": "If Scrafty gets hit by Dragon Claw you have to improvise/recover yourself (Pokeking author caveat: raw note warns about greedily saving HP)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ATTACK] Shadow Ball on Hydreigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Arcanine switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Keep clicking Shadow Ball if Dragonite switches in. If it switches out after 1x Nasty Plot, sweep directly."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Steelix switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Check enemy item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Gem / Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steel Gem",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense (vs Kangaskhan)",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Chansey vs Dragonite",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense (vs Kangaskhan)",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Chansey vs Dragonite",
+                          "Stealth Rock until Tyranitar switches in",
+                          "[STAY] Let Chansey faint and check enemy move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Let Chansey faint and check enemy move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Defense (vs Kangaskhan)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Dragonite",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[ITEM] X Defense (vs Kangaskhan)",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled",
+          "Check damage dealt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "~60% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Use Softboiled if it still stays in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ITEM] X Defense (vs Kangaskhan)",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled until Scizor switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Raichu",
+                          "1x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey vs Dragonite",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[ITEM] X Defense (vs Kangaskhan)",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "~90% damage",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Dragonite",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock until Infernape switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore) vs Dragonite",
+          "[ATTACK] Shadow Ball until KO (vs Scrafty)",
+          "[ATTACK] Thunderbolt (sack Gengar)",
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance (skip Encore)"
+        ],
+        "tip": "If Scrafty comes out first, add an extra pivot cycle. If Gengar survived and Crunch is locked, Gengar can use 2x Nasty Plot + X Speed to sweep."
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Lucario switches in",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Steelix switches in",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aerodactyl",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Steelix switches in",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Lucario switches in",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Steelix switches in",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[STAY] Let Chansey faint and check enemy move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

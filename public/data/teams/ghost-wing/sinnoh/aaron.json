@@ -1,0 +1,2253 @@
+{
+  "enemyPool": [
+    "Beautifly",
+    "Crawdaunt",
+    "Crustle",
+    "Drapion",
+    "Durant",
+    "Dustox",
+    "Escavalier",
+    "Ferrothorn",
+    "Flygon",
+    "Forretress",
+    "Gastrodon",
+    "Gliscor",
+    "Heracross",
+    "Kabutops",
+    "Kingler",
+    "Octillery",
+    "Omastar",
+    "Sceptile",
+    "Scizor",
+    "Scyther",
+    "Skuntank",
+    "Steelix",
+    "Tyranitar",
+    "Vespiquen",
+    "Volcarona",
+    "Yanmega"
+  ],
+  "strategies": {
+    "Beautifly": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                  "2x DanceSweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "baits Durant",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crustle": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Octillery",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Giga Drain Flygon.2confirmed /Sableye gets poisoned, Skuntankwill stays in, use Antidote"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drapion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled., stays inCharm",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Does not OHKO Drapion; no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Octillery",
+                  "1x DanceSweep"
+                ],
+                "tip": "Giga Drain Flygon.2confirmed /Sableye gets poisoned, Skuntankwill stays in, use Antidote"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits Scyther",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "KO -> baits Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can also Encore, 2x Nasty Plot, [ITEM] X Speed./Earthquake Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Aerial Ace OHKOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "ChanseyCounter",
+                          "KO'd; brings in Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Gengar faces Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Drain Punch KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "baits Ferrothorn",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "It will U-turn out; no threat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: SableyeEncore sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon DanceOption 2: [SWITCH] Sableye",
+                  "Reflect",
+                  "keep Recover"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gastrodon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs back Flygon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays instays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "wait for Earthquake",
+                          "SableyeEncore Earthquake",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake handles Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "KO'd by Draco MeteorKO",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeReflect",
+                  "Recover",
+                  "forces out baits Flygon",
+                  "Light Screen",
+                  "[SWITCH] Volcaronavs Octillery1x Dance"
+                ],
+                "tip": "Giga Drain Flygon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x DanceSweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore)",
+          "KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drapion",
+            "steps": [
+              {
+                "actions": [
+                  "ChanseyStealth Rock",
+                  "baits Fighting-type",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dustox": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: [SWITCH] SableyeEncore",
+                  "sack",
+                  "Salamence1x DanceOption 2: [SWITCH] Sableye",
+                  "Reflect",
+                  "Recover"
+                ],
+                "tip": "Earthquake handles Scizor.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygonstays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Recover to full HP",
+                          "Encore Earthquake once",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake handles Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gastrodon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcaronavs back Flygon",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "If Gastrodon stays in, still 1x Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "baits Drapion",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Gengarvs Flygoncheck switch to branch (see above)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Escavalier": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits Scyther",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "1x Nasty Plot",
+                          "KO -> baits Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can also [SWITCH] Gengar, Encore, 2x Nasty Plot, [ITEM] X Speed directly./Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengarvs Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Aerial Ace OHKOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Counter",
+                          "KO'd; brings in Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "2x Charm, stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kabutops",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "forces out"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "directly [SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "has Focus Sash, watch HP"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "VolcaronaFlamethrower KO baits Tyranitar",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch KO baits Gliscor",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leech Seed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Kabutops",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] SableyeEncore",
+                          "sack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x DanceSweep"
+                        ],
+                        "tip": "Drapion is no threat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyro Ballstays in",
+            "steps": [
+              {
+                "actions": [
+                  "VolcaronaKO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "baits Gliscor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "It will U-turn out; no threat."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "baits Ferrothorn",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] SableyeEncore",
+                          "sack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: SableyeEncore sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon DanceOption 2: [SWITCH] Sableye",
+                  "Reflect"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Draco MeteorKO",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Claw/Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Recover"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Draco Meteor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "keep Recover"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "stays instays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore Earthquake",
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ],
+                                        "tip": "self-Moxie stack, EarthquakeScizor, Ferrothorn, Gastrodoncan"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "baits Gastrodon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcaronavs Flygon",
+                                          "1x Quiver Dance"
+                                        ],
+                                        "tip": "If it stays in, still 1x Quiver Dance."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Octillery",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Giga Drain Flygon.2confirmed /Sableye gets poisoned, Skuntankwill stays in, use Antidote"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits Scyther",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengarvs Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "1x Nasty Plot",
+                          "KO -> baits Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can also [SWITCH] Gengar, Encore, 2x Nasty Plot, [ITEM] X Speed directly./Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Aerial Ace OHKOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "ChanseyCounter",
+                          "KO'd; brings in Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                  "2x DanceSweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Octillery",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Giga Drain Flygon.confirmed 2/Sableye gets poisoned, Skuntankwill stays in, use Antidote"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake, stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Earthquake KO Volcarona, Ferrothorn"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits Scyther",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "1x Nasty Plot",
+                          "KO -> baits Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can also [SWITCH] Gengar, Encore, 2x Nasty Plot, [ITEM] X Speed directly./Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengarvs Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Aerial Ace OHKOs Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "ChanseyCounter",
+                          "KO'd; brings in Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: [SWITCH] SableyeEncore",
+                  "sack",
+                  "Salamence1x DanceOption 2: [SWITCH] Sableye",
+                  "Reflect",
+                  "Recover"
+                ],
+                "tip": "Earthquake handles Scizor.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygonstays instays in all the way",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake handles Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gastrodon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcaronavs back Flygon"
+                        ],
+                        "tip": "If Gastrodon stays in, still 1x Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "stays inCharm",
+                  "Softboiled",
+                  "baits Flygon",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dancewait for it to U-turnswitches out",
+                  "baits Tyranitar",
+                  "Sweep"
+                ],
+                "tip": "Earthquake Volcarona."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot",
+          "stays inKO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drapion",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits Durant",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kabutops": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Recover"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Octillery",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "stays in",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "Tested: uses Ice Beam when Light Screen is up."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gastrodon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "check situation"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "brings back Kabutops",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Gastrodon."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "baits Yanmega",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Choose option"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Option 1",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] GengarKO -> baits Drapion",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "switches out Ferrothorn -> [SWITCH] Volcarona, 1x Quiver Dance"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Option 2",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Light Screen",
+                                          "Encore Bug move and sack",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance/[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ],
+                                        "warning": "Flamethrower KOFerrothorn/missKO'd by counter-KO, [SWITCH] Volcarona, 1x Quiver Dance"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Durant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected or Flygon comes in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeReflect",
+                          "Light Screen",
+                          "Recover"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "baits Yanmega",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] GengarKO -> baits Drapion",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "switches out Ferrothorn",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gastrodon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "Ignore if it switches out."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "baits Yanmega",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] GengarKO -> baits Drapion",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "switches out Ferrothorn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Counter",
+                  "KO'd; brings in Flygon",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flygon",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: SableyeEncore sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon DanceOption 2: [SWITCH] Sableye",
+                  "Reflect",
+                  "keep Recover"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Draco Meteor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake/Dragon Claw",
+                    "steps": [
+                      {
+                        "actions": [
+                          "keep Recover",
+                          "baits Gastrodon",
+                          "[SWITCH] Volcaronavs back Flygon",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "Unexpected branch",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Flygonunexpectedly stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Recover to full HP",
+                                  "Encore Earthquake",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpected: Gastrodon stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edgestays in",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: Counter",
+                  "baits Focus Sash",
+                  "[SWITCH] Scrafty",
+                  "wait for it to heal",
+                  "2x DanceOption 2: Charm",
+                  "Softboiled",
+                  "forces out"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Option 1: [SWITCH] SableyeEncore",
+                          "sack",
+                          "Salamence1x DanceOption 2: [SWITCH] Sableye",
+                          "Reflect"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragon Claw/Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Recover",
+                                  "check situation"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "keep Recover",
+                                          "wait for it to Earthquake",
+                                          "Encore [SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Draco MeteorKOSableye",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "switch to [SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gastrodon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona(switches back to Flygon)1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Stealth Rock",
+                          "baits Flygon",
+                          "check (see above)Flygon branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingler": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Does not OHKO Drapion; no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crabhammer",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty PlotThunderbolt",
+                  "KO -> baits Tyranitar",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "warning": "May be KO'd by Pursuit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Octillery": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Skuntank",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Octillery",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Giga Drain Flygon./Sableye gets poisoned, Skuntankwill stays in, use Antidote"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "stays in check move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Water move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore sack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice move/Fire move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "2Giga Drain Flygon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Omastar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Escavalier",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits Scyther",
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "KO -> baits Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Can also [SWITCH] Gengar, Encore, 2x Nasty Plot, [ITEM] X Speed directly./Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bug Bite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "GengarEncore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengarvs Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake KOs Escavalier."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Gengar faces Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Escavalier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Does not OHKO Drapion; no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sceptile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Does not OHKO Drapion; no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Endeavor",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "baits Kingler",
+                  "check Kingler branch"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore",
+                  "[SWITCH] Scraftyvs Tyranitar",
+                  "2x DanceSweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "baits Flygon (if it stays in, Charm and Softboiled)",
+                  "Option 1: [SWITCH] SableyeEncore",
+                  "sack",
+                  "Salamence2x DanceOption 2: [SWITCH] Sableye",
+                  "Reflect",
+                  "Recover"
+                ],
+                "tip": "Earthquake handles Scizor.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flygonstays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake handles Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gastrodon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcaronavs back Flygon",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "If Gastrodon stays in, still 1x Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scyther": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "KO -> baits Flygon",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Earthquake Escavalier./also can directly Encore, 2x Nasty Plot, [ITEM] X Speed"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "switches out Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "baits Scyther",
+                          "[SWITCH] Gengar"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Brick Break",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "KO -> baits Flygon",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Earthquake KO"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bug Bite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "GengarEncore [SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Earthquake KOs Escavalier."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: [SWITCH] Gengarvs Escavalier",
+                    "steps": [
+                      {
+                        "actions": [
+                          "directly [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Octillery",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Giga Drain Flygon.2confirmed /Sableye gets poisoned, Skuntankwill stays in, use Antidote"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Does not OHKO Drapion; no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO baits"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flygon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edge/Crunch, stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Close Combat KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Volcarona",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "baits Ferrothorn",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "If it keeps staying in on Softboiled, [SWITCH] Gengar, Encore, [SWITCH] Volcarona, 1x Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vespiquen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Does not OHKO Drapion; no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Volcarona": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bug Buzzstays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] SableyeEncore",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Earthquake KOs Volcarona!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Yanmega": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bug Buzzstays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Thunderbolt KO",
+                  "baits Drapion",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "switches out Ferrothorn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x DanceSweep"
+                        ],
+                        "tip": "Giga Drain Flygon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

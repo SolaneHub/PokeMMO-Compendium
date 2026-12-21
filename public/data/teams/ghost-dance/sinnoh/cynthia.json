@@ -1,0 +1,1533 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Altaria",
+    "Arcanine",
+    "Bastiodon",
+    "Braviary",
+    "Bronzong",
+    "Chandelure",
+    "Clefable",
+    "Eelektross",
+    "Excadrill",
+    "Garchomp",
+    "Gastrodon",
+    "Glaceon",
+    "Heracross",
+    "Jellicent",
+    "Lapras",
+    "Lickilicky",
+    "Lucario",
+    "Metagross",
+    "Milotic",
+    "Mismagius",
+    "Nidoqueen",
+    "Rayquaza",
+    "Roserade",
+    "Serperior",
+    "Spiritomb",
+    "Togekiss",
+    "Tyranitar",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Attack with Volcarona until it faints; Ice Beam baits Milotic; set up Gengar against Roserade (skip Encore). Heal as needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aerodactyl stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Let Volcarona faint. Use Drain Punch and Close Combat on Metagross; use Close Combat on Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Check for burn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Not burned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "Check for burn"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Not burned",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "Encore"
+                                ],
+                                "tip": "First Nasty Plot baits Bastiodon. Wait for a non-Metal Burst move, then Encore and sweep."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Burned",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Let Scrafty faint against Garchomp. Encore locks Earthquake; use Acrobatics on Garchomp."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Burned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Let Scrafty faint against Garchomp. Encore locks Earthquake; use Acrobatics on Garchomp."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. First Nasty Plot baits Arcanine; finish setting up to +4 Sp. Atk total.",
+                "warning": "Raw note says 👻2 then add Nasty Plot to 4 total."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bastiodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Encore"
+                ],
+                "tip": "Wait for a non-Metal Burst move, then Encore and sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Let Scrafty faint. Encore locks Earthquake; use Acrobatics on Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Encore"
+        ],
+        "tip": "First Nasty Plot baits Bastiodon. Wait for a non-Metal Burst move, then Encore and sweep."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Use an item"
+                        ],
+                        "tip": "Nasty Plot baits Tyranitar; let Gengar faint. Use an item to stall 1 turn. Use Close Combat on Bronzong and Heracross.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Excadrill catches Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Let Gengar faint. Set up Scrafty against Jellicent; use Close Combat on Heracross and Bronzong.",
+                                "warning": "Raw note marks this line as needing verification (测)."
+                              }
+                            ]
+                          }
+                        ],
+                        "warning": "Raw note does not specify which item to use (+药)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem) to KO Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Softboiled until Garchomp enters. Use Acrobatics (Flying Gem) to KO Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Softboiled baits Heracross; let Scrafty faint. Skip Encore on Gengar."
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "tip": "Wait for Eelektross to switch out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Water Spout",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Water Spout baits Lapras."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Let Scrafty faint. Skip Encore on Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Use an item"
+        ],
+        "tip": "Stealth Rock baits Heracross; Nasty Plot baits Tyranitar; let Gengar faint. Use an item to stall 1 turn. Use Close Combat on Heracross and Bronzong.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill test branch",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Let Chansey faint after Stealth Rock; set up Scrafty against Jellicent.",
+                "warning": "Raw note labels this branch as pending test (测)."
+              }
+            ]
+          }
+        ],
+        "warning": "Raw note does not specify which item to use (+药)."
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "33% to 39% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "tip": "Let Gengar faint.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Set up Scrafty against Jellicent; use Close Combat on Heracross and Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gengar enters against Heracross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Use an item"
+                                ],
+                                "tip": "Nasty Plot baits Tyranitar; let Gengar faint. Use an item to stall 1 turn. Use Close Combat on Heracross and Bronzong.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Excadrill catches Gengar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jellicent",
+                                          "[SWITCH] Scrafty",
+                                          "Dragon Dance",
+                                          "Dragon Dance",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Let Gengar faint. Set up Scrafty against Jellicent; use Close Combat on Heracross and Bronzong."
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "warning": "Raw note does not specify which item to use (+药)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "40% to 47% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Ice Beam"
+                        ],
+                        "tip": "Let Chansey faint first.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lapras enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Swords Dance",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Roserade enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Nasty Plot",
+                                  "Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Skip Encore. Heal as needed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Milotic enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Heracross enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Let Scrafty faint. Skip Encore on Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Roserade enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "Skip Encore. Heal as needed."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Eelektross enters",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "Nasty Plot",
+                                          "Nasty Plot",
+                                          "Nasty Plot"
+                                        ],
+                                        "tip": "Chansey baits Heracross; let Scrafty faint. Skip Encore on Gengar."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Dance",
+                                          "Dragon Dance",
+                                          "Dragon Dance"
+                                        ],
+                                        "tip": "Use Close Combat on Bronzong and Heracross.",
+                                        "warning": "Raw note asks to test whether you should Drain Punch before Dragon Dance (测是否需要先吸再舞)."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (non-Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (Choice-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Acrobatics (Flying Gem) to KO Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Rush",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Let Scrafty faint. Encore locks Earthquake; use Acrobatics on Garchomp."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Nasty Plot baits Tyranitar; let Gengar faint. Use Close Combat on Heracross and Bronzong.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Excadrill catches Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "[SWITCH] Scrafty",
+                                  "Dragon Dance",
+                                  "Dragon Dance",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "Let Gengar faint. Set up Scrafty against Jellicent; use Close Combat on Heracross and Bronzong.",
+                                "warning": "Raw note marks this line as needing verification (测)."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Nasty Plot"
+                        ],
+                        "tip": "Skip Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore. Watch what happens next.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Water Spout baits Lapras."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "Add another Nasty Plot to reach +4 Sp. Atk total."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+      }
+    ],
+    "Glaceon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "warning": "Raw note marks this line as needing verification (测).",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Attack until Scrafty faints; Ice Beam KOs Garchomp; set up Gengar against Roserade (skip Encore). Heal as needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aerodactyl enters",
+            "steps": [
+              {
+                "actions": [
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Use Drain Punch and Close Combat on Metagross; use Close Combat on Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "[ITEM] X Attack",
+                  "Use an item"
+                ],
+                "tip": "Nasty Plot baits Tyranitar; let Gengar faint. Use an item to stall 1 turn. Use Close Combat on Heracross and Bronzong.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Excadrill catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Let Gengar faint. Set up Scrafty against Jellicent; use Close Combat on Heracross and Bronzong.",
+                        "warning": "Raw note marks this line as needing verification (测)."
+                      }
+                    ]
+                  }
+                ],
+                "warning": "Raw note does not specify which item to use (+药)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jellicent": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Water Spout",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Serperior enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Flamethrower",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Flamethrower baits Garchomp; let Scrafty faint. Encore locks Earthquake; use Acrobatics on Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Braviary enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "Nasty Plot",
+                          "Encore"
+                        ],
+                        "tip": "First Nasty Plot baits Bastiodon. Wait for a non-Metal Burst move, then Encore and sweep."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Nasty Plot baits Tyranitar; let Gengar faint. Use Close Combat on Bronzong and Heracross.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Excadrill catches Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Dragon Dance",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Let Gengar faint. Set up Scrafty against Jellicent.",
+                        "warning": "Raw note marks this line as needing verification (测)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "Water Spout",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Swords Dance",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "Water Spout baits Lapras."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Arcanine enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot"
+                                ],
+                                "tip": "Use Nasty Plot again to reach +4 Sp. Atk total."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Nasty Plot baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics (Flying Gem) to KO Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Use Drain Punch on Bronzong.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty enters against Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Acrobatics (Flying Gem) to KO Bronzong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lickilicky": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot"
+                ],
+                "tip": "Stealth Rock baits Lucario.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot"
+                        ],
+                        "tip": "Use Nasty Plot again to reach +4 Sp. Atk total."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Water Spout baits Lapras."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Light Screen",
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Wait for Garchomp to enter. Use Acrobatics (Flying Gem) to KO Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aerodactyl enters",
+            "steps": [
+              {
+                "actions": [
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Use Drain Punch and Close Combat on Metagross; use Close Combat on Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Attack until Scrafty faints; Ice Beam KOs Garchomp; set up Gengar against Roserade (skip Encore). Heal as needed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "Nasty Plot"
+                ],
+                "tip": "Let Scrafty faint. Skip Encore on Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance",
+                  "Quiver Dance"
+                ],
+                "tip": "Let Gengar faint; Ice Beam KOs Garchomp; set up Volcarona against Roserade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aerodactyl enters",
+            "steps": [
+              {
+                "actions": [
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Use Drain Punch and Close Combat on Metagross; use Close Combat on Milotic.",
+                "warning": "Raw note marks this line as needing verification (测)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Stealth Rock baits Lucario. Skip Encore; Nasty Plot baits Arcanine, then add another Nasty Plot to reach +4 Sp. Atk total."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+      }
+    ],
+    "Rayquaza": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Ice Beam",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Nasty Plot"
+        ],
+        "tip": "Ice Beam KOs Rayquaza; Stealth Rock baits Lucario. Skip Encore; Nasty Plot baits Arcanine, then add another Nasty Plot to reach +4 Sp. Atk total."
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aerodactyl enters",
+            "steps": [
+              {
+                "actions": [
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Use Drain Punch and Close Combat on Metagross; use Close Combat on Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp enters",
+            "steps": [
+              {
+                "actions": [
+                  "Attack",
+                  "[SWITCH] Jellicent",
+                  "Ice Beam",
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Attack until Scrafty faints; Ice Beam KOs Garchomp; set up Gengar against Roserade (skip Encore). Heal as needed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Flamethrower",
+          "[SWITCH] Chansey",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Flamethrower baits Garchomp; let Volcarona faint after Stealth Rock. Encore locks Earthquake; use Acrobatics on Garchomp."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Jellicent baits Lucario; Water Spout baits Lapras."
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "Water Spout",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Jellicent baits Lucario; Water Spout baits Lapras."
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Scrafty",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Dragon Dance",
+          "Use an item"
+        ],
+        "tip": "Stealth Rock baits Heracross; Nasty Plot baits Tyranitar; let Gengar faint. Use an item to stall 1 turn. Use Close Combat on Bronzong and Heracross.",
+        "warning": "Raw note marks this line as needing verification (测). Raw note does not specify which item to use (+药).",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Excadrill catches Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Dragon Dance",
+                  "Dragon Dance"
+                ],
+                "tip": "Let Gengar faint. Set up Scrafty against Jellicent; use Close Combat on Bronzong and Heracross.",
+                "warning": "Raw note marks this line as needing verification (测)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Swords Dance",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stealth Rock baits Garchomp. Use Acrobatics (Flying Gem) to KO Bronzong."
+      }
+    ]
+  }
+}

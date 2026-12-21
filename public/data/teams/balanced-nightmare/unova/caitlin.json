@@ -1,0 +1,1204 @@
+{
+  "enemyPool": [
+    "Togekiss",
+    "Nidoqueen",
+    "Bronzong",
+    "Raichu",
+    "Staraptor",
+    "Metagross",
+    "Alakazam",
+    "Umbreon",
+    "Houndoom",
+    "Jolteon",
+    "Leafeon",
+    "Vaporeon",
+    "Absol",
+    "Mienshao",
+    "Empoleon",
+    "Serperior",
+    "Altaria",
+    "Blissey",
+    "Milotic",
+    "Slowking",
+    "Snorlax",
+    "Cinccino",
+    "Sigilyph",
+    "Reuniclus",
+    "Emolga",
+    "Entei",
+    "Gothitelle",
+    "Musharna"
+  ],
+  "strategies": {
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock (vs Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Togekiss."
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Blissey)",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat KOs Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance",
+                  "Sweep until Staraptor",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock (vs Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Milotic)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Metagross and Bronzong."
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Chandelure",
+          "[SWITCH] Chansey (vs Snorlax)",
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Chandelure (faint vs Snorlax)",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Check for Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore, Umbreon switches in)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Staraptor",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "tip": "If Staraptor stays in, Thunderbolt KO into Umbreon, Scrafty 2x Dragon Dance, Close Combat KOs Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "tip": "If the move misses, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Snorlax",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Mienshao)",
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower (vs Snorlax)",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (vs Mienshao)",
+                                  "[SWITCH] Chandelure (faint vs Snorlax)",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Metagross switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "2x Dragon Dance (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Cinccino switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Charm",
+                                          "Softboiled (vs Metagross)",
+                                          "[SWITCH] Dragonite",
+                                          "2x Dragon Dance (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty"
+                        ],
+                        "tip": "If Gengar takes Ice Punch, switch Chansey to faint, then Scrafty -> Gengar Encore on Hammer Arm.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "Sweep until Staraptor",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Milotic switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat KOs Metagross / Bronzong."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Blissey)",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat KOs Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Roserade switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Houndoom, switch Chansey, Softboiled, and re-bait.",
+                "warning": "Raw Pokeking lists Roserade (\"出雷朵\") under Caitlin's Metagross branch; verify in-game."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Crunch + Drain Punch KO Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (vs Jolteon)",
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Staraptor)",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower (KO, Mienshao switches in)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat KOs Vaporeon (same if switching Chandelure vs Mienshao)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Air Balloon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ],
+                        "tip": "If it switches to Empoleon, switch Chansey for Light Screen, then Scrafty 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Shadow Ball (KO, Empoleon switches in)",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Entei switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (wait for switch; follow Leafeon/Metagross line above)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Umbreon)",
+                  "2x Dragon Dance",
+                  "Sweep until Staraptor",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball (Umbreon switches in)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Crunch + Drain Punch KO Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock (vs Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Milotic)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Metagross."
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure (vs Mienshao)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "Memento",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure (vs Mienshao)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "3x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Togekiss."
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[ATTACK] Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches to Snorlax",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (vs Mienshao)",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Snorlax",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "Let faint vs Mienshao"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Cinccino switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled (vs Metagross)",
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] KO (Jolteon switches in)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (vs Staraptor)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switches to Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Crunch + Drain Punch KO Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock (vs Alakazam)",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Shadow Ball (KO, Empoleon switches in)",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "tip": "If it stays in, Light Screen + Softboiled; vs Leafeon, switch Chandelure (Memento), Scrafty 2x Dragon Dance.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Stealth Rock (vs Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Milotic)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Metagross and Bronzong."
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Gengar",
+          "[ATTACK] Shadow Ball (Umbreon switches in)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Crunch + Drain Punch KO Metagross."
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock (vs Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Togekiss."
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock (vs Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Staraptor",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat KOs Metagross / Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowking": [
+      {
+        "actions": [
+          "Stealth Rock (vs Absol)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Blissey)",
+          "2x Dragon Dance"
+        ],
+        "tip": "Close Combat KOs Togekiss.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switch Scrafty vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower (KO, Slowking switches in)",
+                  "[SWITCH] Chansey",
+                  "Softboiled (vs Absol)",
+                  "Follow Absol line"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Snorlax": [
+      {
+        "actions": [
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower (vs Snorlax)",
+          "[SWITCH] Chansey",
+          "Softboiled (vs Mienshao)",
+          "[SWITCH] Chandelure (faint vs Snorlax)",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cinccino": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Mienshao switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Chansey (vs Snorlax)",
+                  "Softboiled (vs Mienshao)",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Faint vs Snorlax",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (vs Metagross)",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sigilyph": [
+      {
+        "actions": [
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Chandelure",
+          "[SWITCH] Chansey (vs Snorlax)",
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Chandelure (faint vs Snorlax)",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reuniclus": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure (vs Mienshao)",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Emolga": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty (vs Milotic)",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat KOs Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (wait for Alakazam)",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball (KO, Empoleon switches in)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "If Metagross switches in, switch Chandelure, Dragonite Encore, Chansey vs Empoleon, Softboiled vs Alakazam.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (wait for Metagross/Leafeon; follow matching line above)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball (KO, Empoleon switches in)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "tip": "If Empoleon stays in, Light Screen, switch Scrafty, X Sp. Def, 2x Dragon Dance.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (wait for Metagross/Leafeon; follow matching line above)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Alakazam switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball (KO, Empoleon switches in)",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Metagross switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "4x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Entei switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (wait for Leafeon/Metagross; follow matching line above)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Fire (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (vs Mienshao)",
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball (Umbreon switches in)",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Crunch + Drain Punch KO Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sacred Fire (no Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Softboiled (wait for switch)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leafeon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch KOs Leafeon."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow first branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gothitelle": [
+      {
+        "actions": [
+          "Stealth Rock (vs Metagross)",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty (vs Umbreon)",
+          "2x Dragon Dance",
+          "Sweep until Staraptor",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Musharna": [
+      {
+        "actions": [
+          "Stealth Rock (vs Mienshao)",
+          "[SWITCH] Gengar",
+          "[ATTACK] Shadow Ball (Umbreon switches in)",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "Crunch + Drain Punch KO Metagross."
+      }
+    ]
+  }
+}

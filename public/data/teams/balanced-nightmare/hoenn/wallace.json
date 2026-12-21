@@ -1,0 +1,1080 @@
+{
+  "enemyPool": [
+    "Altaria",
+    "Dragonite",
+    "Eelektross",
+    "Empoleon",
+    "Gardevoir",
+    "Gyarados",
+    "Lanturn",
+    "Ludicolo",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Registeel",
+    "Roserade",
+    "Seaking",
+    "Serperior",
+    "Starmie",
+    "Swampert",
+    "Tentacruel",
+    "Togekiss",
+    "Wailord",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Altaria": [
+      {
+        "actions": [
+          "Softboiled vs Eelektross",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Registeel",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "2x Charm",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Registeel",
+                  "Check held item"
+                ],
+                "tip": "If Eelektross switches out immediately after Encore, stay in and use Thunderbolt until Gengar faints before switching Scrafty.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defend",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Heavy Slam is locked, you can skip X Defend."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower (No Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock vs Mienshao",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Starmie",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Let Chandelure faint",
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Eelektross",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty vs Milotic",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Registeel switches in instead, switch Gengar, switch Scrafty vs Milotic, 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot"
+                ],
+                "tip": "Use Shadow Ball to KO Seaking. If Gengar is KO'd by a crit from Seaking, switch Scrafty and use 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Togekiss and Milotic. If switching Scrafty into Milotic, use X Sp. Def + 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "3x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Alternate line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "Check Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Registeel",
+                  "[ITEM] X Defend",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Softboiled vs Eelektross",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Registeel",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Use Thunderbolt until Gengar faints",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defend",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Dragonite switches in, switch Chandelure, Memento, 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Milotic",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Chandelure",
+                  "Use Flamethrower until Chandelure faints",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Light Screen",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Memento",
+          "2x Dragon Dance"
+        ],
+        "tip": "Use Close Combat to KO Togekiss. Same line if Roserade switches in against Chandelure."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "2x Nasty Plot (at full HP)"
+        ],
+        "tip": "Use Shadow Ball to KO Seaking.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Gengar KO'd by Seaking crit",
+            "steps": [
+              {
+                "actions": [
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO",
+          "Let Chandelure faint vs Starmie",
+          "[SWITCH] Chansey",
+          "Stealth Rock vs Eelektross",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty vs Milotic",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Registeel switches in instead, switch Gengar, switch Scrafty vs Milotic, 2x Dragon Dance."
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite to check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Waterfall",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance",
+                                  "[ITEM] Heal"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance (skip Encore)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Switch to Milotic",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled vs Gardevoir",
+                                          "[SWITCH] Scrafty",
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Gardevoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled and wait for switch"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Charm",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Registeel",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Use Thunderbolt until Gengar faints",
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defend",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Heavy Slam is locked, you can skip X Defend."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite to check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Waterfall",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "2x Dragon Dance",
+                                          "[ITEM] Heal"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Dragon Dance (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Gardevoir",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot"
+                ],
+                "tip": "Use Shadow Ball to KO Seaking. If Gengar is KO'd by a crit from Seaking, switch Scrafty and use 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO",
+                  "Use Flamethrower until Chandelure faints vs Starmie",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock vs Eelektross",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Milotic",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Scrafty meets Registeel instead, switch Gengar, then Scrafty vs Milotic, 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump / Surf",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Use Flamethrower until Chandelure faints",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Against Surf, you can skip X Sp. Def. Use Close Combat to KO Milotic and Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[LOCK] Encore with Gengar vs Registeel",
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Use Thunderbolt until Gengar faints",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defend",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Use Thunderbolt until Gengar faints",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defend",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Let Dragonite faint",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Whiscash",
+            "steps": [
+              {
+                "actions": [
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Dragonite is hit by Waterfall on switch-in, switch Chansey, then switch Dragonite back in to Encore Earthquake."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Registeel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO",
+                  "Let Chandelure faint to Flamethrower vs Starmie",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty vs Milotic",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Registeel switches in instead, switch Gengar, switch Scrafty vs Milotic, 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Registeel",
+                  "Check Leftovers"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defend",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heavy Slam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Let Gengar faint",
+                  "[ITEM] X Defend",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Heavy Slam is locked, you can skip X Defend. If Dragonite switches in after X Defend, ignore it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leaf Storm (No Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Eelektross",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If Shadow Ball does not trigger a switch, use 2x Nasty Plot. Use Shadow Ball to KO Seaking. If Gengar is KO'd by a crit from Seaking, switch Scrafty and use 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sludge Bomb / Leaf Storm (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Togekiss."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sludge Bomb (No Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Milotic switches in first, KO it with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seaking": [
+      {
+        "actions": [
+          "Softboiled vs Metagross",
+          "2x Nasty Plot"
+        ],
+        "tip": "Use Shadow Ball to KO Seaking. If Gengar is KO'd by a crit from Seaking, switch Scrafty and use 2x Dragon Dance."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Light Screen"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leaf Storm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO",
+                  "Let Chandelure faint vs Wailord",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO",
+                  "Let Chandelure faint vs Starmie",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty vs Milotic",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Registeel switches in instead, switch Gengar, switch Scrafty vs Milotic, 2x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Stealth Rock",
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Scrafty vs Registeel",
+                  "[ITEM] X Defend",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Eelektross switches immediately to Registeel after Encore, stay in and use Thunderbolt until Gengar faints before switching Scrafty. If Heavy Slam is locked, you can skip X Defend."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Stealth Rock vs Mienshao",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO",
+          "Let Chandelure faint to Flamethrower vs Starmie",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty vs Milotic",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Registeel switches in instead, switch Gengar, switch Scrafty vs Milotic, 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Swampert": [
+      {
+        "actions": [
+          "Softboiled vs Eelektross",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Registeel",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock vs Eelektross",
+          "[LOCK] Encore with Gengar",
+          "[SWITCH] Scrafty vs Registeel",
+          "[ITEM] X Defend",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Aura Sphere (~25%)",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball locked vs Whiscash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball locked vs Roserade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Use Thunderbolt until Gengar faints",
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower to KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Slash / Aura Sphere (~18%)",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Gengar to check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Air Slash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt to KO",
+                          "Let Gengar faint vs Roserade",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Milotic switches in first, KO it with Close Combat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wailord": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[ATTACK] Memento",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Softboiled vs Metagross",
+          "2x Nasty Plot"
+        ],
+        "tip": "Use Shadow Ball to KO Seaking. If Gengar is KO'd by a crit from Seaking, switch Scrafty and use 2x Dragon Dance."
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "3x Dragon Dance"
+        ]
+      }
+    ]
+  }
+}

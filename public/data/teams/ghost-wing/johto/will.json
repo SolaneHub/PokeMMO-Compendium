@@ -1,0 +1,2676 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Alakazam",
+    "Altaria",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Clefable",
+    "Electivire",
+    "Empoleon",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Gardevoir",
+    "Girafarig",
+    "Golduck",
+    "Golurk",
+    "Grumpig",
+    "Hypno",
+    "Jolteon",
+    "Jynx",
+    "Liepard",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Roserade",
+    "Slowbro",
+    "Stantler",
+    "Typhlosion",
+    "Umbreon",
+    "Xatu"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flareon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "KO Flareon"
+                ],
+                "tip": "Use Close Combat vs Bronzong.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat vs Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar vs Absol",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat vs Bronzong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[BAIT] Fighting move",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Absol enters, skip Encore and skip X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Take hit",
+                  "1x Nasty Plot",
+                  "Thunderbolt KO",
+                  "[SWITCH] Scrafty vs Absol",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat vs Bronzong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Sableye"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock",
+            "steps": [
+              {
+                "actions": [
+                  "Recover",
+                  "Reflect",
+                  "Encore Shadow Ball and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Stantler switches out, follow branch. If first Shadow Ball lowers Sp. Def, Encore and sack Sableye immediately.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Take Draco Meteor",
+                          "Encore Draco Meteor and sack Sableye",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 65.2% to heal with Giga Drain vs Alakazam."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore and wait for self-KO",
+                  "Alakazam enters",
+                  "[SWITCH] Sableye",
+                  "Recover",
+                  "Reflect",
+                  "Encore Shadow Ball and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Stantler switches out, follow branch. If first Shadow Ball lowers Sp. Def, Encore and sack Sableye immediately.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Take Draco Meteor",
+                          "Encore Draco Meteor and sack Sableye",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 65.2% to heal with Giga Drain vs Alakazam."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Volcarona vs Altaria",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Extreme Speed in the back; keep Volcarona HP in green.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly hit by Flamethrower (Zoroark)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Zoroark disguise)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar vs Absol",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat vs Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat vs Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Empoleon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Take hit",
+                          "1x Nasty Plot (+6)",
+                          "Thunderbolt KO",
+                          "[SWITCH] Scrafty vs Absol",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat vs Bronzong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Take Close Combat",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "tip": "Speedrun line: pick Option 2.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Standard line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Scrafty line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Volcarona / Gengar line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Gengar",
+                                  "KO Mantine",
+                                  "[SWITCH] Volcarona vs Magnezone",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "(Light Screen active) [SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Typhlosion enters",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Volcarona vs Altaria",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Extreme Speed in the back; keep Volcarona HP in green."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Spam Softboiled until Lucario enters",
+                          "Follow Lucario branch"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Zoroark disguise)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Double-Edge / Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Golurk stays in, KO directly."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Watch move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Wild Charge",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Cross Chop",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Empoleon",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "Electivire enters"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "Choose line"
+                                        ],
+                                        "tip": "Speedrun line: pick Option 2.",
+                                        "variations": [
+                                          {
+                                            "kind": "option",
+                                            "name": "Standard line",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "1x Nasty Plot",
+                                                  "Sweep until Chansey switches in",
+                                                  "1x Nasty Plot (+6)"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "option",
+                                            "name": "Speedrun line",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "[SWITCH] Salamence",
+                                                  "1x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly faces Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Take hit",
+                                  "1x Nasty Plot (+6)",
+                                  "Thunderbolt KO"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              },
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty vs Absol",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Take hit",
+                                  "1x Nasty Plot",
+                                  "KO Bronzong",
+                                  "[SWITCH] Scrafty vs Absol",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore and wait for self-KO",
+                  "Alakazam enters",
+                  "[SWITCH] Sableye",
+                  "Recover",
+                  "Reflect",
+                  "Encore Shadow Ball and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Stantler switches out, follow branch. If first Shadow Ball lowers Sp. Def, Encore and sack Sableye immediately.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Take Draco Meteor",
+                          "Encore Draco Meteor and sack Sableye",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 65.2% to heal with Giga Drain vs Alakazam."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Surf (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Spam Earthquake to KO",
+                  "Golurk enters",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Take Close Combat",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flareon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "KO Flareon"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Absol",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Use Close Combat vs Bronzong."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bronzong",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Gengar vs Absol/Xatu",
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Use Close Combat vs Bronzong."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Other",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[BAIT] Fighting move",
+                                  "Reset line"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "tip": "Speedrun line: pick Option 2.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Standard line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Spam Earthquake",
+                  "Check outcome"
+                ],
+                "warning": "Raw note has uncertainty marker \"待测\" (needs testing).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "1x Earthquake KOs; Umbreon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Salamence KO'd; Empoleon survives",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Thunderbolt KO",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "2x Earthquake KOs; Umbreon enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Choose line"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Fast line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Stable line",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Lucario enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Scrafty switch unexpectedly faces Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Lucario enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Low Kick (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Take hit",
+                                  "1x Nasty Plot (+6)",
+                                  "Thunderbolt KO"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              },
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty vs Absol",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Take hit",
+                                  "1x Nasty Plot",
+                                  "KO Bronzong",
+                                  "[SWITCH] Scrafty vs Absol",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Take Close Combat",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flareon switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Flareon"
+                        ],
+                        "tip": "Use Close Combat vs Bronzong.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar vs Absol",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "[BAIT] Fighting move",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Absol enters, skip Encore and skip X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches out",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[BAIT] Fighting move",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "Sweep until Absol enters",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Or continue Gengar 2x Nasty Plot + X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Volcarona vs Altaria",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Extreme Speed in the back; keep Volcarona HP in green."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Zoroark disguise)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Girafarig": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Return",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen"
+                ],
+                "tip": "May stay in; alternate Reflect and Encore until it switches.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "(Light Screen active) [SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "warning": "Raw note has uncertainty marker \"待测\" (needs testing).",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Scrafty line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Volcarona / Gengar line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Gengar",
+                                  "KO Mantine",
+                                  "[SWITCH] Volcarona vs Magnezone",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Espeon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Xatu",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "Wait for Lucario",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Use Giga Drain to heal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Cross Chop misses; Sableye unexpectedly faces Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Golduck re-enters",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "Giga Drain KO",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~50% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~35% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "May switch directly to Umbreon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Grumpig": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "tip": "Speedrun line: pick Option 2.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Standard line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot (skip Encore)",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Hypno stays in, KO directly → Umbreon enters → Scrafty 2x Dragon Dance."
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Electivire enters"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Electivire line",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "tip": "Speedrun line: pick Option 2.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Standard line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Altaria",
+            "steps": [
+              {
+                "actions": [
+                  "Take hit",
+                  "Continue Nasty Plot to +6",
+                  "Heal"
+                ],
+                "tip": "KO Gardevoir with Gengar; watch for Lucario priority in the back — keep Gengar HP at 56.7%+."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Safe line (X Defense)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance",
+                          "Sweep until Lucario enters",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Direct line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep until Lucario enters",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Continue Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Liepard is no threat."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Gengar faces Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Liepard is no threat."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Switching Gengar faces another Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Altaria enters",
+                  "Take hit",
+                  "1x Nasty Plot (+4)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Zoroark disguise)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to full",
+                  "[SWITCH] Sableye",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Mantine stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "warning": "Raw note has uncertainty marker \"待测\" (needs testing).",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Scrafty line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Volcarona / Gengar line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Gengar",
+                                  "KO Mantine",
+                                  "[SWITCH] Volcarona vs Magnezone",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "(Light Screen active) [SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore and wait for self-KO",
+                  "Alakazam enters",
+                  "[SWITCH] Sableye",
+                  "Recover",
+                  "Reflect",
+                  "Encore Shadow Ball and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Stantler switches out, follow branch. If first Shadow Ball lowers Sp. Def, Encore and sack Sableye immediately.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Take Draco Meteor",
+                          "Encore Draco Meteor and sack Sableye",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 65.2% to heal with Giga Drain vs Alakazam."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Stantler": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore and wait for self-KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Alakazam",
+            "steps": [
+              {
+                "actions": [
+                  "Recover",
+                  "Reflect",
+                  "Encore Shadow Ball and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Stantler switches out, follow branch. If first Shadow Ball lowers Sp. Def, Encore and sack Sableye immediately.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Take Draco Meteor",
+                          "Encore Draco Meteor and sack Sableye",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 65.2% to heal with Giga Drain vs Alakazam."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Girafarig",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "warning": "Raw note has uncertainty marker \"待测\" (needs testing).",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Scrafty line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Volcarona / Gengar line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Gengar",
+                                  "KO Mantine",
+                                  "[SWITCH] Volcarona vs Magnezone",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Typhlosion (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "(Light Screen active) [SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Dragon Claw",
+                  "Heal",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Branch if Dragon Claw crits or Eruption deals >50%.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragon Claw crit OHKOs; Magnezone enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Claydol enters",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Gengar vs Mantine",
+                          "Take hit",
+                          "1x Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Eruption deals >50% (rare, 7.8%)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "Heal",
+                          "Dragon Claw",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Umbreon stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "If Golurk stays in, Encore and 3x Nasty Plot (+6)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Xatu": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psyshock (~20%, stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Recover",
+                  "Force out Typhlosion",
+                  "[SWITCH] Chansey",
+                  "Take Fire move",
+                  "Stealth Rock",
+                  "Check if it switches"
+                ],
+                "tip": "If Magnezone is forced out instead, follow Magnezone branch.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Still stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Claw",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Salamence unexpectedly faces Girafarig",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Dragon Dance",
+                                  "Sweep until Typhlosion enters",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "warning": "Raw note has uncertainty marker \"待测\" (needs testing).",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Scrafty line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Volcarona / Gengar line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Gengar",
+                                  "KO Mantine",
+                                  "[SWITCH] Volcarona vs Magnezone",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "(Reflect)",
+                  "Wait for Empoleon",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Electivire enters"
+                ]
+              },
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "tip": "Speedrun line: pick Option 2.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Standard line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (+6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Speedrun line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Altaria enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Take hit",
+                          "1x Nasty Plot (+4)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpected Night Daze crit KO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~50% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~35% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "[SWITCH] Scrafty vs Umbreon",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Golurk stays in, KO directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "Take Close Combat",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Flareon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO Flareon"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar vs Absol",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat vs Bronzong."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heat Wave",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Wait for Golurk",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Golurk stays in, KO directly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stantler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore and wait for self-KO",
+                  "Alakazam enters",
+                  "[SWITCH] Sableye",
+                  "Recover",
+                  "Reflect",
+                  "Encore Shadow Ball and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Stantler switches out, follow branch. If first Shadow Ball lowers Sp. Def, Encore and sack Sableye immediately.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Altaria traps Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Take Draco Meteor",
+                          "Encore Draco Meteor and sack Sableye",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Keep Volcarona HP above 65.2% to heal with Giga Drain vs Alakazam."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Zoroark disguise)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flareon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

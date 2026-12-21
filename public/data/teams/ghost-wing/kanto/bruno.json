@@ -1,0 +1,2313 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Blastoise",
+    "Darmanitan",
+    "Eelektross",
+    "Electivire",
+    "Gliscor",
+    "Heracross",
+    "Hitmonchan",
+    "Hitmonlee",
+    "Hitmontop",
+    "Infernape",
+    "Krookodile",
+    "Lucario",
+    "Machamp",
+    "Metagross",
+    "Muk",
+    "Rhyperior",
+    "Salamence",
+    "Seismitoad",
+    "Slowbro",
+    "Staraptor",
+    "Steelix",
+    "Torterra",
+    "Ursaring"
+  ],
+  "strategies": {
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile"
+                ],
+                "tip": "If Chansey drops to red HP, use Full Restore; use Close Combat on Metagross.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "X Defense line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Drain Punch KO line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Drain Punch KO into Salamence",
+                          "[SWITCH] Chansey",
+                          "Softboiled until a Fighting-type switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out at +2, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ursaring",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect"
+                ],
+                "tip": "If it stays in, use Recover.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona vs Slowbro",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile"
+                ],
+                "tip": "If Chansey drops to red HP, use Full Restore; use Close Combat on Metagross.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "X Defense line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Drain Punch KO line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Drain Punch KO into Salamence",
+                          "[SWITCH] Chansey",
+                          "Softboiled until a Fighting-type switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out at +2, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dynamic Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore to force switch",
+                          "[SWITCH] Chansey"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Braviary",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ursaring",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "Reflect",
+                                  "Recover"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Slowbro",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "tip": "If Choice Scarf and faster than Gengar, skip Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ursaring",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect"
+                ],
+                "tip": "If it stays in, use Recover.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona vs Slowbro",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ursaring": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect"
+                ],
+                "tip": "Use Recover; if it stays in, Encore again.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona vs Slowbro",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until a Fighting-type switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches out, continue setup.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Muk switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "[SWITCH] Volcarona vs Slowbro",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "If Sableye gets poisoned and Muk stays in, cure status on the spot."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Braviary",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ],
+                "tip": "If faster than Gengar, skip Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ursaring",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect"
+                ],
+                "tip": "If it stays in, use Recover.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Slowbro",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona vs Slowbro",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Faster than Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot (skip Encore)",
+                  "Attack to KO into Steelix/Muk",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until a Fighting-type switches in",
+                  "Proceed with setup"
+                ],
+                "tip": "If it stays in, Charm + Softboiled to force switch; if Explosion brings out Ursaring, proceed with the Ursaring line.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ursaring",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Reflect"
+                        ],
+                        "tip": "If it stays in, Recover; if it still stays in, Encore again.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Slowbro",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona vs Slowbro",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Slower than Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Attack to KO into Steelix",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Sableye vs Steelix",
+                          "Reflect"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona vs Slowbro",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Slowbro",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hitmontop",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gengar sacrifices itself at +4",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Attack directly, check outcome"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Steelix not KO'd",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence to finish KO",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Watch HP and heal as needed."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Steelix switches in at +2",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore Earthquake",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona vs Slowbro",
+                                  "2x Quiver Dance"
+                                ],
+                                "warning": "Raw Pokeking note is marked as needs testing (\"待测\")."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dynamic Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Shadow Ball",
+                  "Check outcome"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Infernape switches in",
+                          "Softboiled to tank Close Combat",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Shadow Ball to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock until Hitmonlee switches in",
+                                  "[SWITCH] Gengar",
+                                  "Attack to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hits Blastoise",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "KO into Blastoise",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled"
+                                        ],
+                                        "warning": "Raw Pokeking text is truncated after \"切蛋生蛋出\" (switch to Chansey, Softboiled until ...)."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hitmonlee",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore until Blastoise switches in",
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock until Hitmonlee switches in",
+                                  "[SWITCH] Gengar",
+                                  "Shadow Ball"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Blastoise switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled until a Fighting-type switches in",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Infernape switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Torterra",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Muk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ursaring",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "Reflect"
+                                ],
+                                "tip": "If it stays in, use Recover.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Slowbro",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona vs Slowbro",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Braviary",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Braviary",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ursaring",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "Reflect and Recover"
+                                ],
+                                "tip": "If it stays in, use Recover.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Slowbro",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona vs Slowbro",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hits Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Braviary switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hits Krookodile",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock until a Fighting-type switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Non-Flame Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior (Encore missed)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Heracross switches in",
+                                  "Softboiled to tank Close Combat",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "Encore again"
+                                ],
+                                "tip": "If Rhyperior stays in, Charm + Softboiled. Close Combat Heracross."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "[SWITCH] Salamence",
+          "2x Dragon Dance"
+        ]
+      },
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "3x Quiver Dance"
+        ]
+      }
+    ],
+    "Torterra": [
+      {
+        "actions": [
+          "Softboiled",
+          "Check situation"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore until Torterra switches in",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hitmonlee",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Attack to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Blastoise switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hits Blastoise",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Double-switch between Scrafty and Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "May switch directly into Torterra.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Torterra (switches in directly)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Salamence vs Torterra",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in (Life Orb Meteor Mash)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash +0 (into Heracross)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey vs Rhyperior",
+                          "Softboiled until Heracross switches in",
+                          "Softboiled to tank Close Combat",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If Rhyperior stays in, Charm + Softboiled."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hitmonlee",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "KO into Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Claw",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Watch out for Mach Punch! Keep Salamence HP above 14.5%."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hits Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Meteor Mash +1 (into Heracross)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Chansey vs Rhyperior",
+                                  "Softboiled until Heracross switches in",
+                                  "Softboiled to tank Close Combat",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in (Life Orb Hammer Arm)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile"
+                ],
+                "tip": "If Chansey drops to red HP, use Full Restore; use Close Combat on Metagross.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "X Defense line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Drain Punch KO line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Drain Punch KO into Salamence",
+                          "[SWITCH] Chansey",
+                          "Softboiled until a Fighting-type switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out at +2, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Torterra switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Darmanitan switches in directly",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Let Sableye faint",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Eelektross switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Machamp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore until Torterra switches in",
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "If it stays in, continue with 2x Nasty Plot + X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              },
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "Encore again"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmonlee": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "KO into Blastoise",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "KO into Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "Double-switch between Scrafty and Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Softboiled to force switch"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hitmonlee",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hits Blastoise",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "KO into Blastoise",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "KO into Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Double-switch between Scrafty and Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Braviary switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Heracross switches in",
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "Encore again"
+                ],
+                "tip": "If Rhyperior stays in, Charm + Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in (KO)",
+            "steps": [
+              {
+                "actions": [
+                  "Check who switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hitmonlee",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "KO into Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Machamp switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hits Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "KO into Machamp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Double-switch between Scrafty and Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep using Shadow Ball to KO into Rhyperior",
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Raw Pokeking note is marked as needs testing (\"待测\")."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Blastoise",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock until Hitmonlee switches in",
+                          "[SWITCH] Gengar",
+                          "Shadow Ball"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "KO into Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Machamp switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hits Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Machamp switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Double-switch between Scrafty and Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled until Hitmonchan switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ],
+        "tip": "This line is for lead Aggron locked into Heavy Slam.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Head Smash",
+            "steps": [
+              {
+                "actions": [
+                  "Charm (moving second)",
+                  "[ITEM] Full Restore",
+                  "Softboiled to force switch into Hitmonchan",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmonchan": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Check who switches in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Infernape",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to tank Close Combat",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Heracross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to tank Close Combat",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "Encore again"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate / Hitmonchan",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile"
+                ],
+                "tip": "If Chansey drops to red HP, use Full Restore; use Close Combat on Metagross.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "X Defense line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Drain Punch KO line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Drain Punch KO into Salamence",
+                          "[SWITCH] Chansey",
+                          "Softboiled until a Fighting-type switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out at +2, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled to force switch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heracross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled to tank Close Combat",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "Encore again"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to tank Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "Encore again"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "Encore again"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile"
+                ],
+                "tip": "If Chansey drops to red HP, use Full Restore; use Close Combat on Metagross.",
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "X Defense line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Drain Punch KO line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance",
+                          "Drain Punch KO into Salamence",
+                          "[SWITCH] Chansey",
+                          "Softboiled until a Fighting-type switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out at +2, sweep directly."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmontop": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Attack to KO into Steelix",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Braviary switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sucker Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Nasty Plot",
+                  "Wait for Encore to end, then KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock until Braviary switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

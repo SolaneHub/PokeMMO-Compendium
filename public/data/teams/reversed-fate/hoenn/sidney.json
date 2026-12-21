@@ -1,0 +1,2264 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Aggron",
+    "Cacturne",
+    "Crawdaunt",
+    "Darmanitan",
+    "Electivire",
+    "Excadrill",
+    "Garchomp",
+    "Golurk",
+    "Gyarados",
+    "Hariyama",
+    "Huntail",
+    "Luxray",
+    "Magnezone",
+    "Mandibuzz",
+    "Metagross",
+    "Mienshao",
+    "Mightyena",
+    "Sableye",
+    "Salamence",
+    "Scizor",
+    "Scolipede",
+    "Scrafty",
+    "Sharpedo",
+    "Shiftry",
+    "Spiritomb",
+    "Tentacruel",
+    "Toxicroak"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Night Slash",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check turn order"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ],
+                        "warning": "Test 3x Dragon Dance on Scrafty."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check turn order and item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball KOs Tentacruel.",
+                        "warning": "Need crit solve for Hariyama."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "If flinched: switch Jirachi, then Gallade Encore?"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Spiritomb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "tip": "Wait until Electivire comes in.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Electivire (boosted)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "[ATTACK] Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stay",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Max Potion"
+                                ],
+                                "tip": "Follow the matching switch-in branch above."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Switches to Gyarados (see branch below). If flinched: switch Jirachi, then Gallade Encore?",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Let Chandelure faint",
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Facing Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Psycho Cut"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Tentacruel.",
+                "warning": "Scrafty Crunch is a damage roll; needs a better solve."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "warning": "Need a solve if Jirachi is paralyzed.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Spiritomb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill (Focus Sash / Air Balloon)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "[ATTACK] Encore"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Psycho Cut (KO)"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golurk",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it uses Shadow Punch, use an extra Stealth Rock."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Need crit solve."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "[LOCK] Darmanitan self lock",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball on Gyarados."
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Test if it is a roll to KO with Flamethrower or if it switches to Gyarados before setup is complete.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defend",
+                          "[ITEM] X Attack",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Needs a better solve. Scrafty is slower than Gyarados, which uses Aqua Tail on Chandelure. Test if Dragonite is faster than Gyarados."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mightyena",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Spiritomb",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "[STAY] Check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Encore after stat boost?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball KOs Garchomp. If Fire Fang flinches, use Stealth Rock again.",
+                "warning": "Need data on switch-in to Gyarados."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Hidden Power Ice (KO)"
+                ],
+                "warning": "If Hidden Power Ice does not KO, pushing with X Sp. Atk + X Speed is risky.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Heal Chandelure",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock"
+                        ],
+                        "tip": "If Gyarados stays in, use Thunderbolt.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stay",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sharpedo",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] Heal Chandelure",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[ATTACK] Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Energy Ball on Golurk.",
+        "warning": "Need crit solve."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "[STAY] Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If flinched, switch Jirachi then Gallade Encore."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check turn order"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stealth Rock moves last (self lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Switches to Garchomp: Dragonite Encore, then Chandelure X Sp. Atk + X Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt (KO)"
+                        ],
+                        "warning": "Can randomly switch out.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Mightyena",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Potion / Energy Root (depending on HP)",
+                                  "[ATTACK] Encore",
+                                  "[STAY] Let Jirachi faint",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Close Combat hits Jirachi for around 42%. Shadow Ball on Spiritomb."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Spiritomb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Electivire",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "[ATTACK] Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stay",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "[ATTACK] Encore",
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Spiritomb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ATTACK] Thunderbolt"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Electivire",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Jirachi",
+                                                  "[ATTACK] Encore",
+                                                  "[SWITCH] Pikachu",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill (Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Golurk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock",
+                          "[ATTACK] Encore",
+                          "[STAY] Let Jirachi faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Encore Shadow Punch; Scrafty can set up 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi does not land Encore, try Scrafty Encore; if not, Dragonite Encore.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fire Fang",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "warning": "Need data on switching to Gyarados."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "[ATTACK] Psycho Cut"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Huntail": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit, use Scrafty Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "[STAY] Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On Dragonite crit, use Max Potion on Jirachi facing Garchomp, then Gallade X Attack + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+4 SpA (2x X Sp. Atk) and +2 Spe.",
+                "warning": "Need paralysis solve on Jirachi."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "[STAY] Check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If paralyzed, heal. Hidden Power Ice on Golurk. (+3 SpA with Lightning Rod + X Sp. Atk, +2 Spe.)"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[ATTACK] U-turn",
+          "[SWITCH] Dragonite",
+          "[ATTACK] Encore",
+          "1x Hone Claws",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If no U-turn, use Encore after stat boost."
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Pikachu",
+          "[STAY] Let Pikachu faint"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defend",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Jirachi does not land Encore, switch Scrafty for Encore.",
+                        "warning": "Check if Earthquake is a damage roll on Jirachi; use X Speed first if it does not KO Jirachi."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mightyena": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Spiritomb hits Dragonite for 29%.",
+                        "warning": "Test Thunderbolt KO; Chandelure facing Electivire -> Jirachi Encore Thunderbolt -> Pikachu (+5 SpA/+2 Spe) Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "+5 SpA (Lightning Rod + 2x X Sp. Atk) and +2 Spe."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If paralyzed, use Full Restore. If not paralyzed, continue."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Spiritomb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Psycho Cut"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Need crit solve."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Garchomp.",
+                "warning": "If Dragonite is flinched, test Scrafty Encore vs sacking Dragonite into Scrafty Encore.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Dragonite burned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Earthquake (Garchomp)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Gyarados (self lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "[STAY] Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Tentacruel."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Hariyama."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[ATTACK] Encore",
+          "Stealth Rock",
+          "[ATTACK] Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Shadow Ball on Tentacruel.",
+        "warning": "Solve is a damage roll. Test U-turn into Chandelure Flamethrower KO.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Wary of HP; use X Defend?"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scolipede": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Dragonite",
+          "1x Hone Claws",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Focus Sash. No Sucker Punch at 21.8% HP.",
+        "warning": "Be wary of HP; verify how low you can safely go."
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore",
+                          "2x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball on Tentacruel."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tentacruel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore (Ice Beam)"
+                ],
+                "tip": "If Tentacruel stays in, use Thunderbolt.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Defend",
+                  "[ATTACK] Drain Punch"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore (Fire Fang)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Switches out during setup (see branch below).",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore"
+                ],
+                "tip": "On crit against Jirachi: Dragonite Encore, then Chandelure X Sp. Atk + X Speed.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Verify whether Psycho Cut KOs Garchomp."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Gallade"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Psycho Cut (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flamethrower",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Thunderbolt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mightyena",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Spiritomb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Electivire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Pikachu",
+                                  "[ATTACK] Encore",
+                                  "2x X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Excadrill",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "warning": "Alternative U-turn line listed below needs testing.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay (Encore line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Attack (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor (Encore line)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Test Chandelure Flamethrower KO into Dragonite setup (+3 Atk/+2 Spe)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Luxray (Encore line)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Stay (Test U-turn line)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Attack (KO)"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball on Tentacruel."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Luxray (Test U-turn line)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Scizor (Test U-turn line)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower (KO)"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Wary of HP; heal if needed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Electivire",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Spiritomb, spam Thunderbolt until Electivire returns."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Spiritomb",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Electivire",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Need to check what happens when Jirachi is paralyzed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

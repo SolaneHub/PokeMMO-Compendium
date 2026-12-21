@@ -1,0 +1,1472 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Aggron",
+    "Cacturne",
+    "Crawdaunt",
+    "Darmanitan",
+    "Electivire",
+    "Excadrill",
+    "Garchomp",
+    "Golurk",
+    "Gyarados",
+    "Hariyama",
+    "Huntail",
+    "Luxray",
+    "Magnezone",
+    "Mandibuzz",
+    "Metagross",
+    "Mienshao",
+    "Mightyena",
+    "Sableye",
+    "Salamence",
+    "Scizor",
+    "Scolipede",
+    "Scrafty",
+    "Sharpedo",
+    "Shiftry",
+    "Spiritomb",
+    "Tentacruel",
+    "Toxicroak"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[LOCK] Encore with Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Shadow Ball once"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magnezone (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Darmanitan",
+                          "2x Nasty Plot (skip Encore)"
+                        ],
+                        "tip": "Alternate Cacturne line: switch Chansey vs Cacturne, Stealth Rock, Gengar Encore, switch Chansey vs Darmanitan, 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill (Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Mienshao",
+                          "[SWITCH] Gengar",
+                          "[ATTACK] Shadow Ball to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Spiritomb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "Wait for Absol",
+                                  "2x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "1x Nasty Plot",
+                                  "[ITEM] X Accuracy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Excadrill (No Air Balloon)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Absol or Luxray",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Against Crawdaunt, you can skip Encore."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mightyena / Spiritomb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Toxicroak or Absol",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Magnezone",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock vs Absol",
+                                  "3x Nasty Plot",
+                                  "Sweep until Gyarados",
+                                  "[ITEM] X Speed and keep sweeping"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Switch to Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock vs Absol or Luxray",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stay in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] KO Absol"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Darmanitan",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] 2x X Sp. Atk",
+                                          "[ATTACK] Flamethrower sweep"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Spiritomb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Stealth Rock vs Toxicroak",
+                                          "1x Nasty Plot"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switch to Mightyena",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Stealth Rock vs Toxicroak",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switch to Magnezone (Air Balloon)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled vs Darmanitan",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switch to Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Aggron",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Drain Punch to KO",
+                          "[LOCK] Encore with Gengar vs Salamence",
+                          "[SWITCH] Chansey vs Hariyama",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "tip": "If Gengar is KO'd by Dragon Claw: switch Chansey, Charm, switch Chandelure vs Absol, 2x Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stay in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switch to Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure vs Scizor",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Scrafty",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Memento",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stay in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "[SWITCH] Chandelure vs Absol",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "[SWITCH] Chandelure vs Absol",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled vs Darmanitan",
+          "Stealth Rock",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Crawdaunt": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Darmanitan": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Excadrill",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Absol or Luxray",
+                  "2x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball to KO",
+                  "[SWITCH] Raichu vs Excadrill",
+                  "1x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled vs Absol",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Magnezone",
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golurk": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled vs Darmanitan",
+          "Stealth Rock",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Check Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock vs Absol",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[LOCK] Encore with Gengar",
+                          "[ATTACK] Shadow Ball once"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled vs Absol or Luxray",
+                                  "2x Nasty Plot"
+                                ],
+                                "tip": "Against Crawdaunt, you can skip Encore."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Shadow Ball to KO",
+                                  "[SWITCH] Raichu vs Magnezone",
+                                  "Encore",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stay in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey vs Darmanitan",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Mightyena / Spiritomb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled vs Toxicroak",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Aqua Tail",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Charm",
+                          "Softboiled vs Absol",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Darmanitan",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch to KO",
+                  "[SWITCH] Chansey vs Salamence",
+                  "Charm",
+                  "[SWITCH] Chandelure vs Absol",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Huntail": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball to KO",
+                  "[SWITCH] Raichu vs Excadrill",
+                  "1x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Check Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock vs Absol",
+                          "[LOCK] Encore with Gengar",
+                          "[ATTACK] Shadow Ball on Excadrill",
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Luxray or Absol",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "Against Crawdaunt, use 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Chansey vs Scrafty",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Flamethrower to KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Absol",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Use Close Combat to KO Luxray."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Salamence",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Chandelure vs Absol",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "Use Close Combat to KO Luxray."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Chandelure vs Absol",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Darmanitan",
+            "steps": [
+              {
+                "actions": [
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Magnezone",
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock vs Mienshao",
+          "[SWITCH] Gengar",
+          "[ATTACK] Shadow Ball to KO",
+          "[SWITCH] Raichu vs Excadrill",
+          "1x Nasty Plot",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO",
+          "[SWITCH] Chansey vs Mandibuzz or Huntail",
+          "Stealth Rock vs Absol",
+          "1x Nasty Plot",
+          "[SWITCH] Raichu vs Excadrill",
+          "1x Nasty Plot",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Mightyena": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot",
+                          "Sweep until Magnezone",
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm vs Aggron",
+                          "[SWITCH] Chandelure vs Absol",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Chandelure vs Absol",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Scizor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "vs Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Chandelure vs Absol",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Luxray."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Aggron",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "[SWITCH] Chandelure vs Absol",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower to KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Luxray."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Salamence",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure vs Absol",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Luxray."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scolipede": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol or Luxray",
+          "[LOCK] Encore with Gengar",
+          "[ATTACK] Shadow Ball on Excadrill",
+          "[SWITCH] Chansey",
+          "Softboiled vs Absol or Luxray",
+          "2x Nasty Plot"
+        ],
+        "tip": "Stall with Softboiled while waiting. Against Crawdaunt, you can skip Encore."
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Luxray."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Chandelure vs Absol",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol",
+          "1x Nasty Plot",
+          "Sweep until Magnezone",
+          "[SWITCH] Raichu",
+          "Encore",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Aggron",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Drain Punch to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Shiftry",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm",
+                          "[SWITCH] Chandelure vs Absol",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol or Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[ATTACK] Shadow Ball to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "1x Nasty Plot",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Absol",
+            "steps": [
+              {
+                "actions": [
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat to KO Luxray."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Luxray."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Chandelure vs Absol",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Close Combat to KO Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "2x Nasty Plot",
+          "Encore"
+        ]
+      }
+    ]
+  }
+}

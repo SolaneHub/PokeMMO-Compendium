@@ -1,0 +1,931 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Banette",
+    "Chandelure",
+    "Dusknoir",
+    "Froslass",
+    "Honchkrow",
+    "Houndoom",
+    "Hydreigon",
+    "Lucario",
+    "Luxray",
+    "Mandibuzz",
+    "Mawile",
+    "Meganium",
+    "Mismagius",
+    "Ninetales",
+    "Raichu",
+    "Regice",
+    "Sableye",
+    "Spiritomb",
+    "Umbreon",
+    "Wash Rotom",
+    "Zoroark"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Stall Close Combat with Softboiled before switching Gengar in."
+      }
+    ],
+    "Banette": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "KO Honchkrow",
+          "[SWITCH] Chansey",
+          "Light Screen",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Wait for Honchkrow on Stealth Rock; Nasty Plot brings out Hydreigon; Light Screen and wait for Banette, then sweep with Scrafty."
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Switch Scrafty in on Lucario."
+      }
+    ],
+    "Dusknoir": [
+      {
+        "actions": [
+          "Check ability"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "Wait for Lucario on Stealth Rock and check team position.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Team 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Team 3",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Scrafty",
+                          "Dragon Dance",
+                          "Drain Punch",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Water Spout KOs Lucario to bring out Hydreigon; Drain Punch brings out Meganium, then Dragon Dance again (total +2)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Pressure",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "tip": "Wait for it to switch out."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lucario",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Switch Scrafty in on Lucario."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "High Jump Kick",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot",
+                                  "[ITEM] X Defense"
+                                ],
+                                "tip": "Sweep to Meganium before using X Defense. Gengar is safe above 55% HP; ignore Houndoom Pursuit."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Flamethrower"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Wash Rotom",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jellicent",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Switch Chansey in on Hydreigon, then Scrafty on Umbreon."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Umbreon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Sp. Def",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Switch Scrafty in on Umbreon."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Stall Close Combat with Softboiled."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Nasty Plot",
+                          "KO Honchkrow",
+                          "[SWITCH] Chansey",
+                          "Light Screen",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Nasty Plot brings out Hydreigon; Light Screen and wait for Banette, then sweep with Scrafty."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Softboiled",
+          "[SWITCH] Volcarona",
+          "Flamethrower"
+        ],
+        "tip": "Wait for Banette with Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Wash Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Chansey in on Hydreigon, then Scrafty on Umbreon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Umbreon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "Thunderbolt",
+          "[SWITCH] Chansey",
+          "Light Screen",
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Thunderbolt brings out Hydreigon; Light Screen + Stealth Rock and wait for Banette, then sweep with Scrafty."
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Defense"
+                ],
+                "tip": "Sweep to Meganium before using X Defense. Gengar is safe above 55% HP; ignore Houndoom Pursuit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Umbreon.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Gengar switches into Mawile",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Follow the Mawile line"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Regice."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "Thunderbolt",
+                  "[SWITCH] Chansey",
+                  "Light Screen",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Thunderbolt brings out Hydreigon; Light Screen and wait for Banette, then sweep with Scrafty."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Flamethrower"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wash Rotom",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jellicent",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Sp. Def",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Switch Chansey in on Hydreigon, then Scrafty on Umbreon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Regice.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Lucario stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Test whether Lucario has a chance to stay in against Jellicent."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "Check if Stealth Rock went up"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Yes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Defense"
+                        ],
+                        "tip": "Needs testing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Jellicent",
+                          "Water Spout",
+                          "[SWITCH] Volcarona",
+                          "KO enemy",
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Water Spout brings out Meganium; Volcarona KOs to bring out Houndoom; sweep with Scrafty. Close Combat Luxray."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Stall Close Combat with Softboiled."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Defense"
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Charm Arcanine and stall Close Combat with Softboiled."
+      }
+    ],
+    "Mawile": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "Flamethrower"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Wash Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Chansey in on Hydreigon, then Scrafty on Umbreon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Umbreon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Meganium": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Nasty Plot",
+                  "[ITEM] X Defense"
+                ],
+                "tip": "Sweep to Meganium before using X Defense. Gengar is safe above 55% HP; ignore Houndoom Pursuit."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Stall Close Combat with Softboiled."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[ITEM] X Defense"
+        ],
+        "tip": "Wait for Lucario on Stealth Rock; sweep to Meganium before using X Defense. Gengar is safe above 55% HP; ignore Houndoom Pursuit."
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "Nasty Plot",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "Nasty Plot"
+        ],
+        "tip": "Wait for Lucario on Stealth Rock, sweep until Lucario appears, then pivot.",
+        "warning": "Raw note reads 钉出路卡，👻2推到路卡，切👊，👻2 — double-check the pivot sequence between Scrafty and Gengar."
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Charm Arcanine and stall Close Combat with Softboiled."
+      }
+    ],
+    "Regice": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Switch Scrafty in on Lucario."
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Scrafty",
+          "3x Dragon Dance"
+        ],
+        "tip": "Switch Scrafty in on Lucario."
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Jellicent uses Choice Scarf lock to force Lucario."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mawile",
+            "steps": [
+              {
+                "actions": [
+                  "Close Combat",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat brings out Wash Rotom; Softboiled brings out Hydreigon; switch Scrafty in on Umbreon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Light Screen",
+          "[SWITCH] Volcarona",
+          "Flamethrower"
+        ],
+        "tip": "Wait for Mawile with Light Screen.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Wash Rotom",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Chansey in on Hydreigon, then Scrafty on Umbreon."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydreigon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Switch Scrafty in on Umbreon."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Zoroark": [
+      {
+        "actions": [
+          "Watch for Trick"
+        ],
+        "warning": "Raw note only reads 戏法 (Trick) — incomplete line for Illusion Zoroark."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1390 @@
+{
+  "enemyPool": [
+    "Articuno",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Cloyster",
+    "Dewgong",
+    "Dragonite",
+    "Exeggutor",
+    "Golduck",
+    "Hariyama",
+    "Jynx",
+    "Lapras",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Nidoking",
+    "Nidoqueen",
+    "Raichu",
+    "Slowbro",
+    "Togekiss",
+    "Vileplume"
+  ],
+  "strategies": {
+    "Articuno": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi has no Encore, use Scrafty Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyro Ball",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Chandelure",
+                  "Hidden Power Ice"
+                ],
+                "tip": "Stay in and continue using Hidden Power Ice.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Hidden Power Ice"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ],
+                                "tip": "Scrafty reaches +4 Atk / +2 Spe. Be wary of HP."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack"
+                                ],
+                                "tip": "Use Max Potion if facing Hariyama at ~24% HP."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Nidoking (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "Use Max Potion if facing Hariyama below 24% HP.",
+                        "warning": "Raw note: 'See if can use anything cheaper'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Energy Root if facing Hariyama at low HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "On crit, use Scrafty Encore, then Gallade X Attack + X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Thunderbolt",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Max Potion before sweeping."
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gallade",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Claydol is self-locked."
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoking (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dewgong": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi is paralyzed, switch to Pikachu. Use Hidden Power Ice on Nidoqueen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Thunderbolt"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Thunderbolt",
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note unsure: 'Tbolt? , encore sack, Chandelure 2+2'."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "[ITEM] Hyper Potion",
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note unsure: 'hyper potiom?' and 'May need to use root b4 Stealth Rock??'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] 2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Pikachu reaches +5 SpA / +2 Spe (Lightning Rod +1 SpA + 2x X Sp. Atk + X Speed)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Pikachu reaches +3 SpA / +2 Spe (Lightning Rod +1 SpA + X Sp. Atk + X Speed)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ITEM] 2x X Sp. Atk",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Thunderbolt Magnezone."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Test needed: raw says 'Test For Stone edge/cross chop solve kill hairyama and see what comes in. If toge comes in switch Jirachi, tbolt, encore sack, Chandelure 2+2'.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Hariyama move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Cross Chop",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[SWITCH] Dragonite",
+                          "Encore (let Dragonite faint on Stone Edge)",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Stone Edge misses, set up Gallade X Attack + X Speed + Encore. Be wary of HP; Gallade faints in 4 hits."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Shadow Ball Cloyster / Bell."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "tip": "Stay in and Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump / Surf",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Lapras item and speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Extreme Speed triggers around 31% HP; if it switches to Articuno, follow branch below.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Articuno",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] Max Potion (Jirachi)",
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Nidoking",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Encore",
+                                          "[SWITCH] Gallade",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If Scrafty has no Encore, switch to Jirachi to Encore."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Claydol (self-locked)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gallade",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock (let Jirachi faint)",
+                          "[SWITCH] Dragonite",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Max Potion or Energy Root if at ~33% HP. Earthquake Nidoqueen."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drill Run (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (self-locked)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] 2x X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Defense"
+                ],
+                "tip": "Lucario uses Extreme Speed on Pikachu."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Max Potion if facing Hariyama at low HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If instant KO, use Scrafty Encore.",
+                        "warning": "Raw data contains an empty child node labeled 'Need data'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Pikachu"
+                ],
+                "warning": "Raw data contains an empty unnamed branch node (id=mo256ojg).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers, Fire Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock",
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use X Sp. Atk first. If it switches to Lapras, sweep; if facing Dragonite after X Speed, heal then sweep.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lapras (self-locked)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers, Fire Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (let Pikachu faint)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Gallade",
+                          "Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Earthquake Nidoqueen."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check Lucario item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (Focus Sash)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Hone Claws",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "If it switches to Nidoking during U-turn, use Gallade Encore then Pikachu X Sp. Atk + X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] Energy Root",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Raw note unsure: 'Energy root? Probably won't work may be a roll. Chandelure fire kill see what comes in'."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Gallade",
+                  "Encore (vs Thunderbolt)",
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Earthquake Nidoqueen."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Pikachu",
+          "Encore",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Pikachu reaches +3 SpA / +2 Spe (Lightning Rod +1 SpA + X Sp. Atk + X Speed)."
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Magnezone",
+            "steps": [
+              {
+                "actions": [
+                  "U-turn",
+                  "[SWITCH] Pikachu",
+                  "Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "[STAY] Check damage taken"
+                ],
+                "tip": "Nidoking holds Focus Sash.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "49% HP or below",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "U-turn",
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "Hone Claws",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Above 49% HP",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Raw note unsure: 'Star doesn't die hard swap Gallade and x speed first then encore ?'"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Test needed: raw says 'Test (4+0) may need max pot'."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Instant KO",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No instant KO (Choice Scarf / Focus Sash)",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check move order and damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self-locked)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Max Potion if facing Hariyama at low HP."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves first (Jirachi ~77% HP)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Alternative: Dragonite Hone Claws + X Speed + Encore. Use Psycho Cut on Exeggutor. Encore after stat boost."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves first (Jirachi ~98% HP)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Stealth Rock moves first (crit)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed",
+                          "Encore"
+                        ],
+                        "tip": "Encore after stat boost."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Rocky Helmet",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rocky Helmet",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Dragonite",
+                  "Hone Claws",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit, use Max Potion because Lucario uses Extreme Speed on Jirachi."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Thunderbolt",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Thunderbolt",
+                  "Encore (let Jirachi faint)",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Doesn't switch out if paralyzed; continue as normal. Flash Fire may be needed.",
+                "warning": "Raw note: 'Need crit solve.'"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack"
+                                ],
+                                "warning": "Test needed: raw says 'Test Gallade 4+0'."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Nidoking",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore (let Jirachi faint)",
+                          "[SWITCH] Scrafty",
+                          "Encore",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack"
+                        ],
+                        "warning": "Test needed: raw says 'Test 4+0'."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Gallade",
+                  "Encore",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoking",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack"
+                ],
+                "warning": "Test needed: raw says 'Test Gallade 4+0'."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

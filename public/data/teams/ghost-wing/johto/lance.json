@@ -1,0 +1,2497 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Ampharos",
+    "Arbok",
+    "Arcanine",
+    "Charizard",
+    "Dragonite",
+    "Eelektross",
+    "Electivire",
+    "Feraligatr",
+    "Flygon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Hydreigon",
+    "Infernape",
+    "Kangaskhan",
+    "Kingdra",
+    "Lapras",
+    "Lucario",
+    "Metagross",
+    "Scizor",
+    "Scrafty",
+    "Steelix",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "vs Dragonite",
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, click Counter and wait for Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ampharos": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock, take hit, check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect and sack",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Sableye",
+                          "Reflect and sack",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Scrafty",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Arcanine enters",
+                  "Sack Scrafty",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gunk Shot",
+            "steps": [
+              {
+                "actions": [
+                  "Counter KO",
+                  "Gyarados enters",
+                  "[SWITCH] Sableye",
+                  "Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Check damage"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Choice Band (non-Life Orb), ~70% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "[SWITCH] Chansey vs Kingdra",
+                  "Softboiled until Scizor enters",
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Branch if Sableye takes Flare Blitz.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flare Blitz",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "OHKO'd before Stealth Rock (not full HP or crit)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock, take hit, check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock, take hit, check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in and Stealth Rock",
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~82% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake vs Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "65% or less",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty and sack",
+                          "Check held item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty unexpectedly faces Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Chansey",
+                                  "Take Dragon Claw",
+                                  "Charm going second while Chansey gets chipped",
+                                  "Sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Check switch-in"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Claw KO",
+                                          "Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Flying Gem seen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Reflect line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Wait for Fire Blast",
+                          "Encore and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Fast Encore line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "[SWITCH] Salamence",
+                          "Check outcome"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Close Combat (stays in)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "1x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Claw KO",
+                                  "Feraligatr enters",
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] Sableye",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Softboiled succeeds; Scizor/Haxorus enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense",
+                                  "Kangaskhan enters",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If Encore missed Haxorus, branch accordingly.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Switches to Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Take Dragon Claw",
+                                          "Stay in and Charm",
+                                          "Take Superpower and sack Chansey",
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chansey KO'd before Softboiled",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "Sweep until Scizor (last)",
+                                  "[SWITCH] Volcarona",
+                                  "Flamethrower KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to -4",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Close Combat vs Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Arcanine enters",
+                  "Sack Scrafty",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Salamence",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Ignore Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Wait for Fire Blast",
+                  "Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in and sack Chansey (click Stealth Rock)",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "If Infernape unexpectedly enters, follow Infernape branch. If first Cross Chop misses, switch directly to Scrafty and sack it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Feraligatr": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus enters",
+            "steps": [
+              {
+                "actions": [
+                  "Counter to trigger Focus Sash",
+                  "Sack Chansey",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Sableye",
+                  "Encore Earthquake",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in and keep clicking Stealth Rock",
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": ">83.1% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "<65.6% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Click Charm",
+                          "Check outcome"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Charm succeeds",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chansey KO'd before Charm",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Charm unexpectedly hits Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "Wait for Scizor",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense",
+                                  "Kangaskhan enters",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "vs Dragonite",
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, click Counter and wait for Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Wait for Fire Blast",
+                  "Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Superpower",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Chansey vs Dragonite",
+                          "Softboiled until Arcanine enters",
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Charm",
+                          "Softboiled",
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ],
+                                "tip": "Use Earthquake to KO Scizor."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Infernape",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Wait for Fire Blast",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Chansey KO'd",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Salamence vs Dragonite",
+                                  "Dragon Claw KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lapras",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in and check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "82%+ damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake vs Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Switches out when Scrafty enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check switch-in"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Scrafty unexpectedly faces Feraligatr",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Reflect",
+                                          "Encore and sack Sableye",
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance",
+                                          "[ITEM] X Attack"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Scrafty faces Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "[SWITCH] Chansey",
+                                          "Take Dragon Claw",
+                                          "Charm going second while Chansey gets chipped",
+                                          "Sack Chansey",
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "Scrafty faces Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "Check switch-in"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Dragonite",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Dragon Claw KO",
+                                                  "Lapras enters",
+                                                  "[SWITCH] Volcarona",
+                                                  "1x Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "vs Dragonite",
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, click Counter and wait for Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "[SWITCH] Sableye",
+          "Encore Earthquake and sack Sableye",
+          "[SWITCH] Salamence",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Sableye",
+          "Encore Waterfall and sack Sableye",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Counter to trigger Focus Sash",
+          "Sack Chansey",
+          "[SWITCH] Gengar",
+          "[SWITCH] Sableye",
+          "Encore Earthquake",
+          "[SWITCH] Salamence",
+          "1x Dragon Dance"
+        ],
+        "tip": "Use Earthquake vs Scizor."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Scrafty",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled to force out Arcanine",
+                  "Follow Arcanine branch"
+                ],
+                "warning": "Raw note has uncertainty marker \"待测\" (needs testing)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Fire Blast and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kangaskhan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey (Stealth Rock is enough)",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Return",
+            "steps": [
+              {
+                "actions": [
+                  "Charm going second and sack Chansey",
+                  "[SWITCH] Salamence",
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Earthquake vs Scizor."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (stay in) and check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance",
+                  "Check held item"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty unexpectedly faces Feraligatr",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Encore and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty faces Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Chansey",
+                          "Take Dragon Claw",
+                          "Charm going second while Chansey gets chipped",
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Scrafty faces Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Claw KO",
+                                  "Lapras enters",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flying Gem Acrobatics",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Flying Gem",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Scizor unexpectedly gets burned",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Scrafty status"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Scrafty alive",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch KO Scizor",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Scrafty KO'd",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check held item"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Flying Gem",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Non-Flying Gem",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "1x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat KOs Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Dragonite enters",
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, click Counter and wait for Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "Dragon Dance",
+                  "Check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flare Blitz / Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "(Sack Scrafty if alive)",
+                          "[SWITCH] Chansey",
+                          "Stealth Rock and sack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpected crit KOs Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Scrafty",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock and sack",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Wait for Fire Blast",
+                  "Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Fire Blast crit OHKOs Sableye",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "warning": "Raw note has uncertainty marker \"待测，混混很肉\" (needs testing; Scrafty is bulky)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Close Combat crits Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Wait for Fire Blast",
+                          "Encore and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "[ITEM] X Sp. Def",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Feraligatr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "Arcanine enters",
+                  "Sack Scrafty",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "Take Superpower",
+                  "[SWITCH] Scrafty",
+                  "Dragon Dance and sack",
+                  "Check held item",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Heal if low HP.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Flying Gem seen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake vs Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Flying Gem seen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Heal if low HP; priority in the back."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty unexpectedly faces Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Chansey",
+                                  "Take Dragon Claw",
+                                  "Charm going second while Chansey gets chipped",
+                                  "Sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Check switch-in"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Claw KO",
+                                          "Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "Check held item and battle state"
+                ],
+                "tip": "If Meteor Mash misses, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Tyranitar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "Reflect and sack Sableye",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Cure paralysis."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ],
+                                "tip": "Ignore Charizard."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steel Gem",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Scizor",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Sack Chansey",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Haxorus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Sableye",
+                                  "Encore Earthquake",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense",
+                                  "Wait for Kangaskhan",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Earthquake vs Scizor."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Check Chansey status"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "KO'd before Softboiled",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "Flamethrower KO",
+                                          "Kangaskhan enters",
+                                          "[SWITCH] Salamence",
+                                          "[ITEM] X Defense",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Neither",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Flamethrower KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore Earthquake and sack Sableye (do NOT click Recover)",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gyarados",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Choose line"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Chansey Charm line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Charm to -4",
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Sableye Screen line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Sableye",
+                                          "Reflect",
+                                          "Eelektross enters",
+                                          "Light Screen and sack Sableye",
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb / Steel Gem: Meteor Mash +1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Gengar",
+                          "[SWITCH] Volcarona",
+                          "Flamethrower KO"
+                        ],
+                        "warning": "Raw note has uncertainty marker \"脑测\" (theorycrafted / untested).",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steel Gem: Kangaskhan enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stay and sack",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb: Tyranitar enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stay and sack",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tyranitar",
+            "steps": [
+              {
+                "actions": [
+                  "Stay in, Stealth Rock, take hit, check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stone Edge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "~90% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Earthquake vs Scizor."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "~60% damage",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Scrafty"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Flying Gem Acrobatics seen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "Tested."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Flying Gem",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake vs Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpectedly switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Dragonite",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[ITEM] X Defense",
+                                  "Kangaskhan enters",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Check switch-in"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Claw KO",
+                                          "Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Encore Fire Blast and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "vs Dragonite",
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Aerodactyl enters, click Counter and wait for Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "Scizor enters",
+                  "Stay in and check damage"
+                ],
+                "tip": "Branch if Arcanine unexpectedly enters.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~90% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Chansey",
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use Earthquake vs Scizor."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~60% damage",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Scrafty",
+                          "Check held item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty unexpectedly faces Feraligatr",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore and sack Sableye",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance",
+                                  "[ITEM] X Attack"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Scrafty faces Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Check switch-in"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Dragonite",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Dragon Claw KO",
+                                          "Lapras enters",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Flying Gem",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Flying Gem Acrobatics",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Charm/Softboiled unexpectedly brings out Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Reflect and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Stone Edge",
+            "steps": [
+              {
+                "actions": [
+                  "Sack Chansey",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Scrafty is paralyzed, cure paralysis against Metagross."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

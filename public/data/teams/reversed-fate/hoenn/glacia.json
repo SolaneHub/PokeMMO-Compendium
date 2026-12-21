@@ -1,0 +1,1722 @@
+{
+  "enemyPool": [
+    "Abomasnow",
+    "Altaria",
+    "Beartic",
+    "Blissey",
+    "Empoleon",
+    "Froslass",
+    "Gallade",
+    "Glalie",
+    "Hariyama",
+    "Jolteon",
+    "Lanturn",
+    "Mamoswine",
+    "Metagross",
+    "Mienshao",
+    "Mismagius",
+    "Nidoqueen",
+    "Serperior",
+    "Skarmory",
+    "Togekiss",
+    "Vanilluxe",
+    "Walrein"
+  ],
+  "strategies": {
+    "Abomasnow": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "[ATTACK] Encore",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Beartic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk"
+                ],
+                "tip": "Shadow Ball KOs Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "2x X Attack"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Need feedback on teams without self lock."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "warning": "Alternative test line: Stealth Rock, U-turn, Scrafty Encore.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "[SWITCH] Pikachu",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ATTACK] Encore"
+                ],
+                "tip": "Hidden Power Ice on Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Shadow Ball",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "[ITEM] X Attack"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Hariyama."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Jirachi"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Sacred Sword / Protect / Wish",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk"
+                        ],
+                        "tip": "Shadow Ball on Nidoqueen (survives Hidden Power Ice)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Psycho Cut",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[ITEM] Max Potion"
+                        ],
+                        "warning": "Verify whether Max Potion is needed ('?').",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoqueen (self lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Glalie": [
+      {
+        "actions": [
+          "[ATTACK] U-turn",
+          "[SWITCH] Dragonite",
+          "[ATTACK] Encore",
+          "[SWITCH] Jirachi",
+          "Stealth Rock"
+        ],
+        "warning": "Moody solve is unreliable; might just try to KO Glalie immediately.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Moody +SpA insta-KOs Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Attack (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Sacred Sword (sack Gallade)",
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao (U-turn)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Altaria",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ITEM] Heal Dragonite",
+                                  "[SWITCH] Dragonite",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Dragon Rush on Mienshao."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Jirachi faced Walrein / Dewgong",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Sp. Def",
+                  "Stealth Rock"
+                ],
+                "tip": "If it stays in, use Max Potion then Thunderbolt.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Jirachi at 59% HP. On High Jump Kick miss, Chandelure uses X Speed only."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[STAY] Let Pikachu faint",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On Pikachu crit, use Dragonite Encore sack.",
+                "warning": "Test Shadow Ball vs Energy Ball on Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "[SWITCH] Jirachi",
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ATTACK] Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Volt Switch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Blissey: Chandelure X Sp. Atk + X Speed. If Walrein/Dewgong, continue; end with Blissey KO via Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunder",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Grass Knot 2HKOs Lanturn."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Thunderbolt",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Max Potion facing Gallade."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use X Speed first. If it switches to Lanturn, continue; end with Blissey KO via Gallade.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "No Encore from Jirachi",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check Mienshao HP"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Full HP Mienshao",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Not full HP Mienshao",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Attack (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Skarmory",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "End with Blissey KO via Gallade."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ATTACK] Encore",
+                                          "[SWITCH] Pikachu",
+                                          "2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If it switches to Blissey, Chandelure X Sp. Atk + X Speed."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Scrafty",
+                  "[ATTACK] Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blissey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If it switches to Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hidden Power",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Blissey/Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mamoswine": [
+      {
+        "actions": [
+          "[ITEM] X Defend",
+          "[ATTACK] Encore",
+          "[SWITCH] Dragonite",
+          "1x Hone Claws",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed",
+          "[ATTACK] Encore"
+        ],
+        "tip": "On crit, use Scrafty Encore, then Dragonite Encore + setup."
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash / Ice Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower (KO)"
+                ],
+                "tip": "Switches to Lanturn (see below).",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lanturn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Grass Knot on Froslass; X Sp. Atk on Pikachu."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Lanturn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "2x X Attack",
+                          "[ITEM] X Speed",
+                          "[ATTACK] Encore"
+                        ],
+                        "tip": "Use Max Potion if needed. Dragon Rush on Froslass.",
+                        "warning": "Works, but needs a better solve ('?')."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Encore sack Jirachi below 20% HP to be safe (AI might use a different move)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Jirachi does not land Encore, switch Scrafty for Encore.",
+                "warning": "Damage roll on Metagross; needs a better solve. Test Chandelure Flamethrower KO if Metagross comes in last."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[ITEM] X Defend"
+        ],
+        "warning": "Test Chandelure -> Jirachi -> Chandelure; if Mismagius comes in, set up with Scrafty.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "Stealth Rock",
+                          "[ATTACK] Encore",
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "See crit and missed High Jump Kick branches below.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit on Jirachi (no Encore)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "[ATTACK] Encore (Stone Edge)",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Be careful of HP."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Missed High Jump Kick (Encore)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk"
+                                ],
+                                "tip": "Switches to Nidoqueen; follow the Nidoqueen solve."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encored",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower (KO)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "[ATTACK] Encore (Thunderbolt)",
+                                          "[SWITCH] Pikachu",
+                                          "2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If it switches to Blissey, Chandelure X Sp. Atk + X Speed, then continue on Walrein/Dewgong.",
+                                        "warning": "Need paralysis solve."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Blissey",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Jirachi",
+                                          "Stealth Rock",
+                                          "[SWITCH] Chandelure",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If it switches to Walrein/Dewgong, continue. Seismic Toss deals 33% to Jirachi; finish Blissey with Gallade if last.",
+                                        "variations": [
+                                          {
+                                            "kind": "unexpected",
+                                            "name": "Low HP Jirachi",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chandelure",
+                                                  "[SWITCH] Jirachi",
+                                                  "Stealth Rock",
+                                                  "[SWITCH] Chandelure",
+                                                  "[ITEM] X Sp. Atk",
+                                                  "[ITEM] X Speed"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "unexpected",
+                            "name": "Not Encored",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Chandelure (let Mienshao faint)"
+                                ],
+                                "tip": "Mienshao faints from recoil/item.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Mismagius",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "[ATTACK] Encore (Thunderbolt)",
+                                          "[SWITCH] Pikachu",
+                                          "2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "tip": "If it switches to Blissey, Chandelure X Sp. Atk + X Speed; end with Blissey KO via Gallade."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt (no Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blissey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If it switches to Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Shadow Ball",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Scrafty",
+                          "[ATTACK] Encore",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Drain Punch on bird."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit, use Scrafty Encore, then Gallade X Attack + X Speed."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check turn order"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves last (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stealth Rock moves first",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Encore",
+                          "[STAY] Let low-HP Jirachi faint",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Jirachi faints. Use Max Potion facing Lanturn/Gallade depending on team. Psycho Cut Skarmory on 2nd hit. On Aqua Jet crit, Dragonite +2 Atk."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "[ATTACK] U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Attack (KO)"
+                ],
+                "tip": "Metagross uses Bullet Punch at 31.8% HP.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ATTACK] Encore",
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed",
+                          "[ATTACK] Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Walrein / Dewgong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "[ITEM] X Attack"
+                        ],
+                        "tip": "If it switches to Nidoqueen (below): 1x DD, Drain Punch, X Attack, 1x DD, Drain Punch Togekiss.",
+                        "warning": "Need crit solve on Scrafty vs Walrein; test Beat Up on Metagross?",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "2x X Attack"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit against Jirachi, use Scrafty Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu"
+                ],
+                "tip": "If U-turn faces Mienshao, switch Gallade.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches to Hariyama: Dragonite, Max Potion Dragonite, Encore Ice Punch, then Chandelure X Sp. Atk + X Speed."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blissey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If it switches to Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mienshao",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ATTACK] Encore",
+                          "[ATTACK] Encore",
+                          "[STAY] Let Gallade faint",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Need crit solve."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "+3 SpA (Lightning Rod + X Sp. Atk) and +2 Spe."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Nidoqueen (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Surf",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check HP remaining"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "28% HP or below",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "tip": "If it stays in, keep using Thunderbolt.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Above 40% HP (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "tip": "If it stays in, use Max Potion then Thunderbolt.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Alternative: Dragonite Encore, 1x Hone Claws + X Attack + X Speed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Metagross",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Alternative: Dragonite Encore, 1x Hone Claws + X Attack + X Speed."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Mienshao",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Stealth Rock",
+                                  "[STAY] Let Jirachi faint",
+                                  "[SWITCH] Dragonite",
+                                  "[ATTACK] Encore",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "See branch below if Encore does not land.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "No Encore (Lanturn)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Thunderbolt",
+                          "[ATTACK] Encore",
+                          "[STAY] Let Pikachu faint",
+                          "[SWITCH] Gallade",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunder",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Grass Knot 2HKOs Lanturn."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Volt Switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blissey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "If it switches to Walrein/Dewgong, continue. End with Blissey KO via Gallade."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Nidoqueen",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Sacred Sword then Psycho Cut on Skarmory. Use Max Potion facing Gallade/Lanturn depending on team."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blissey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Remove poison first. If it switches to Walrein/Dewgong, continue.",
+                "warning": "Test using Flamethrower once before pushing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defend",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit against Jirachi, use Scrafty Encore."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

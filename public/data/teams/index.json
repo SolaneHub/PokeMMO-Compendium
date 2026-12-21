@@ -9,7 +9,7 @@
         "ability": "Natural Cure",
         "nature": "Bold",
         "evs": "246 HP / 252 Def / 12 Spe",
-        "ivs": "4x31",
+        "ivs": "31 HP / x Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Stealth Rock",
           "Softboiled",
@@ -22,8 +22,8 @@
         "item": "Choice Scarf",
         "ability": "Flash Fire",
         "nature": "Timid",
-        "evs": "78 HP / 4 Def / 248 SpA / 4 SpD / 176 Spe",
-        "ivs": "5x31",
+        "evs": "78 HP / 4 Def / 248 SpA / 176 Spe",
+        "ivs": "31 HP / x Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Flamethrower",
           "Shadow Ball",
@@ -34,10 +34,10 @@
       {
         "name": "Raichu",
         "item": "Air Balloon",
-        "ability": "Lightningrod",
+        "ability": "Lightning Rod",
         "nature": "Modest",
         "evs": "34 HP / 252 SpA / 224 Spe",
-        "ivs": "5x31",
+        "ivs": "31 HP / x Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Encore",
           "Nasty Plot",
@@ -51,7 +51,7 @@
         "ability": "Cursed Body",
         "nature": "Timid",
         "evs": "6 Def / 252 SpA / 252 Spe",
-        "ivs": "5x31",
+        "ivs": "31 HP / x Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Encore",
           "Nasty Plot",
@@ -65,7 +65,7 @@
         "ability": "Moxie",
         "nature": "Adamant",
         "evs": "252 Atk / 6 SpD / 252 Spe",
-        "ivs": "5x31",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Dragon Dance",
           "Drain Punch",
@@ -79,7 +79,7 @@
         "ability": "Multiscale",
         "nature": "Adamant",
         "evs": "38 HP / 252 Atk / 220 Spe",
-        "ivs": "5x31",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Encore",
           "Dragon Dance",
@@ -88,11 +88,52 @@
         ]
       }
     ],
+    "itemSwaps": [
+      {
+        "pokemon": "Gengar",
+        "from": "Spell Tag",
+        "to": "Air Balloon",
+        "targets": {
+          "Unova": [
+            "Grimsley"
+          ]
+        }
+      }
+    ],
     "coverage": {
+      "Hoenn": [
+        "Drake",
+        "Glacia",
+        "Phoebe",
+        "Sidney",
+        "Wallace"
+      ],
+      "Johto": [
+        "Bruno",
+        "Karen",
+        "Koga",
+        "Lance",
+        "Will"
+      ],
       "Kanto": [
+        "Agatha",
+        "Blue",
+        "Bruno",
+        "Lance",
         "Lorelei"
       ],
+      "Sinnoh": [
+        "Aaron",
+        "Bertha",
+        "Cynthia",
+        "Flint",
+        "Lucian"
+      ],
       "Unova": [
+        "Alder",
+        "Caitlin",
+        "Grimsley",
+        "Marshal",
         "Shauntal"
       ]
     }
@@ -107,6 +148,7 @@
         "ability": "Natural Cure",
         "nature": "Bold",
         "evs": "236 HP / 232 Def / 40 SpD",
+        "ivs": "31 HP / x Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Stealth Rock",
           "Softboiled",
@@ -120,6 +162,7 @@
         "ability": "Cursed Body",
         "nature": "Timid",
         "evs": "4 Def / 252 SpA / 252 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Encore",
           "Hidden Power Fighting",
@@ -133,6 +176,7 @@
         "ability": "Sheer Force",
         "nature": "Adamant",
         "evs": "152 Atk / 120 Def / 236 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Belly Drum",
           "Fire Punch",
@@ -146,6 +190,7 @@
         "ability": "Regenerator",
         "nature": "Relaxed",
         "evs": "252 HP / 252 Def / 4 SpD",
+        "ivs": "31 HP / x Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Yawn",
           "Slack Off",
@@ -159,6 +204,7 @@
         "ability": "Flame Body",
         "nature": "Modest",
         "evs": "96 Def / 252 SpA / 160 Spe",
+        "ivs": "31 HP / x Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Quiver Dance",
           "Psychic",
@@ -172,6 +218,7 @@
         "ability": "Poison Heal",
         "nature": "Adamant",
         "evs": "112 HP / 252 Atk / 112 Def / 32 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Swords Dance",
           "Agility",
@@ -228,7 +275,7 @@
         "ability": "Natural Cure",
         "nature": "Bold",
         "evs": "250 HP / 252 Def / 8 Spe",
-        "ivs": "0 Atk",
+        "ivs": "31 HP / 0 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Stealth Rock",
           "Softboiled",
@@ -242,7 +289,7 @@
         "ability": "Regenerator",
         "nature": "Relaxed",
         "evs": "252 HP / 252 Def / 6 SpD",
-        "ivs": "15 Atk / 15 Spe",
+        "ivs": "31 HP / 15 Atk / 31 Def / 31 SpA / 31 SpD / 15 Spe",
         "moves": [
           "Yawn",
           "Protect",
@@ -256,7 +303,7 @@
         "ability": "Drizzle",
         "nature": "Hasty",
         "evs": "252 Atk / 4 SpA / 252 Spe",
-        "ivs": "0 HP / 15 Atk / 0 Def / 15 SpA / 15 SpD",
+        "ivs": "0 HP / 15 Atk / 0 Def / 15 SpA / 15 SpD / 31 Spe",
         "moves": [
           "Final Gambit"
         ]
@@ -267,7 +314,7 @@
         "ability": "Cursed Body",
         "nature": "Timid",
         "evs": "6 Def / 252 SpA / 252 Spe",
-        "ivs": "0 Atk",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Encore",
           "Nasty Plot",
@@ -281,6 +328,7 @@
         "ability": "Swift Swim",
         "nature": "Adamant",
         "evs": "252 Atk / 10 Def / 248 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
         "moves": [
           "Belly Drum",
           "Drain Punch",
@@ -294,12 +342,285 @@
         "ability": "Flame Body",
         "nature": "Modest",
         "evs": "126 Def / 252 SpA / 132 Spe",
-        "ivs": "0 Atk",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
           "Quiver Dance",
           "Giga Drain",
           "Psychic",
           "Flamethrower"
+        ]
+      }
+    ],
+    "coverage": {
+      "Hoenn": [
+        "Drake",
+        "Glacia",
+        "Phoebe",
+        "Sidney",
+        "Wallace"
+      ],
+      "Johto": [
+        "Bruno",
+        "Karen",
+        "Koga",
+        "Lance",
+        "Will"
+      ],
+      "Kanto": [
+        "Agatha",
+        "Blue",
+        "Bruno",
+        "Lance",
+        "Lorelei"
+      ],
+      "Sinnoh": [
+        "Aaron",
+        "Bertha",
+        "Cynthia",
+        "Flint",
+        "Lucian"
+      ],
+      "Unova": [
+        "Alder",
+        "Caitlin",
+        "Grimsley",
+        "Marshal",
+        "Shauntal"
+      ]
+    }
+  },
+  {
+    "id": "ghost-dance",
+    "name": "Ghost Dance",
+    "members": [
+      {
+        "name": "Chansey",
+        "item": "Eviolite",
+        "ability": "Natural Cure",
+        "nature": "Bold",
+        "evs": "246 HP / 252 Def / 12 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Stealth Rock",
+          "Softboiled",
+          "Charm",
+          "Light Screen"
+        ]
+      },
+      {
+        "name": "Gengar",
+        "item": "Spell Tag",
+        "ability": "Cursed Body",
+        "nature": "Timid",
+        "evs": "6 Def / 252 SpA / 252 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Nasty Plot",
+          "Encore",
+          "Shadow Ball",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "name": "Jellicent",
+        "item": "Choice Scarf",
+        "ability": "Water Absorb",
+        "nature": "Timid",
+        "evs": "10 HP / 252 Def / 248 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Shock Wave",
+          "Water Spout",
+          "Ice Beam",
+          "Icy Wind"
+        ]
+      },
+      {
+        "name": "Volcarona",
+        "item": "Wise Glasses",
+        "ability": "Flame Body",
+        "nature": "Modest",
+        "evs": "126 Def / 252 SpA / 132 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Quiver Dance",
+          "Giga Drain",
+          "Psychic",
+          "Flamethrower"
+        ]
+      },
+      {
+        "name": "Scrafty",
+        "item": "Muscle Band",
+        "ability": "Moxie",
+        "nature": "Adamant",
+        "evs": "252 Atk / 6 Def / 252 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Dragon Dance",
+          "Crunch",
+          "Drain Punch",
+          "Close Combat"
+        ]
+      },
+      {
+        "name": "Gliscor",
+        "item": "Flying Gem",
+        "ability": "Hyper Cutter",
+        "nature": "Adamant",
+        "evs": "132 HP / 252 Atk / 70 Def / 56 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Swords Dance",
+          "Rock Polish",
+          "Acrobatics",
+          "Earthquake"
+        ]
+      }
+    ],
+    "itemSwaps": [
+      {
+        "pokemon": "Gengar",
+        "from": "Spell Tag",
+        "to": "Air Balloon",
+        "targets": {
+          "Hoenn": [
+            "Glacia"
+          ],
+          "Sinnoh": [
+            "Aaron",
+            "Bertha"
+          ],
+          "Unova": [
+            "Grimsley"
+          ]
+        }
+      }
+    ],
+    "coverage": {
+      "Kanto": [
+        "Agatha",
+        "Blue",
+        "Bruno",
+        "Lance",
+        "Lorelei"
+      ],
+      "Johto": [
+        "Bruno",
+        "Karen",
+        "Koga",
+        "Lance",
+        "Will"
+      ],
+      "Hoenn": [
+        "Drake",
+        "Glacia",
+        "Phoebe",
+        "Sidney",
+        "Wallace"
+      ],
+      "Sinnoh": [
+        "Aaron",
+        "Bertha",
+        "Cynthia",
+        "Flint",
+        "Lucian"
+      ],
+      "Unova": [
+        "Alder",
+        "Caitlin",
+        "Grimsley",
+        "Marshal",
+        "Shauntal"
+      ]
+    }
+  },
+  {
+    "id": "ghost-wing",
+    "name": "Ghost Wing",
+    "members": [
+      {
+        "name": "Chansey",
+        "item": "Eviolite",
+        "ability": "Natural Cure",
+        "nature": "Bold",
+        "evs": "246 HP / 252 Def / 12 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Stealth Rock",
+          "Softboiled",
+          "Counter",
+          "Charm"
+        ]
+      },
+      {
+        "name": "Sableye",
+        "item": "Light Clay",
+        "ability": "Prankster",
+        "nature": "Bold",
+        "evs": "252 HP / 220 Def / 38 SpD",
+        "ivs": "31 HP / 0 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Reflect",
+          "Light Screen",
+          "Recover",
+          "Encore"
+        ]
+      },
+      {
+        "name": "Gengar",
+        "item": "Spell Tag",
+        "ability": "Cursed Body",
+        "nature": "Timid",
+        "evs": "4 Def / 252 SpA / 252 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Encore",
+          "Nasty Plot",
+          "Shadow Ball",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "name": "Volcarona",
+        "item": "Wise Glasses",
+        "ability": "Flame Body",
+        "nature": "Modest",
+        "evs": "126 Def / 252 SpA / 132 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Quiver Dance",
+          "Giga Drain",
+          "Psychic",
+          "Flamethrower"
+        ]
+      },
+      {
+        "name": "Scrafty",
+        "item": "Muscle Band",
+        "ability": "Moxie",
+        "nature": "Adamant",
+        "evs": "252 Atk / 4 Def / 252 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Dragon Dance",
+          "Drain Punch",
+          "Crunch",
+          "Close Combat"
+        ]
+      },
+      {
+        "name": "Salamence",
+        "item": "Dragon Fang",
+        "ability": "Moxie",
+        "nature": "Adamant",
+        "evs": "252 Atk / 62 Def / 196 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Dragon Dance",
+          "Dragon Claw",
+          "Earthquake",
+          "Fire Fang"
         ]
       }
     ],
@@ -469,34 +790,91 @@
     }
   },
   {
-    "id": "reckless",
-    "name": "Reckless",
+    "id": "reversed-fate",
+    "name": "Reversed Fate",
     "members": [
       {
-        "name": "Metagross",
-        "item": "Choice Specs",
-        "ability": "Blaze",
-        "nature": "Modest",
-        "evs": "252 SpA / 252 Spe / 6 HP",
-        "ivs": "5x31",
+        "name": "Jirachi",
+        "item": "Occa Berry",
+        "ability": "Serene Grace",
+        "nature": "Timid",
+        "evs": "238 HP / 52 Def / 220 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
-          "Eruption",
-          "Flamethrower",
-          "Focus Blast",
-          "Hidden Power Grass"
+          "Stealth Rock",
+          "U-turn",
+          "Thunderbolt",
+          "Encore"
         ]
       },
       {
-        "name": "Samurott",
-        "item": "Mystic Water",
-        "ability": "Torrent",
-        "nature": "Adamant",
-        "evs": "252 Atk / 252 Spe",
+        "name": "Pikachu",
+        "item": "Light Ball",
+        "ability": "Lightning Rod",
+        "nature": "Modest",
+        "evs": "84 Def / 236 SpA / 190 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
         "moves": [
-          "Aqua Jet",
-          "Megahorn",
-          "Superpower",
-          "Swords Dance"
+          "Encore",
+          "Thunderbolt",
+          "Grass Knot",
+          "Hidden Power Ice"
+        ]
+      },
+      {
+        "name": "Chandelure",
+        "item": "Ghost Gem",
+        "ability": "Flash Fire",
+        "nature": "Modest",
+        "evs": "78 Def / 252 SpA / 180 Spe",
+        "ivs": "31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Shadow Ball",
+          "Energy Ball",
+          "Flamethrower",
+          "Hidden Power Ice"
+        ]
+      },
+      {
+        "name": "Dragonite",
+        "item": "Draco Plate",
+        "ability": "Multiscale",
+        "nature": "Adamant",
+        "evs": "252 Atk / 6 Def / 252 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Hone Claws",
+          "Dragon Rush",
+          "Earthquake",
+          "Encore"
+        ]
+      },
+      {
+        "name": "Gallade",
+        "item": "Air Balloon",
+        "ability": "Sharpness",
+        "nature": "Adamant",
+        "evs": "252 Atk / 34 Def / 224 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Sacred Sword",
+          "Leaf Blade",
+          "Psycho Cut",
+          "Encore"
+        ]
+      },
+      {
+        "name": "Scrafty",
+        "item": "Dread Plate",
+        "ability": "Moxie",
+        "nature": "Adamant",
+        "evs": "252 Atk / 6 Def / 252 Spe",
+        "ivs": "31 HP / 31 Atk / 31 Def / x SpA / 31 SpD / 31 Spe",
+        "moves": [
+          "Encore",
+          "Dragon Dance",
+          "Drain Punch",
+          "Beat Up"
         ]
       }
     ],
@@ -509,57 +887,10 @@
         "Wallace"
       ],
       "Johto": [
-        "Karen",
-        "Koga",
-        "Will"
-      ],
-      "Kanto": [
-        "Agatha",
-        "Blue",
         "Bruno",
-        "Lance",
-        "Lorelei"
-      ],
-      "Sinnoh": [
-        "Aaron",
-        "Bertha",
-        "Cynthia",
-        "Flint",
-        "Lucian"
-      ],
-      "Unova": [
-        "Alder",
-        "Caitlin",
-        "Grimsley",
-        "Marshal",
-        "Shauntal"
-      ]
-    }
-  },
-  {
-    "id": "wild-taste",
-    "name": "Wild Taste",
-    "members": [
-      {
-        "name": "Scrafty",
-        "item": "",
-        "ability": "",
-        "nature": "",
-        "evs": "",
-        "moves": []
-      }
-    ],
-    "coverage": {
-      "Hoenn": [
-        "Drake",
-        "Glacia",
-        "Phoebe",
-        "Sidney",
-        "Wallace"
-      ],
-      "Johto": [
         "Karen",
         "Koga",
+        "Lance",
         "Will"
       ],
       "Kanto": [

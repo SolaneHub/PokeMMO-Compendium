@@ -1,0 +1,1184 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Amoonguss",
+    "Blastoise",
+    "Bronzong",
+    "Camerupt",
+    "Cloyster",
+    "Donphan",
+    "Druddigon",
+    "Durant",
+    "Emboar",
+    "Gengar",
+    "Gliscor",
+    "Golem",
+    "Hippowdon",
+    "Nidoking",
+    "Parasect",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Seismitoad",
+    "Skarmory",
+    "Steelix",
+    "Sudowoodo",
+    "Tangrowth",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Rhyperior",
+          "[SWITCH] Dragonite",
+          "3x Dragon Dance"
+        ],
+        "tip": "Use Fire Punch to KO Gengar."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] Energy Root"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (check item)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Cloyster stays in, use Softboiled; if it still stays in, use Charm.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Emboar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Rhyperior",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Durant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Druddigon",
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Emboar",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock vs Rhyperior",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "[SWITCH] Chandelure vs Steelix",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Druddigon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Steelix",
+                  "Flamethrower to KO vs Sudowoodo",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] Energy Root"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock vs Emboar",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Rhyperior",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Druddigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Emboar",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock vs Rhyperior",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "[SWITCH] Chandelure vs Steelix",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Druddigon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Steelix",
+                  "Flamethrower to KO vs Sudowoodo",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Check for Life Orb"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Check Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Faster than Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "[SWITCH] Chansey vs Steelix",
+                                  "Softboiled vs Druddigon",
+                                  "Softboiled vs Rhyperior",
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "[SWITCH] Chandelure"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Flamethrower to KO vs Sudowoodo",
+                                          "Memento",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Slower than Chansey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "Encore",
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "Encore"
+                        ],
+                        "tip": "If Raichu gets hit by Rock Blast on switch-in, switch to Chansey, then Dragonite Encore, switch Chandelure vs Amoonguss, [ITEM] X Sp. Atk + [ITEM] X Speed.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ITEM] X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "3x Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Use Surf to KO Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Quagsire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Dragonite",
+                                  "4x Dragon Dance"
+                                ],
+                                "tip": "Use Fire Punch to KO Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Hippowdon",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Gengar stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (check item)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure vs Amoonguss",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure vs Steelix",
+                          "[SWITCH] Chansey",
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Druddigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled vs Rhyperior",
+                                  "[SWITCH] Dragonite",
+                                  "Encore",
+                                  "[SWITCH] Chandelure vs Steelix",
+                                  "Flamethrower to KO vs Sudowoodo",
+                                  "Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock vs Absol",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Rhyperior",
+          "[SWITCH] Dragonite",
+          "3x Dragon Dance"
+        ],
+        "tip": "If Skarmory stays in, Softboiled and wait. Use Fire Punch to KO Gengar."
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock vs Durant",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Sableye stays in, Softboiled and wait.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Hippowdon",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Rhyperior",
+          "Stealth Rock",
+          "[SWITCH] Raichu",
+          "2x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy",
+          "Encore"
+        ],
+        "tip": "Use Surf to KO Gengar."
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Absol",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Super Fang lands, Softboiled again. Use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Hippowdon",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] Energy Root"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch / Dragon Claw",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Steelix",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "[SWITCH] Chandelure vs Steelix",
+                          "Flamethrower to KO vs Sudowoodo",
+                          "Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Rhyperior",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Durant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Druddigon",
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Emboar",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball once"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hippowdon / Rhyperior (no Leftovers)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure vs Amoonguss",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior (Leftovers) / Druddigon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock vs Emboar",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball once"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior (Leftovers) / Druddigon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled (wait for Emboar/Durant)",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switches to Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Stealth Rock vs Rhyperior",
+          "[SWITCH] Raichu",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "Stealth Rock vs Rhyperior",
+          "[SWITCH] Raichu",
+          "Encore",
+          "[SWITCH] Chandelure",
+          "[ITEM] X Sp. Atk"
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock vs Rhyperior",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emboar": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "KO Emboar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock vs Durant",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Druddigon",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Durant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Rhyperior",
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Durant",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sudowoodo": [
+      {
+        "actions": [
+          "Stealth Rock vs Rhyperior",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "[SWITCH] Chandelure vs Steelix",
+          "[SWITCH] Chansey",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Druddigon",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Steelix",
+                  "Flamethrower to KO vs Sudowoodo",
+                  "Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] Energy Root"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Chandelure vs Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Energy Ball to KO vs Blastoise",
+                          "[SWITCH] Chansey",
+                          "Softboiled (wait for Parasect)",
+                          "[SWITCH] Chandelure",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed",
+                          "[ITEM] Energy Root"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hippowdon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Hippowdon",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Amoonguss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Amoonguss stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Hippowdon",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "[SWITCH] Chandelure vs Amoonguss",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Donphan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed",
+                  "[ITEM] Energy Root"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

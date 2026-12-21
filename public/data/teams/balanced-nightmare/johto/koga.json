@@ -1,0 +1,2032 @@
+{
+  "enemyPool": [
+    "Ariados",
+    "Bisharp",
+    "Crobat",
+    "Ditto",
+    "Electrode",
+    "Ferrothorn",
+    "Floatzel",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Hypno",
+    "Lanturn",
+    "Lapras",
+    "Lucario",
+    "Magmortar",
+    "Muk",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Parasect",
+    "Rhyperior",
+    "Samurott",
+    "Scizor",
+    "Sharpedo",
+    "Skarmory",
+    "Skuntank",
+    "Starmie",
+    "Stunfisk",
+    "Swalot",
+    "Tangrowth",
+    "Tentacruel",
+    "Venomoth",
+    "Weezing"
+  ],
+  "strategies": {
+    "Ariados": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure vs Tangrowth",
+          "[ATTACK] Flamethrower until KO (vs Rhyperior)",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "2x Dragon Dance"
+        ],
+        "tip": "Same line if it stays in on Chandelure."
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm",
+          "Softboiled until Rhyperior switches in",
+          "[SWITCH] Raichu",
+          "2x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "If Super Fang hits, use Softboiled again. KO Gengar with Surf.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "On Raichu switch: Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until Lapras switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Rhyperior switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "If Super Fang misses, Charm first; if it hits, use Softboiled again.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Use Surf to KO Gengar.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "On Raichu switch: Crobat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower until Lapras switches in",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Rhyperior switches in",
+                                  "[SWITCH] Raichu",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "Use Surf to KO Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm until enemy switches"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Floatzel",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crobat",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ATTACK] Flamethrower until KO (vs Magmortar)",
+                                          "[SWITCH] Raichu",
+                                          "Encore",
+                                          "Heal Chandelure",
+                                          "[ATTACK] Surf until KO"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Ferrothorn",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chandelure",
+                                                  "[ATTACK] Flamethrower until KO (vs Nidoking)",
+                                                  "[SWITCH] Raichu",
+                                                  "1x Nasty Plot",
+                                                  "[ATTACK] Surf until KO (vs Floatzel)",
+                                                  "[SWITCH] Chansey",
+                                                  "[SWITCH] Chandelure",
+                                                  "[ATTACK] Energy Ball until KO (vs Ditto)",
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled",
+                                                  "Stealth Rock",
+                                                  "[STAY] Wait for it to KO itself"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[ATTACK] Memento",
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance",
+                                          "Sweep until Ditto switches in",
+                                          "[SWITCH] Gengar",
+                                          "KO Ditto"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Magmortar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled",
+                                  "[SWITCH] Chandelure vs Crobat",
+                                  "[ATTACK] Flamethrower until KO (vs Floatzel)",
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "Sweep until Ditto switches in",
+                                  "[SWITCH] Gengar",
+                                  "KO Ditto"
+                                ],
+                                "tip": "If burned, KO Ferrothorn with Close Combat."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch to KO Zoroark and Close Combat to KO Skarmory."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot vs Skuntank",
+                  "Choose line below"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Line 1 (Scrafty sweep)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Use X Defense if Defense drops; KO Gliscor with Drain Punch + Crunch."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Line 2 (Dragonite follow-up)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep until Gliscor switches in",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Cure poison (Full Heal / Antidote) before sweeping."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until KO (vs Rhyperior)",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Brave Bird / Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Crobat recoil drops it to ~60% HP",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento (vs Tentacruel)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Skarmory with Close Combat. Ignore Electrode if it switches in on Scrafty."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stunfisk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches to Swalot",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (stall for 2 Life Orb recoil ticks)",
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Shadow Ball until KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stunfisk",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "2x Nasty Plot (skip Encore)",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Swalot",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ditto": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm until enemy switches"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Chandelure vs Crobat",
+                  "[ATTACK] Flamethrower until KO (vs Floatzel)",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Ditto switches in",
+                  "[SWITCH] Gengar",
+                  "KO Ditto"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Check enemy move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Chansey (let Electrode self-KO into Crobat)",
+                  "Softboiled until Crobat recoil drops it to ~60% HP",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball until Tentacruel switches in",
+                  "[SWITCH] Chansey",
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Skarmory with Close Combat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower / Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Skarmory with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm until enemy switches"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower until KO (vs Magmortar)",
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "Heal Chandelure",
+                          "[ATTACK] Surf until KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ferrothorn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower until KO (vs Nidoking)",
+                                  "[SWITCH] Raichu",
+                                  "1x Nasty Plot",
+                                  "[ATTACK] Surf until KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Floatzel",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Chandelure",
+                                          "[ATTACK] Energy Ball until KO (vs Ditto)",
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "Stealth Rock",
+                                          "[STAY] Wait for it to KO itself"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep until Ditto switches in",
+                          "[SWITCH] Gengar",
+                          "KO Ditto"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Chandelure vs Crobat",
+                  "[ATTACK] Flamethrower until KO (vs Floatzel)",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Ditto switches in",
+                  "[SWITCH] Gengar",
+                  "KO Ditto"
+                ],
+                "tip": "If burned, KO Ferrothorn with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stunfisk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "3x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (stall until Life Orb recoil drops it to ~70% HP)",
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Shadow Ball until KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stunfisk",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "3x Nasty Plot (skip Encore)",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "Charm until enemy switches"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crobat",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Flamethrower until KO (vs Magmortar)",
+                                  "[SWITCH] Raichu",
+                                  "Encore",
+                                  "Heal Chandelure",
+                                  "[ATTACK] Surf until KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ferrothorn",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[ATTACK] Flamethrower until KO (vs Nidoking)",
+                                          "[SWITCH] Raichu",
+                                          "1x Nasty Plot",
+                                          "[ATTACK] Surf until KO"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Floatzel",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "[SWITCH] Chandelure",
+                                                  "[ATTACK] Energy Ball until KO (vs Ditto)",
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled",
+                                                  "Stealth Rock",
+                                                  "[STAY] Wait for it to KO itself"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] Memento",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance",
+                                  "Sweep until Ditto switches in",
+                                  "[SWITCH] Gengar",
+                                  "KO Ditto"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Chandelure vs Crobat",
+                          "[ATTACK] Flamethrower until KO (vs Floatzel)",
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep until Ditto switches in",
+                          "[SWITCH] Gengar",
+                          "KO Ditto"
+                        ],
+                        "tip": "If burned, KO Ferrothorn with Close Combat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock until Samurott switches in",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Rhyperior switches in: switch Dragonite, Encore, 2x Dragon Dance."
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm",
+          "Softboiled until Rhyperior switches in",
+          "[SWITCH] Raichu",
+          "2x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "If Super Fang hits, use Softboiled again. KO Gengar with Surf.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "On Raichu switch: Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until Lapras switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Rhyperior switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Skuntank",
+          "Choose line below"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Line 1 (Scrafty sweep)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use X Defense if Defense drops; KO Gliscor with Drain Punch + Crunch."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Line 2 (Dragonite follow-up)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Gliscor switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Cure poison (Full Heal / Antidote) before sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "Stealth Rock until Samurott switches in",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Rhyperior switches in: switch Dragonite, Encore, 2x Dragon Dance."
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Skuntank",
+          "Choose line below"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Line 1 (Scrafty sweep)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use X Defense if Defense drops; KO Gliscor with Drain Punch + Crunch."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Line 2 (Dragonite follow-up)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Gliscor switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Cure poison (Full Heal / Antidote) before sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm",
+          "Softboiled until Rhyperior switches in",
+          "[SWITCH] Raichu",
+          "2x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "If Super Fang hits, use Softboiled again. KO Gengar with Surf.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "On Raichu switch: Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until Lapras switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Rhyperior switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Skuntank",
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Skuntank",
+          "Choose line below"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Line 1 (Scrafty sweep)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use X Defense if Defense drops; KO Gliscor with Drain Punch + Crunch."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Line 2 (Dragonite follow-up)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Gliscor switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Cure poison (Full Heal / Antidote) before sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm until enemy switches"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower until KO (vs Magmortar)",
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "Heal Chandelure",
+                          "[ATTACK] Surf until KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ferrothorn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower until KO (vs Nidoking)",
+                                  "[SWITCH] Raichu",
+                                  "1x Nasty Plot",
+                                  "[ATTACK] Surf until KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Floatzel",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Chandelure",
+                                          "[ATTACK] Energy Ball until KO (vs Ditto)",
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "Stealth Rock",
+                                          "[STAY] Wait for it to KO itself"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep until Ditto switches in",
+                          "[SWITCH] Gengar",
+                          "KO Ditto"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Chandelure vs Crobat",
+                  "[ATTACK] Flamethrower until KO (vs Floatzel)",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Ditto switches in",
+                  "[SWITCH] Gengar",
+                  "KO Ditto"
+                ],
+                "tip": "If burned, KO Ferrothorn with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock until Samurott switches in",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "If Rhyperior switches in: switch Dragonite, Encore, 2x Dragon Dance."
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm until enemy switches"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Flamethrower until KO (vs Magmortar)",
+                          "[SWITCH] Raichu",
+                          "Encore",
+                          "Heal Chandelure",
+                          "[ATTACK] Surf until KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ferrothorn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower until KO (vs Nidoking)",
+                                  "[SWITCH] Raichu",
+                                  "1x Nasty Plot",
+                                  "[ATTACK] Surf until KO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Floatzel",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "[SWITCH] Chandelure",
+                                          "[ATTACK] Energy Ball until KO (vs Ditto)",
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "Stealth Rock",
+                                          "[STAY] Wait for it to KO itself"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Memento",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep until Ditto switches in",
+                          "[SWITCH] Gengar",
+                          "KO Ditto"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Magmortar",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Chandelure vs Crobat",
+                  "[ATTACK] Flamethrower until KO (vs Floatzel)",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Ditto switches in",
+                  "[SWITCH] Gengar",
+                  "KO Ditto"
+                ],
+                "tip": "If burned, KO Ferrothorn with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Check enemy move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sludge Bomb / Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "4x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower / Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Skarmory with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Charm until Tangrowth switches in",
+          "Stealth Rock",
+          "Softboiled until enemy switches"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Galvantula",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until KO (vs Rhyperior)",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite",
+                  "Encore",
+                  "2x Dragon Dance"
+                ],
+                "tip": "In sun, Rhyperior uses Heat Crash against Chansey."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Skuntank",
+          "Choose line below"
+        ],
+        "tip": "Use Softboiled and wait if it stays in.",
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Line 1 (Scrafty sweep)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use X Defense if Defense drops; KO Gliscor with Drain Punch + Crunch."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Line 2 (Dragonite follow-up)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Gliscor switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Cure poison (Full Heal / Antidote) before sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "Encore",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Galvantula",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower until KO (vs Rhyperior)",
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Rhyperior switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If Super Fang hits, use Softboiled again. KO Gengar with Surf.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "On Raichu switch: Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower until Lapras switches in",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Rhyperior switches in",
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Use Surf to KO Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower until KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stunfisk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (stall until Life Orb recoil drops it to ~70% HP)",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball until KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stunfisk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "3x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Swalot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock until Tangrowth switches in",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower until KO (vs Rhyperior)",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Check enemy move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drill Peck",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower / Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Skarmory with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot vs Skuntank",
+          "Choose line below"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Line 1 (Scrafty sweep)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use X Defense if Defense drops; KO Gliscor with Drain Punch + Crunch."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Line 2 (Dragonite follow-up)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance",
+                  "Sweep until Gliscor switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Cure poison (Full Heal / Antidote) before sweeping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Stealth Rock until Toxicroak switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Stunfisk": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure vs Scizor",
+          "[ATTACK] Flamethrower until KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stunfisk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (stall until Life Orb recoil drops it to ~70% HP)",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball until KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stunfisk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "3x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Swalot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Swalot": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure vs Scizor",
+          "[ATTACK] Flamethrower until KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stunfisk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (stall until Life Orb recoil drops it to ~70% HP)",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball until KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stunfisk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "3x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Swalot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Chandelure",
+          "[ATTACK] Flamethrower until KO (vs Rhyperior)",
+          "[SWITCH] Dragonite",
+          "Encore",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Electrode",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Check enemy move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chansey (let Electrode self-KO into Crobat)",
+                          "Softboiled",
+                          "[STAY] Wait for Crobat to KO itself"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "Check enemy move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Sludge Bomb / Earth Power",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[SWITCH] Dragonite",
+                                          "4x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Crobat recoil drops it to ~60% HP",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Memento (vs Tentacruel)",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ],
+                "tip": "KO Skarmory with Close Combat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venomoth": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure vs Scizor",
+          "[ATTACK] Flamethrower until KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stunfisk",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "3x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Floatzel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled (stall until Life Orb recoil drops it to ~70% HP)",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Shadow Ball until KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stunfisk",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "3x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If put to sleep by Yawn, wait to wake up naturally. If unconcerned about paralysis, Dragonite can use 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Swalot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Weezing": [
+      {
+        "actions": [
+          "Stealth Rock until Crobat switches in",
+          "Charm",
+          "Softboiled until Rhyperior switches in",
+          "[SWITCH] Raichu",
+          "2x Nasty Plot",
+          "[ITEM] X Speed",
+          "[ITEM] X Accuracy"
+        ],
+        "tip": "If Super Fang hits, use Softboiled again. KO Gengar with Surf.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "On Raichu switch: Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower until Lapras switches in",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Rhyperior switches in",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Alakazam",
+    "Arcanine",
+    "Blastoise",
+    "Charizard",
+    "Electivire",
+    "Espeon",
+    "Exeggutor",
+    "Flareon",
+    "Glaceon",
+    "Golduck",
+    "Golem",
+    "Gyarados",
+    "Heracross",
+    "Jolteon",
+    "Kingdra",
+    "Leafeon",
+    "Machamp",
+    "Magnezone",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Pidgeot",
+    "Politoed",
+    "Poliwrath",
+    "Rhyperior",
+    "Sandslash",
+    "Scizor",
+    "Skarmory",
+    "Tyranitar",
+    "Umbreon",
+    "Vaporeon",
+    "Venusaur"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock until Politoed/Poliwrath switches in",
+          "Sacrifice Scrafty",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind and sacrifice Jellicent",
+                  "[SWITCH] Gengar",
+                  "Attack",
+                  "[SWITCH] Scrafty",
+                  "Crunch",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "At +3 Attack/Speed, use Close Combat against Vaporeon.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sandslash crits and KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Sacrifice Chansey",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Acrobatics",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot and sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed/Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Nidoking/Nidoqueen switches in",
+          "[SWITCH] Gliscor",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Use Acrobatics (Flying Gem boosted) to KO Skarmory. Needs testing."
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ],
+        "tip": "Needs testing."
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock until Politoed/Poliwrath switches in",
+          "Sacrifice Scrafty",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock until Politoed/Poliwrath switches in",
+          "Sacrifice Scrafty",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot and sweep until Scizor KOs Gengar",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "Stay in and use Softboiled if needed. If burned, set up 3x Quiver Dance."
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Volcarona",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt until Alakazam switches in",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind and sacrifice Jellicent",
+                  "[SWITCH] Gengar",
+                  "Attack",
+                  "[SWITCH] Scrafty",
+                  "Crunch",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "At +3 Attack/Speed, use Close Combat against Vaporeon.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sandslash crits and KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Acrobatics (Flying Gem boosted) to KO Vaporeon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jolteon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Umbreon",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat against Blastoise."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed/Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Stay in and use Softboiled until it switches out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot and sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed/Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Leafeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Umbreon",
+            "steps": [
+              {
+                "actions": [
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Attack until Charizard switches in and sacrifice Volcarona",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Check item"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Non-Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona",
+                  "Flamethrower until Alakazam switches in and sacrifice Volcarona",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind and sacrifice Jellicent",
+                  "[SWITCH] Gengar",
+                  "Attack",
+                  "[SWITCH] Scrafty",
+                  "Crunch",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "At +3 Attack/Speed, use Close Combat against Vaporeon.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sandslash crits and KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "2x Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Politoed/Poliwrath switches in",
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Volcarona vs Politoed/Poliwrath",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Jellicent crit by Fire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Use Flamethrower against Ninetales.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Crit KOs Volcarona",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Light Screen",
+                                  "Softboiled to full until Sandslash switches in",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "2x Rock Polish"
+                                ],
+                                "tip": "Needs testing: check whether Gliscor needs +4 Speed."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Leafeon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Volcarona faces Machamp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Switches out after 1x Nasty Plot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep immediately"
+                        ],
+                        "tip": "Use Thunderbolt and Shadow Ball to KO Magnezone.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Magnezone crits and KOs Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Pidgeot": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Politoed": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[ITEM] Full Restore",
+                  "Wait for Blastoise",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "warning": "Raw note says generic \"吃药\" (use healing/stat item)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Poliwrath": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Chansey",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Crit KOs Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Aerodactyl switches in and sacrifice Gengar",
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Chansey low HP before second Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty to bait a Fighting-type"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Non-Life Orb",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Chansey crit before next Waterfall",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Chansey",
+                          "[SWITCH] Scrafty to bait a Fighting-type"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock until Politoed/Poliwrath switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[ITEM] X Speed",
+          "Encore"
+        ]
+      }
+    ],
+    "Sandslash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "Giga Drain"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sacrifice Volcarona",
+                          "[SWITCH] Gengar",
+                          "Thunderbolt until Alakazam switches in"
+                        ],
+                        "tip": "Follow the Alakazam line from here."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Jellicent",
+                          "Icy Wind and sacrifice Jellicent",
+                          "[SWITCH] Gengar",
+                          "Attack",
+                          "[SWITCH] Scrafty",
+                          "Crunch",
+                          "1x Dragon Dance",
+                          "Sweep"
+                        ],
+                        "tip": "At +3 Attack/Speed, use Close Combat against Vaporeon.",
+                        "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Chansey faints",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot and sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed/Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Kingler",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Thunderbolt until Tyranitar switches in",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Use Close Combat against Skarmory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock until Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Umbreon",
+          "2x Dragon Dance"
+        ]
+      }
+    ],
+    "Vaporeon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Stay in with Light Screen and Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Volcarona",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt until Alakazam switches in",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind and sacrifice Jellicent",
+                  "[SWITCH] Gengar",
+                  "Attack",
+                  "[SWITCH] Scrafty",
+                  "Crunch",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "At +3 Attack/Speed, use Close Combat against Vaporeon.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sandslash crits and KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "Use Acrobatics (Flying Gem boosted) to KO Vaporeon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot and sweep until Scizor KOs Gengar",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venusaur": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Power Whip",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to force a switch"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyarados",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Volcarona",
+                  "[SWITCH] Gengar",
+                  "Thunderbolt until Alakazam switches in",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Jellicent",
+                  "Icy Wind and sacrifice Jellicent",
+                  "[SWITCH] Gengar",
+                  "Attack",
+                  "[SWITCH] Scrafty",
+                  "Crunch",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "At +3 Attack/Speed, use Close Combat against Vaporeon.",
+                "warning": "Raw note says \"空间\" (Trick Room), which this Jellicent moveset does not have (likely shorthand or copy-paste for Icy Wind).",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Sandslash crits and KOs Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Politoed/Poliwrath",
+            "steps": [
+              {
+                "actions": [
+                  "Sacrifice Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

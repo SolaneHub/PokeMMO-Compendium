@@ -1,37 +1,70 @@
 {
   "enemyPool": [
+    "Articuno",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Dragonite",
     "Exeggutor",
     "Golduck",
+    "Hariyama",
+    "Jynx",
+    "Lapras",
+    "Lucario",
     "Magnezone",
-    "Mantine"
+    "Mantine",
+    "Nidoking",
+    "Nidoqueen",
+    "Raichu",
+    "Slowbro",
+    "Togekiss",
+    "Vileplume"
   ],
   "strategies": {
     "Exeggutor": [
       {
         "actions": [
-          "Stealth Rock facing Golduck",
-          "switch Gengar 2 facing Lapras",
-          "switch Scrafty to see skill"
+          "Stealth Rock"
         ],
+        "tip": "If it stays in or Lapras switches in, Charm and Softboiled to wait.",
         "variations": [
           {
             "kind": "ai",
-            "name": "if Zen Headbutt",
+            "name": "Golduck switches in",
             "steps": [
               {
                 "actions": [
-                  "Scrafty 3"
-                ]
-              }
-            ]
-          },
-          {
-            "kind": "ai",
-            "name": "if Drill Run",
-            "steps": [
-              {
-                "actions": [
-                  "Dragonite 2 (Don't Encore)"
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "tip": "If it stays in after 1x Nasty Plot, Gengar 3x Nasty Plot.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drill Run",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               }
             ]
@@ -42,29 +75,34 @@
     "Magnezone": [
       {
         "actions": [
-          "Stealth Rock facing Golduck",
-          "switch Gengar 2 facing Lapras",
-          "switch Scrafty to see skill"
+          "Stealth Rock until Golduck switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Lapras switches in",
+          "[SWITCH] Scrafty to scout move"
         ],
+        "tip": "If it stays in, Softboiled and wait. If Stealth Rock baits Lapras, Charm and Softboiled. If Golduck stays in, Gengar 3x Nasty Plot.",
         "variations": [
           {
             "kind": "ai",
-            "name": "if Zen Headbutt",
+            "name": "Zen Headbutt",
             "steps": [
               {
                 "actions": [
-                  "Scrafty 3"
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
                 ]
               }
             ]
           },
           {
             "kind": "ai",
-            "name": "if Drill Run",
+            "name": "Drill Run",
             "steps": [
               {
                 "actions": [
-                  "Dragonite 2 (Don't Encore)"
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
                 ]
               }
             ]
@@ -76,28 +114,33 @@
       {
         "actions": [
           "Stealth Rock",
-          "switch Gengar 2 facing Lapras",
-          "switch Scrafty to see skill"
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Lapras switches in",
+          "[SWITCH] Scrafty to scout move"
         ],
+        "tip": "If it stays in after 1x Nasty Plot, Gengar 3x Nasty Plot.",
         "variations": [
           {
             "kind": "ai",
-            "name": "if Zen Headbutt",
+            "name": "Zen Headbutt",
             "steps": [
               {
                 "actions": [
-                  "Scrafty 3"
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
                 ]
               }
             ]
           },
           {
             "kind": "ai",
-            "name": "if Drill Run",
+            "name": "Drill Run",
             "steps": [
               {
                 "actions": [
-                  "Dragonite 2 (Don't Encore)"
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
                 ]
               }
             ]
@@ -113,47 +156,1538 @@
         "variations": [
           {
             "kind": "ai",
-            "name": "Facing Golduck",
+            "name": "Golduck switches in",
             "steps": [
               {
                 "actions": [
-                  "switch Gengar 6"
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty to scout move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Drill Run",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
             "kind": "ai",
-            "name": "facing Bronzong",
+            "name": "Bronzong switches in",
             "steps": [
               {
                 "actions": [
-                  "Charm to see skill"
+                  "Charm to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
             "kind": "ai",
-            "name": "facing Lucario",
+            "name": "Lucario switches in",
             "steps": [
               {
                 "actions": [
-                  "switch Gengar 2 push to Claydol",
-                  "switch Scrafty to see skill"
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Psychic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches out to Mantine",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Lucario switches in",
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Claydol switches in",
+                                  "[SWITCH] Scrafty to scout move"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
             "kind": "ai",
-            "name": "facing Lapras",
+            "name": "Lapras switches in",
             "steps": [
               {
                 "actions": [
                   "Charm",
-                  "Softboiled facing Golduck",
-                  "switch Gengar 6"
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty to scout move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Zen Headbutt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Drill Run",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bronzong switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drill Run",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Psychic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Golduck switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar vs Lapras",
+                                  "[SWITCH] Scrafty to scout move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Zen Headbutt",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Drill Run",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "2x Dragon Dance (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "tip": "If it stays in after 1x Nasty Plot, Gengar 3x Nasty Plot and sweep.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drill Run",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "[SWITCH] Scrafty",
+                  "1x Dragon Dance",
+                  "Drain Punch",
+                  "1x Dragon Dance",
+                  "Sweep"
+                ],
+                "tip": "Lapras goes down to Drain Punch; use [ITEM] X Speed against Weavile to sweep."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Hariyama switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Jynx switches in",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras / Articuno switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Claydol switches in",
+                          "[SWITCH] Scrafty to scout move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Psychic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If it switches to Mantine, switch Chansey, Softboiled until Lucario, Gengar 1x Nasty Plot and sweep until Claydol, then switch Scrafty to scout move."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ],
+                                "tip": "If it switches to Lapras, Gengar 1x Nasty Plot and sweep until Claydol, then switch Scrafty to scout move."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball to KO",
+                          "[SWITCH] Scrafty vs Lapras to scout move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ice Beam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Heal Scrafty until Lucario switches in",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Scrafty vs Bronzong",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Drain Punch to KO Bronzong."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Psychic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Gengar vs Vileplume",
+                          "2x Nasty Plot (skip Encore)",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Self-Destruct",
+                    "steps": [
+                      {
+                        "actions": [
+                          "No strategy documented"
+                        ],
+                        "warning": "Pokeking entry for Lorelei > Lapras > Bronzong switches in > Self-Destruct has no documented action."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "tip": "If it stays in after 1x Nasty Plot, Gengar 3x Nasty Plot.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drill Run",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aqua Tail",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Golduck switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "tip": "If it stays in after 1x Nasty Plot, Gengar 3x Nasty Plot. If switching Gengar brings in Exeggutor, KO with Shadow Ball vs Magnezone, then Raichu Encore + [ITEM] X Speed + [ITEM] X Accuracy + Encore.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drill Run",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Softboiled until Hariyama switches in",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches out to Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Hariyama switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Sweep until Jynx switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Softboiled until Hariyama switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Hariyama switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Sweep until Jynx switches in",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches out to Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Hariyama switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Sweep until Jynx switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Softboiled until Hariyama switches in",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switches out to Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Hariyama switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "Sweep until Jynx switches in",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dewgong switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Dewgong switches in",
+                  "[ITEM] Energy Root",
+                  "Sweep"
+                ],
+                "tip": "If Dewgong comes out last, switch Chandelure and KO with Energy Ball."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Close Combat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Nidoking/Nidoqueen switches in",
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "If Lapras switches in after Encore, ignore it; if Dragonite switches in, switch Chansey to re-bait. If Nidoking/Nidoqueen uses Thunderbolt, Raichu 1x Nasty Plot + [ITEM] X Accuracy (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Cross Chop",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches out to Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Thunderbolt to KO",
+                                  "[SWITCH] Scrafty vs Jynx",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switches out to Bronzong",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Hariyama switches in",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "Sweep until Jynx switches in",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "2x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "2x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Heal Scrafty until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "[SWITCH] Scrafty vs Bronzong",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch to KO Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Psychic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Explosion (into Chansey)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "2x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyro Ball",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled until Dewgong switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Dewgong switches in",
+                  "[SWITCH] Chandelure",
+                  "Energy Ball to KO"
+                ],
+                "tip": "If Bronzong switches in after Encore, switch Chansey, Charm + Softboiled until Lapras, Charm, then Scrafty 2x Dragon Dance + [ITEM] X Attack."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Lapras switches in",
+          "[SWITCH] Scrafty to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Heal Scrafty until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Bronzong",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch to KO Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Lapras switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice Beam",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Heal Scrafty until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Bronzong",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Drain Punch to KO Bronzong."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Psychic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Scrafty to scout move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Articuno": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Claydol switches in",
+          "[SWITCH] Scrafty to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Claydol switches in",
+                          "[SWITCH] Scrafty to scout move"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Claydol switches in",
+          "[SWITCH] Scrafty to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Mantine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Claydol switches in",
+                          "[SWITCH] Scrafty to scout move"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Lucario switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "Sweep until Claydol switches in",
+                          "[SWITCH] Scrafty to scout move"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Lapras switches in",
+          "[SWITCH] Scrafty to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Heal Scrafty until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Bronzong",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch to KO Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Lapras switches in",
+          "[SWITCH] Scrafty to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Heal Scrafty until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Bronzong",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Drain Punch to KO Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Psychic",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "Stealth Rock until Bronzong switches in",
+          "Charm to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "2x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "2x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
+                ],
+                "tip": "Same line if switching Raichu into Nidoking/Nidoqueen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Self-Destruct (into Nidoking/Nidoqueen)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "1x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "2x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "Charm until Bronzong switches in",
+          "Stealth Rock to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Explosion",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu vs Nidoking/Nidoqueen",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "1x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "2x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "2x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
+                ],
+                "tip": "Same line if switching Raichu into Nidoking/Nidoqueen."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar vs Vileplume",
+                  "2x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
                 ]
               }
             ]

@@ -1,0 +1,1662 @@
+{
+  "enemyPool": [
+    "Altaria",
+    "Dragonite",
+    "Eelektross",
+    "Empoleon",
+    "Gardevoir",
+    "Gyarados",
+    "Lanturn",
+    "Ludicolo",
+    "Metagross",
+    "Mienshao",
+    "Milotic",
+    "Registeel",
+    "Roserade",
+    "Seaking",
+    "Serperior",
+    "Starmie",
+    "Swampert",
+    "Tentacruel",
+    "Togekiss",
+    "Wailord",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Altaria": [
+      {
+        "actions": [
+          "[LOCK] Altaria self lock",
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay (self lock Flamethrower)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Shadow Ball on Gyarados."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Swampert",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "[SWITCH] Pikachu"
+        ],
+        "warning": "Test; need data.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Hidden Power Ice (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ITEM] X Sp. Def",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "tip": "If Jirachi faints, Chandelure uses Energy Ball twice.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Registeel",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lanturn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "tip": "Grass Knot on Eelektross.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Hidden Power Ice on Roserade; Grass Knot on Seaking."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Wild Charge",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Pikachu faints, Scrafty Encore, X Attack + X Speed. No Rocky Helmet on Milotic."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Empoleon": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Leaf Blade on Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Heal any status conditions."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Whiscash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Roserade (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "Need data on non-self-lock teams."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Milotic (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Be wary of HP."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gardevoir": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Alternative: Gallade Encore, X Attack + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade / Roserade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x X Attack",
+                          "[ITEM] X Speed"
+                        ],
+                        "warning": "Test Dragonite 1x Hone Claws + X Attack + X Speed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Empoleon",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Whiscash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "tip": "If it stays in, KO it.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Swampert",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "[ATTACK] U-turn",
+          "[SWITCH] Pikachu"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rocky Helmet",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Rocky Helmet",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Leftovers",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gallade / Roserade (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "One team branch marked 'Need data' in raw notes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "No priority moves. Heal if needed. Earthquake on Lanturn. If Hydro Pump misses, hard switch and use X Speed first."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seaking (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seaking (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "On crit from Milotic, Scrafty 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump / Surf (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If it switches to Lanturn, follow the Lanturn solve. Registeel can KO at 45% HP; watch HP and heal if needed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt (if no burn)"
+                ],
+                "warning": "If burned: remove burn then continue? Maybe Full Restore if HP is really low?",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Whiscash",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gallade",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "tip": "Heal status condition if needed.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lanturn",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] U-turn",
+                                  "[SWITCH] Pikachu",
+                                  "[ATTACK] Encore",
+                                  "3x X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite"
+                ],
+                "tip": "Stays in if paralyzed.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Whiscash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn",
+                  "[SWITCH] Pikachu"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[STAY] Check item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "[ATTACK] Encore",
+                                  "2x X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Leftovers",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Pikachu",
+                                  "[ATTACK] Encore",
+                                  "3x X Sp. Atk",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] No solve recorded"
+                ],
+                "warning": "Need data."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seaking (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Swampert",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Registeel": [
+      {
+        "actions": [
+          "[SWITCH] Pikachu"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Leaf Storm",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] Check item"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore",
+                          "[ITEM] Max Potion",
+                          "[ATTACK] Thunderbolt"
+                        ],
+                        "warning": "Test with Hyper Potion or a cheaper item that heals 100+ HP instead of Max Potion.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Whiscash",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gallade",
+                                  "[ATTACK] Encore",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Life Orb (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Giga Drain",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "[ATTACK] Encore"
+                ],
+                "warning": "Test Stealth Rock, Encore, then Chandelure X Sp. Atk + X Speed."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seaking (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jirachi",
+                  "Stealth Rock",
+                  "[ATTACK] Encore",
+                  "[SWITCH] Chandelure",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seaking": [
+      {
+        "actions": [
+          "[LOCK] Seaking self lock",
+          "[ATTACK] U-turn",
+          "[SWITCH] Dragonite",
+          "1x Hone Claws",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Be wary of Rocky Helmet on Milotic; can use Energy Root before pushing for insurance."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "[ATTACK] U-turn"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower (KO)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Milotic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Energy Ball (let Chandelure faint)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Surf (self lock)",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "1x Hone Claws",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ],
+                                "tip": "Use Max Potion before pushing."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Scald",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "tip": "If it stays in, Thunderbolt and use Max Potion.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Registeel",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "[ATTACK] Encore",
+                                          "1x Hone Claws",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice Beam",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Registeel",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "[ATTACK] Encore",
+                                          "1x Hone Claws",
+                                          "[ITEM] X Attack",
+                                          "[ITEM] X Speed"
+                                        ],
+                                        "warning": "Test Gallade Encore, X Attack + X Speed."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Aqua Tail",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ITEM] X Defend",
+                                  "[ATTACK] Thunderbolt"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Registeel (self lock)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Pikachu",
+                                          "[ITEM] X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Eelektross",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chandelure",
+                                          "[SWITCH] Pikachu",
+                                          "[ATTACK] Encore",
+                                          "2x X Sp. Atk",
+                                          "[ITEM] X Speed"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Registeel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Jirachi",
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[STAY] Let Pikachu faint",
+                          "[SWITCH] Dragonite",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Dragonite"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Thunderbolt (self lock)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "2x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "[ATTACK] Encore",
+                          "1x Hone Claws",
+                          "[ITEM] X Attack",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Pikachu faints, Scrafty Encore, X Attack + X Speed.",
+                "warning": "One team branch marked 'Need data' in raw notes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "[ATTACK] U-turn",
+          "[SWITCH] Dragonite",
+          "[ATTACK] Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Power Gem",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Pikachu",
+                  "2x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Swampert": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "[ATTACK] Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "[SWITCH] Dragonite",
+          "[ATTACK] Encore",
+          "[SWITCH] Jirachi",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "3x X Sp. Atk",
+                  "[ITEM] X Speed"
+                ],
+                "warning": "If Pikachu faints, Scrafty Encore + 2x Dragon Dance / X Attack + X Speed ('?'). Test if Thunderbolt is a damage roll on Chandelure; Pikachu cannot KO Gardevoir."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "tip": "If facing Milotic, keep using Thunderbolt.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[STAY] No solve recorded"
+                ],
+                "warning": "Need data."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Whiscash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gallade",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] U-turn"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "[ITEM] X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If it switches out, switch back to Jirachi and reset push."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "No Rocky Helmet",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Pikachu",
+                          "[ATTACK] Encore",
+                          "3x X Sp. Atk",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Roserade / Gardevoir",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] U-turn",
+                          "[SWITCH] Dragonite",
+                          "[SWITCH] Jirachi",
+                          "[ATTACK] Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Empoleon",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Jirachi",
+                                  "[ATTACK] Encore",
+                                  "[ATTACK] Encore",
+                                  "[STAY] Let Jirachi faint",
+                                  "[SWITCH] Gallade",
+                                  "[ITEM] X Attack",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ludicolo",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Encore",
+                  "[STAY] Let Jirachi faint",
+                  "[SWITCH] Dragonite",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed",
+                  "[ATTACK] Encore"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wailord": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stay",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Registeel",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "[ATTACK] Encore",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Registeel is paralyzed, switch back to Jirachi and reset push."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lanturn",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Gallade",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Heal any status."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "[ATTACK] Thunderbolt"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Seaking (self lock)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "1x Hone Claws",
+                  "[ITEM] X Attack",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Be wary of Rocky Helmet on Milotic."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Eelektross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Pikachu",
+                  "[ATTACK] Encore",
+                  "[ITEM] X Sp. Atk",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "[SWITCH] Gallade",
+          "[ATTACK] Encore",
+          "[ITEM] X Attack",
+          "[ITEM] X Speed"
+        ]
+      }
+    ]
+  }
+}

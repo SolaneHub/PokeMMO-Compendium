@@ -1,0 +1,982 @@
+{
+  "enemyPool": [
+    "Articuno",
+    "Banette",
+    "Bronzong",
+    "Chansey",
+    "Claydol",
+    "Cloyster",
+    "Dewgong",
+    "Dragonite",
+    "Exeggutor",
+    "Golduck",
+    "Hariyama",
+    "Jynx",
+    "Lapras",
+    "Lucario",
+    "Magnezone",
+    "Mantine",
+    "Nidoking",
+    "Nidoqueen",
+    "Raichu",
+    "Slowbro",
+    "Togekiss",
+    "Vileplume",
+    "Weavile"
+  ],
+  "strategies": {
+    "Articuno": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor vs Lucario",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Needs testing."
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyro Ball",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep"
+                ],
+                "tip": "If burned, set up 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Zen Headbutt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore) vs Vileplume",
+                  "Sweep until Chansey switches in",
+                  "1x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gliscor",
+                  "[SWITCH] Volcarona",
+                  "Quiver Dance vs Lapras"
+                ],
+                "tip": "Needs testing: check who switches in after Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Explosion (into Nidoqueen/Nidoking)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Light Screen",
+                  "Wait for Chansey",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)",
+                  "Sweep until Chansey switches in",
+                  "2x Nasty Plot (to +6)"
+                ],
+                "tip": "Needs testing."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Scrafty vs Lapras",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Close Combat against Bronzong."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama (non-Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Hariyama switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm vs Hariyama",
+                          "[SWITCH] Jellicent",
+                          "Water Spout until Jynx switches in",
+                          "[SWITCH] Volcarona",
+                          "4x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Lapras switches in",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dewgong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "Sweep until Bronzong switches in",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atk",
+                  "Sweep"
+                ],
+                "tip": "If burned, set up 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chansey": [
+      {
+        "actions": [
+          "[SWITCH] Gengar vs Bronzong",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ],
+    "Claydol": [
+      {
+        "actions": [
+          "[SWITCH] Gliscor vs Lucario",
+          "2x Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Needs testing."
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Lapras switches in",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Exeggutor": [
+      {
+        "actions": [
+          "Stealth Rock until Golduck switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot until Lapras switches in",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "tip": "Stay in and use Softboiled if needed.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Golduck stays in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Lapras switches in on Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Wait for Golduck"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golduck": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot until Lapras switches in",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Golduck stays in after 1x Nasty Plot",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Lapras switches in on Chansey",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Wait for Golduck"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "3x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Bronzong switches in on Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Hariyama switches in",
+                  "[SWITCH] Jellicent",
+                  "Water Spout until Jynx switches in",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jynx": [
+      {
+        "actions": [
+          "Charm vs Hariyama",
+          "[SWITCH] Jellicent",
+          "Water Spout until Jynx switches in",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ice Beam",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[SWITCH] Jellicent vs Dragonite",
+                  "Ice Beam until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "Use Acrobatics against Banette."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "Shock Wave",
+                  "[SWITCH] Volcarona vs Nidoking"
+                ],
+                "tip": "Needs testing.",
+                "warning": "Raw note has uncertainty marker \"对尼多？\" (vs Nidoking?)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aqua Tail",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Wait for Golduck",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Golduck stays in after 1x Nasty Plot",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Hariyama switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm vs Hariyama",
+                          "[SWITCH] Jellicent",
+                          "Water Spout until Jynx switches in",
+                          "[SWITCH] Volcarona",
+                          "4x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Golduck stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Dragonite",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Lapras switches in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Other",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sweep until Claydol switches in",
+                          "[SWITCH] Gliscor",
+                          "Swords Dance",
+                          "Rock Polish"
+                        ],
+                        "tip": "If Claydol switches out, switch to Chansey to bait a Fighting-type and reset.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lucario",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot",
+                                  "Sweep until Claydol switches in",
+                                  "[SWITCH] Gliscor",
+                                  "Swords Dance",
+                                  "Rock Polish"
+                                ],
+                                "tip": "If Claydol switches out, switch to Chansey to bait a Fighting-type and reset."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore) vs Vileplume",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance vs Lapras"
+                        ],
+                        "tip": "Needs testing: check who switches in after Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Vileplume)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance vs Lapras until Mantine switches in",
+                          "Quiver Dance until Chansey switches in",
+                          "1x Quiver Dance (to +3)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Jellicent",
+          "[SWITCH] Chansey",
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep until Lapras switches in",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Other",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep until Claydol switches in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "tip": "If Claydol switches out, switch to Chansey to bait a Fighting-type and reset.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Claydol is locked into a Psychic move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "If Claydol switches out, switch to Chansey to bait a Fighting-type and reset."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magnezone": [
+      {
+        "actions": [
+          "Stealth Rock until Golduck switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot until Lapras switches in",
+          "[SWITCH] Gliscor",
+          "Swords Dance",
+          "Rock Polish"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Golduck stays in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot (to +6)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Lapras switches in on Stealth Rock",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Wait for Golduck"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mantine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Wait for Golduck"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Golduck stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gliscor vs Lucario",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore) vs Vileplume",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance vs Lapras"
+                        ],
+                        "tip": "Needs testing: check who switches in after Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Vileplume)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance vs Lapras"
+                        ],
+                        "tip": "Needs testing: check who switches in after Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen to force a switch"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Golduck",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot until Lapras switches in",
+                  "[SWITCH] Gliscor",
+                  "Swords Dance",
+                  "Rock Polish"
+                ],
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Golduck stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "2x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Gliscor vs Lucario",
+                  "Swords Dance",
+                  "Rock Polish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Zen Headbutt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot vs Vileplume",
+                          "Sweep until Chansey switches in",
+                          "1x Nasty Plot (to +6)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gliscor",
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance vs Lapras"
+                        ],
+                        "tip": "Needs testing: check who switches in after Quiver Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Explosion (into Vileplume)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance vs Lapras"
+                        ],
+                        "tip": "Needs testing: check who switches in after Quiver Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lapras",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Jellicent",
+                  "[SWITCH] Chansey",
+                  "Wait for Golduck"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Charm vs Hariyama",
+          "[SWITCH] Jellicent",
+          "Water Spout until Jynx switches in",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ]
+      }
+    ],
+    "Raichu": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Lapras switches in",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "Sweep until Lapras switches in",
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance"
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Charm vs Hariyama",
+          "[SWITCH] Jellicent",
+          "Water Spout until Jynx switches in",
+          "[SWITCH] Volcarona",
+          "4x Quiver Dance"
+        ]
+      }
+    ],
+    "Vileplume": [
+      {
+        "actions": [
+          "[SWITCH] Gengar vs Bronzong",
+          "[SWITCH] Gliscor",
+          "3x Swords Dance",
+          "Rock Polish"
+        ]
+      }
+    ]
+  }
+}

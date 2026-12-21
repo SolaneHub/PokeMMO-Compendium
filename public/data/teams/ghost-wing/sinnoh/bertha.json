@@ -1,0 +1,2408 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Amoonguss",
+    "Blastoise",
+    "Bronzong",
+    "Camerupt",
+    "Cloyster",
+    "Donphan",
+    "Druddigon",
+    "Durant",
+    "Emboar",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Golem",
+    "Hippowdon",
+    "Nidoking",
+    "Parasect",
+    "Quagsire",
+    "Rhyperior",
+    "Sableye",
+    "Seismitoad",
+    "Skarmory",
+    "Steelix",
+    "Sudowoodo",
+    "Tangrowth",
+    "Walrein",
+    "Whiscash"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "tip": "If it stays in, Charm and Softboiled; if it still stays in, keep using Charm.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore Reflect"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Nidoking",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ],
+                                        "tip": "Psychic KOs Gengar."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Nidoking",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "stays in",
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "Psychic KOs Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "KO -> baits Rhyperiorcheck Rhyperior branch"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Amoonguss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore",
+                  "[SWITCH] Chansey",
+                  "Charm to Durant",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atkitem"
+                ],
+                "tip": "If burned, can 3x Dragon Dance"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "baits Gengar",
+                          "SableyeEncore [SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "may face Blastoise, Quagsire"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "Drain Punch KO baits Blastoise",
+                          "1x Dragon Dance"
+                        ],
+                        "warning": "has Rock Blast risk, sackSalamence"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance+heal"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Parasect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore [SWITCH] Volcarona"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blastoise/Quagsire",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch KO baits Blastoise/Quagsire",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance+heal"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyro Ball",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Drain Punch KO baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Camerupt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] ChanseySoftboiled",
+                                  "wait for baits Tangrowth",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "warning": "Needs testing."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Blastoise",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Volcaronavs Parasect",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "confirmed 2Heatproof Bronzong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Parasect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Parasect",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tangrowth",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "forces out"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "Giga Drain KO",
+                          "baits Camerupt",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "baits Tangrowth",
+                          "[SWITCH] Volcarona",
+                          "2x DanceSweep"
+                        ],
+                        "tip": "Branch if it stays in.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "stays inFire Blast",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Earthquake KO",
+                                  "baits?[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cloyster": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Charm and Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire move",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperior",
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperiorcheck Rhyperior branch"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Volcarona",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If burned, skip X-Item; watch HP against Druddigon (2HKO)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Donphan": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance+heal"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcaronavs Parasect",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Heatproof Bronzongconfirmed 2"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Druddigon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "KO'd; brings in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Recover",
+                          "forces out baits Gengar",
+                          "Light Screen",
+                          "stays in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "[SWITCH] Volcarona or vs DruddigonDragon move, set up (see above)/Psychic lock Flamethrower KODruddigon/Unexpected: Sudowoodo comes inBranch setup.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "VolcaronaUnexpected: faces Sudowoodo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Steelix and Seismitoad."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "baits Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Light Screen",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Emboar/Durant",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperior",
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits RhyperiorScrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Seismitoad",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Durant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "KO -> baits Golem/Rhyperior",
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "Stealth Rock",
+                  "baits Rhyperior",
+                  "[SWITCH] SableyeReflect",
+                  "Recover",
+                  "forces out baits Gengar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hippowdon",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "baits Durant",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atkitem"
+                ],
+                "tip": "If burned, 3x Quiver Dance without X Sp. Atk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Walrein",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "DruddigonDragon move",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SalamenceKO"
+                ],
+                "warning": "Needs testing.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "baits Durant",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits Fighting-type",
+                  "GengarEncore [SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits RhyperiorScrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperior",
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Hippowdon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defense3"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Emboar": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperior",
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits RhyperiorScrafty",
+                          "[ITEM] X Defense2x Dance"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Choose line"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] VolcaronaKO -> baits Blastoise",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "Unexpected: if Rhyperior uses Rock Blast and Salamence survives, sack Salamence"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "baits Gengar",
+                          "SableyeEncore [SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "may face Blastoise, Quagsire"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in or drops Def and refuses to switch, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcaronavs RhyperiorDrain Punch KO baits Walrein/Nidoking",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "KO'd; brings in Quagsire/Blastoise",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "check item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "SableyeEncore [SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "may face Quagsire, Blastoise"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "non-Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] SableyeReflect",
+                                  "Light Screen",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Recover",
+                          "forces out baits Gengar",
+                          "Light Screen",
+                          "stays in [SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "[SWITCH] Volcarona or vs DruddigonDragon move, set up (see above)/Psychic lock Flamethrower KODruddigon/Unexpected: Sudowoodo comes insee below branch"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sudowoodo",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] SableyeReflect",
+                                  "sack",
+                                  "[SWITCH] Scrafty",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire move/Durant",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[ITEM] X Defenseitem2x Dance"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperior",
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits RhyperiorScrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Golem": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Psychic KOs Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hippowdon": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance+[ITEM] X Sp. Atkitem"
+                ],
+                "tip": "If burned, can 3x Dragon Dance"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore",
+                  "[SWITCH] Volcaronavs Rhyperior",
+                  "Drain Punch KO baits Walrein/Nidoking",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ],
+                "tip": "Psychic KOs Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Brick Break",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays inBrick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Drain Punch KO baits Blastoise",
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "baits Parasect",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Volcarona",
+                  "Drain Punch KO baits Blastoise",
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Volcaronavs Parasect",
+                  "1x Dragon Dance"
+                ],
+                "warning": "Needs testing./confirmed 2Heatproof Bronzong"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Quagsire": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore [SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "may face Quagsire, Blastoise"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tangrowth",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "baits Rhyperior (Leftovers)",
+                  "Salamence",
+                  "[SWITCH] Volcarona",
+                  "Giga Drain KO",
+                  "baits Blastoise",
+                  "2x DanceSweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire move",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits RhyperiorScrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "KO -> baits Rhyperior",
+                          "Scrafty",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If HP is low, 1x Dragon Dance then Drain Punch before setting up further; if Gliscor switches in, go straight to 3x Dragon Dance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance+heal"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Volcaronavs Rhyperior",
+                  "Drain Punch KO baits Walrein/Nidoking",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior/Hippowdon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Charm to Durant",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "[ITEM] X Sp. Atk"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SalamenceKO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Rhyperior",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Scrafty",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If low HP, drain first."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Volcarona",
+                          "Giga Drain KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Camerupt",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled",
+                                  "baits Tangrowth",
+                                  "[SWITCH] Volcarona",
+                                  "2x DanceSweep"
+                                ],
+                                "tip": "Branch if it stays in.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Cameruptstays inFire Blast",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "Earthquake KO",
+                                          "baits?[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "DruddigonDragon move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] SableyeReflect",
+                                  "Recover",
+                                  "forces out baits Gengar",
+                                  "Light Screen",
+                                  "stays in",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "[SWITCH] Volcarona or vs DruddigonDragon move, set up (see above)/Psychic lock Flamethrower KODruddigon/Unexpected: Sudowoodo comes inBranch setup.",
+                                "variations": [
+                                  {
+                                    "kind": "unexpected",
+                                    "name": "VolcaronaUnexpected: faces Sudowoodo",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Steelix and Seismitoad."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "non-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "stays inCharm",
+                          "Softboiledback full",
+                          "if it still refuses to switch",
+                          "Counter forces it out"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Durant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance"
+                                ],
+                                "tip": "Psychic KOs Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Absol",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "GengarEncore [SWITCH] Volcaronavs RhyperiorDrain Punch KO baits Walrein/Nidoking",
+                                  "1x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "Encore [SWITCH] Volcarona"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Blastoise/Quagsire",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Parasect",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Brick Break",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance"
+                                        ],
+                                        "tip": "confirmed 2Heatproof Bronzong"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Leech Life",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance+heal"
+                                        ],
+                                        "tip": "confirmed 2Heatproof Bronzong"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rock Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcaronavs Parasect",
+                  "1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sableye": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Charm.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "(Already Charmed into) Durant",
+            "steps": [
+              {
+                "actions": [
+                  "(GengarEncore [SWITCH] Chansey, Charm, baits Durant)",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance+[ITEM] X Sp. Atkitem"
+                ],
+                "tip": "If burned, 3x Quiver Dance without X Sp. Atk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "Giga Drain KO",
+                  "baits Camerupt",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "baits Tangrowth",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Branch if it stays in.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "stays inFire Blast",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Earthquake KO",
+                          "baits Tangrowth",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "KO'd; brings in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Recover",
+                          "forces out baits Gengar",
+                          "Light Screen",
+                          "stays in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "[SWITCH] Volcarona or vs DruddigonDragon move, set up (see above)/Psychic lock Flamethrower KODruddigon/Unexpected: Sudowoodo comes inBranch setup.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "VolcaronaUnexpected: faces Sudowoodo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Steelix and Seismitoad."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "baits Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Light Screen",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled; if it still stays in, KO with Counter.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore",
+                  "[SWITCH] Volcaronavs Rhyperior",
+                  "Drain Punch KO baits Walrein/Nidoking",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "KO'd; brings in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Recover",
+                          "forces out baits Gengar",
+                          "Light Screen",
+                          "stays in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "[SWITCH] Volcarona or vs DruddigonDragon move, set up (see above)/Psychic lock Flamethrower KODruddigon/Unexpected: Sudowoodo comes inBranch setup.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "VolcaronaUnexpected: faces Sudowoodo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Steelix and Seismitoad."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Light Screen",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sudowoodo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Counter",
+                  "KO'd; brings in"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits DruddigonDragon move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Recover",
+                          "forces out baits Gengar",
+                          "Light Screen",
+                          "stays in",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance",
+                          "Sweep"
+                        ],
+                        "tip": "[SWITCH] Volcarona or vs DruddigonDragon move, set up (see above)/Psychic lock Flamethrower KODruddigon/Unexpected: Sudowoodo comes inBranch setup.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "VolcaronaUnexpected: faces Sudowoodo",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Steelix and Seismitoad."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] SableyeReflect",
+                          "Light Screen",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Drain Punch KO baits Camerupt",
+                  "[SWITCH] ChanseySoftboiled",
+                  "wait for Tangrowth",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Branch if it stays in on Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Fire Blastkeeps staying in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Earthquake KO",
+                          "baits?[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Durant",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore",
+                  "[SWITCH] Chanseyvs Hippowdon",
+                  "Charm",
+                  "baits Durant",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance",
+                  "[ITEM] X Sp. Atkitem"
+                ],
+                "tip": "If burned, go straight to 3x Quiver Dance without X Sp. Atk."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore",
+                  "[SWITCH] Volcaronavs Rhyperior",
+                  "Grass move Grass KO baits Walrein/Nidoking",
+                  "1x DanceSweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Super Fangstays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "baits Absol",
+                  "GengarEncore [SWITCH] Volcaronavs Rhyperior",
+                  "Grass KO baits Walrein/Nidoking",
+                  "1x DanceSweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Whiscash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcaronavs Parasect",
+                  "[SWITCH] Volcarona",
+                  "1x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "baits Parasect",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Leech Life",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance+heal"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Brick Break",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "confirmed 2Heatproof Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

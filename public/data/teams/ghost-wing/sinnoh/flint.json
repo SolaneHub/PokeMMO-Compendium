@@ -1,0 +1,3018 @@
+{
+  "enemyPool": [
+    "Arcanine",
+    "Blaziken",
+    "Bouffalant",
+    "Bronzong",
+    "Cacturne",
+    "Camerupt",
+    "Charizard",
+    "Conkeldurr",
+    "Dragonite",
+    "Drifblim",
+    "Entei",
+    "Flareon",
+    "Haxorus",
+    "Heat Rotom",
+    "Houndoom",
+    "Infernape",
+    "Lopunny",
+    "Lucario",
+    "Ludicolo",
+    "Magmortar",
+    "Maractus",
+    "Medicham",
+    "Ninetales",
+    "Rapidash",
+    "Salamence",
+    "Steelix",
+    "Typhlosion"
+  ],
+  "strategies": {
+    "Arcanine": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock (baits Blaziken)"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Option 1",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance",
+                  "[ITEM] Heal"
+                ],
+                "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Option 2",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamenceuse",
+                  "2x Close Combat",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blaziken": [
+      {
+        "actions": [
+          "[SWITCH] Salamence",
+          "2x Dragon Dance",
+          "[ITEM] Heal ([ITEM] X Accuracy)"
+        ],
+        "warning": "keep 44.4%HP"
+      }
+    ],
+    "Bouffalant": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "[SWITCH] Salamence"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits Bouffalant",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Volcarona",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Stealth Rock baits Maractus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "baits Steelix",
+                          "check Steelix branch"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Stealth Rock baits Camerupt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "switches out Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "check main branch"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Magmortar/Dragonite",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits Bouffalant",
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Volcarona",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If burned, skip X-Item; can Drain Punch/Giga Drain Steelix."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Stealth Rock baits Maractus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "baits Steelix",
+                          "check Steelix branch"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Stealth Rock baits Camerupt",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "switches out Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "check main branch"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (baits Blaziken; choose option)"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Salamenceuse 2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Choose option"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamenceuse",
+                          "2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Cacturne": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Camerupt": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Defense2x Dance"
+                        ],
+                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Maractus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Magmortar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] SalamenceKODragonitebaits"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bouffalant",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "[SWITCH] Salamence"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Magmortar",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "2x Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Volcarona",
+                                                  "[ITEM] X Defense2"
+                                                ],
+                                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Charizard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "3x Dragon Dance",
+                  "[ITEM] Heal"
+                ],
+                "warning": "keep HP above 37.7%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Conkeldurr": [
+      {
+        "actions": [
+          "GengarEncore [SWITCH] Chansey"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Steelix",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "baits Conkeldurr",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "baits Magmortar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Conkeldurrstays inRecover/switches out Ludicoloignore /Drain Punch / Giga Drain+Flamethrower KOLudicolo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Dragonite": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Choose option"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamenceuse",
+                          "2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Defense2x Dance"
+                        ],
+                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "tip": "If Camerupt comes in, keep using Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bouffalant",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Magmortar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[SWITCH] SalamenceKODragonitebaits"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bouffalant",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "[SWITCH] Salamence"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Magmortar",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "2x Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Volcarona",
+                                                  "[ITEM] X Defense2"
+                                                ],
+                                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (baits Blaziken; choose option)"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamenceuse",
+                          "2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Camerupt",
+            "steps": [
+              {
+                "actions": [
+                  "moves firstSoftboiled",
+                  "check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore [SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "baits Dragonitedirectly Sweep/SteelixNo threat."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Drifblim": [
+      {
+        "actions": [
+          "Softboiled",
+          "forces out"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Entei": [
+      {
+        "actions": [
+          "Charm",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Charizard",
+                  "Scraftyuse Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Close Combat",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "continue Close Combat",
+                                  "KO -> baits Lopunny",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Maractus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lopunny",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Volcaronavs Charizard",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "continue Dragon Dance (to +2 total)"
+                        ],
+                        "tip": "Close Combat Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flareon": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "1x Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "switches out",
+            "steps": [
+              {
+                "actions": [
+                  "Sweep until /direct switch to Bronzong",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Sp. Atkitem+1x Quiver Dance"
+                ],
+                "tip": "always first use item/If burned, no use 3x Dragon Dance"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "Softboileduse Close Combat",
+          "[SWITCH] Gengar",
+          "Encore",
+          "3x Nasty Plot"
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "Softboileduse Close Combat",
+          "[SWITCH] Gengar",
+          "Encore",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Lopunny": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Charizard",
+                  "Scraftyuse Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Close Combat",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "continue Close Combat",
+                                  "KO",
+                                  "baits Lopunny",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Maractus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lopunny",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Volcaronavs Charizard",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Scraftycontinue Dragon Dance (to +2 total)"
+                        ],
+                        "tip": "Close Combat Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "wait for Haxorus",
+          "Softboileduse Close Combat",
+          "[SWITCH] Gengar",
+          "Encore",
+          "3x Nasty Plot"
+        ]
+      }
+    ],
+    "Ludicolo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "baits Magmortar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Conkeldurrstays inRecover/switches out Ludicoloignore /Drain Punch / Giga Drain+Flamethrower KOLudicolo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeReflect",
+                  "baits Magmortar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Conkeldurrstays inRecover/switches out Ludicoloignore /Drain Punch / Giga Drain+Flamethrower KOLudicolo"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Choose option"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Salamence",
+                          "[ITEM] X Defense2+heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamenceuse",
+                          "2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Shadow Ball"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Medichammoves first, KO -> baits Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "KO -> baits Steelix/Typhlosion",
+                    "steps": [
+                      {
+                        "actions": [
+                          "ChanseySoftboiled",
+                          "baits Cacturne",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Steelixstays inCharm, Softboiled, baits Typhlosion, Magmortarcontinue Softboiled, wait for switches out /switches out Salamenceignore"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Medichammoves first, KO -> baits Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Gengar",
+                          "[SWITCH] Salamencevs Ludicolo",
+                          "1x DanceSweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Medichammoves first, KO -> baits Ludicolo",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "baits Magmortar",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "baits Bronzong",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Volcarona",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Charizard",
+                  "Scraftyuse Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Close Combat",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "baits Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "continue Close Combat",
+                                  "KO",
+                                  "baits Lopunny",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Maractus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lopunny",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Volcaronavs Charizard",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "continue Dragon Dance (to +2 total)"
+                        ],
+                        "tip": "Close Combat Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cross Chop",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore [SWITCH] Volcaronavs Charizard",
+                  "Scraftyuse Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Close Combat",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "continue Close Combat",
+                                  "KO",
+                                  "baits Lopunny",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Maractus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lopunny",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Volcaronavs Charizard",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (baits Blaziken)",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "3x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "keep HP above 37.7%"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch / Giga Drain",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "vs Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Salamencevs Dragonite",
+                                          "KO -> baits"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Volcarona",
+                                                  "[ITEM] X Defense2"
+                                                ],
+                                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Bouffalant",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "[SWITCH] Salamence"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Magmortar",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Volcarona",
+                                                          "2x Quiver Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Steelix",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "Volcarona",
+                                                          "[ITEM] X Defense2"
+                                                        ],
+                                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Maractus": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Blaziken",
+            "steps": [
+              {
+                "actions": [
+                  "Choose option"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Salamenceuse 2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Volcarona",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Arcanine",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock (baits Blaziken; choose option)"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Salamenceuse 2x Close Combat",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance",
+                          "[ITEM] Heal"
+                        ],
+                        "warning": "If KO'd by crit, switch to Gengar for 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Lopunny",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Volcaronavs Charizard",
+                                  "Scraftyuse Dragon Dance"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "[SWITCH] Scrafty, 1x Dragon Dance, switches out Entei",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Close Combat",
+                                          "KO -> baits"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "continue Close Combat",
+                                                  "KO",
+                                                  "baits Lopunny",
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "1x Nasty Plot",
+                                                  "Sweep"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Maractus",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "2x Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Lopunny",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Sableye",
+                                                  "[SWITCH] Volcaronavs Charizard",
+                                                  "[SWITCH] Scrafty",
+                                                  "2x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "continue Dragon Dance (to +2 total)"
+                                        ],
+                                        "tip": "Close Combat Steelix."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Medicham",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] GengarKO"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Typhlosion/Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Chansey",
+                                          "Softboiled",
+                                          "baits Maractus",
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ],
+                                        "tip": "Steelixstays inCharm, Softboiled, baits Typhlosion, Magmortarcontinue Softboiled, wait for switches out /switches out Salamenceignore"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "tip": "If it still stays in, Charm and Softboiled.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Salamencevs Dragonite",
+                                          "KO -> baits"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Bouffalant",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "[SWITCH] Salamence"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Steelix",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "Volcarona",
+                                                          "[ITEM] X Defense2"
+                                                        ],
+                                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Magmortar",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Volcarona",
+                                                          "2x Quiver Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "[ITEM] X Defense2x Dance"
+                                                ],
+                                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Medicham": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "High Jump Kick",
+            "steps": [
+              {
+                "actions": [
+                  "GengarKO",
+                  "baits"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "Focus Sash Houndoom is no threat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock",
+                          "baits Cacturne",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ],
+                        "tip": "Steelixstays inCharm, Softboiled, baits Typhlosion, Magmortarcontinue Softboiled, wait for switches out /switches out Salamenceignore"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ludicolo",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled",
+                          "baits Magmortar",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "1x Nasty Plot",
+                          "baits Bronzong",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "stays incontinue Encore 4"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "baits Medicham",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Rapidash": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeReflect",
+                  "baits Magmortar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Conkeldurrstays inRecover/switches out Ludicoloignore /Drain Punch / Giga Drain+Flamethrower KOLudicolo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "Softboileduse Close Combat",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "GengarKO -> baits Typhlosion/Steelix",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "baits Maractus",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Steelixstays inCharm, Softboiled, baits Typhlosion, Magmortarcontinue Softboiled, wait for switches out /switches out Salamenceignore"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeReflect",
+                  "baits Magmortar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Conkeldurrstays inRecover/switches out Ludicoloignore /Drain Punch / Giga Drain+Flamethrower KOLudicolo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Cacturne",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Drain Punch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[SWITCH] Salamencevs DragoniteKO -> baits"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Bouffalant",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Gengar",
+                                                  "[SWITCH] Salamence"
+                                                ],
+                                                "variations": [
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Magmortar",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "[SWITCH] Volcarona",
+                                                          "2x Quiver Dance"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "kind": "ai",
+                                                    "name": "Steelix",
+                                                    "steps": [
+                                                      {
+                                                        "actions": [
+                                                          "Volcarona",
+                                                          "[ITEM] X Defense2"
+                                                        ],
+                                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Volcarona",
+                                                  "[ITEM] X Defense2"
+                                                ],
+                                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Endeavor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance+heal/1x Dragon Dance+[ITEM] X Defense"
+                        ],
+                        "warning": "no use [ITEM] X DefenseHPneed keep 37.7%"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bouffalant",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Magmortar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[SWITCH] Salamencevs Dragonite",
+                          "KO -> baits"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bouffalant",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "[SWITCH] Salamence"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Volcarona",
+                                          "[ITEM] X Defense2"
+                                        ],
+                                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "[ITEM] X Defense2"
+                                ],
+                                "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Volcarona",
+                          "[ITEM] X Defense2"
+                        ],
+                        "tip": "If burned, skip X-Item; you can Drain Punch/Giga Drain Steelix to recover HP first if low."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lopunny",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "[SWITCH] Volcaronavs Charizard",
+                  "Scraftyuse Dragon Dance"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Entei",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Close Combat",
+                          "KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Maractus",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "continue Close Combat KO",
+                                  "baits Lopunny",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Lopunny",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Sableye",
+                                  "[SWITCH] Volcaronavs Charizard",
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "continue Dragon Dance (to +2 total)"
+                        ],
+                        "tip": "Close Combat Steelix."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "GengarKO -> baits Typhlosion/Steelix",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "baits Maractus",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Steelixstays inCharm, Softboiled, baits Typhlosion, Magmortarcontinue Softboiled, wait for switches out /switches out Salamenceignore"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Conkeldurr",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "baits Magmortar",
+                  "Light Screen",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Conkeldurrstays inRecover/switches out Ludicoloignore /Drain Punch / Giga Drain+Flamethrower KOLudicolo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Typhlosion": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Medicham",
+            "steps": [
+              {
+                "actions": [
+                  "GengarKO -> baits Typhlosion/Steelix",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "baits Maractus",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Steelixstays inCharm, Softboiled, baits Typhlosion, Magmortarcontinue Softboiled, wait for switches out /switches out Salamenceignore"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

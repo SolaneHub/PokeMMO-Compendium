@@ -1,0 +1,870 @@
+{
+  "enemyPool": [
+    "Abomasnow",
+    "Altaria",
+    "Beartic",
+    "Blissey",
+    "Froslass",
+    "Gallade",
+    "Glalie",
+    "Hariyama",
+    "Lanturn",
+    "Metagross",
+    "Mienshao",
+    "Mismagius",
+    "Nidoqueen",
+    "Serperior",
+    "Skarmory",
+    "Togekiss",
+    "Vanilluxe",
+    "Walrein"
+  ],
+  "strategies": {
+    "Abomasnow": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock vs Mienshao",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Beartic": [
+      {
+        "actions": [
+          "[LOCK] Encore with Gengar",
+          "[ATTACK] Shadow Ball on Walrein",
+          "[SWITCH] Chansey",
+          "Stealth Rock vs Gallade",
+          "2x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Blissey": [
+      {
+        "actions": [
+          "Stealth Rock vs Mienshao",
+          "1x Nasty Plot",
+          "Sweep until Blissey",
+          "3x Nasty Plot (skip Encore)"
+        ],
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Switch to Walrein on Gengar Encore",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "[SWITCH] Chandelure vs Mienshao",
+                  "[ATTACK] Flamethrower to KO",
+                  "[SWITCH] Raichu vs Lanturn",
+                  "[SWITCH] Gengar vs Blissey",
+                  "1x Nasty Plot (skip Encore)",
+                  "Sweep until Blissey",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Froslass": [
+      {
+        "actions": [
+          "Stealth Rock vs Hariyama",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Thunderbolt to KO Froslass."
+      }
+    ],
+    "Gallade": [
+      {
+        "actions": [
+          "2x Nasty Plot (skip Encore)"
+        ],
+        "tip": "If burned after setting up, use Full Heal."
+      }
+    ],
+    "Glalie": [
+      {
+        "actions": [
+          "Stealth Rock vs Mienshao",
+          "1x Nasty Plot"
+        ]
+      }
+    ],
+    "Hariyama": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ],
+        "tip": "Use Thunderbolt to KO Froslass."
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Blissey",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Walrein",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Lanturn",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Thunderbolt to KO Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[ATTACK] Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Walrein",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Mienshao",
+                          "[SWITCH] Gengar",
+                          "[ATTACK] Shadow Ball to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Altaria",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Lanturn",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled vs Hariyama",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Thunderbolt to KO Froslass."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Hariyama",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "Use Thunderbolt to KO Froslass."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Walrein",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Lanturn",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mamoswine",
+            "steps": [
+              {
+                "actions": [
+                  "2x Charm",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Drain Punch KOs Metagross, Close Combat KOs Skarmory. Alternate: switch Scrafty vs Walrein, X Defend + 2x Dragon Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mienshao": [
+      {
+        "actions": [
+          "1x Nasty Plot",
+          "Wait for Mienshao to KO itself"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Altaria / Glalie",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock vs Metagross",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Raichu",
+                  "1x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If Walrein switches in: switch Chansey, Softboiled vs Altaria, switch Chandelure, Memento, 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Blissey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Blissey",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stay in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "2x Dragon Dance"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switch to Skarmory",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chandelure",
+                                  "[ATTACK] Flamethrower to KO",
+                                  "[SWITCH] Raichu vs Lanturn",
+                                  "[SWITCH] Gengar vs Blissey",
+                                  "1x Nasty Plot (skip Encore)",
+                                  "Sweep until Blissey",
+                                  "3x Nasty Plot"
+                                ],
+                                "tip": "If Walrein switches in against Raichu, ignore it and continue the sequence."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Switch to Blissey",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Close Combat to KO Skarmory."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Skarmory",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "[ATTACK] Flamethrower to KO",
+                          "[SWITCH] Chansey vs Walrein",
+                          "Softboiled vs Blissey",
+                          "1x Nasty Plot (skip Encore)",
+                          "Sweep until Blissey",
+                          "3x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Dragonite",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Stealth Rock",
+                  "Light Screen",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock vs Mienshao",
+          "1x Nasty Plot",
+          "Sweep until Blissey",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Walrein",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Lanturn",
+                  "[SWITCH] Chansey",
+                  "Softboiled",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled vs Gallade",
+                  "1x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Softboiled vs Metagross",
+          "2x Nasty Plot"
+        ],
+        "tip": "If you do not want to take damage, use X Speed."
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Blissey",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Thunderbolt to KO Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Softboiled vs Metagross",
+          "2x Nasty Plot"
+        ],
+        "tip": "If you do not want to take damage, use X Speed."
+      }
+    ],
+    "Vanilluxe": [
+      {
+        "actions": [
+          "Softboiled vs Gallade",
+          "1x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Walrein": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "vs Metagross",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Walrein",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "[LOCK] Encore with Gengar",
+                  "[ATTACK] Shadow Ball on Lanturn",
+                  "[SWITCH] Chansey",
+                  "Softboiled vs Metagross",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Beartic",
+            "steps": [
+              {
+                "actions": [
+                  "[LOCK] Encore with Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Gallade",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Chansey vs Walrein",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "vs Gallade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "vs Beartic",
+                    "steps": [
+                      {
+                        "actions": [
+                          "1x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Mienshao",
+            "steps": [
+              {
+                "actions": [
+                  "1x Nasty Plot",
+                  "Sweep until Blissey",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "tip": "If there is no Blissey, sweep directly."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled vs Hariyama",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "If Super Fang hits, use Softboiled again. Use Thunderbolt to KO Froslass."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "vs Hariyama",
+            "steps": [
+              {
+                "actions": [
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Thunderbolt to KO Froslass."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

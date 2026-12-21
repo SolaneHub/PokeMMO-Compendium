@@ -1,0 +1,1202 @@
+{
+  "enemyPool": [
+    "Alakazam",
+    "Arbok",
+    "Crobat",
+    "Fan Rotom",
+    "Frost Rotom",
+    "Gengar",
+    "Golduck",
+    "Gyarados",
+    "Heat Rotom",
+    "Houndoom",
+    "Hydreigon",
+    "Krookodile",
+    "Lucario",
+    "Mandibuzz",
+    "Marowak",
+    "Muk",
+    "Seismitoad",
+    "Shiftry",
+    "Toxicroak",
+    "Umbreon",
+    "Wash Rotom"
+  ],
+  "strategies": {
+    "Golduck": [
+      {
+        "actions": [
+          "Softboiled until Marowak switches in",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance"
+        ],
+        "tip": "Use Fire Punch to KO Gengar."
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Houndoom",
+                  "Stealth Rock until Lucario switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Houndoom",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Sphere",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Chansey vs Hydreigon",
+                  "Stealth Rock until Alakazam switches in",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Crunch gets disabled/locked, use Close Combat to KO Alakazam and Arbok."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Crunch gets disabled/locked, use Close Combat to KO Alakazam and Arbok."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "2x Charm",
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Flamethrower until Gyarados switches in",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "If switching to Dragonite brings in Seismitoad: Scrafty [ITEM] X Sp. Def + 2x Dragon Dance; if Crunch gets locked, use Close Combat to KO Gyarados; use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gengar switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball to KO",
+                  "[SWITCH] Dragonite vs Gyarados",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Houndoom",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk switches in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Charm",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball to KO",
+                          "[SWITCH] Dragonite vs Gyarados / Seismitoad",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Use Fire Punch to KO Gengar."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Power / Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Charm until Muk switches in",
+                  "Softboiled until Gengar switches in",
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad / Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "[SWITCH] Dragonite",
+          "2x Dragon Dance (skip Encore)"
+        ],
+        "tip": "Use Fire Punch to KO Gengar.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Switch Dragonite vs Muk",
+            "steps": [
+              {
+                "actions": [
+                  "Charm until Gengar switches in",
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball to KO",
+                  "[SWITCH] Dragonite vs Gyarados / Seismitoad",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heat Rotom": [
+      {
+        "actions": [
+          "Charm until Muk switches in",
+          "Charm until Gengar switches in",
+          "[SWITCH] Chandelure",
+          "Shadow Ball to KO"
+        ],
+        "tip": "Also Charm if it stays in.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Gyarados / Seismitoad switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Shiftry": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Flamethrower to KO",
+                  "[SWITCH] Dragonite vs Gyarados / Seismitoad",
+                  "2x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Charm",
+                  "Softboiled",
+                  "Charm",
+                  "Softboiled",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gengar switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball to KO",
+                          "[SWITCH] Dragonite vs Seismitoad / Gyarados",
+                          "2x Dragon Dance (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Check damage"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "~35% HP (no Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until Marowak switches in",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Use Fire Punch to KO Gengar; if Sp. Def drops, check branch.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Sp. Def dropped",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "1x Nasty Plot (skip Encore)",
+                                  "Thunderbolt to KO Drapion",
+                                  "[SWITCH] Chansey vs Gengar",
+                                  "Softboiled until Marowak switches in",
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Fire Punch to KO Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~35% HP (Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Seismitoad / Gyarados switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance (skip Encore)"
+                                ],
+                                "tip": "Use Fire Punch to KO Gengar."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Muk switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Charm until Gyarados switches in",
+                                  "[SWITCH] Dragonite",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Use Fire Punch to KO Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "~25% HP (no Life Orb)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "Light Screen",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball to KO"
+                        ],
+                        "tip": "If Focus Sash triggers, keep attacking.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Krookodile switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty to scout move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Crunch",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Earthquake",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Dragonite",
+                                          "3x Dragon Dance (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Hydreigon switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If Marowak is in team slot 3, Dragonite 2x Dragon Dance works; use Fire Punch to KO Gengar.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Umbreon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Houndoom",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Muk switches in",
+            "steps": [
+              {
+                "actions": [
+                  "2x Charm",
+                  "[SWITCH] Chandelure"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Gyarados switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Use Fire Punch to KO Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Gengar switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball to KO",
+                          "[SWITCH] Dragonite vs Gyarados",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Use Fire Punch to KO Dragonite."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Not scared / stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Flamethrower until Gyarados / Seismitoad switches in",
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Use Fire Punch to KO Dragonite."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Alakazam": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Chandelure",
+          "Shadow Ball until Hydreigon switches in",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If Crunch gets disabled/locked, use Close Combat to KO Alakazam and Arbok."
+      }
+    ],
+    "Hydreigon": [
+      {
+        "actions": [
+          "Stealth Rock until Alakazam switches in",
+          "[SWITCH] Scrafty",
+          "[SWITCH] Chandelure",
+          "Shadow Ball until Hydreigon switches in",
+          "[SWITCH] Scrafty",
+          "2x Dragon Dance"
+        ],
+        "tip": "If it stays in, Softboiled and wait. If Crunch gets locked, use Close Combat to KO Alakazam and Arbok."
+      }
+    ],
+    "Arbok": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Poison Jab",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled until Alakazam switches in",
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If it stays in after Softboiled, Charm. If Crunch gets locked, use Close Combat to KO Alakazam and Arbok."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Alakazam switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Chandelure",
+                  "Shadow Ball until Hydreigon switches in",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gunk Shot",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "[SWITCH] Raichu",
+                  "Encore",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance vs Umbreon"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Marowak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Wash Rotom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Hydro Pump",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled until opponent switches"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Use Fire Punch to KO Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crobat switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until Crobat drops to ~60% HP from recoil",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball to KO",
+                          "[SWITCH] Scrafty vs Krookodile to scout move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ],
+                                "tip": "Use Fire Punch to KO Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "1x Nasty Plot (skip Encore)",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "tip": "Use Surf to KO Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Alakazam switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball until Hydreigon switches in",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "If Crunch gets disabled/locked, use Close Combat to KO Alakazam and Arbok."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Krookodile switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Frost Rotom": [
+      {
+        "actions": [
+          "Softboiled until Marowak switches in",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance"
+        ],
+        "tip": "Use Fire Punch to KO Gengar."
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Softboiled until Marowak switches in",
+          "[SWITCH] Dragonite",
+          "4x Dragon Dance"
+        ],
+        "tip": "Use Fire Punch to KO Gengar."
+      }
+    ],
+    "Marowak": [
+      {
+        "actions": [
+          "Stealth Rock to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Use Fire Punch to KO Gengar. If crit, Softboiled before switching to Dragonite."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Bonemerang",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ],
+                "tip": "Use Fire Punch to KO Gengar. If crit or hit by Double-Edge, Softboiled before switching to Dragonite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Toxicroak": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mandibuzz": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Houndoom",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "If it stays in after Encore, still switch Scrafty; use Surf to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ],
+                "tip": "Use Surf to KO Gengar."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Houndoom",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen",
+                  "Softboiled until opponent switches"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance (skip Encore)"
+                        ],
+                        "tip": "Use Fire Punch to KO Gengar."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crobat switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled until Crobat drops to ~60% HP from recoil",
+                          "[SWITCH] Chandelure",
+                          "Shadow Ball to KO",
+                          "[SWITCH] Scrafty vs Krookodile to scout move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Dragonite",
+                                  "3x Dragon Dance (skip Encore)"
+                                ],
+                                "tip": "Use Fire Punch to KO Gengar."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Fan Rotom": [
+      {
+        "actions": [
+          "Stealth Rock until Lucario switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Scrafty vs Houndoom",
+          "3x Dragon Dance"
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "Wait until Crobat drops to ~60% HP from recoil",
+          "[SWITCH] Chandelure",
+          "Shadow Ball to KO",
+          "[SWITCH] Scrafty vs Krookodile to scout move"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crunch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance (skip Encore)"
+                ],
+                "tip": "Use Fire Punch to KO Gengar."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

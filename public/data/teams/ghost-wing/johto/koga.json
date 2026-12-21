@@ -1,0 +1,2131 @@
+{
+  "enemyPool": [
+    "Arbok",
+    "Ariados",
+    "Bisharp",
+    "Crobat",
+    "Ditto",
+    "Electrode",
+    "Ferrothorn",
+    "Floatzel",
+    "Flygon",
+    "Forretress",
+    "Gengar",
+    "Gliscor",
+    "Hypno",
+    "Lanturn",
+    "Lapras",
+    "Lucario",
+    "Magmortar",
+    "Muk",
+    "Nidoking",
+    "Nidoqueen",
+    "Ninetales",
+    "Parasect",
+    "Rhyperior",
+    "Samurott",
+    "Scizor",
+    "Sharpedo",
+    "Skarmory",
+    "Skuntank",
+    "Starmie",
+    "Stunfisk",
+    "Swalot",
+    "Tangrowth",
+    "Tentacruel",
+    "Venomoth",
+    "Weezing"
+  ],
+  "strategies": {
+    "Ariados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Megahorn",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Tangrowth enters",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "1x Quiver Dance",
+                  "Heal",
+                  "1x Quiver Dance (2x total)"
+                ],
+                "tip": "If burned, skip X Defense and just use 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect",
+                  "Light Screen",
+                  "Wait for Lapras"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep Light Screen up",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Gengar with Earthquake."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Check if it switches"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled",
+                          "Crobat enters",
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Reflect",
+                          "Wait for Lapras",
+                          "Light Screen",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Gengar with Earthquake."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Super Fang (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Encore landed",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Reflect",
+                                  "Check switch-in"
+                                ],
+                                "tip": "If it stays in, set up Light Screen.",
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Magmortar",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Light Screen",
+                                          "[SWITCH] Volcarona",
+                                          "1x Quiver Dance",
+                                          "Sweep until Ditto enters",
+                                          "Trade hits and sack Volcarona",
+                                          "[SWITCH] Salamence",
+                                          "Dragon Claw KO"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Lapras (direct switch-in)",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "(Light Screen) Check move"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Water move",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Salamence",
+                                                  "3x Dragon Dance"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Ice move",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Volcarona",
+                                                  "2x Quiver Dance"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Missed Encore; Lapras enters directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "Check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Water move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "3x Dragon Dance"
+                                        ],
+                                        "tip": "KO Gengar with Earthquake."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ice move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Missed Encore; Magmortar enters directly",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "[SWITCH] Volcarona",
+                                  "1x Quiver Dance",
+                                  "Sweep until Ditto enters",
+                                  "Trade hits and sack Volcarona",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Claw KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb Brave Bird / Cross Poison",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Nidoking/Nidoqueen",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Electrode",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Reflect",
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Refuses to switch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Reflect",
+                          "Light Screen",
+                          "Wait for switch-in"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Nidoqueen",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ],
+                                "tip": "Can heal with Giga Drain on Zoroark."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Skuntank enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Defense drops, must use [ITEM] X Defense. Use Giga Drain on Parasect to heal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance (2x total)"
+                        ],
+                        "tip": "Guaranteed 3HKO on Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "1x Quiver Dance",
+                  "Heal",
+                  "1x Quiver Dance (2x total)"
+                ],
+                "tip": "If burned, skip X Defense and just use 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ariados",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "[SWITCH] Volcarona vs Tangrowth",
+                  "[ITEM] X Defense",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If burned, skip X Defense."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heat Wave",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "Wait for switch",
+                  "Electrode enters",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ditto": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona vs Ferrothorn",
+                  "Flamethrower KO",
+                  "Nidoking enters",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Burn is fine. When Ditto enters, switch to Gengar, 2x Nasty Plot (skip Encore), Thunderbolt KO (2HKO with Stealth Rock). If Ditto enters second-to-last, follow branch.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Flamethrower KO brings in Crobat / Nidoking switches to Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Magmortar enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "When Ditto enters, 1x Quiver Dance again and trade hits (1 turn of Light Screen left). If Volcarona faints, Salamence cleans up with Dragon Claw."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Ditto enters second-to-last, leaving Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "tip": "6.3% chance Hydro Pump OHKOs full-HP Gengar; if KO'd, use Chansey Counter.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Direct trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Trade hits with Thunderbolt"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe Encore line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "[SWITCH] Gengar",
+                                  "Thunderbolt KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "First Thunderbolt unexpectedly paralyzes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for AI to heal",
+                          "Use Thunderbolt twice",
+                          "If not KO'd, [SWITCH] Chansey and wait for self-KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electrode": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Thunderbolt",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ferrothorn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona vs Ferrothorn",
+                  "Flamethrower KO",
+                  "Nidoking enters",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Burn is fine. When Ditto enters, switch to Gengar, 2x Nasty Plot (skip Encore), Thunderbolt KO (2HKO with Stealth Rock). If Ditto enters second-to-last, follow branch.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Flamethrower KO brings in Crobat / Nidoking switches to Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Magmortar enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "When Ditto enters, 1x Quiver Dance again and trade hits (1 turn of Light Screen left). If Volcarona faints, Salamence cleans up with Dragon Claw."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Ditto enters second-to-last, leaving Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "tip": "6.3% chance Hydro Pump OHKOs full-HP Gengar; if KO'd, use Chansey Counter.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Direct trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Trade hits with Thunderbolt"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe Encore line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "[SWITCH] Gengar",
+                                  "Thunderbolt KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "First Thunderbolt unexpectedly paralyzes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for AI to heal",
+                          "Use Thunderbolt twice",
+                          "If not KO'd, [SWITCH] Chansey and wait for self-KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Floatzel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scizor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona vs Ferrothorn",
+                  "Flamethrower KO",
+                  "Nidoking enters",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Burn is fine. When Ditto enters, switch to Gengar, 2x Nasty Plot (skip Encore), Thunderbolt KO (2HKO with Stealth Rock). If Ditto enters second-to-last, follow branch.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Flamethrower KO brings in Crobat / Nidoking switches to Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Magmortar enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "When Ditto enters, 1x Quiver Dance again and trade hits (1 turn of Light Screen left). If Volcarona faints, Salamence cleans up with Dragon Claw."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Ditto enters second-to-last, leaving Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "tip": "6.3% chance Hydro Pump OHKOs full-HP Gengar; if KO'd, use Chansey Counter.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Direct trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Trade hits with Thunderbolt"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe Encore line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "[SWITCH] Gengar",
+                                  "Thunderbolt KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "First Thunderbolt unexpectedly paralyzes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for AI to heal",
+                          "Use Thunderbolt twice",
+                          "If not KO'd, [SWITCH] Chansey and wait for self-KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Flygon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Encore one extra time."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Forretress": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Continue Encore",
+                          "3x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gengar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect",
+                  "Light Screen",
+                  "Wait for Lapras"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Gengar with Earthquake."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Skuntank enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Defense drops, must use [ITEM] X Defense. Use Giga Drain on Parasect to heal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance (2x total)"
+                        ],
+                        "tip": "Guaranteed 3HKO on Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hypno": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lanturn": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Skuntank enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Defense drops, must use [ITEM] X Defense. Use Giga Drain on Parasect to heal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance (2x total)"
+                        ],
+                        "tip": "Guaranteed 3HKO on Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Keep Light Screen up",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "[SWITCH] Chansey vs Skuntank",
+                  "Stealth Rock",
+                  "Lucario enters",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Skuntank enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Defense drops, must use [ITEM] X Defense. Can heal with Giga Drain on Parasect.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance (2x total)"
+                        ],
+                        "tip": "Guaranteed 3HKO on Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Magmortar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona vs Ferrothorn",
+                  "Flamethrower KO",
+                  "Nidoking enters",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Burn is fine. When Ditto enters, switch to Gengar, 2x Nasty Plot (skip Encore), Thunderbolt KO (2HKO with Stealth Rock). If Ditto enters second-to-last, follow branch.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Flamethrower KO brings in Crobat / Nidoking switches to Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Magmortar enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "When Ditto enters, 1x Quiver Dance again and trade hits (1 turn of Light Screen left). If Volcarona faints, Salamence cleans up with Dragon Claw."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Ditto enters second-to-last, leaving Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "tip": "6.3% chance Hydro Pump OHKOs full-HP Gengar; if KO'd, use Chansey Counter.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Direct trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Trade hits with Thunderbolt"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe Encore line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "[SWITCH] Gengar",
+                                  "Thunderbolt KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "First Thunderbolt unexpectedly paralyzes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for AI to heal",
+                          "Use Thunderbolt twice",
+                          "If not KO'd, [SWITCH] Chansey and wait for self-KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoking": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "[SWITCH] Volcarona vs Ferrothorn",
+                  "Flamethrower KO",
+                  "Nidoking enters",
+                  "[SWITCH] Scrafty",
+                  "[ITEM] X Sp. Def",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Burn is fine. When Ditto enters, switch to Gengar, 2x Nasty Plot (skip Encore), Thunderbolt KO (2HKO with Stealth Rock). If Ditto enters second-to-last, follow branch.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Flamethrower KO brings in Crobat / Nidoking switches to Crobat",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "Magmortar enters",
+                          "[SWITCH] Volcarona",
+                          "1x Quiver Dance"
+                        ],
+                        "tip": "When Ditto enters, 1x Quiver Dance again and trade hits (1 turn of Light Screen left). If Volcarona faints, Salamence cleans up with Dragon Claw."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Ditto enters second-to-last, leaving Floatzel",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Choose line"
+                        ],
+                        "tip": "6.3% chance Hydro Pump OHKOs full-HP Gengar; if KO'd, use Chansey Counter.",
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Direct trade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Trade hits with Thunderbolt"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Safe Encore line",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Sableye",
+                                  "Encore",
+                                  "[SWITCH] Gengar",
+                                  "Thunderbolt KO"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "First Thunderbolt unexpectedly paralyzes",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Wait for AI to heal",
+                          "Use Thunderbolt twice",
+                          "If not KO'd, [SWITCH] Chansey and wait for self-KO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earth Power",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore and sack Sableye",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Sludge Wave",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earth Power (move switch)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sludge Wave",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Recover",
+                          "Wait for Earth Power",
+                          "Encore and sack Sableye",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Recover",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ninetales": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "1x Quiver Dance",
+                  "Heal",
+                  "1x Quiver Dance (2x total)"
+                ],
+                "tip": "If burned, skip X Defense and just use 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Parasect": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If Parasect stays in, use Softboiled.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Skuntank enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Defense drops, must use [ITEM] X Defense. Use Giga Drain on Parasect to heal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance (2x total)"
+                        ],
+                        "tip": "Guaranteed 3HKO on Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "1x Quiver Dance",
+                  "Heal",
+                  "1x Quiver Dance (2x total)"
+                ],
+                "tip": "If burned, skip X Defense and just use 2x Quiver Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Spam Recover until Lapras enters"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Gengar with Earthquake."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "3x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scizor": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If burned, 3x Quiver Dance and skip X Sp. Atk."
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Tangrowth",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "1x Quiver Dance",
+                  "Heal",
+                  "1x Quiver Dance (2x total)"
+                ],
+                "tip": "If burned, skip X Defense and just use 2x Quiver Dance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skarmory": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "tip": "Disguised Skarmory (Zoroark) may change moves; follow the matching branch.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drill Peck (stays in)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance",
+                  "(Heal)"
+                ],
+                "tip": "Heal if HP < 16.7% (Rocky Helmet recoil)."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Recover",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Skuntank": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "Skuntank enters",
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ],
+                "tip": "If Defense drops, must use [ITEM] X Defense. Use Giga Drain on Parasect to heal.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches to Gliscor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "1x Dragon Dance (2x total)"
+                        ],
+                        "tip": "Guaranteed 3HKO on Gliscor."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Starmie": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Toxicroak",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "tip": "Use Encore one extra time."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Stunfisk": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona vs Scizor",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If burned, skip X Sp. Atk and use 3x Quiver Dance."
+      }
+    ],
+    "Swalot": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona vs Scizor",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If burned, skip X Sp. Atk and use 3x Quiver Dance."
+      }
+    ],
+    "Tangrowth": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Volcarona",
+          "[ITEM] X Defense",
+          "1x Quiver Dance",
+          "Heal",
+          "1x Quiver Dance (2x total)"
+        ],
+        "tip": "If burned, skip X Defense and just use 2x Quiver Dance."
+      }
+    ],
+    "Tentacruel": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Scald",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "If it stays in, use Reflect and Recover. Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life Orb Flamethrower",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Recover",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dark Pulse",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Sableye",
+                  "Light Screen and sack Sableye",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Electrode",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Nidoqueen enters",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "2x Quiver Dance"
+                ],
+                "tip": "Volcarona can set up 3x Quiver Dance; at +2, small chance to miss KO on Tentacruel, but no threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Venomoth": [
+      {
+        "actions": [
+          "[SWITCH] Volcarona vs Scizor",
+          "1x Quiver Dance",
+          "[ITEM] X Sp. Atk"
+        ],
+        "tip": "If burned, skip X Sp. Atk and use 3x Quiver Dance."
+      }
+    ],
+    "Weezing": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Crobat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Reflect",
+                  "Light Screen",
+                  "Wait for Lapras"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Lapras (direct switch-in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "(Light Screen) Check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "3x Dragon Dance"
+                                ],
+                                "tip": "KO Gengar with Earthquake."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

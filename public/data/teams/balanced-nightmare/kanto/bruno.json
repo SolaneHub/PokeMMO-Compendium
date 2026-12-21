@@ -1,0 +1,1549 @@
+{
+  "enemyPool": [
+    "Aggron",
+    "Blastoise",
+    "Eelektross",
+    "Electivire",
+    "Gliscor",
+    "Heracross",
+    "Hitmonchan",
+    "Hitmonlee",
+    "Hitmontop",
+    "Infernape",
+    "Krookodile",
+    "Lucario",
+    "Machamp",
+    "Metagross",
+    "Muk",
+    "Rhyperior",
+    "Salamence",
+    "Seismitoad",
+    "Slowbro",
+    "Staraptor",
+    "Steelix",
+    "Torterra",
+    "Ursaring"
+  ],
+  "strategies": {
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock until Metagross / Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Krookodile",
+          "[SWITCH] Chansey",
+          "Softboiled until Metagross / Machamp switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+      }
+    ],
+    "Slowbro": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ],
+                "tip": "If faster than Gengar, skip the second Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switch Gengar, Metagross switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chandelure",
+                          "Flamethrower to KO",
+                          "[SWITCH] Chansey vs Slowbro",
+                          "Softboiled until Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Krookodile",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Switch Gengar, Machamp switches out",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Krookodile",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Machamp / Metagross switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hitmonchan switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Ursaring switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Dragonite",
+                  "Dragon Claw to KO",
+                  "[SWITCH] Chansey vs Slowbro",
+                  "Softboiled until Staraptor switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Metagross / Machamp (Flame Orb) switches in",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock until Metagross / Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Krookodile",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Metagross / Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot"
+                ],
+                "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Muk": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Ursaring switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty (sack)",
+                  "[SWITCH] Dragonite",
+                  "Dragon Claw to KO",
+                  "[SWITCH] Chansey vs Slowbro",
+                  "Softboiled until Staraptor switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "tip": "If Steelix switches in, Raichu 2x Nasty Plot + [ITEM] X Speed + [ITEM] X Accuracy."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Ursaring": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Muk switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ursaring switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty (sack)",
+                          "[SWITCH] Dragonite",
+                          "Dragon Claw to KO",
+                          "[SWITCH] Chansey vs Slowbro",
+                          "Softboiled until Staraptor switches in",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Muk switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "tip": "If it stays in, Softboiled.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Staraptor switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Steelix": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Staraptor switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ursaring switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Sack Scrafty",
+                          "[SWITCH] Dragonite",
+                          "Dragon Claw to KO",
+                          "[SWITCH] Chansey vs Slowbro"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Softboiled until Staraptor switches in",
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Steelix switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed",
+                                  "[ITEM] X Accuracy"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Switches out to Machamp",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "Shadow Ball once"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Steelix switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Raichu",
+                                                  "2x Nasty Plot",
+                                                  "[ITEM] X Speed",
+                                                  "[ITEM] X Accuracy"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "Muk switches in",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "[SWITCH] Chansey",
+                                                  "Softboiled until Staraptor switches in",
+                                                  "[SWITCH] Gengar",
+                                                  "3x Nasty Plot (skip Encore)"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Steelix",
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hitmontop switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp / Staraptor / Electivire switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Staraptor switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Faster than Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "KO",
+                  "[SWITCH] Chansey vs Steelix",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Slower than Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "KO",
+                  "[SWITCH] Chansey vs Steelix",
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hitmontop switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Machamp / Electivire switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Steelix",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Machamp / Electivire switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If Hitmontop switches in, Gengar 2x Nasty Plot (skip Encore)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Machamp": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Drain Punch (Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Krookodile switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock until Metagross / Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Krookodile",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Metagross / Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Staraptor switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Machamp switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Shadow Ball vs Steelix",
+                                  "[SWITCH] Chansey",
+                                  "Softboiled"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Machamp / Staraptor / Electivire switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Hitmontop switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Switches out to Rhyperior",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Dragonite",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dynamic Punch",
+            "steps": [
+              {
+                "actions": [
+                  "Shadow Ball once"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Torterra switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Darmanitan switches in",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball at +2 to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hitmonlee switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Raichu",
+                                  "[SWITCH] Chandelure",
+                                  "Flamethrower to KO",
+                                  "[SWITCH] Chansey vs Blastoise",
+                                  "Softboiled until Electivire switches in",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Steelix switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Raichu",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed",
+                          "[ITEM] X Accuracy"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Switches out to Machamp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "[SWITCH] Chansey"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ursaring switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty (sack)",
+                                          "[SWITCH] Dragonite",
+                                          "Dragon Claw to KO",
+                                          "[SWITCH] Chansey vs Slowbro",
+                                          "Softboiled until Staraptor switches in",
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Seismitoad switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Infernape switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Muk switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Stealth Rock"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Staraptor switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "3x Nasty Plot (skip Encore)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ursaring switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty (sack)",
+                                  "[SWITCH] Dragonite",
+                                  "Dragon Claw to KO",
+                                  "[SWITCH] Chansey vs Slowbro"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Stays in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Softboiled until Staraptor switches in",
+                                          "[SWITCH] Gengar",
+                                          "3x Nasty Plot (skip Encore)"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Steelix switches in",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Raichu",
+                                          "2x Nasty Plot",
+                                          "[ITEM] X Speed",
+                                          "[ITEM] X Accuracy"
+                                        ],
+                                        "tip": "If it switches to Machamp: Gengar Encore, Shadow Ball vs Steelix, then Raichu 2x Nasty Plot + [ITEM] X Speed + [ITEM] X Accuracy."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Drain Punch (no Flame Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Switches out to Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Hitmonchan switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Torterra": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Torterra",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Darmanitan switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Same if it switches out right after Encore."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Blastoise": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Torterra",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Darmanitan switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Same if it switches directly to Torterra."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hitmonlee switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Flamethrower to KO",
+                  "[SWITCH] Chansey vs Blastoise",
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Torterra",
+                  "[SWITCH] Chansey",
+                  "Softboiled until Darmanitan switches in",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Darmanitan switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hitmonchan switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[SWITCH] Dragonite vs Seismitoad",
+                  "3x Dragon Dance"
+                ],
+                "tip": "If it stays in after 1x Nasty Plot, Gengar 2x Nasty Plot and sweep."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Machamp switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Torterra switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "3x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Shadow Ball vs Torterra",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Darmanitan switches in",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Meteor Mash",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Flamethrower to KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Blastoise switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled until Hitmonlee switches in",
+                          "[SWITCH] Chandelure",
+                          "Flamethrower to KO",
+                          "[SWITCH] Chansey vs Blastoise",
+                          "Softboiled until Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Rhyperior switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Dragonite",
+                          "2x Dragon Dance",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hammer Arm",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Krookodile",
+                  "[SWITCH] Raichu",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed",
+                  "[ITEM] X Accuracy"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Infernape switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "[SWITCH] Dragonite vs Seismitoad",
+                  "3x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Hitmonlee switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chandelure",
+                  "Flamethrower to KO",
+                  "[SWITCH] Chansey vs Blastoise",
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Shadow Ball vs Rhyperior",
+                  "[SWITCH] Dragonite",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Hitmonlee": [
+      {
+        "actions": [
+          "[SWITCH] Chandelure",
+          "Flamethrower to KO",
+          "[SWITCH] Chansey vs Blastoise",
+          "Softboiled until Machamp switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot",
+          "[ITEM] X Speed"
+        ]
+      }
+    ],
+    "Gliscor": [
+      {
+        "actions": [
+          "Softboiled until Hitmonlee switches in",
+          "[SWITCH] Chandelure",
+          "Flamethrower to KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Blastoise switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled until Machamp switches in",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Electivire": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball once"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot",
+                  "KO"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hitmonlee switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Raichu",
+                          "[SWITCH] Chandelure",
+                          "Flamethrower to KO"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Blastoise switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "Softboiled until Machamp switches in",
+                                  "[SWITCH] Gengar",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Steelix switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hitmontop switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Staraptor / Machamp / Electivire switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Rhyperior switches in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock until Heracross switches in",
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot"
+                ],
+                "tip": "Machamp is not a threat."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Aggron": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled until Hitmonchan switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Hitmonchan": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "2x Nasty Plot (skip Encore)"
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Check for Intimidate"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "No Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Heracross switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Rhyperior",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Heracross / Electivire switches in",
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot"
+                        ],
+                        "tip": "Machamp is not a threat."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Infernape switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot",
+                          "[SWITCH] Dragonite vs Seismitoad",
+                          "3x Dragon Dance",
+                          "[ITEM] X Accuracy"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Intimidate",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Hitmonchan switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Metagross / Machamp switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Shadow Ball vs Krookodile",
+                          "[SWITCH] Chansey",
+                          "Softboiled until Metagross / Machamp switches in",
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot"
+                        ],
+                        "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Seismitoad": [
+      {
+        "actions": [
+          "Softboiled until Infernape switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[SWITCH] Dragonite vs Seismitoad",
+          "3x Dragon Dance"
+        ],
+        "tip": "If it stays in after 1x Nasty Plot, Gengar 2x Nasty Plot and sweep. If Machamp switches in, switch Scrafty and continue with Gengar 1x Nasty Plot."
+      }
+    ],
+    "Infernape": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "1x Nasty Plot",
+          "[SWITCH] Dragonite vs Seismitoad",
+          "3x Dragon Dance"
+        ],
+        "tip": "If it stays in after 1x Nasty Plot, Gengar 2x Nasty Plot and sweep."
+      }
+    ],
+    "Rhyperior": [
+      {
+        "actions": [
+          "Stealth Rock until Heracross switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Rhyperior",
+          "[SWITCH] Chansey",
+          "Softboiled until Heracross / Electivire switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Machamp is not a threat."
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "[SWITCH] Chansey vs Rhyperior",
+          "Stealth Rock until Electivire / Heracross switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Rhyperior",
+          "[SWITCH] Chansey",
+          "Softboiled until Electivire / Heracross switches in",
+          "[SWITCH] Gengar",
+          "1x Nasty Plot"
+        ],
+        "tip": "Machamp is not a threat."
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock until Metagross / Machamp switches in",
+          "[SWITCH] Gengar",
+          "Encore",
+          "Shadow Ball vs Krookodile",
+          "[SWITCH] Chansey",
+          "Softboiled until Metagross / Machamp switches in",
+          "[SWITCH] Gengar",
+          "2x Nasty Plot"
+        ],
+        "tip": "If it switches out after 1x Nasty Plot, sweep immediately."
+      }
+    ],
+    "Hitmontop": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "[SWITCH] Gengar",
+          "3x Nasty Plot (skip Encore)"
+        ]
+      }
+    ]
+  }
+}

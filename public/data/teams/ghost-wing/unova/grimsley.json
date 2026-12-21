@@ -1,0 +1,2055 @@
+{
+  "enemyPool": [
+    "Absol",
+    "Bisharp",
+    "Chandelure",
+    "Crobat",
+    "Espeon",
+    "Garchomp",
+    "Gyarados",
+    "Haxorus",
+    "Honchkrow",
+    "Houndoom",
+    "Kingdra",
+    "Krookodile",
+    "Liepard",
+    "Luxray",
+    "Mismagius",
+    "Roserade",
+    "Salamence",
+    "Samurott",
+    "Scrafty",
+    "Serperior",
+    "Sharpedo",
+    "Spiritomb",
+    "Staraptor",
+    "Tyranitar"
+  ],
+  "strategies": {
+    "Absol": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)",
+                          "Encore"
+                        ],
+                        "tip": "Absol has Focus Sash."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bisharp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (until Absol enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bisharp": [
+      {
+        "actions": [
+          "Check for Air Balloon"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock (wait for Samurott)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1: X Speed sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ],
+                        "tip": "Close Combat Samurott (very small chance to miss the KO) / Crunch Serperior."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2: X Speed + Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Drain Punch to KO (until Samurott enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 3: X Defense + 2x Dragon Dance",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "No Air Balloon",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "tip": "If Bisharp stays in, use Softboiled.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Softboiled"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Fire Fang",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Charm",
+                                  "Softboiled (until Staraptor enters)"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "option",
+                                    "name": "Volcarona line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "[ITEM] X Defense",
+                                          "3x Quiver Dance"
+                                        ],
+                                        "tip": "If burned, skip X Defense and Giga Drain to heal."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Gengar line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Gengar",
+                                          "2x Nasty Plot (skip Encore)",
+                                          "[ITEM] X Defense"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "option",
+                                    "name": "Salamence line",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "[SWITCH] Sableye",
+                                  "Reflect",
+                                  "Recover",
+                                  "Light Screen (force out Chandelure)",
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ],
+                                "tip": "If Garchomp stays in, keep using Recover. Earthquake can KO Garchomp."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Staraptor",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Defense",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Alternatives: Gengar 2x Nasty Plot (skip Encore) + X Defense, or Salamence 2x Dragon Dance. If burned, skip X Defense and Giga Drain to KO."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot (to +4)",
+                                  "[ATTACK] KO Samurott"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bisharp",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty"
+                                        ],
+                                        "variations": [
+                                          {
+                                            "kind": "ai",
+                                            "name": "Life Orb",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "Drain Punch to KO (until Absol enters)",
+                                                  "[SWITCH] Gengar",
+                                                  "Encore",
+                                                  "Nasty Plot"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ai",
+                                            "name": "No Life Orb",
+                                            "steps": [
+                                              {
+                                                "actions": [
+                                                  "2x Dragon Dance"
+                                                ],
+                                                "tip": "Close Combat Garchomp."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Roserade",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Scrafty",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Garchomp."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Honchkrow",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot",
+                          "[ATTACK] Thunderbolt to KO (until Krookodile enters)",
+                          "[SWITCH] Salamence"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Crunch",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Bisharp switches in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "Drain Punch (until Absol enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Nasty Plot (to +4)"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Salamence",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ATTACK] KO Salamence (until Bisharp enters)",
+                                  "[SWITCH] Scrafty",
+                                  "Drain Punch (until Absol enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Scrafty",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Light Screen (wait for Chandelure)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Alternative: switch directly to Salamence and 2x Dragon Dance."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Haxorus",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore",
+                          "Light Screen (wait for Chandelure)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "If Haxorus stays in, alternate Reflect, Encore, and Light Screen. If Bisharp enters, Reflect + Recover to force out Chandelure.",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Burned, Scrafty enters",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ATTACK] Thunderbolt to KO (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen (wait for Chandelure)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Haxorus stays in, alternate Reflect and Encore. If Bisharp enters, Reflect + Recover to force out Chandelure.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Burned, Scrafty enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Alternatives: Gengar 2x Nasty Plot (skip Encore) + X Defense, or Salamence 2x Dragon Dance. If burned, skip X Defense."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "Encore (sacrifice Sableye)",
+                          "[SWITCH] Salamence",
+                          "Dragon Dance"
+                        ],
+                        "tip": "Alternative: switch Salamence, then Sableye, Reflect + Recover + Light Screen to force out Chandelure, then Salamence 1x Dragon Dance. Keep Recovering if Garchomp stays in; Earthquake can KO Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Fire Fang (stays in)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Charm",
+                          "Softboiled (until Staraptor enters)",
+                          "[SWITCH] Volcarona",
+                          "[ITEM] X Defense",
+                          "3x Quiver Dance"
+                        ],
+                        "tip": "Alternatives: Gengar 2x Nasty Plot (skip Encore) + X Defense, or Salamence 2x Dragon Dance. If burned, skip X Defense and Giga Drain to heal."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen (wait for Chandelure)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch directly to Salamence and 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1: X Speed sweep",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Sweep"
+                        ],
+                        "tip": "Close Combat Samurott (very small chance to miss the KO) / Crunch Serperior."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2: X Defense + 2x Dragon Dance",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 3: X Speed + Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Drain Punch to KO (until Samurott enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Crobat": [
+      {
+        "actions": [
+          "[SWITCH] Sableye"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Super Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Light Screen (wait for Chandelure)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Bisharp enters, Reflect + Recover to force out Chandelure.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Burned, Scrafty enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Espeon": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Haxorus",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore",
+                  "Light Screen (wait for Chandelure)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Haxorus stays in, alternate Reflect and Encore. If Bisharp enters, Reflect + Recover to force out Chandelure.",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Burned, Scrafty enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Scrafty",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen (wait for Chandelure)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch directly to Salamence and 2x Dragon Dance."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Sableye",
+                  "Reflect",
+                  "Recover",
+                  "Light Screen (force out Chandelure)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "If Garchomp stays in, keep using Recover. Earthquake can KO Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Fast line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Garchomp enters, switch back to Chansey to re-bait Samurott."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Budget line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot (sweep to Bisharp)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Garchomp. If Garchomp enters early, switch back to Chansey to re-bait Samurott."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch Salamence, then Sableye, Reflect + Recover + Light Screen to force out Chandelure, then Salamence 1x Dragon Dance. Keep Recovering if Garchomp stays in; Earthquake can KO Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Fire Fang (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Alternative: Gengar 2x Nasty Plot (skip Encore) + X Defense. If burned, skip X Defense and Giga Drain to heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gyarados": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch Sableye, Reflect + Recover to force out Chandelure, Light Screen to stay in, then Salamence 1x Dragon Dance. Keep Recovering if Gyarados stays in."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch Salamence, then Sableye, Reflect + Recover, Light Screen to force out Chandelure, then Salamence 1x Dragon Dance. Keep Recovering if Garchomp stays in; Earthquake can KO Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Haxorus": [
+      {
+        "actions": [
+          "[SWITCH] Sableye",
+          "Encore",
+          "Light Screen (wait for Chandelure)",
+          "[SWITCH] Salamence",
+          "Dragon Dance"
+        ],
+        "tip": "If Haxorus stays in, use Reflect, then Encore again. If Bisharp enters, Reflect + Recover to force out Chandelure.",
+        "variations": [
+          {
+            "kind": "unexpected",
+            "name": "Burned, Scrafty enters",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Honchkrow": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore",
+          "Nasty Plot"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[ATTACK] Thunderbolt to KO (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "tip": "Bisharp is no threat.",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Houndoom": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Fast line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Garchomp enters, switch back to Chansey to re-bait Samurott."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Budget line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot (sweep to Bisharp)",
+                          "[SWITCH] Scrafty",
+                          "3x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Garchomp. If Garchomp enters early, switch back to Chansey to re-bait Samurott."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Kingdra": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ATTACK] Thunderbolt to KO (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Krookodile": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ATTACK] Thunderbolt to KO (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Liepard": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Encore (sacrifice Sableye)",
+                  "[SWITCH] Salamence",
+                  "Dragon Dance"
+                ],
+                "tip": "Alternative: switch Salamence, then Sableye, Reflect + Recover, Light Screen to force out Chandelure, then Salamence 1x Dragon Dance. Keep Recovering if Garchomp stays in; Earthquake can KO Garchomp."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Luxray": [
+      {
+        "actions": [
+          "Softboiled",
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)",
+                          "Encore"
+                        ],
+                        "tip": "Absol has Focus Sash."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bisharp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (until Absol enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] KO Salamence (until Bisharp enters)",
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (until Absol/Samurott enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Focus Blast (Zoroark)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Sableye vs Drapion",
+                  "Reflect",
+                  "Light Screen"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona (check move)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Ice-type move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Water-type move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Mismagius re-enters",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "Quiver Dance"
+                        ],
+                        "tip": "Giga Drain Mismagius."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "Nasty Plot (to +4)",
+                          "[ATTACK] KO Samurott"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Roserade",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Garchomp."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Bisharp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "Drain Punch to KO (until Absol enters)",
+                                          "[SWITCH] Gengar",
+                                          "Encore",
+                                          "Nasty Plot"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "No Life Orb",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Close Combat Garchomp."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Option 1: X Speed sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed",
+                                  "Sweep"
+                                ],
+                                "tip": "Close Combat Samurott (very small chance to miss the KO) / Crunch Serperior."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Option 2: X Defense + 2x Dragon Dance",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Option 3: X Speed + Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed",
+                                  "Drain Punch to KO (until Samurott enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Bisharp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (until Absol enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ATTACK] Shadow Ball (until Bisharp enters)",
+                          "[SWITCH] Scrafty",
+                          "Drain Punch (until Absol enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Fast line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ],
+                        "tip": "If Garchomp enters, switch back to Chansey to re-bait Samurott."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Budget line",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Encore",
+                          "2x Nasty Plot (sweep to Bisharp)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Garchomp. If Garchomp enters early, switch back to Chansey to re-bait Samurott."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Salamence": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Absol",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Samurott",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Luxray",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "2x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Dragon Claw (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (until Absol enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bisharp switches in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "Drain Punch to KO (until Absol enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "Nasty Plot"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Stays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Nasty Plot (to +4)",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Samurott": [
+      {
+        "actions": [
+          "[SWITCH] Gengar"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Sacred Sword",
+            "steps": [
+              {
+                "actions": [
+                  "Encore",
+                  "Nasty Plot",
+                  "Nasty Plot (to +4 if it stays in)",
+                  "[ATTACK] KO Samurott"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Bisharp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Drain Punch to KO (until Absol enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "Nasty Plot"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "No Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Garchomp."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Tyranitar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "option",
+                            "name": "Option 1: X Defense + 2x Dragon Dance",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Defense",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close Combat Samurott."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Option 2: X Speed + Gengar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed",
+                                  "Drain Punch to KO (until Samurott enters)",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "2x Nasty Plot",
+                                  "[ITEM] X Speed"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "option",
+                            "name": "Option 3: X Speed sweep",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Speed",
+                                  "Sweep"
+                                ],
+                                "tip": "Close Combat Samurott (very small chance to miss the KO) / Crunch Serperior."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Roserade",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp (at +2)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "Softboiled (until Samurott enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot (sweep to Bisharp)",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Garchomp."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Absol",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "Encore"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Scrafty": [
+      {
+        "actions": [
+          "[SWITCH] Salamence",
+          "2x Dragon Dance"
+        ],
+        "tip": "Watch the damage taken."
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Samurott",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "[SWITCH] Scrafty vs Tyranitar"
+                ],
+                "variations": [
+                  {
+                    "kind": "option",
+                    "name": "Option 1: X Speed + Gengar",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Speed",
+                          "Drain Punch to KO (until Samurott enters)",
+                          "[SWITCH] Gengar",
+                          "Encore",
+                          "2x Nasty Plot",
+                          "[ITEM] X Speed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "option",
+                    "name": "Option 2: X Defense + 2x Dragon Dance",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Defense",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close Combat Samurott."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Sharpedo": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Alternatives: Gengar 2x Nasty Plot (skip Encore) + X Defense, or Salamence 2x Dragon Dance. If burned, skip X Defense and Giga Drain to heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Follow the Staraptor line. If burned, skip X Defense and Giga Drain to heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Staraptor",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Alternatives: Gengar 2x Nasty Plot (skip Encore) + X Defense, or Salamence 2x Dragon Dance. If burned, skip X Defense and Giga Drain to heal."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Honchkrow",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "Nasty Plot",
+                  "[ATTACK] Thunderbolt to KO (until Krookodile enters)",
+                  "[SWITCH] Salamence"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Crunch",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled (until Staraptor enters)",
+                  "[SWITCH] Volcarona",
+                  "[ITEM] X Defense",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Alternatives: Gengar 2x Nasty Plot (skip Encore) + X Defense, or Salamence 2x Dragon Dance. If burned, skip X Defense and Giga Drain to heal."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Staraptor": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "Accept the damage to get Stealth Rock up.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Close Combat",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "3x Quiver Dance"
+                ],
+                "tip": "Alternatives: Salamence 2x Dragon Dance, or Gengar 2x Nasty Plot (skip Encore) + X Defense. If burned, skip X Defense and Giga Drain to KO."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "[SWITCH] Scrafty"
+        ],
+        "variations": [
+          {
+            "kind": "option",
+            "name": "Option 1: X Speed + Gengar",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Speed",
+                  "Drain Punch to KO (until Samurott enters)",
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot",
+                  "[ITEM] X Speed"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "option",
+            "name": "Option 2: X Defense + 2x Dragon Dance",
+            "steps": [
+              {
+                "actions": [
+                  "[ITEM] X Defense",
+                  "2x Dragon Dance"
+                ],
+                "tip": "Close Combat Samurott."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

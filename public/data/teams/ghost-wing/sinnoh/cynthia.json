@@ -1,0 +1,2103 @@
+{
+  "enemyPool": [
+    "Aerodactyl",
+    "Altaria",
+    "Arcanine",
+    "Bastiodon",
+    "Braviary",
+    "Bronzong",
+    "Chandelure",
+    "Clefable",
+    "Eelektross",
+    "Excadrill",
+    "Garchomp",
+    "Gastrodon",
+    "Glaceon",
+    "Heracross",
+    "Jellicent",
+    "Lapras",
+    "Lickilicky",
+    "Lucario",
+    "Metagross",
+    "Milotic",
+    "Mismagius",
+    "Nidoqueen",
+    "Rayquaza",
+    "Roserade",
+    "Serperior",
+    "Spiritomb",
+    "Togekiss",
+    "Tyranitar",
+    "Umbreon"
+  ],
+  "strategies": {
+    "Aerodactyl": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "stays inFire Fang",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled (stays inCharm)baits Garchomp",
+                  "[SWITCH] SableyeEncore",
+                  "Earthquake",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeEncore sack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Altaria": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "tip": "If it stays in, Softboiled. If Chansey is not at full HP, Lucario may switch in; Softboiled forces it out.",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ],
+                "tip": "Earthquake KOs Garchomp."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Draco Meteorstays in",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "forces out baits Garchomp",
+                  "check Garchomp branch"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Arcanine": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Tank a hit from Arcanine and Nasty Plot."
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Flamethrower, stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Sableye",
+                  "Light Screen",
+                  "Recover",
+                  "forces out baits Jellicent",
+                  "[SWITCH] Volcarona",
+                  "sack",
+                  "SalamenceEarthquake+1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeEncore sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bastiodon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeEncore",
+                  "Earthquake",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "stays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)Sweep until Bastiodon",
+                  "Nasty Plot",
+                  "wait for move",
+                  "Encore non-Metal Burst move other move",
+                  "Sweep"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Braviary": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Return",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits Bastiodon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "again Nasty Plot (wait for it to non-Metal Burst move)Encore once",
+                          "Sweep"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Roared out??",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengarcontinue"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Arcanine",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Option 1: [SWITCH] Salamence",
+                          "1x Dragon DanceOption 2: KOSweep until Bastiodon",
+                          "Nasty Plot",
+                          "wait for it to move",
+                          "Encore non-Metal Burst moveRoar",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "direct switch to Bastiodon",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "1x Nasty Plot (skip Encore)check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Arcanine",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Option 1: [SWITCH] Salamence",
+                                  "1x Dragon DanceOption 2: KOSweep until Bastiodon",
+                                  "Nasty Plot",
+                                  "wait for it to move",
+                                  "Encore non-Metal Burst move",
+                                  "Sweep"
+                                ],
+                                "tip": "Serperior is no threat."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Bronzong": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] GengarEncore",
+                  "check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "moves secondEncore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "use Nasty Plot"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "baits Milotic",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "tank a hitagain Nasty Plot1x",
+                                  "Sweep until Heracross",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "If it stays in, go straight to 3x Nasty Plot (skip Encore)."
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "KO -> baits"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Bronzong",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "2x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "moves firstEncore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scraftyvs Tyranitar",
+                          "4x Dragon Dance (watch HP / heal if low)"
+                        ],
+                        "tip": "Close CombatHeracross and Bronzong",
+                        "variations": [
+                          {
+                            "kind": "unexpected",
+                            "name": "Unexpected: faces Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "moves secondDrain Punch KO baits Heracross",
+                                  "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close CombatHeracrossBronzong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "no Encore to baits Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Sableye",
+                          "check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Encore sack",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Dragon Claw",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Recover",
+                                  "wait for Earthquake",
+                                  "Encore sack [SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake, stays in",
+            "steps": [
+              {
+                "actions": [
+                  "Option 1: [SWITCH] Sableye",
+                  "Light Screen",
+                  "baits Nidoqueen",
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Volcarona",
+                  "4x DanceOption 2: spam Counter",
+                  "Branch setup."
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "baits Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Salamence4x Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "KO'd; brings in Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Gyro Ballstays in",
+            "steps": [
+              {
+                "actions": [
+                  "spam Counter"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "KO'd; brings in Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "baits Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore",
+                  "1x Nasty Plot",
+                  "baits Garchomp",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Chandelure": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Fire Blast",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "wait for Garchomp",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "switches out Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "1x Danceuse Bronzong",
+                          "baits Umbreon",
+                          "[SWITCH] Scrafty",
+                          "[SWITCH] Scrafty",
+                          "2x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "stays inFire Blaststays in",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "[SWITCH] Sableye",
+                          "Encore Hidden Power Ice",
+                          "Recover",
+                          "forces out baits Garchomp",
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Clefable": [
+      {
+        "actions": [
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scrafty",
+                  "sack",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Eelektross": [
+      {
+        "actions": [
+          "Charm"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Superpower",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled",
+                  "wait for Heracross",
+                  "sack Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "SableyeEncore (Reflect)baits Lapras",
+                  "Light Screen",
+                  "stays insack check move"
+                ],
+                "tip": "may switch in directly",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Water move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Excadrill": [
+      {
+        "actions": [
+          "Charm",
+          "Softboiled"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                  "4x Dragon Dance (watch HP / heal if low)"
+                ],
+                "tip": "Close CombatHeracross and Bronzong",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "moves secondDrain Punch KO baits Heracross",
+                          "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close CombatHeracrossBronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Garchomp": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Earthquake (item not revealed)",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "[SWITCH] Sableye",
+                  "check move"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Earthquake (same move)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Dragon Rush (switches move)",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Recover",
+                          "wait for Earthquake",
+                          "Encore Earthquake",
+                          "sack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "tip": "no switches moveuse Reflect/Follow branch if it switches out.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "SableyeKO'd by crit Earthquake",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Gengarcontinue Encore sack",
+                                  "[SWITCH] Salamence",
+                                  "1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "switches out Jellicent",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack SableyeSalamenceDragon Claw+1x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Sableyevs Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Light Screen",
+                          "Recover",
+                          "baits Rayquaza",
+                          "Reflect",
+                          "wait for it to V",
+                          "Encore Vsack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ],
+                        "warning": "Needs testing."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earthquake (Life Orb)",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeEncore Earthquake",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "2x DanceSweep"
+                ],
+                "warning": "Fire Fangmay not OHKO team 4 Bronzong",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "(miss)KO'd by Bronzongcounter-KO",
+                    "steps": [
+                      {
+                        "actions": [
+                          "check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Hidden Power Ice",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Scrafty",
+                                  "[ITEM] X Defenseitem2x Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Gyro Ball",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Volcarona",
+                                  "[ITEM] X Defenseitem2x Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Laprasvs Salamence",
+                    "steps": [
+                      {
+                        "actions": [
+                          "sack",
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unexpected",
+                    "name": "Sableyeunexpectedly faces Heracross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect",
+                          "check item"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Life Orb",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Chansey",
+                                  "[SWITCH] Gengar",
+                                  "Encore [SWITCH] Scraftyvs Tyranitar",
+                                  "4x Dragon Dance (watch HP / heal if low)"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "directly switches out Arcanine/Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Defitem+4no Encore"
+                        ],
+                        "tip": "baits Lapras/Arcanineignore"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "switches out Eelektross",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Chansey",
+                          "[SWITCH] Sableye",
+                          "Light Screen",
+                          "baits Lapras",
+                          "stays inReflect",
+                          "check move"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "sack",
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "switches out Garchomp",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamencevs Lapras",
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "Encore"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "no Encore to, direct switch to Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore sack",
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "KO'd by counter-KO [SWITCH] Volcarona, 2x Quiver Dance"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Encore to",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Scrafty"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "vs Tyranitar",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "4x Dragon Dance (heal if low HP)"
+                                ],
+                                "tip": "Close CombatHeracross and Bronzong"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Excadrill",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "moves secondDrain Punch KO baits Heracross",
+                                  "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                                  "2x Dragon Dance"
+                                ],
+                                "tip": "Close CombatHeracrossBronzong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "no Encore to, direct switch to Bronzong",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] ChanseySoftboiled",
+                          "wait for Heracross",
+                          "sack Scrafty",
+                          "[SWITCH] Gengar",
+                          "3x Nasty Plot (skip Encore)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Gastrodon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "baits Garchomp",
+          "[SWITCH] Salamence",
+          "4x Dragon Dance ([ITEM] X Accuracy)"
+        ],
+        "tip": "can Earthquake KOs Garchomp."
+      }
+    ],
+    "Glaceon": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeEncore",
+                  "Earthquake",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Heracross": [
+      {
+        "actions": [
+          "[SWITCH] Gengar",
+          "Encore"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Failed; switched to Bronzong",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] ChanseySoftboiled",
+                  "wait for Heracross",
+                  "sack Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "moves firstEncore Succeeded",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Scraftyvs Tyranitar4x Dance (watch HP / heal if low)"
+                ],
+                "tip": "Close CombatHeracross and Bronzong",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "moves secondDrain Punch KO baits Heracross",
+                          "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close CombatHeracrossBronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Failed; switched to Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeEncore",
+                  "Earthquake",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ],
+                "tip": "KO'd by counter-KO [SWITCH] Volcarona, 2x Quiver Dance"
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "moves secondEncore Succeeded",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Jellicent": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Water Spout",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Volcarona",
+                  "sack",
+                  "SalamenceEarthquake+1x DanceSweep"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Scraftyvs Tyranitar4x Dance (watch HP / heal if low)"
+                ],
+                "tip": "Close CombatHeracross and Bronzong",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "moves secondDrain Punch KO baits Heracross",
+                          "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                          "2x Dragon Dance"
+                        ],
+                        "tip": "Close CombatHeracrossBronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lapras": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "Softboiled"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Aura Sphere",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Stealth Rock",
+                          "wait for Garchomp",
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance ([ITEM] X Accuracy)"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "stays in",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Garchomp",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "4x Dragon Dance ([ITEM] X Accuracy)"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchomp",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "4x Dragon Dance ([ITEM] X Accuracy)"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close CombatLife OrbKOChansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore (Reflect)baits Lapras",
+                          "Light Screen",
+                          "stays insack"
+                        ],
+                        "tip": "may switch in directly",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Water move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Salamence",
+                                  "2x Dragon Dance"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Ice move",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Volcarona",
+                                  "3x Quiver Dance"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Close Combatnon-Life Orb",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Gengar",
+                          "2x Nasty Plot (skip Encore)"
+                        ],
+                        "tip": "Tank a hit from Arcanine and Nasty Plot.",
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "no Encore to direct switch to Arcanine/Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[ITEM] X Sp. Defitem+4no Encore"
+                                ],
+                                "tip": "baits Lapras/Arcanineignore"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Waterfall",
+            "steps": [
+              {
+                "actions": [
+                  "Charm",
+                  "Softboiled",
+                  "baits Garchomp",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lickilicky": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Body Slamstays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "1x Nasty Plot (skip Encore)baits Garchomp",
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Lucario": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Life OrbClose Combat",
+            "steps": [
+              {
+                "actions": [
+                  "check situation"
+                ],
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "directly OHKOs Chansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "SableyeEncore Reflect"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Direct switch: Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "stays in check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Water move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "(Reflect)sack",
+                                          "[SWITCH] Salamence",
+                                          "3x Dragon Dance"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ice move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Chansey survives",
+                    "steps": [
+                      {
+                        "actions": [
+                          "stays insack",
+                          "[SWITCH] SableyeEncore",
+                          "Reflect"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Direct switch: Lapras",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "Light Screen",
+                                  "check move"
+                                ],
+                                "variations": [
+                                  {
+                                    "kind": "ai",
+                                    "name": "Water move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Salamence",
+                                          "2x Dragon Dance"
+                                        ],
+                                        "tip": "Can sack Sableye."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "ai",
+                                    "name": "Ice move",
+                                    "steps": [
+                                      {
+                                        "actions": [
+                                          "[SWITCH] Volcarona",
+                                          "3x Quiver Dance"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Aura Spherestays in",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeReflect",
+                  "Light Screen",
+                  "sack",
+                  "[SWITCH] Volcarona",
+                  "4x Quiver Dance"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "non-Life OrbClose Combat",
+            "steps": [
+              {
+                "actions": [
+                  "sack Chansey",
+                  "(if it switches move, bring in Scrafty)[SWITCH] Gengar",
+                  "Encore",
+                  "2x Nasty Plot"
+                ],
+                "warning": "baits Arcanine or LaprasBranch setup./Unexpected branch if crit KOs Chansey",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "critKOChansey",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "Dragon Claw+Dragon Dance",
+                          "sack",
+                          "check situation"
+                        ],
+                        "variations": [
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edgectdirectly KO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Scrafty",
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "baits Arcanine",
+                                  "continue tank a hitNasty Plot1x",
+                                  "(to +4 total)",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "ai",
+                            "name": "Stone Edge+Extreme SpeedKO",
+                            "steps": [
+                              {
+                                "actions": [
+                                  "[SWITCH] Gengar",
+                                  "Encore",
+                                  "1x Nasty Plot",
+                                  "baits Arcanine",
+                                  "continue tank a hitNasty Plot1x",
+                                  "(to +4 total)",
+                                  "Sweep"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "switches out Arcanine/Lapras",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[ITEM] X Sp. Def4no Encore"
+                        ],
+                        "tip": "baits Lapras/Arcanineignore"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Metagross": [
+      {
+        "actions": [
+          "Counter"
+        ],
+        "tip": "may stay in",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "baits Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "Stealth Rock",
+                  "[SWITCH] SableyeEncore",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Milotic": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "sack Scrafty",
+                  "[SWITCH] Gengar",
+                  "3x Nasty Plot (skip Encore)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeEncore",
+                  "Earthquake",
+                  "sack",
+                  "[SWITCH] Salamence",
+                  "2x Dragon Dance"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Mismagius": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Tank a hit from Arcanine and Nasty Plot."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Nidoqueen": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Salamence",
+                  "4x Dragon Dance ([ITEM] X Accuracy)"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "stays in wait for Garchomp",
+                  "check Garchomp branch"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ai",
+            "name": "Earth Powerstays in",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeEncore sack",
+                  "Salamence1x Dance+[ITEM] X Defenseitem"
+                ],
+                "tip": "confirmed 2Bronzong, needs 2x Fire Fang"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Rayquaza": [
+      {
+        "actions": [
+          "[SWITCH] Salamence -> Dragon Claw KO"
+        ],
+        "warning": "V-createno missescan Dragon Claw KO, missedsee below branch",
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "baits Lapras/Mismagius",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits Lucario",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Tank a hit from Arcanine and Nasty Plot."
+              }
+            ]
+          },
+          {
+            "kind": "unexpected",
+            "name": "Unexpected: V-create missed",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] SableyeReflect",
+                  "Light Screen",
+                  "sack",
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "baits Lucario",
+                  "[SWITCH] Gengar",
+                  "2x Nasty Plot (skip Encore)"
+                ],
+                "tip": "Tank a hit from Arcanine and Nasty Plot."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Roserade": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "baits Garchomp",
+          "[SWITCH] SableyeEncore",
+          "sack",
+          "Salamence2x Dance"
+        ]
+      }
+    ],
+    "Serperior": [
+      {
+        "actions": [
+          "[SWITCH] VolcaronaFire KO"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Garchomp",
+            "steps": [
+              {
+                "actions": [
+                  "[SWITCH] Chansey",
+                  "Stealth Rock",
+                  "SableyeEncore sack",
+                  "[SWITCH] Salamence",
+                  "1x Dragon Dance"
+                ],
+                "tip": "Unexpected branch if Jellicent switches in or Garchomp switches move",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Failed; switched to Jellicent",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "sack",
+                          "SalamenceEarthquake+1x Dragon Dance",
+                          "Sweep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Garchompswitches move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "Reflect",
+                          "wait for Earthquake",
+                          "Encore sack",
+                          "[SWITCH] Salamence",
+                          "1x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Spiritomb": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeEncore (Reflect)baits Lapras",
+                  "Light Screen",
+                  "stays insack check move"
+                ],
+                "tip": "may switch in directly",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Water move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Ice move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Togekiss": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Lucario",
+            "steps": [
+              {
+                "actions": [
+                  "SableyeEncore (Reflect)baits Lapras",
+                  "Light Screen",
+                  "stays insack check move"
+                ],
+                "tip": "may switch in directly",
+                "variations": [
+                  {
+                    "kind": "ai",
+                    "name": "Ice move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Volcarona",
+                          "3x Quiver Dance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ai",
+                    "name": "Water move",
+                    "steps": [
+                      {
+                        "actions": [
+                          "[SWITCH] Salamence",
+                          "2x Dragon Dance"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Tyranitar": [
+      {
+        "actions": [
+          "Stealth Rock"
+        ],
+        "variations": [
+          {
+            "kind": "ai",
+            "name": "Heracross",
+            "steps": [
+              {
+                "actions": [
+                  "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                  "[SWITCH] Scrafty",
+                  "3x Dragon Dance (watch HP / heal if low)",
+                  "Sweep (Sandstorm turn 7)"
+                ],
+                "tip": "Close CombatHeracross and Bronzong",
+                "variations": [
+                  {
+                    "kind": "unexpected",
+                    "name": "Unexpected: Scrafty faces Excadrill",
+                    "steps": [
+                      {
+                        "actions": [
+                          "moves secondDrain Punch KO baits Heracross",
+                          "GengarEncore [SWITCH] Scraftyvs Tyranitar",
+                          "2x Dragon Dance"
+                        ],
+                        "warning": "(Needs testing)Close CombatHeracross, Bronzong"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Umbreon": [
+      {
+        "actions": [
+          "Stealth Rock",
+          "baits Garchomp",
+          "[SWITCH] Salamence",
+          "4x Dragon Dance ([ITEM] X Accuracy)"
+        ],
+        "tip": "If it stays in, Softboiled."
+      }
+    ]
+  }
+}
